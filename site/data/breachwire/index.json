@@ -1,6 +1,15 @@
 {
   "issues": [
     {
+      "date": "2026-11-29",
+      "issue": 98,
+      "window": "2026-11-28",
+      "victims": 10,
+      "groups": 5,
+      "countries": 6,
+      "sweden": 0
+    },
+    {
       "date": "2026-11-28",
       "issue": 97,
       "window": "2026-11-27",

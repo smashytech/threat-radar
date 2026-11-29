@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-29",
+  "issue": 98,
+  "window": "2026-11-28",
+  "stats": {
+    "victims": 10,
+    "groups": 5,
+    "countries": 6,
+    "regions": 4
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 4
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "South Africa",
+          "flag": "🇿🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Argentina",
+          "flag": "🇦🇷",
+          "count": 1
+        },
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Professional services",
+      "count": 3
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 3
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 2
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 1
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Rhysida",
+      "hits": 4,
+      "profile": "31 postings on Ransomware.live so far in November.",
+      "countries": "United States, Mexico (feed), South Africa (feed), not disclosed",
+      "sectors": "Professional Services, Healthcare, Manufacturing, Technology"
+    },
+    {
+      "name": "Pear",
+      "hits": 3,
+      "profile": "“Pure Extraction And Ransom” team, tracked by Ransomware.live since 5 Aug 2025; data-theft-and-extortion model with no encryption reported; maps to Valid Accounts and Phishing. Almost entirely US targets (12 of 13 November postings). Today three names in one 09:18 UTC batch, all with blurbs only.",
+      "countries": "United States",
+      "sectors": "Healthcare, Technology, Professional Services"
+    },
+    {
+      "name": "Payload",
+      "hits": 1,
+      "profile": "Emerged early 2026 (tracked since 17 Feb 2026); Babuk-derived Windows/ESXi locker with RC4-obfuscated strings and self-deletion; double extortion. Mostly German victims this month (4 of 7).",
+      "countries": "Italy",
+      "sectors": "Engineering / surveying (feed: Other)"
+    },
+    {
+      "name": "Puppeteer",
+      "hits": 1,
+      "profile": "Newly added to Ransomware.live tracking (27 Nov 2026); no profile or TTPs published.",
+      "countries": "Argentina",
+      "sectors": "Technology"
+    },
+    {
+      "name": "Qilin",
+      "hits": 1,
+      "profile": "Prolific RaaS (aka Agenda) first seen July 2022; Golang/Rust lockers, operator-controlled encryption modes, double extortion; tooling includes Mimikatz, Cobalt Strike, BYOVD drivers.",
+      "countries": "Canada",
+      "sectors": "Retail & E-Commerce"
+    }
+  ],
+  "quality": {
+    "singleSourced": 0,
+    "claimOnly": 7,
+    "sourcesDisagree": 2,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 12
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 18
+      }
+    ],
+    "merged": 18,
+    "masked": 1,
+    "reposts": 7,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
