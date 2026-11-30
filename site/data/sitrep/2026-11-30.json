@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-30",
+  "tldr": "Notably quiet 48-hour cycle — only 4 core items and 1 emerging threat passed strict verification; several aggregator-only leads (unauthenticated-root Linux kernel claim, multiple breach rumors) could not be confirmed against any primary source and were dropped rather than padded in. Headline: a critical, patchable Erlang/OTP TLS flaw, a single-sourced critical RealVNC RCE disclosure, a confirmed-but-contained US Air Force cloud breach, and a contained attack on pCloud's password manager.",
+  "emerging": [
+    {
+      "title": "Backdoored PHP Obfuscation Tool (obfuscator.tools)",
+      "description": "A public web tool for obfuscating PHP code was found silently injecting a backdoor — a file-upload shell — into the \"obfuscated\" code it hands back to users, phoning home to an attacker-controlled URL. Novel supply-chain angle: a third-party \"convenience\" code tool as the injection vector. Single-sourced (SANS ISC).",
+      "source": "SANS Internet Storm Center",
+      "url": "https://isc.sans.edu/diary/Backdoored+PHP+Obfuscator/33556/",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Erlang/OTP TLS Client Auth-Bypass (CVE-2026-124286, CVSS 9.1)",
+      "description": "A malicious TLS 1.2 server can send an unsigned ServerKeyExchange that vulnerable Erlang/OTP clients accept as authenticated, enabling adversary-in-the-middle traffic interception. Fixed in OTP 29.0.3 / 28.5.0.9 / 27.3.4.14; TLS 1.3 unaffected. No exploitation reported yet.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html",
+      "published": "2026-11-30",
+      "cves": [
+        "CVE-2026-124286"
+      ]
+    },
+    {
+      "title": "RealVNC Critical Pre-Auth RCE (CVE-2026-137738, CVSS 9.8)",
+      "description": "A pre-auth memory-safety flaw in VNC's UDP-based connections can crash, or potentially let attackers execute code on, VNC Viewer/Server; direct TCP-only connections aren't exposed. RealVNC says it is not aware of exploitation. Flagged single-sourced — could not independently confirm via RealVNC's own advisory.",
+      "source": "SANS ISC StormCast",
+      "url": "https://isc.sans.edu/podcastdetail/10196",
+      "published": "2026-11-30",
+      "cves": [
+        "CVE-2026-137738"
+      ]
+    },
+    {
+      "title": "US Air Force \"Cloud One\" Platform Breached",
+      "description": "Hackers intruded into the Air Force's Cloud One cloud computing system. Officials say no mission-critical or classified systems were affected, calling it \"a minor nuisance\"; under investigation by the NSC/Homeland Security Council. No attribution disclosed.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/hackers-got-into-the-air-force-cloud-computing-system-but-critical-parts-not-impacted/",
+      "published": "2026-11-29",
+      "cves": []
+    },
+    {
+      "title": "pCloud Pass Password Manager Attacked",
+      "description": "pCloud disclosed and \"promptly contained\" an attack on its Pass password manager; a small number of user email addresses were exposed via suspicious new-device logins from Luxembourg IPs. Passwords/notes remain encrypted; Cloud Storage product unaffected.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/pcloud-password-manager-hit-by-cyber.html",
+      "published": "2026-11-28",
+      "cves": []
+    }
+  ],
+  "action": "Patch Erlang/OTP to 29.0.3 / 28.5.0.9 / 27.3.4.14 (or ssl 11.7.3+) on any TLS-terminating services — the one confirmed, fixable critical flaw in today's bulletin. Watch for RealVNC's own advisory on CVE-2026-137738 before escalating urgency (currently single-sourced). If your org has used obfuscator.tools, treat any code it produced as compromised and audit for the injected file-upload backdoor."
+}
