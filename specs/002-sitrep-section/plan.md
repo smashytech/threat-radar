@@ -45,7 +45,7 @@ flowchart LR
 **`scripts/add_sitrep.py`** (deterministic, stdlib only, the gatekeeper)
 - Validates the issue against a strict schema: known fields only, required
   fields present, `YYYY-MM-DD` dates, `https://` links only, length limits,
-  6–10 items, 0–3 emerging [NFR-8, AC-6].
+  4–10 items (6–10 before amendment A1), 0–3 emerging [NFR-8, AC-6].
 - Detects CVE IDs in each item's title and description with a regex and stores
   them in `cves`. The AI doesn't have to get this right [FR-8].
 - Writes `site/data/sitrep/<date>.json` and rebuilds `site/data/sitrep/index.json`

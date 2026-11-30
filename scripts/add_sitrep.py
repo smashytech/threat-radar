@@ -9,7 +9,7 @@ right.
 
 What it does:
   1. Validate the issue: known fields only, required fields present, real
-     dates, https links only, sensible lengths, 6-10 items, 0-3 emerging.
+     dates, https links only, sensible lengths, 4-10 items, 0-3 emerging.
   2. Clean up: unwrap Gmail's google.com/url?q=... redirect links, tidy
      whitespace, and detect CVE IDs itself (the AI doesn't have to).
   3. Write site/data/sitrep/<date>.json and rebuild index.json from the
@@ -40,7 +40,7 @@ DEFAULT_OUT = Path(__file__).resolve().parent.parent / "site" / "data" / "sitrep
 TOP_FIELDS = {"date": True, "tldr": True, "emerging": False, "items": True, "action": True}  # name: required
 ENTRY_FIELDS = {"title": True, "description": True, "source": True, "url": True, "published": False}
 LIMITS = {"tldr": (20, 1500), "action": (1, 2000), "title": (5, 300), "description": (10, 1500), "source": (1, 120)}
-ITEM_COUNT = (6, 10)
+ITEM_COUNT = (4, 10)  # spec 002 amendment A1: quiet days may have only 4
 EMERGING_COUNT = (0, 3)
 MAX_URL = 2048
 

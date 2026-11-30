@@ -168,7 +168,12 @@ class Refused(Base):
         self.assert_refused(self.variant(lambda i: i["items"][0].update(description="x" * 5000)))
 
     def test_too_few_items(self):
-        self.assert_refused(self.variant(lambda i: i.update(items=i["items"][:5])))
+        self.assert_refused(self.variant(lambda i: i.update(items=i["items"][:3])))
+
+    def test_quiet_day_with_four_items_is_accepted(self):
+        """Spec 002 amendment A1: a quiet news day may have only 4 items (2026-11-30 had 4)."""
+        self.assertEqual(self.publish(self.variant(lambda i: i.update(items=i["items"][:4]))), 0)
+        self.assertEqual(len(self.stored("2026-11-06")["items"]), 4)
 
     def test_too_many_items(self):
         self.assert_refused(self.variant(lambda i: i.update(items=i["items"] + i["items"][:1])))
