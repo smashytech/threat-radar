@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-01",
+  "tldr": "A wave of active exploitation hit widely-used software: CISA added actively-exploited Rejetto HFS and TYPO3 CMS flaws to its KEV catalog, while WordPress's WP Rocket plugin (5.6M+ sites) and Cacti are both under live attack and need patching now. Breaches also hit College Board, easyDNS, Turnitin, and Czech government portals, and CISA warned that AI-driven \"agentic offensive frameworks\" are behind a growing share of intrusions against US agencies and critical infrastructure. Note: the Cacti, Czech-portal, easyDNS, Turnitin, Ghana-banking, and both emerging-threat items below are each confirmed by only one outlet so far.",
+  "emerging": [
+    {
+      "title": "\"Weight2Shell\": hardware-triggered AI backdoors (single source)",
+      "description": "CertiK found that identical AI model weights can behave differently across hardware due to floating-point handling of tiny numbers. Demo: a Qwen model ran a Calculator tool-call on a MacBook but answered normally on an Nvidia A100 server — letting a backdoor stay dormant during review.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "AI-powered victim triage in banking malware (single source)",
+      "description": "CloudSEK found \"Godfather Tech,\" Android malware impersonating 182 banks and 38 crypto/payment platforms across 56 countries. It feeds a victim's SMS messages to an LLM to estimate their wealth, letting the operator prioritize richer targets.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/android-malware-targets-182-banks-and.html",
+      "published": "2026-11-30",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "CISA adds Rejetto HFS and TYPO3 CMS flaws to KEV catalog",
+      "description": "CVE-2026-61500 (Rejetto HTTP File Server, weak PRNG) and CVE-2026-125160 (TYPO3 CMS, info disclosure) were added Nov 30, due Dec 3 and Dec 14. GreyNoise says actor \"GT13\" already weaponized the HFS bug as a relay against Check Point servers.",
+      "source": "CISA KEV Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-11-30",
+      "cves": [
+        "CVE-2026-61500",
+        "CVE-2026-125160"
+      ]
+    },
+    {
+      "title": "Critical WP Rocket RCE exploited across 5.6M+ WordPress sites",
+      "description": "CVE-2026-125812 (CVSS 9.8) in the WP Rocket caching plugin allows unauthenticated RCE when certain options are enabled. Manual attacks began Nov 25, fully automated by Nov 26. Patch to 3.24.2+ immediately.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/",
+      "published": "2026-11-30",
+      "cves": [
+        "CVE-2026-125812"
+      ]
+    },
+    {
+      "title": "Cacti monitoring software under active attack (single source)",
+      "description": "A SQL-injection flaw dubbed \"4HTTP2SHELL\" (CVSS 8.8, no CVE assigned yet) in Cacti Core 1.2.31 has been exploited since Nov 27, with nearly 1,800 attempts observed by researcher Previdian. Fixed in 1.2.32.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "College Board (SAT/AP) breached in suspected AI-assisted attack",
+      "description": "Attackers reached account-creation and financial-aid systems using \"sophisticated AI tools,\" per College Board; a spokesperson told NPR it \"has the markings\" of the ARTEX AI attack framework. Passwords reset; test content reportedly unaffected.",
+      "source": "The Record",
+      "url": "https://therecord.media/cyberattack-college-board-ai",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "easyDNS breach exposes customer AWS keys (single source)",
+      "description": "Domain registrar easyDNS disclosed a breach exposing customers' stored AWS keys, contact details, partial card data, and unsalted SHA-256 easyMail password hashes. Customers reported misuse of their AWS keys the same morning the intrusion was found.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "Turnitin confirms breach exposing data across 71M-student base",
+      "description": "Attackers accessed Turnitin's Similarity/iThenticate/Feedback Studio systems between Oct 1–Nov 23, exposing names and emails for a subset of users of its ~16,000-institution, ~71M-student customer base. No evidence student papers were accessed.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "Czech government portals and digital ID taken offline after attack (single source)",
+      "description": "The Citizen Portal, Public Administration Portal and eDoklady digital-ID app were taken offline Nov 28–30 after an attempted attack; the Citizen Portal's header was defaced referencing China-linked \"Gothic Panda,\" but officials have not confirmed any attribution.",
+      "source": "The Record",
+      "url": "https://therecord.media/czechia-cyberattack-europe-hackers",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "CyberAv3ngers campaign hits water, wastewater and energy ICS",
+      "description": "Unit 42 detailed an 18-month campaign by TGR-STA-1128 (aka CyberAv3ngers/Storm-0784) against internet-exposed ICS at US water/wastewater utilities and UK energy firms, escalating from HMI defacement to direct manipulation of control and safety logic.",
+      "source": "Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/cyberav3ngers-ics-attacks/",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "Ghana's central bank confirms cyberattacks disrupting banks (single source)",
+      "description": "The Bank of Ghana confirmed cyberattacks disrupted banking and mobile-money services at Fidelity Bank, First Atlantic Bank, GCB Bank, Access Bank and others for over a week. It says there's no evidence customer deposits were compromised; no attribution given.",
+      "source": "The Record",
+      "url": "https://therecord.media/ghana-cyberattack-financial-system",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "CISA warns \"agentic offensive frameworks\" are automating intrusions",
+      "description": "CISA, with input from Canada's Cyber Centre, warned that AI-driven frameworks (ARTEX, Cairn, PentAGI, HexStrike, Cyber Strike AI) are speeding up intrusions at scale. CISA says it has responded to numerous related incidents at US federal, SLTT, and critical-infrastructure targets.",
+      "source": "CISA",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "published": "2026-11-30",
+      "cves": []
+    }
+  ],
+  "action": "Patch immediately if you run: WP Rocket (update to 3.24.2+), Cacti (1.2.32+), or Rejetto HFS/TYPO3 CMS (per CISA KEV due dates Dec 3 / Dec 14). If you use easyDNS's easyRoute53 integration, rotate any AWS keys stored there and audit CloudTrail/IAM activity for misuse."
+}

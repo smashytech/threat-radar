@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-01",
+      "tldr": "A wave of active exploitation hit widely-used software: CISA added actively-exploited Rejetto HFS and TYPO3 CMS flaws to its KEV catalog, while WordPress's WP Rocket plugin (5.6M+ sites) and Cacti are both under live attack and need patching now. Breaches also hit College Board, easyDNS, Turnitin, and Czech government portals, and CISA warned that AI-driven \"agentic offensive frameworks\" are behind a growing share of intrusions against US agencies and critical infrastructure. Note: the Cacti, Czech-portal, easyDNS, Turnitin, Ghana-banking, and both emerging-threat items below are each confirmed by only one outlet so far.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-11-30",
       "tldr": "Notably quiet 48-hour cycle — only 4 core items and 1 emerging threat passed strict verification; several aggregator-only leads (unauthenticated-root Linux kernel claim, multiple breach rumors) could not be confirmed against any primary source and were dropped rather than padded in. Headline: a critical, patchable Erlang/OTP TLS flaw, a single-sourced critical RealVNC RCE disclosure, a confirmed-but-contained US Air Force cloud breach, and a contained attack on pCloud's password manager.",
       "items": 4,
