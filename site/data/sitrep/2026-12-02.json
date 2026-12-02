@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-02",
+  "tldr": "AI-assisted attacks dominated the cycle: the UK's DWP, Canada's export-permit system, and an unnamed ISP all reported AI-enabled intrusions, and CISA formally named five \"agentic offensive frameworks\" already weaponized against federal, state/local, and critical-infrastructure targets. Separately, CISA added two actively-exploited flaws (Rejetto HFS, TYPO3) to its KEV catalog, and a critical WordPress WP Rocket bug is under mass exploitation. Sweden's CERT-SE/NCSC is warning domestic organizations to expect similar AI-agent-driven attacks.",
+  "emerging": [
+    {
+      "title": "CISA formally names 5 \"agentic offensive frameworks\" already in use against live targets",
+      "description": "CISA named ARTEX, Cairn, PentAGI, HexStrike, and Cyber Strike AI as AOFs it has observed and responded to against federal, state/local, and critical-infrastructure organizations — saying they raise attack speed and scale rather than change underlying tactics.",
+      "source": "CISA Alert",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "18-year-old UEFI bug, found independently by Google and Anthropic AI tools, bypasses Secure Boot",
+      "description": "CVE-2026-97631, a buffer overflow in EDK II's PXE boot driver dating to 2008, lets a network attacker crash a machine or, with firmware knowledge, boot an unsigned OS past Secure Boot. Found independently by Google's Gemini-based review pipeline and an unreleased Anthropic model; vendor patching is uneven.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html",
+      "published": "2026-12-01",
+      "cves": [
+        "CVE-2026-97631"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "title": "Rejetto HTTP File Server flaw added to CISA KEV, feds must patch by Dec 3",
+      "description": "CVE-2026-61500 lets attackers forge admin session cookies via a weak PRNG for full RCE. Threat actor \"GT13\" used it to pivot into 24 Check Point management servers across 22 organizations between Oct 17–Nov 2.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/",
+      "published": "2026-12-01",
+      "cves": [
+        "CVE-2026-61500"
+      ]
+    },
+    {
+      "title": "TYPO3 CMS info-disclosure bug added to CISA KEV catalog",
+      "description": "CVE-2026-125160 leaks the hidden storage path for files uploaded via TYPO3's Form Framework, letting attackers derive public URLs of uploaded files. CISA confirms active exploitation; added to KEV alongside the Rejetto flaw on Nov 30.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/typo3-cms-vulnerability-exploited-in-attacks/",
+      "published": "2026-12-01",
+      "cves": [
+        "CVE-2026-125160"
+      ]
+    },
+    {
+      "title": "Critical WP Rocket WordPress plugin flaw under mass exploitation",
+      "description": "CVE-2026-125812 (CVSS 9.8) allows unauthenticated RCE on 5.6M+ sites running WP Rocket. Fixed in version 3.24.2 on Nov 19; in-the-wild attacks began just six days later, on Nov 25.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+      "published": "2026-12-01",
+      "cves": [
+        "CVE-2026-125812"
+      ]
+    },
+    {
+      "title": "Unpatched Cacti SQL-injection chain exploited within a day of PoC release",
+      "description": "An unassigned-CVE SQLi flaw (CVSS 8.8) in Cacti Core 1.2.31 lets a low-privilege \"Normal User\" escalate to admin RCE. The \"4HTTP2SHELL\" exploit has been attempted nearly 1,800 times since Nov 27; fix due in 1.2.32.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/4http2shell-cacti-vulnerability-exploited-in-attacks/",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "UK's DWP says pensions/benefits attack was \"enabled by AI tools\"",
+      "description": "Secretary Pat McFadden told Parliament the Nov 26 intrusion at the UK's largest-spending government department was deliberate and AI-enabled. Public services went offline, 1,400 staff moved to phones; no confirmed data loss so far.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-probes-suspected-ai-powered-cyberattack-on-pensions-department/",
+      "published": "2026-12-01",
+      "cves": []
+    },
+    {
+      "title": "Canada's export-permit system breached in suspected AI-driven attack",
+      "description": "Global Affairs Canada's NEXCOL export-controls portal was taken offline Nov 25 and restored Nov 28 after threat actors suspected of using AI-enabled tools got in. Data impact and attacker identity remain unconfirmed.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/canada-says-ai-driven-attack-breached-its-export-permit-system/",
+      "published": "2026-12-01",
+      "cves": []
+    },
+    {
+      "title": "Microsoft: AI-assisted attacker breached an ISP's peer servers in 13 minutes",
+      "description": "Attackers using an AI pentest platform (\"CyberStrikeAI\") placed web shells and stole subscriber data at an unnamed ISP. Microsoft saw AI assist but no full autonomy, plus 7 similar high-tempo intrusions at a rail operator, university, and retailer.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+      "published": "2026-12-01",
+      "cves": []
+    },
+    {
+      "title": "Turnitin confirms student-platform breach, names/emails exposed",
+      "description": "Unauthorized access ran Oct 1–Nov 23 on Turnitin's Similarity/SimCheck/iThenticate systems, exposing names and emails for a subset of users. No evidence student paper submissions were accessed; Turnitin serves ~16,000 institutions and ~71M students.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach/",
+      "published": "2026-11-30",
+      "cves": []
+    },
+    {
+      "title": "Japan's JERA confirms data theft, says power supply unaffected",
+      "description": "JERA (67GW capacity, about a third of Japan's electricity) disclosed Nov 29 that attackers stole business-partner information and some email addresses. No financial data or impact to power generation/supply confirmed so far.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/japans-largest-power-company-jera-confirms-breach-operations-unaffected/",
+      "published": "2026-12-01",
+      "cves": []
+    },
+    {
+      "title": "Sweden's CERT-SE/NCSC warns of AI-agent-driven attacks on energy, finance, healthcare",
+      "description": "Citing multi-country reports of the open-source \"Artex\" framework automating pentest-style intrusions, NCSC head John Billow said Swedish organizations should expect similar attacks and urged strengthening basic cyber hygiene and incident-response capacity.",
+      "source": "CERT-SE",
+      "url": "https://www.cert.se/2026/11/AI-assisterade-cyberangrepp-och-vikten-av-grundlaggande-cybersakerhetsarbete.html",
+      "published": "2026-11-30",
+      "cves": []
+    }
+  ],
+  "action": "Patch/mitigate CVE-2026-61500 (Rejetto HFS) and CVE-2026-125160 (TYPO3) per CISA KEV deadlines (Dec 3 for Rejetto); update WP Rocket to 3.24.2+ immediately given active mass exploitation; monitor for the Cacti \"4HTTP2SHELL\" SQLi pending the 1.2.32 fix. Review detection playbooks for fast, iterative, credential-cycling intrusion patterns associated with agentic/AI-driven attack tooling (ARTEX, Cairn, PentAGI, HexStrike, CyberStrikeAI)."
+}

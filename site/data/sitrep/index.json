@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-02",
+      "tldr": "AI-assisted attacks dominated the cycle: the UK's DWP, Canada's export-permit system, and an unnamed ISP all reported AI-enabled intrusions, and CISA formally named five \"agentic offensive frameworks\" already weaponized against federal, state/local, and critical-infrastructure targets. Separately, CISA added two actively-exploited flaws (Rejetto HFS, TYPO3) to its KEV catalog, and a critical WordPress WP Rocket bug is under mass exploitation. Sweden's CERT-SE/NCSC is warning domestic organizations to expect similar AI-agent-driven attacks.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-01",
       "tldr": "A wave of active exploitation hit widely-used software: CISA added actively-exploited Rejetto HFS and TYPO3 CMS flaws to its KEV catalog, while WordPress's WP Rocket plugin (5.6M+ sites) and Cacti are both under live attack and need patching now. Breaches also hit College Board, easyDNS, Turnitin, and Czech government portals, and CISA warned that AI-driven \"agentic offensive frameworks\" are behind a growing share of intrusions against US agencies and critical infrastructure. Note: the Cacti, Czech-portal, easyDNS, Turnitin, Ghana-banking, and both emerging-threat items below are each confirmed by only one outlet so far.",
       "items": 10,
