@@ -226,6 +226,107 @@ def run(issues: list[dict], fetch=fetch_json, sleep=time.sleep, corpus: dict[str
     return report
 
 
+# ---------- Spec 021: gang briefs and curated text ----------
+
+CONTENT_FILES = ("content/group-briefs.json", "content/adversaries.json")
+CONTENT_TAG = "content-checked"
+CONTENT_MIN_ROWS = 20  # fewer victims than this over two months: the source isn't usable
+
+
+def content_months(today: date) -> list[tuple[int, int]]:
+    """This month and last: the curator writes about gangs active now."""
+    prev = (today.year - 1, 12) if today.month == 1 else (today.year, today.month - 1)
+    return [(today.year, today.month), prev]
+
+
+def _without_links(value: object) -> object:
+    """The curated text without source URLs (addresses aren't prose, and may contain any word)."""
+    if isinstance(value, dict):
+        return {k: _without_links(v) for k, v in value.items() if k != "url"}
+    if isinstance(value, list):
+        return [_without_links(v) for v in value]
+    return value
+
+
+def run_content(briefs: dict, curated: dict, group_names: list[str], fetch=fetch_json, sleep=time.sleep,
+                today: date | None = None) -> dict:
+    """Check brief and curated text against every victim the source lists for this month and last.
+    Gang and technique names are words that belong in the text and are skipped. Never returns a name."""
+    content = {"briefs": briefs, "adversaries": _without_links(curated)}
+    vocab = {bw.normalize(n) for n in group_names}
+    vocab |= {bw.normalize(e["name"]) for e in briefs.values() if isinstance(e, dict) and "name" in e}
+    vocab |= {bw.normalize(t["name"]) for e in curated.values() for t in e.get("techniques", [])}
+    vocab |= {bw.normalize(e["name"]) for e in curated.values() if "name" in e}
+    result = {"outcome": "pass", "reason": None, "checked": 0, "skipped": 0, "placeholders": 0}
+    try:
+        rows = []
+        for i, (y, m) in enumerate(content_months(today or date.today())):
+            if i:
+                sleep(PAUSE)
+            rows += parse_source(fetch(SOURCE.format(year=y, month=f"{m:02d}")))
+        if len(rows) < CONTENT_MIN_ROWS:
+            raise SourceError(f"the source lists too few victims for these months ({len(rows)})")
+    except SourceError as err:
+        return {**result, "outcome": "held", "reason": str(err)}
+    names = sorted({bw.normalize(n): n for r in rows for n in r[:2] if n}.values(), key=bw.normalize)
+    haystack = f" {bw.normalize(json.dumps(content, ensure_ascii=False))} "
+    matches = []
+    for line, name in enumerate(names, start=1):
+        needle = bw.normalize(name)
+        if len(needle) < bw.MIN_NAME_CHARS:
+            continue
+        if needle in vocab:
+            result["skipped"] += 1
+            continue
+        if placeholder(needle, vocab):
+            result["placeholders"] += 1
+            continue
+        result["checked"] += 1
+        if f" {needle} " in haystack:
+            matches.append({"line": line, "where": where(content, needle)[:3], "words": len(needle.split()), "chars": len(needle)})
+    if matches:
+        result.update(outcome="found", matches=len(matches), details=matches[:MAX_DETAILS])
+    return result
+
+
+def content_changed(repo: Path) -> bool:
+    if not _has_tag(repo, CONTENT_TAG):
+        return True
+    return bool(_git(repo, "diff", "--name-only", f"{CONTENT_TAG}^{{commit}}", "HEAD", "--", *CONTENT_FILES).split())
+
+
+def content_restore_point(repo: Path) -> str:
+    for tag in (CONTENT_TAG, FALLBACK_TAG):
+        if _has_tag(repo, tag):
+            return tag
+    return ""
+
+
+def main_content(repo: Path, fetch, sleep, env) -> int:
+    if not content_changed(repo):
+        report = {"outcome": "none"}
+    else:
+        load = lambda f: json.loads((repo / f).read_text("utf-8")) if (repo / f).exists() else {}  # noqa: E731
+        groups = sorted({g["name"] for i in bw.load_stored(repo / DATA).values() for g in i["groups"]})
+        sleep(PAUSE)  # the Breach Wire check just used the source; it allows about one call a minute
+        report = run_content(load(CONTENT_FILES[0]), load(CONTENT_FILES[1]), groups, fetch, sleep)
+    detail = (f" ({report['checked']} names checked, {report['skipped']} skipped as gang or technique words, "
+              f"{report['placeholders']} placeholders)") if "checked" in report else ""
+    print(f"Victim-name check of briefs and curated text against {SOURCE_NAME}: {report['outcome']}{detail}")
+    for m in report.get("details", []):
+        print(f"      line {m['line']}: {m['words']} word(s), {m['chars']} characters, in {', '.join(m['where'])}")
+    if report["outcome"] == "found":
+        print("::error::A victim name from the source list appears in a gang brief or curated text. "
+              "The deploy stops; the site keeps its last version.")
+    elif report["outcome"] == "held":
+        print(f"::warning::Briefs and curated text held back: {report['reason']}. The next run tries again.")
+    if env.get("GITHUB_OUTPUT"):
+        with open(env["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            out.write(f"content_check={report['outcome']}\n")
+            out.write(f"content_check_restore={content_restore_point(repo)}\n")
+    return 1 if report["outcome"] == "found" else 0
+
+
 # ---------- Git ----------
 
 def _git(repo: Path, *args: str) -> str:
@@ -262,8 +363,11 @@ def main(argv: list[str] | None = None, fetch=fetch_json, sleep=time.sleep, env:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--repo", type=Path, default=ROOT)
     parser.add_argument("--all", action="store_true", help="check every stored issue, not only the changed ones")
+    parser.add_argument("--content", action="store_true", help="spec 021: check gang briefs and curated text instead")
     args = parser.parse_args(argv)
     env = os.environ if env is None else env
+    if args.content:
+        return main_content(args.repo, fetch, sleep, env)
 
     files = changed_files(args.repo, args.all)
     issues = [bw.validate_issue(json.loads((args.repo / DATA / f).read_text("utf-8"))) for f in files]

@@ -246,3 +246,52 @@ class Cli(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ContentCheck(unittest.TestCase):
+    """Spec 021 (AC-3): gang briefs and curated text are checked against the source's recent victims."""
+
+    BRIEFS = {"akira": {"name": "Akira", "brief": "Ransomware group active since March 2023, often via VPN weaknesses."}}
+    CURATED = {"akira": {"aliases": ["GOLD SAHARA"], "techniques": [{"id": "T1133", "name": "External Remote Services"}],
+                         "sources": [{"title": "CISA #StopRansomware: Akira", "url": "https://www.cisa.gov/a/glasshouse-industries"}]}}
+
+    def months(self, extra=()):
+        rows = [{"victim": f"Filler Company {k:03}", "discovered": "2026-11-20 10:00:00", "group": "akira"} for k in range(30)]
+        rows += [{"victim": n, "discovered": "2026-11-21 10:00:00", "group": "qilin"} for n in extra]
+        return lambda url: rows
+
+    def check(self, briefs, curated, extra=(), fetch=None):
+        return cvn.run_content(briefs, curated, ["Akira", "Qilin"], fetch or self.months(extra), sleep=lambda s: None,
+                               today=date(2026, 12, 3))
+
+    def test_clean_text_passes(self):
+        r = self.check(self.BRIEFS, self.CURATED, extra=["Glasshouse Industries"])
+        self.assertEqual(r["outcome"], "pass")
+        self.assertGreater(r["checked"], 0)
+
+    def test_victim_name_in_a_brief_is_found_without_printing_it(self):
+        briefs = {"akira": {"name": "Akira", "brief": "Hit Glasshouse Industries in 2026 via VPN weaknesses."}}
+        r = self.check(briefs, self.CURATED, extra=["Glasshouse Industries"])
+        self.assertEqual(r["outcome"], "found")
+        self.assertIn("briefs.akira.brief", r["details"][0]["where"])
+        self.assertNotIn("Glasshouse", json.dumps(r))
+
+    def test_victim_name_in_curated_text_is_found(self):
+        curated = {"akira": dict(self.CURATED["akira"], aliases=["Glasshouse Industries"])}
+        self.assertEqual(self.check(self.BRIEFS, curated, extra=["Glasshouse Industries"])["outcome"], "found")
+
+    def test_links_and_gang_names_are_not_matched(self):
+        # the source URL contains the name; a victim called "Akira" is a gang word here
+        r = self.check(self.BRIEFS, self.CURATED, extra=["Glasshouse Industries", "Akira"])
+        self.assertEqual(r["outcome"], "pass")
+        self.assertGreaterEqual(r["skipped"], 1)
+
+    def test_source_down_holds_the_text_back(self):
+        def down(url):
+            raise cvn.SourceError("the source could not be reached")
+        r = self.check(self.BRIEFS, self.CURATED, fetch=down)
+        self.assertEqual((r["outcome"], r["reason"]), ("held", "the source could not be reached"))
+
+    def test_this_month_and_last(self):
+        self.assertEqual(cvn.content_months(date(2026, 12, 3)), [(2026, 12), (2026, 11)])
+        self.assertEqual(cvn.content_months(date(2027, 1, 2)), [(2027, 1), (2026, 12)])

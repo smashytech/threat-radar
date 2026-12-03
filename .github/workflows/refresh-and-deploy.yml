@@ -61,6 +61,7 @@ jobs:
       name_check: ${{ steps.namecheck.outputs.name_check }}                 # none / pass / held / found (spec 011)
       name_check_restore: ${{ steps.namecheck.outputs.name_check_restore }} # tag to restore Breach Wire from when held
       name_check_report: ${{ steps.namecheck.outputs.name_check_report }}   # dates, counts, line numbers; never names
+      content_check: ${{ steps.contentcheck.outputs.content_check }}        # none / pass / held (spec 021; found stops the run)
     steps:
       # Actions are pinned to an exact commit (the long hash) so nobody can swap
       # the code behind a version tag. Dependabot updates these hashes weekly.
@@ -147,6 +148,24 @@ jobs:
             git archive "$RESTORE" site/data/breachwire | tar -x
           fi
           echo "Breach Wire restored from ${RESTORE:-nothing (no checked data yet)}."
+
+      # Spec 021: the same independent check for gang briefs and curated text (the weekly
+      # curator writes them). Runs only when they changed since they last passed. A victim name
+      # found there stops the whole deploy; if the source can't be used, the last checked
+      # version of both files is published instead (only this run's copy; nothing is committed).
+      - name: Victim-name check of briefs and curated text
+        id: contentcheck
+        run: python3 scripts/check_victim_names.py --content
+
+      - name: Hold new briefs and curated text back
+        if: steps.contentcheck.outputs.content_check == 'held'
+        env:
+          RESTORE: ${{ steps.contentcheck.outputs.content_check_restore }}
+        run: |
+          for f in content/group-briefs.json content/adversaries.json; do
+            if [ -n "$RESTORE" ] && git cat-file -e "$RESTORE:$f" 2>/dev/null; then git show "$RESTORE:$f" > "$f"; fi
+          done
+          echo "Briefs and curated text restored from ${RESTORE:-nothing}."
 
       # Asks GitHub for the site's current address. It follows the custom domain,
       # and switches to https by itself once "Enforce HTTPS" is on.
@@ -244,6 +263,15 @@ jobs:
         run: |
           git tag -f breachwire-checked "$DATA_SHA"
           git push -f origin refs/tags/breachwire-checked
+
+      # Spec 021: move "content-checked" only when briefs and curated text passed (or didn't change).
+      - name: Mark briefs and curated text as checked
+        if: needs.refresh.outputs.content_check == 'pass' || needs.refresh.outputs.content_check == 'none'
+        env:
+          DATA_SHA: ${{ needs.refresh.outputs.data_sha }}
+        run: |
+          git tag -f content-checked "$DATA_SHA"
+          git push -f origin refs/tags/content-checked
 
       # The same hold as in the refresh job, so Slack never announces an issue the site didn't publish.
       - name: Hold Breach Wire back
