@@ -1,75 +1,437 @@
 {
  "akira": {
-  "aliases": ["GOLD SAHARA", "PUNK SPIDER", "Howling Scorpius"],
+  "aliases": [
+   "GOLD SAHARA",
+   "PUNK SPIDER",
+   "Howling Scorpius"
+  ],
   "attackId": "G1024",
-  "cves": ["CVE-2020-3259", "CVE-2023-20269", "CVE-2020-3580", "CVE-2024-40766", "CVE-2023-27532", "CVE-2024-40711", "CVE-2023-28252", "CVE-2024-37085"],
+  "cves": [
+   "CVE-2020-3259",
+   "CVE-2023-20269",
+   "CVE-2020-3580",
+   "CVE-2024-40766",
+   "CVE-2023-27532",
+   "CVE-2024-40711",
+   "CVE-2023-28252",
+   "CVE-2024-37085"
+  ],
   "techniques": [
-   {"id": "T1133", "name": "External Remote Services"},
-   {"id": "T1190", "name": "Exploit Public-Facing Application"},
-   {"id": "T1078", "name": "Valid Accounts"},
-   {"id": "T1110.003", "name": "Password Spraying"},
-   {"id": "T1003.001", "name": "LSASS Memory"},
-   {"id": "T1219", "name": "Remote Access Software"},
-   {"id": "T1567.002", "name": "Exfiltration to Cloud Storage"},
-   {"id": "T1486", "name": "Data Encrypted for Impact"},
-   {"id": "T1490", "name": "Inhibit System Recovery"}
+   {
+    "id": "T1133",
+    "name": "External Remote Services"
+   },
+   {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application"
+   },
+   {
+    "id": "T1078",
+    "name": "Valid Accounts"
+   },
+   {
+    "id": "T1110.003",
+    "name": "Password Spraying"
+   },
+   {
+    "id": "T1003.001",
+    "name": "LSASS Memory"
+   },
+   {
+    "id": "T1219",
+    "name": "Remote Access Software"
+   },
+   {
+    "id": "T1567.002",
+    "name": "Exfiltration to Cloud Storage"
+   },
+   {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact"
+   },
+   {
+    "id": "T1490",
+    "name": "Inhibit System Recovery"
+   }
   ],
   "sources": [
-   {"title": "CISA #StopRansomware: Akira Ransomware (AA24-109A, updated Nov 2025)", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a"},
-   {"title": "MITRE ATT&CK: Akira (G1024)", "url": "https://attack.mitre.org/groups/G1024/"}
+   {
+    "title": "CISA #StopRansomware: Akira Ransomware (AA24-109A, updated Nov 2025)",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a"
+   },
+   {
+    "title": "MITRE ATT&CK: Akira (G1024)",
+    "url": "https://attack.mitre.org/groups/G1024/"
+   }
   ]
  },
  "play": {
-  "aliases": ["Playcrypt"],
+  "aliases": [
+   "Playcrypt"
+  ],
   "attackId": "G1040",
-  "cves": ["CVE-2018-13379", "CVE-2020-12812", "CVE-2022-41040", "CVE-2022-41082", "CVE-2024-57727"],
+  "cves": [
+   "CVE-2018-13379",
+   "CVE-2020-12812",
+   "CVE-2022-41040",
+   "CVE-2022-41082",
+   "CVE-2024-57727"
+  ],
   "techniques": [
-   {"id": "T1190", "name": "Exploit Public-Facing Application"},
-   {"id": "T1133", "name": "External Remote Services"},
-   {"id": "T1078", "name": "Valid Accounts"},
-   {"id": "T1562.001", "name": "Disable or Modify Tools"},
-   {"id": "T1003", "name": "OS Credential Dumping"},
-   {"id": "T1484.001", "name": "Group Policy Modification"},
-   {"id": "T1560.001", "name": "Archive via Utility"},
-   {"id": "T1048", "name": "Exfiltration Over Alternative Protocol"},
-   {"id": "T1486", "name": "Data Encrypted for Impact"}
+   {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application"
+   },
+   {
+    "id": "T1133",
+    "name": "External Remote Services"
+   },
+   {
+    "id": "T1078",
+    "name": "Valid Accounts"
+   },
+   {
+    "id": "T1562.001",
+    "name": "Disable or Modify Tools"
+   },
+   {
+    "id": "T1003",
+    "name": "OS Credential Dumping"
+   },
+   {
+    "id": "T1484.001",
+    "name": "Group Policy Modification"
+   },
+   {
+    "id": "T1560.001",
+    "name": "Archive via Utility"
+   },
+   {
+    "id": "T1048",
+    "name": "Exfiltration Over Alternative Protocol"
+   },
+   {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact"
+   }
   ],
   "sources": [
-   {"title": "CISA #StopRansomware: Play Ransomware (AA23-352A, updated June 2025)", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a"},
-   {"title": "MITRE ATT&CK: Play (G1040)", "url": "https://attack.mitre.org/groups/G1040/"}
+   {
+    "title": "CISA #StopRansomware: Play Ransomware (AA23-352A, updated June 2025)",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a"
+   },
+   {
+    "title": "MITRE ATT&CK: Play (G1040)",
+    "url": "https://attack.mitre.org/groups/G1040/"
+   }
   ]
  },
  "rhysida": {
-  "cves": ["CVE-2020-1472"],
+  "cves": [
+   "CVE-2020-1472"
+  ],
   "techniques": [
-   {"id": "T1133", "name": "External Remote Services"},
-   {"id": "T1078", "name": "Valid Accounts"},
-   {"id": "T1059.001", "name": "PowerShell"},
-   {"id": "T1003.003", "name": "NTDS"},
-   {"id": "T1021.001", "name": "Remote Desktop Protocol"},
-   {"id": "T1219", "name": "Remote Access Software"},
-   {"id": "T1070.001", "name": "Clear Windows Event Logs"},
-   {"id": "T1486", "name": "Data Encrypted for Impact"}
+   {
+    "id": "T1133",
+    "name": "External Remote Services"
+   },
+   {
+    "id": "T1078",
+    "name": "Valid Accounts"
+   },
+   {
+    "id": "T1059.001",
+    "name": "PowerShell"
+   },
+   {
+    "id": "T1003.003",
+    "name": "NTDS"
+   },
+   {
+    "id": "T1021.001",
+    "name": "Remote Desktop Protocol"
+   },
+   {
+    "id": "T1219",
+    "name": "Remote Access Software"
+   },
+   {
+    "id": "T1070.001",
+    "name": "Clear Windows Event Logs"
+   },
+   {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact"
+   }
   ],
   "sources": [
-   {"title": "CISA #StopRansomware: Rhysida Ransomware (AA23-319A, updated April 2025)", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a"}
+   {
+    "title": "CISA #StopRansomware: Rhysida Ransomware (AA23-319A, updated April 2025)",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a"
+   }
   ]
  },
  "incransom": {
-  "aliases": ["GOLD IONIC"],
+  "aliases": [
+   "GOLD IONIC"
+  ],
   "attackId": "G1032",
   "techniques": [
-   {"id": "T1078", "name": "Valid Accounts"},
-   {"id": "T1566", "name": "Phishing"},
-   {"id": "T1059.003", "name": "Windows Command Shell"},
-   {"id": "T1069.002", "name": "Domain Groups"},
-   {"id": "T1486", "name": "Data Encrypted for Impact"}
+   {
+    "id": "T1078",
+    "name": "Valid Accounts"
+   },
+   {
+    "id": "T1566",
+    "name": "Phishing"
+   },
+   {
+    "id": "T1059.003",
+    "name": "Windows Command Shell"
+   },
+   {
+    "id": "T1069.002",
+    "name": "Domain Groups"
+   },
+   {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact"
+   }
   ],
   "sources": [
-   {"title": "MITRE ATT&CK: INC Ransom (G1032)", "url": "https://attack.mitre.org/groups/G1032/"}
+   {
+    "title": "MITRE ATT&CK: INC Ransom (G1032)",
+    "url": "https://attack.mitre.org/groups/G1032/"
+   }
   ]
  },
  "n0n": {
   "type": "extortion"
+ },
+ "volttyphoon": {
+  "type": "state",
+  "name": "Volt Typhoon",
+  "brief": "Hides in critical-infrastructure networks using the systems' own admin tools, apparently to prepare for disruption in a crisis.",
+  "attribution": {
+   "to": "China (state-sponsored)",
+   "by": "US and Five Eyes partners"
+  },
+  "aliases": [
+   "Vanguard Panda",
+   "BRONZE SILHOUETTE",
+   "Voltzite",
+   "Insidious Taurus"
+  ],
+  "attackId": "G1017",
+  "techniques": [
+   {
+    "id": "T1133",
+    "name": "External Remote Services"
+   },
+   {
+    "id": "T1078",
+    "name": "Valid Accounts"
+   },
+   {
+    "id": "T1003.003",
+    "name": "NTDS"
+   },
+   {
+    "id": "T1059.001",
+    "name": "PowerShell"
+   }
+  ],
+  "sources": [
+   {
+    "title": "CISA AA24-038A: PRC actors in U.S. critical infrastructure",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a"
+   },
+   {
+    "title": "MITRE ATT&CK: Volt Typhoon (G1017)",
+    "url": "https://attack.mitre.org/groups/G1017/"
+   }
+  ]
+ },
+ "salttyphoon": {
+  "type": "state",
+  "name": "Salt Typhoon",
+  "brief": "Breaks into telecom and other network routers worldwide to spy on traffic, often through old, unpatched edge-device flaws.",
+  "attribution": {
+   "to": "China (state-sponsored)",
+   "by": "US and over a dozen partners"
+  },
+  "aliases": [
+   "OPERATOR PANDA",
+   "RedMike",
+   "GhostEmperor",
+   "UNC5807"
+  ],
+  "attackId": "G1045",
+  "cves": [
+   "CVE-2024-21887",
+   "CVE-2024-3400",
+   "CVE-2023-20198",
+   "CVE-2023-20273",
+   "CVE-2018-0171"
+  ],
+  "techniques": [
+   {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application"
+   },
+   {
+    "id": "T1068",
+    "name": "Exploitation for Privilege Escalation"
+   }
+  ],
+  "sources": [
+   {
+    "title": "CISA AA25-239A: Countering Chinese state-sponsored actors",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a"
+   },
+   {
+    "title": "MITRE ATT&CK: Salt Typhoon (G1045)",
+    "url": "https://attack.mitre.org/groups/G1045/"
+   }
+  ]
+ },
+ "apt28": {
+  "type": "state",
+  "name": "APT28",
+  "brief": "Russian military intelligence unit known for spying on governments, and since 2022 on firms moving aid to Ukraine.",
+  "attribution": {
+   "to": "Russia (GRU unit 26165)",
+   "by": "US and 10 partner countries"
+  },
+  "aliases": [
+   "Fancy Bear",
+   "Forest Blizzard"
+  ],
+  "attackId": "G0007",
+  "cves": [
+   "CVE-2023-23397",
+   "CVE-2020-12641",
+   "CVE-2020-35730",
+   "CVE-2021-44026",
+   "CVE-2023-38831"
+  ],
+  "techniques": [
+   {
+    "id": "T1110",
+    "name": "Brute Force"
+   },
+   {
+    "id": "T1566",
+    "name": "Phishing"
+   },
+   {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application"
+   }
+  ],
+  "sources": [
+   {
+    "title": "CISA AA25-141A: Russian GRU targeting Western logistics and tech",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a"
+   },
+   {
+    "title": "MITRE ATT&CK: APT28 (G0007)",
+    "url": "https://attack.mitre.org/groups/G0007/"
+   }
+  ]
+ },
+ "apt29": {
+  "type": "state",
+  "name": "APT29",
+  "brief": "Russian foreign intelligence espionage group known for long, quiet intrusions into governments and technology companies.",
+  "attribution": {
+   "to": "Russia (SVR)",
+   "by": "US, UK and Poland"
+  },
+  "aliases": [
+   "Midnight Blizzard",
+   "Cozy Bear",
+   "NOBELIUM"
+  ],
+  "attackId": "G0016",
+  "cves": [
+   "CVE-2023-42793"
+  ],
+  "techniques": [
+   {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application"
+   },
+   {
+    "id": "T1068",
+    "name": "Exploitation for Privilege Escalation"
+   }
+  ],
+  "sources": [
+   {
+    "title": "CISA AA23-347A: SVR exploiting JetBrains TeamCity",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-347a"
+   },
+   {
+    "title": "MITRE ATT&CK: APT29 (G0016)",
+    "url": "https://attack.mitre.org/groups/G0016/"
+   }
+  ]
+ },
+ "lazarusgroup": {
+  "type": "state",
+  "name": "Lazarus Group",
+  "brief": "North Korean group known for large cryptocurrency thefts that fund the state, often through fake apps and job offers.",
+  "attribution": {
+   "to": "North Korea (state-sponsored)",
+   "by": "US (FBI, CISA and Treasury)"
+  },
+  "aliases": [
+   "APT38",
+   "BlueNoroff",
+   "Stardust Chollima",
+   "TraderTraitor"
+  ],
+  "attackId": "G0032",
+  "techniques": [
+   {
+    "id": "T1566",
+    "name": "Phishing"
+   }
+  ],
+  "sources": [
+   {
+    "title": "CISA AA22-108A: TraderTraitor targets blockchain companies",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-108a"
+   },
+   {
+    "title": "MITRE ATT&CK: Lazarus Group (G0032)",
+    "url": "https://attack.mitre.org/groups/G0032/"
+   }
+  ]
+ },
+ "cyberav3ngers": {
+  "type": "state",
+  "name": "CyberAv3ngers",
+  "brief": "Persona tied to Iran's Revolutionary Guard that takes over internet-exposed industrial controllers, such as water utilities' PLCs.",
+  "attribution": {
+   "to": "Iran (IRGC-affiliated)",
+   "by": "US and Israel"
+  },
+  "cves": [
+   "CVE-2023-6448"
+  ],
+  "techniques": [
+   {
+    "id": "T0812",
+    "name": "Default Credentials"
+   }
+  ],
+  "sources": [
+   {
+    "title": "CISA AA23-335A: IRGC-affiliated actors exploit PLCs",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
+   }
+  ]
  }
 }

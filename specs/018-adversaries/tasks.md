@@ -16,4 +16,4 @@
 
 **Step 2** (own "go")
 
-- [ ] **T07** State-backed groups: curated entries approved, filter, checks. **→ AC-6**
+- [x] **T07** State-backed groups: curated entries approved, filter, checks. **→ AC-6**

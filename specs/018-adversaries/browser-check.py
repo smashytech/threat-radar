@@ -46,7 +46,7 @@ with sync_playwright() as p:
         with_brief = [g for g in DATA["groups"] if g.get("brief")]
         ok(f"{tag} overview: a card per gang with a brief", pg.locator("#adv-cards > li").count() == len(with_brief))
         ok(f"{tag} overview: every other gang listed", pg.locator("#adv-others li").count() == len(DATA["groups"]) - len(with_brief))
-        first = max(with_brief, key=lambda g: (g["last30"], g["claims"]))
+        first = max((g for g in with_brief if g["type"] != "state"), key=lambda g: (g["last30"], g["claims"]))
         ok(f"{tag} overview: busiest first, numbers match the file",
            pg.inner_text("#adv-cards > li:first-child .adv-card__name") == first["name"]
            and pg.inner_text("#adv-cards > li:first-child .adv-card__total strong").replace(" ", "").replace("\xa0", "").replace(",", "").replace(" ", "") == str(first["claims"]))
@@ -127,6 +127,40 @@ with sync_playwright() as p:
             print(errs[:3])
         if ext:
             print(ext[:3])
+        ctx.close()
+
+    # Step 2 (AC-6): state-backed groups
+    states = [g for g in DATA["groups"] if g["type"] == "state"]
+    for w in (390, 1280):
+        ctx = br.new_context(viewport={"width": w, "height": 900})
+        pg = ctx.new_page()
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        settle(pg, B + "adversaries/", "#adv-cards li")
+        pg.click(".adv-filter[data-filter=state]")
+        names = pg.locator("#adv-cards .adv-card__name").all_inner_texts()
+        ok(f"[{w}] State-backed filter shows exactly the state groups", sorted(names) == sorted(g["name"] for g in states))
+        ok(f"[{w}] state cards say who attributed them", pg.locator("#adv-cards .adv-card__attr").count() == len(states)
+           and "Attributed by" in pg.inner_text("#adv-cards .adv-card__attr >> nth=0"))
+        pg.click(".adv-filter[data-filter=ransom]")
+        ok(f"[{w}] gang filter leaves state groups out", not set(pg.locator("#adv-cards .adv-card__name").all_inner_texts()) & {g["name"] for g in states})
+        pg.click(".adv-filter[data-filter=all]")
+        cards = pg.locator("#adv-cards .adv-card__name").all_inner_texts()
+        ok(f"[{w}] Most active: state groups after the gangs", cards[-len(states):] == sorted((g["name"] for g in states), key=str.lower))
+        g = BY["apt29"]
+        settle(pg, B + "adversaries/group/?g=apt29", "#g-profile:not([hidden])")
+        ok(f"[{w}] state profile: attribution line", pg.inner_text("#g-attr") == f"Attributed by {g['attribution']['by']} to {g['attribution']['to']}.")
+        ok(f"[{w}] state profile: no leak-site sections", all(pg.is_hidden(f"#{i}") for i in ("g-activity", "g-sectors-box", "g-countries-box", "g-issues-box")))
+        ok(f"[{w}] state profile: flaws, techniques, sources, news", pg.locator("#g-cves li").count() == len(g.get("cves", []))
+           and pg.locator("#g-tech a").count() == len(g["techniques"]) and pg.locator("#g-sources a").count() == len(g["sources"])
+           and pg.locator("#g-news a").count() == len(g["news"]))
+        ok(f"[{w}] state profile: no sideways scroll", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        if w == 1280:
+            pg.screenshot(path="/tmp/adv-state-1280.png", full_page=True)
+            settle(pg, B + "adversaries/", "#adv-cards li")
+            pg.click(".adv-filter[data-filter=state]")
+            pg.screenshot(path="/tmp/adv-state-cards-1280.png")
+        ok(f"[{w}] step 2: no page errors", not errs)
         ctx.close()
 
     # Without JavaScript: the note, nothing broken
