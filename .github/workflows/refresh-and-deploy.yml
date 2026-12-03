@@ -165,6 +165,10 @@ jobs:
       - name: Build the Breach Wire statistics
         run: python3 scripts/build_breach_stats.py
 
+      # Spec 017: which Sitrep issues mentioned each CVE (CVE numbers and dates only).
+      - name: Build the CVE news links
+        run: python3 scripts/build_cve_news.py
+
       - name: Package the site for GitHub Pages
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

@@ -10,7 +10,7 @@
 // through safeWebUrl() via externalLink(). See ui.js.
 
 import { el, externalLink, formatDate, formatLongDate, formatShortDay, loadJSON } from "../ui.js";
-import { pickIssueDate, kevSet, markCves, isActionNeeded } from "../sitrep-logic.js";
+import { pickIssueDate, kevSet, ransomSet, markCves, isActionNeeded } from "../sitrep-logic.js";
 import { inStack, mentionedVendors } from "../stack-logic.js";
 import { readStack, renderStackLine } from "../stack-page.js";
 
@@ -106,9 +106,10 @@ function story(entry, number) {
 }
 
 /** A CVE chip: links to the Radar entry if it's in KEV, otherwise to NVD. */
-function cveChip({ cve, inKev, mine }) {
+function cveChip({ cve, inKev, ransom, mine }) {
   if (inKev) {
     const parts = [el("span", { className: "mono", text: cve }), el("span", { className: "cve-chip__tag", text: "In KEV" })];
+    if (ransom) parts.push(el("span", { className: "cve-chip__tag cve-chip__tag--ransom", text: "Ransomware" })); // spec 017
     if (mine) parts.push(el("span", { className: "cve-chip__tag cve-chip__tag--mine", text: "Your stack" }));
     return el("a", {
       className: mine ? "cve-chip cve-chip--kev cve-chip--mine" : "cve-chip cve-chip--kev",
@@ -124,10 +125,11 @@ function cveChip({ cve, inKev, mine }) {
 /** Once KEV data has loaded, redraw every CVE chip with its KEV status (AC-5) and stack match. */
 function applyKev(kevEntries) {
   const kev = kevSet(kevEntries);
+  const ransom = ransomSet(kevEntries);
   const mine = new Set(stack.has ? kevEntries.filter((e) => inStack(e, stack.vendors)).map((e) => e.cveID) : []);
   for (const holder of document.querySelectorAll(".story__cves")) {
     const cves = holder.dataset.cves ? holder.dataset.cves.split(" ") : [];
-    holder.replaceChildren(...markCves(cves, kev).map((chip) => cveChip({ ...chip, mine: mine.has(chip.cve) })));
+    holder.replaceChildren(...markCves(cves, kev, ransom).map((chip) => cveChip({ ...chip, mine: mine.has(chip.cve) })));
   }
 }
 

@@ -321,6 +321,8 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 .badge--new { color: var(--hot); background: var(--hot-soft); }
 .badge--ransom { color: var(--alert); background: var(--alert-soft); }
 .badge--triage { color: var(--muted); background: var(--surface-2); }
+.badge--news { color: var(--accent); background: var(--accent-soft); } /* spec 017 */
+.detail__news { margin: 14px 0 16px; font-size: 14px; }
 
 .empty { text-align: center; padding: 32px 16px; color: var(--muted); }
 .button {
@@ -638,6 +640,7 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 .stack-line a { color: var(--mine); font-weight: 600; }
 .cve-chip--mine { box-shadow: 0 0 0 2px var(--mine); }
 .cve-chip__tag--mine { color: var(--mine); background: var(--surface); padding: 2px 5px; border-radius: 3px; }
+.cve-chip__tag--ransom { color: var(--alert); background: var(--surface); padding: 2px 5px; border-radius: 3px; } /* spec 017 */
 .story__mentions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
 .kev-ransom__sub { margin: 14px 0 8px; font-size: 14px; }
 .kev-ransom__sub:first-child { margin-top: 0; }
@@ -809,6 +812,7 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 .today-item:hover .today-item__title { text-decoration: underline; text-underline-offset: 3px; }
 .today-item__top { display: flex; justify-content: space-between; gap: 8px; font: 500 12px var(--mono); }
 .today-item__code { color: var(--accent); }
+.today-item__left { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; } /* spec 017: CVE + "In the news" */
 .today-item__due { color: var(--muted); white-space: nowrap; }
 .today-item__due--overdue { color: var(--alert); font-weight: 600; }
 .today-item__title { font-weight: 600; line-height: 1.4; }

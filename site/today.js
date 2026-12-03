@@ -7,7 +7,7 @@
 
 import { el, numberFmt, formatDate, formatLongDate, formatShortDay, monthFmt, monthYearFmt, isoToDate, localToday, timeAgo, loadJSON, infoTip, enableInfoTips } from "./ui.js";
 import { monthlyCounts } from "./stats.js";
-import { teaserLabel } from "./sitrep-logic.js";
+import { teaserLabel, newsIndex } from "./sitrep-logic.js";
 import {
   firstSentence, weekLine, weekEntries, newest, dueStatus, todayNumbers, wireBars, busiestMonth, stackWeekCount,
 } from "./today-logic.js";
@@ -49,6 +49,7 @@ async function init() {
       renderKevNumbers(kev, today);
       renderKev(kev, today);
       renderTrend(kev, today);
+      markInTheNews(); // spec 017: after the entries are on screen
     }),
     loadJSON("data/meta.json", { optional: true }).then(renderFreshness),
   ];
@@ -124,15 +125,31 @@ function renderKev(kev, today) {
       }),
     ]);
     if (due.overdue) dueBox.append(...infoTip(`due-tip-${i}`, "What does Overdue mean?", `${OVERDUE_HELP} Deadline: ${formatDate(due.date)}.`));
-    return el("li", { className: "today-entry" }, [
+    return el("li", { className: "today-entry", attrs: { "data-cve": e.cveID } }, [
       el("a", { className: "today-item", attrs: { href: `exploited/#${encodeURIComponent(e.cveID)}` } }, [
-        el("span", { className: "today-item__top" }, [el("span", { className: "today-item__code", text: e.cveID })]),
+        el("span", { className: "today-item__top" }, [
+          el("span", { className: "today-item__left" }, [el("span", { className: "today-item__code", text: e.cveID })]),
+        ]),
         el("span", { className: "today-item__title", text: e.vulnerabilityName }),
       ]),
       dueBox,
     ]);
   });
   $("today-kev").replaceChildren(...items);
+}
+
+/** Spec 017: tag the KEV entries that a Cyber Sitrep mentioned. Extra: the page works without it. */
+async function markInTheNews() {
+  try {
+    const news = newsIndex(await loadJSON("data/cve-news.json", { optional: true }));
+    for (const li of document.querySelectorAll("#today-kev .today-entry[data-cve]")) {
+      if (news.has(li.dataset.cve)) {
+        li.querySelector(".today-item__left").append(el("span", { className: "badge badge--news", text: "In the news" }));
+      }
+    }
+  } catch (err) {
+    console.error(err);
+  }
 }
 
 async function renderSitrep(sitrep, today) {
