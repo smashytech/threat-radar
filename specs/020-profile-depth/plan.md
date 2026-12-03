@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec** | [spec.md](./spec.md) |
-| **Status** | Draft, waiting for "go" |
+| **Status** | Approved 2026-12-03 ("go", 16:05). In progress |
 
 ```
 stored Breach Wire issues ─► build_adversaries.py ─► adversaries.json

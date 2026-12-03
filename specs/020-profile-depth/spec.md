@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 020-profile-depth |
-| **Status** | Draft, waiting for the owner's "go" |
+| **Status** | Approved 2026-12-03 ("go", 16:05). In progress |
 | **Owner** | smashytech |
 | **Builds on** | [018](../018-adversaries/spec.md) (Adversaries), [010](../010-breach-statistics/spec.md) (Trends ranking) |
 | **Created** | 2026-12-03, from the owner's question "what do we gain here?" (16:01) and choice "1 and 2" (16:03) |

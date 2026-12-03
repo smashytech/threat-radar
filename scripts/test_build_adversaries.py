@@ -109,7 +109,7 @@ class Build(unittest.TestCase):
     def test_only_allowed_fields_reach_the_file(self):
         allowed = {"key", "name", "type", "brief", "claims", "days", "months", "firstSeen", "lastSeen", "last30", "prev30",
                    "rising", "countries", "sectors", "issues", "news", "aliases", "attackId", "cves", "techniques", "sources",
-                   "attribution"}
+                   "attribution", "daily", "ranks"}
         for g in self.out["groups"]:
             self.assertLessEqual(set(g), allowed)
 
@@ -279,3 +279,49 @@ class Main(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ProfileDepth(unittest.TestCase):
+    """Spec 020 (AC-1): daily claims over 60 days and Trends' monthly ranking."""
+
+    def issues(self):
+        out = {}
+        def add(date, window, victims, groups):
+            out[date] = {"date": date, "window": window, "stats": {"victims": victims}, "sectors": [], "sweden": 0,
+                         "groups": [{"name": n, "hits": h, "countries": [], "sectors": []} for n, h in groups]}
+        add("2026-09-30", "2026-09-29", 10, [("Akira", 9)])              # 64 days before the newest: outside 60 days
+        add("2026-10-05", "2026-10-04", 20, [("Akira", 5), ("Qilin", 5), ("Bravo", 10)])
+        add("2026-11-02", "2026-11-01", 30, [("Akira", 7), ("Qilin", 20)])
+        add("2026-12-03", "2026-12-02", 50, [("AKIRA", 4), ("Qilin", 6), ("Zed", 6)])
+        return out
+
+    def setUp(self):
+        self.data = self.issues()
+        self.g = by_key(ba.build(self.data, {}, {}, ba.kev_index(KEV), {}))
+
+    def test_daily_claims_within_60_days(self):
+        self.assertEqual(self.g["akira"]["daily"], {"2026-10-04": 5, "2026-11-01": 7, "2026-12-02": 4})
+        self.assertNotIn("2026-09-29", self.g["akira"]["daily"])
+
+    def test_ranks_this_and_last_month(self):
+        r = self.g["qilin"]["ranks"]
+        self.assertEqual(r["2026-12"], {"rank": 1, "of": 3, "share": 12.0})   # Qilin 6 and Zed 6 tie → by name
+        self.assertEqual(self.g["zed"]["ranks"]["2026-12"]["rank"], 2)
+        self.assertEqual(r["2026-11"], {"rank": 1, "of": 2, "share": 66.7})   # 20 of 30 victims, rounded like Trends
+        self.assertEqual(self.g["akira"]["ranks"]["2026-11"], {"rank": 2, "of": 2, "share": 23.3})
+        self.assertNotIn("2026-10", r)                                     # only this month and last
+        self.assertEqual(self.g["bravo"]["ranks"], {})                     # not active in either month
+
+    def test_ranks_equal_trends(self):
+        import build_breach_stats
+        stats = build_breach_stats.build(self.data)
+        for month in stats["months"][-2:]:
+            for pos, entry in enumerate(month["groups"], start=1):
+                key = ba.bw.group_key(entry["name"])
+                self.assertEqual(self.g[key]["ranks"][month["month"]]["rank"], pos, (month["month"], entry["name"]))
+                self.assertEqual(self.g[key]["ranks"][month["month"]]["of"], month["groupCount"])
+
+    def test_share_rounds_half_up_like_trends(self):
+        self.assertEqual(ba.pct(1, 8), 12.5)
+        self.assertEqual(ba.pct(1, 16), 6.3)   # 6.25 → 6.3 as Math.round does (Python's round would give 6.2)
+        self.assertEqual(ba.pct(1, 0), 0)

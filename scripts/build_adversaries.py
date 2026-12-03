@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from collections import Counter, defaultdict
@@ -52,6 +53,38 @@ RISING_FACTOR = 1.5  # times the 30 days before
 
 def is_rising(last30: int, prev30: int) -> bool:
     return last30 >= RISING_MIN and last30 >= RISING_FACTOR * prev30
+
+
+# ---------- Spec 020: daily claims and Trends' monthly ranking ----------
+
+DAILY_DAYS = 60
+
+
+def pct(part: int, whole: int) -> float:
+    """A share in per cent with one decimal, rounded half up exactly like Trends' JavaScript (Math.round)."""
+    return math.floor(part / whole * 1000 + 0.5) / 10 if whole else 0
+
+
+def _prev_month(ym: str) -> str:
+    y, m = map(int, ym.split("-"))
+    return f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+
+
+def monthly_ranks(issues: dict[str, dict], names: dict[str, str], months: list[str]) -> dict[str, dict]:
+    """group key → {month: {rank, of, share}} for the given months, ranked exactly as Trends does
+    (claims in the month, ties by display name; share of the month's victims)."""
+    out: dict[str, dict] = defaultdict(dict)
+    for month in months:
+        batch = [i for i in issues.values() if i["window"][:7] == month]
+        victims = sum(i.get("stats", {}).get("victims", 0) for i in batch)
+        hits: Counter = Counter()
+        for i in batch:
+            for g in i["groups"]:
+                hits[bw.group_key(g["name"])] += g["hits"]
+        ranked = sorted(hits, key=lambda k: (-hits[k], names[k].lower(), names[k]))
+        for pos, key in enumerate(ranked, start=1):
+            out[key][month] = {"rank": pos, "of": len(ranked), "share": pct(hits[key], victims)}
+    return out
 
 
 # ---------- Sitrep mentions (spec 018 §3) ----------
@@ -203,6 +236,9 @@ def build(issues: dict[str, dict], briefs: dict, curated: dict, kev: dict[str, d
     to = max((i["window"] for i in issues.values()), default=None)
     since = min((i["window"] for i in issues.values()), default=None)
     cut30 = (_day(to) - timedelta(days=30)).isoformat() if to else ""
+    cut_daily = (_day(to) - timedelta(days=DAILY_DAYS)).isoformat() if to else ""
+    ranks = monthly_ranks(issues, names, [_prev_month(to[:7]), to[:7]]) if to else {}
+    daily: dict[str, Counter] = defaultdict(Counter)
     cut60 = (_day(to) - timedelta(days=60)).isoformat() if to else ""
 
     stats: dict[str, dict] = defaultdict(lambda: {"claims": 0, "windows": set(), "months": Counter(), "issues": set(),
@@ -217,6 +253,8 @@ def build(issues: dict[str, dict], briefs: dict, curated: dict, kev: dict[str, d
             s["windows"].add(window)
             s["months"][window[:7]] += g["hits"]
             s["issues"].add(issue["date"])
+            if window > cut_daily:
+                daily[key][window] += g["hits"]
             if window > cut30:
                 s["last30"] += g["hits"]
             elif window > cut60:
@@ -251,7 +289,8 @@ def build(issues: dict[str, dict], briefs: dict, curated: dict, kev: dict[str, d
             firstSeen=min(s["windows"]), lastSeen=max(s["windows"]),
             last30=s["last30"], prev30=s["prev30"], rising=is_rising(s["last30"], s["prev30"]),
             countries=top(s["countries"]), sectors=top(s["sectors"]),
-            issues=sorted(s["issues"], reverse=True), news=news.get(key, []))
+            issues=sorted(s["issues"], reverse=True), news=news.get(key, []),
+            daily=dict(sorted(daily[key].items())), ranks=ranks.get(key, {}))
         if "aliases" in c:
             entry["aliases"] = c["aliases"]
         if "attackId" in c:
