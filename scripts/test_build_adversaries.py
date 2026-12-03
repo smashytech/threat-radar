@@ -108,7 +108,8 @@ class Build(unittest.TestCase):
 
     def test_only_allowed_fields_reach_the_file(self):
         allowed = {"key", "name", "type", "brief", "claims", "days", "months", "firstSeen", "lastSeen", "last30", "prev30",
-                   "rising", "countries", "sectors", "issues", "news", "aliases", "attackId", "cves", "techniques", "sources"}
+                   "rising", "countries", "sectors", "issues", "news", "aliases", "attackId", "cves", "techniques", "sources",
+                   "attribution"}
         for g in self.out["groups"]:
             self.assertLessEqual(set(g), allowed)
 
@@ -187,7 +188,77 @@ class Curated(unittest.TestCase):
 
     def test_type_only_entry_needs_no_source(self):
         self.assertEqual(ba.validate_curated({"n0n": {"type": "extortion"}}, self.KEVI)["n0n"]["type"], "extortion")
-        self.bad({"type": "state"}, "type")  # step 2 only
+        self.bad({"type": "spy"}, "type")
+
+
+STATE = {
+    "volttyphoon": {
+        "type": "state", "name": "Volt Typhoon", "brief": "Hides in critical-infrastructure networks using built-in tools.",
+        "attribution": {"to": "China", "by": "US and partners"},
+        "aliases": ["Vanguard Panda", "VT"], "attackId": "G1017",
+        "cves": ["CVE-2023-20269"],
+        "techniques": [{"id": "T1190", "name": "Exploit Public-Facing Application"}],
+        "sources": [{"title": "CISA AA24-038A", "url": "https://www.cisa.gov/example-vt"}],
+    },
+}
+
+
+class StateBacked(unittest.TestCase):
+    """Spec 018 step 2 (AC-6)."""
+    KEVI = ba.kev_index(KEV)
+
+    def bad(self, over, field, drop=()):
+        e = json.loads(json.dumps(STATE["volttyphoon"]))
+        e.update(over)
+        for d in drop:
+            del e[d]
+        with self.assertRaises(ba.CuratedError) as ctx:
+            ba.validate_curated({"volttyphoon": e}, self.KEVI)
+        self.assertIn("volttyphoon", str(ctx.exception))
+        self.assertIn(field, str(ctx.exception))
+
+    def test_valid_state_entry(self):
+        self.assertEqual(ba.validate_curated(STATE, self.KEVI)["volttyphoon"]["attribution"], {"to": "China", "by": "US and partners"})
+
+    def test_state_entries_need_name_brief_attribution_and_source(self):
+        for field in ("name", "brief", "attribution", "sources"):
+            self.bad({}, field, drop=(field,))
+
+    def test_state_field_rules(self):
+        self.bad({"brief": "b" * 161}, "brief")
+        self.bad({"brief": "See www.example.com for more about them."}, "brief")
+        self.bad({"attribution": {"to": "China"}}, "attribution")
+        self.bad({"attribution": {"to": "China", "by": "US", "when": "2024"}}, "attribution")
+        self.bad({"name": "Volt Typhoon Two"}, "name")  # the key must be the name's key
+
+    def test_gangs_may_not_carry_state_fields(self):
+        with self.assertRaises(ba.CuratedError) as ctx:
+            ba.validate_curated({"akira": {"brief": "A brief that belongs in group-briefs.json."}}, self.KEVI)
+        self.assertIn("brief", str(ctx.exception))
+
+    def test_state_key_may_not_clash_with_a_gang(self):
+        curated = ba.validate_curated({"akira": {"type": "state", "name": "Akira", "brief": "Not a state group at all, really.",
+                                                 "attribution": {"to": "Nowhere", "by": "Nobody"},
+                                                 "sources": [{"title": "x source", "url": "https://a.example.org/x"}]}}, self.KEVI)
+        with self.assertRaises(ba.CuratedError):
+            ba.build(ISSUES, BRIEFS, curated, self.KEVI, SITREP)
+
+    def test_build_adds_state_groups_without_activity(self):
+        sitrep = dict(SITREP)
+        sitrep["2026-11-27"] = {"items": [{"title": "Volt Typhoon back in US utilities", "description": "No ransom here."}], "emerging": []}
+        sitrep["2026-11-26"] = {"items": [{"title": "VT and Vanguard Panda", "description": "Vanguard Panda probes routers."}], "emerging": []}
+        sitrep["2026-11-24"] = {"items": [{"title": "volt typhoon in lower case", "description": ""}], "emerging": []}
+        sitrep["2026-11-23"] = {"items": [{"title": "VT only", "description": "VT again"}], "emerging": []}
+        out = ba.build(ISSUES, BRIEFS, ba.validate_curated({**CURATED, **STATE}, self.KEVI), self.KEVI, sitrep)
+        g = by_key(out)["volttyphoon"]
+        self.assertEqual(g["type"], "state")
+        self.assertEqual(g["name"], "Volt Typhoon")
+        self.assertEqual(g["attribution"], {"to": "China", "by": "US and partners"})
+        self.assertEqual(g["cves"][0]["vendor"], "Cisco")
+        self.assertEqual(g["news"], ["2026-11-27", "2026-11-26"])  # no ransomware needed; 2-letter alias never matches
+        for field in ("claims", "months", "issues", "countries", "sectors", "last30", "rising"):
+            self.assertNotIn(field, g)
+        self.assertEqual(len(out["groups"]), 3)
 
 
 class Main(unittest.TestCase):

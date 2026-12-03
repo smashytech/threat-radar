@@ -61,19 +61,25 @@ def is_rising(last30: int, prev30: int) -> bool:
 CONTEXT = re.compile(r"ransom|extort|leak site|data leak", re.IGNORECASE)
 
 
-def mentions(text: str, name: str) -> bool:
-    """True if `name` appears in `text` as whole words, with the same capitals, in a ransomware/extortion item."""
-    return bool(re.search(rf"(?<![\w]){re.escape(name)}(?![\w])", text)) and bool(CONTEXT.search(text))
+STATE_MIN_NAME = 5  # step 2: state groups' short aliases ("VT") are never matched
 
 
-def sitrep_news(names: dict[str, list[str]], sitrep: dict[str, dict]) -> dict[str, list[str]]:
-    """group key → Sitrep issue dates (newest first) with an item mentioning one of its names."""
+def mentions(text: str, name: str, context: bool = True) -> bool:
+    """True if `name` appears in `text` as whole words, with the same capitals, and (for gangs) in a
+    ransomware/extortion item. State-backed groups (step 2) need no such context."""
+    found = bool(re.search(rf"(?<![\w]){re.escape(name)}(?![\w])", text))
+    return found and (not context or bool(CONTEXT.search(text)))
+
+
+def sitrep_news(names: dict[str, tuple[list[str], bool]], sitrep: dict[str, dict]) -> dict[str, list[str]]:
+    """group key → Sitrep issue dates (newest first) with an item mentioning one of its names.
+    `names` maps a key to (spellings, needs ransomware/extortion context)."""
     found: dict[str, set] = defaultdict(set)
     for day, issue in sitrep.items():
         for item in issue.get("items", []) + issue.get("emerging", []):
             text = f"{item.get('title', '')} {item.get('description', '')}"
-            for key, spellings in names.items():
-                if any(mentions(text, n) for n in spellings):
+            for key, (spellings, context) in names.items():
+                if any(mentions(text, n, context) for n in spellings):
                     found[key].add(day)
     return {k: sorted(v, reverse=True)[:MAX_NEWS] for k, v in found.items()}
 
@@ -90,8 +96,9 @@ TECHNIQUE = re.compile(r"^T\d{4}(\.\d{3})?$")
 ATTACK_ID = re.compile(r"^G\d{4}$")
 HTTPS = re.compile(r"^https://[A-Za-z0-9.-]+\.[A-Za-z]{2,}(/[^\s<>\"']*)?$")
 LINKISH = re.compile(r"https?:|www\.|[<>]|\.(com|org|net|gov|io)\b", re.IGNORECASE)
-STEP1_TYPES = {"ransomware", "extortion"}
-FIELDS = {"type", "aliases", "attackId", "cves", "techniques", "sources"}
+TYPES = {"ransomware", "extortion", "state"}
+FIELDS = {"type", "aliases", "attackId", "cves", "techniques", "sources", "name", "brief", "attribution"}
+STATE_ONLY = ("name", "brief", "attribution")  # gangs get their name from Breach Wire, their brief from group-briefs.json
 
 
 def kev_index(kev: list[dict]) -> dict[str, dict]:
@@ -126,9 +133,25 @@ def validate_curated(data: object, kev: dict[str, dict]) -> dict:
                 raise CuratedError(f"{key}: {field}: unknown field")
         clean: dict = {}
         if "type" in entry:
-            if entry["type"] not in STEP1_TYPES:
-                raise CuratedError(f"{key}: type: must be one of {sorted(STEP1_TYPES)}")
+            if entry["type"] not in TYPES:
+                raise CuratedError(f"{key}: type: must be one of {sorted(TYPES)}")
             clean["type"] = entry["type"]
+        if clean.get("type") == "state":  # step 2: a state-backed group must say who attributed it, and to whom
+            for field in (*STATE_ONLY, "sources"):
+                if field not in entry:
+                    raise CuratedError(f"{key}: {field}: required for a state-backed group")
+            clean["name"] = _text(entry["name"], key, "name", 2, 40)
+            if bw.group_key(clean["name"]) != key:
+                raise CuratedError(f"{key}: name: the key must be the name's key ({bw.group_key(clean['name'])})")
+            clean["brief"] = _text(entry["brief"], key, "brief", 20, 160)
+            att = entry["attribution"]
+            if not isinstance(att, dict) or set(att) != {"to", "by"}:
+                raise CuratedError(f"{key}: attribution: needs exactly 'to' and 'by'")
+            clean["attribution"] = {"to": _text(att["to"], key, "attribution", 2, 40), "by": _text(att["by"], key, "attribution", 2, 60)}
+        else:
+            for field in STATE_ONLY:
+                if field in entry:
+                    raise CuratedError(f"{key}: {field}: only for state-backed groups (gang briefs live in group-briefs.json)")
         if "aliases" in entry:
             clean["aliases"] = [_text(a, key, "aliases", 2, 40) for a in _list(entry["aliases"], key, "aliases", 8)]
         if "attackId" in entry:
@@ -205,7 +228,13 @@ def build(issues: dict[str, dict], briefs: dict, curated: dict, kev: dict[str, d
             stats[key]["countries"].update(countries)
             stats[key]["sectors"].update(sectors)
 
-    spellings = {key: [names[key], *curated.get(key, {}).get("aliases", [])] for key in stats}
+    states = {k: c for k, c in curated.items() if c.get("type") == "state"}
+    for key in states:
+        if key in stats:
+            raise CuratedError(f"{key}: a state-backed group may not share a key with a Breach Wire gang")
+    spellings = {key: ([names[key], *curated.get(key, {}).get("aliases", [])], True) for key in stats}
+    spellings.update({key: ([n for n in (c["name"], *c.get("aliases", [])) if len(n) >= STATE_MIN_NAME], False)
+                      for key, c in states.items()})
     news = sitrep_news(spellings, sitrep)
 
     def top(counter: Counter) -> list[dict]:
@@ -235,6 +264,20 @@ def build(issues: dict[str, dict], briefs: dict, curated: dict, kev: dict[str, d
         if "sources" in c:
             entry["sources"] = c["sources"]
         groups.append(entry)
+    for key, c in states.items():  # step 2: no leak site, so no activity fields
+        entry = {"key": key, "name": c["name"], "type": "state", "brief": c["brief"], "attribution": c["attribution"]}
+        for field in ("aliases", "attackId"):
+            if field in c:
+                entry[field] = c[field]
+        if "cves" in c:
+            entry["cves"] = [{"id": cve, "vendor": kev[cve].get("vendorProject", ""), "product": kev[cve].get("product", ""),
+                              "ransomware": kev[cve].get("knownRansomwareCampaignUse") == "Known"} for cve in c["cves"]]
+        for field in ("techniques", "sources"):
+            if field in c:
+                entry[field] = c[field]
+        entry["news"] = news.get(key, [])
+        groups.append(entry)
+    groups.sort(key=lambda g: g["key"])
     return {"from": since, "to": to, "groups": groups}
 
 
@@ -257,14 +300,20 @@ def main(argv: list[str] | None = None) -> int:
     except (CuratedError, BriefError, bw.IssueError, add_sitrep.IssueError, json.JSONDecodeError, OSError) as err:
         print(f"Refused: {err}", file=sys.stderr)
         return 1
-    unknown = sorted(set(curated) - {bw.group_key(g["name"]) for i in issues.values() for g in i["groups"]})
+    unknown = sorted(k for k in set(curated) - {bw.group_key(g["name"]) for i in issues.values() for g in i["groups"]}
+                     if curated[k].get("type") != "state")
     if unknown:
         print(f"Note: curated entries for groups not in Breach Wire yet (kept for later): {', '.join(unknown)}")
-    data = build(issues, briefs, curated, kev, sitrep)
+    try:
+        data = build(issues, briefs, curated, kev, sitrep)
+    except CuratedError as err:
+        print(f"Refused: {err}", file=sys.stderr)
+        return 1
     bw.write_atomic(args.data / OUT_NAME, to_text(data))
-    rising = sum(g["rising"] for g in data["groups"])
+    rising = sum(g.get("rising", False) for g in data["groups"])
     print(f"Wrote {OUT_NAME}: {len(data['groups'])} groups, {sum('cves' in g for g in data['groups'])} with curated flaws, "
-          f"{rising} rising, {sum(bool(g['news']) for g in data['groups'])} in the Sitrep.")
+          f"{rising} rising, {sum(g['type'] == 'state' for g in data['groups'])} state-backed, "
+          f"{sum(bool(g['news']) for g in data['groups'])} in the Sitrep.")
     return 0
 
 

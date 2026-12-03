@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 018-adversaries (was 018-gang-pages) |
-| **Status** | Step 1 done 2026-12-03 ("go" 15:27; curated entries approved 15:38). Step 2 needs its own "go" |
+| **Status** | Step 1 done 2026-12-03 ("go" 15:27; curated entries approved 15:38). Step 2 approved ("go", 15:46), in progress |
 | **Owner** | smashytech |
 | **Builds on** | [010](../010-breach-statistics/spec.md) (Trends), [015](../015-group-briefs/spec.md) (briefs), [016](../016-structured-ledger/spec.md) (clean per-gang lists), [019](../019-cve-lookup/spec.md) (CVE lookup), [007 A6](../007-briefing-redesign/amendments.md) (dropdown menu) |
 | **Created** | 2026-12-03 · rescoped 2026-12-03 15:10 from the mockup ("this is very very cool, i want this!") |
@@ -57,6 +57,16 @@ The rest are proposals the owner confirms with "go".
 | Links in | Gang names in Trends → Top groups and on the Breach Wire cards become links to the profile | Natural ways in |
 | Unknown `?g=` | "No group by that name", with a link to the overview | No dead end |
 | No JavaScript | The site's usual note (spec 014) | Same as the other data pages |
+
+### Step 2 decisions (owner's "go", 15:46; entries approved before deploy, as in step 1)
+
+| Question | Decision | Why |
+|---|---|---|
+| Which groups | Only groups with a **joint government advisory** (CISA and partners) that names them, plus their MITRE ATT&CK page | Attribution is a serious claim; only governments' public attributions are repeated |
+| Fields | As gangs, plus `type: "state"`, `name`, a `brief` (≤160 characters, written by me, approved by the owner) and `attribution`: `to` (state and agency, e.g. "Russia (SVR)") and `by` (who said so, e.g. "US, UK and partners"). Required for state groups; the deploy refuses an entry without them or without a source | The profile says "attributed by … to …", never "is" |
+| Activity | State groups have no leak site, so no claims, chart, sectors, countries or Breach Wire issues. Cards and profiles show attribution, ATT&CK ID, flaws, techniques and Sitrep mentions instead | Only what is known |
+| Overview | A "State-backed" filter; state groups sort after the gangs under "Most active" and "Rising" (no claims), by name under A–Z | Gangs' activity still leads |
+| Sitrep mentions | Whole names and aliases with the same capitals; **no** ransomware/extortion context needed (state groups aren't ransomware). Aliases shorter than 5 characters are not matched | Names like "Volt Typhoon" or "Midnight Blizzard" aren't ordinary words |
 
 ## 4. Acceptance criteria
 
