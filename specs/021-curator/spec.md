@@ -5,7 +5,7 @@
 | **Spec ID** | 021-curator |
 | **Status** | Draft, waiting for the owner's "go" |
 | **Owner** | smashytech |
-| **Builds on** | [015](../015-group-briefs/spec.md) (briefs), [018](../018-adversaries/spec.md) (curated facts), [008](../008-deploy-gate/spec.md) (deploy gate, lanes), [011](../011-victim-name-check/spec.md) (independent name check) |
+| **Builds on** | [015](../015-group-briefs/spec.md) (briefs), [018](../018-adversaries/spec.md) (curated facts), [008](../008-security-hardening/spec.md) (deploy gate, lanes), [011](../011-victim-name-check/spec.md) (independent name check) |
 | **Created** | 2026-12-03, from "my goal is to make this site so autonomous as possible" (19:12) and the owner's choice of level 2, "mixed" (19:13) |
 
 ---
