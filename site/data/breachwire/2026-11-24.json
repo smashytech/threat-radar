@@ -192,135 +192,205 @@
     {
       "name": "The Gentlemen",
       "hits": 12,
-      "profile": "Emerged mid-2025; reported to deploy its locker domain-wide via Group Policy and to target mid-size firms across many sectors. Today: a batch of 12 names posted 20:12–21:36 UTC, all RansomLook-only with no country tags.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "SafePay",
       "hits": 9,
-      "profile": "Active since late 2024, no affiliate program; known for fast VPN/RDP intrusions with stolen credentials. Today: a batch of 9 domain-named victims posted around 10:16–11:23 UTC.",
-      "countries": "Germany, Philippines, Romania, Spain, Thailand, United Kingdom, United States",
-      "sectors": "Agriculture and Food Production, Manufacturing, Professional Services, Retail & E-Commerce, not disclosed"
+      "countries": [
+        "Germany",
+        "Philippines",
+        "Romania",
+        "Spain",
+        "Thailand",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Retail & e-commerce",
+        "Not disclosed"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 4,
-      "profile": "Prolific RaaS (aka Agenda) since 2022; Rust/Go lockers, VMware ESXi targeting, double extortion; among the most active groups of 2025–26.",
-      "countries": "Mexico, not disclosed",
-      "sectors": "Manufacturing, not disclosed"
+      "countries": [
+        "Mexico"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Not disclosed"
+      ]
     },
     {
       "name": "Space Bears",
       "hits": 4,
-      "profile": "Data-extortion brand seen since 2024, with corporate-style leak pages; reported links to the Phobos ecosystem. Four names were posted together around 03:16–04:44 UTC.",
-      "countries": "Brazil, France, Germany, not disclosed",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "Brazil",
+        "France",
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "Aurora",
       "hits": 3,
-      "profile": "Newer leak site posting long, sector-tagged write-ups with redacted item lists (“The exposed material includes…”).",
-      "countries": "China, Italy, not disclosed",
-      "sectors": "Manufacturing, not disclosed"
+      "countries": [
+        "China",
+        "Italy"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Not disclosed"
+      ]
     },
     {
       "name": "Aoqin Leaks",
       "hits": 2,
-      "profile": "Aoqin / Aoqin Leaks: little-documented leak site; today it posted a US moving company and a US imaging practice. The two feeds use different names for it, merged here.",
-      "countries": "United States",
-      "sectors": "Healthcare, Transportation"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "Insomnia",
       "hits": 2,
-      "profile": "Little-documented leak site. Both of today’s names are linked Connecticut municipal bodies, posted at 14:16 UTC, RansomLook-only.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 2,
-      "profile": "RaaS since May 2023 (subject of CISA advisory AA23-319A); hits healthcare, education, government and legal; publishes large file inventories, as with both of today’s listings.",
-      "countries": "United States, not disclosed",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Blackout",
       "hits": 1,
-      "profile": "",
-      "countries": "India",
-      "sectors": "Energy & Utilities"
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "Dark Project",
       "hits": 1,
-      "profile": "Leak site posting boilerplate “fell victim to a cyberattack” notices with volume claims.",
-      "countries": "United States",
-      "sectors": "Education"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "Eclipse",
       "hits": 1,
-      "profile": "Small leak site seen in recent issues, posting US mid-market firms with long company profiles.",
-      "countries": "United States",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Everstake",
       "hits": 1,
-      "profile": "Little-documented leak site; its listings carry only a sector line.",
-      "countries": "Japan",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Japan"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Falcon",
       "hits": 1,
-      "profile": "It posts large exfiltration claims without encryption; RedPacket Security notes its claims are unverified.",
-      "countries": "New Zealand",
-      "sectors": "Healthcare"
+      "countries": [
+        "New Zealand"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 1,
-      "profile": "INC Ransom, active since mid-2023; spear-phishing and exploitation of Citrix/FortiGate edge devices; heavy US healthcare and manufacturing focus.",
-      "countries": "United States",
-      "sectors": "Agriculture and Food Production"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
     },
     {
       "name": "LockBit 5.0",
       "hits": 1,
-      "profile": "LockBit 5.0 is the relaunched LockBit brand after the 2024 Operation Cronos disruption; affiliate model, broad targeting.",
-      "countries": "Australia",
-      "sectors": "Professional Services"
+      "countries": [
+        "Australia"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "MedusaLocker",
       "hits": 1,
-      "profile": "Long-running RaaS (since 2019) relying on exposed RDP and phishing.",
-      "countries": "Brazil",
-      "sectors": "Technology"
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Osiris",
       "hits": 1,
-      "profile": "Leak site using countdown timers with revenue and headcount metadata; today’s listing publishes on 30 Nov.",
-      "countries": "Canada",
-      "sectors": "Retail & E-Commerce"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "PixelLeaks",
       "hits": 1,
-      "profile": "Posts descriptive, often unnamed targets with publication deadlines and itemised record lists. Today it named an Iranian compressor maker.",
-      "countries": "Iran",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Iran"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Whitearmor",
       "hits": 1,
-      "profile": "Small leak site focused on Latin American healthcare; today a “full release” of five Colombian clinic databases.",
-      "countries": "Colombia",
-      "sectors": "Healthcare"
+      "countries": [
+        "Colombia"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     }
   ],
   "quality": {

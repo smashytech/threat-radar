@@ -181,170 +181,278 @@
     {
       "name": "CLIMAX",
       "hits": 14,
-      "profile": "Not indexed by Ransomware.live; this is its first appearance in RansomLook’s recent feed (which goes back to 1 Nov).",
-      "countries": "not disclosed by either source",
-      "sectors": "Financial, manufacturing, hospitality, textile, transport"
+      "countries": [],
+      "sectors": [
+        "Financial services & insurance",
+        "Manufacturing & industrial",
+        "Hospitality & leisure",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "VORTEX",
       "hits": 11,
-      "profile": "Not indexed by Ransomware.live; first seen in RansomLook’s feed in this window.",
-      "countries": "not disclosed by either source",
-      "sectors": "Healthcare, manufacturing, real estate, construction"
+      "countries": [],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Construction & real estate"
+      ]
     },
     {
       "name": "KRYBIT",
       "hits": 5,
-      "profile": "First seen Apr 2026 (173 claimed victims on Ransomware.live).",
-      "countries": "MX, IN, DE, FR (history); today HK, TH, LY, TR",
-      "sectors": "Professional Services, Technology, Retail"
+      "countries": [
+        "Thailand",
+        "Libya",
+        "Turkey"
+      ],
+      "sectors": [
+        "Professional services",
+        "Technology & telecom",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "AUDIT TEAM",
       "hits": 4,
-      "profile": "First seen Apr 2026 (70 claimed victims).",
-      "countries": "RU, IT, KR, GB",
-      "sectors": "Technology, Manufacturing"
+      "countries": [
+        "South Korea"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "BLACK X",
       "hits": 3,
-      "profile": "First seen Jun 2026 (14 claimed victims on Ransomware.live, the last indexed 9 Oct).",
-      "countries": "KR, DE, YE, GB",
-      "sectors": "Healthcare, Financial Services, Technology"
+      "countries": [
+        "South Korea"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Financial services & insurance",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "N0N",
       "hits": 3,
-      "profile": "First seen 18 Sep 2026 (282 claimed victims).",
-      "countries": "US, CA, KR, BR",
-      "sectors": "Transportation, Technology, Healthcare"
+      "countries": [
+        "United States",
+        "South Korea"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Technology & telecom",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "AOQIN",
       "hits": 2,
-      "profile": "A new entrant, first seen 4 Nov 2026 (7 claimed victims).",
-      "countries": "US, CO, BR, SI",
-      "sectors": "Technology, Retail"
+      "countries": [
+        "United States",
+        "Colombia"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "BYOD",
       "hits": 2,
-      "profile": "First seen Oct 2026 (17 claimed victims).",
-      "countries": "US, GB, SG, MY",
-      "sectors": "Education, Technology, Hospitality"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Technology & telecom",
+        "Hospitality & leisure"
+      ]
     },
     {
       "name": "GLOBAL SECRET GROUP",
       "hits": 2,
-      "profile": "First seen Jul 2026 (57 claimed victims).",
-      "countries": "US, IN, CA, BR",
-      "sectors": "Manufacturing, Technology, Retail"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "METAENCRYPTOR",
       "hits": 2,
-      "profile": "Active since Aug 2023 (66 claimed victims).",
-      "countries": "US, DE, KR, CA",
-      "sectors": "Manufacturing, Professional Services, Technology"
+      "countries": [
+        "United States",
+        "South Korea"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "VEXY",
       "hits": 2,
-      "profile": "First seen Sep 2026 (28 claimed victims).",
-      "countries": "IN, US, BR, VN",
-      "sectors": "Technology, Retail"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "ANUBIS",
       "hits": 1,
-      "profile": "Active since Feb 2025 (119 claimed victims).",
-      "countries": "US, GB, DE, AU",
-      "sectors": "Healthcare, Manufacturing, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "AURORA",
       "hits": 1,
-      "profile": "First seen Apr 2026 (57 claimed victims).",
-      "countries": "US, DE, GB, NL",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "ECLIPSE",
       "hits": 1,
-      "profile": "First seen Aug 2026 (23 claimed victims).",
-      "countries": "SG, IN, US, BR",
-      "sectors": "Transportation, Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "EVERSTAKE",
       "hits": 1,
-      "profile": "First seen 29 Oct 2026 (9 claimed victims).",
-      "countries": "US",
-      "sectors": "Technology, Retail"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "HYFLOCK",
       "hits": 1,
-      "profile": "First seen Oct 2026 (14 claimed victims).",
-      "countries": "TR, US, CM, VN",
-      "sectors": "Technology, Government & Defense"
+      "countries": [
+        "Turkey",
+        "United States",
+        "Cameroon"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Government & public sector"
+      ]
     },
     {
       "name": "IAH6477",
       "hits": 1,
-      "profile": "First seen Aug 2026 (17 claimed victims).",
-      "countries": "US, GB",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "INTERLOCK",
       "hits": 1,
-      "profile": "Active since late 2024 (140 claimed victims).",
-      "countries": "US, CA, GB, AU",
-      "sectors": "Education, Manufacturing, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "LEAKNET",
       "hits": 1,
-      "profile": "Not indexed by Ransomware.live.",
-      "countries": "not disclosed",
-      "sectors": "Healthcare"
+      "countries": [],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "MORPHEUS",
       "hits": 1,
-      "profile": "Active since Jan 2025 (25 claimed victims).",
-      "countries": "US, IN, ES, TW",
-      "sectors": "Professional Services, Manufacturing"
+      "countries": [
+        "United States",
+        "Spain"
+      ],
+      "sectors": [
+        "Professional services",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "PANZER",
       "hits": 1,
-      "profile": "First seen Aug 2026 (47 claimed victims).",
-      "countries": "DE, FR, ID, IT",
-      "sectors": "Professional Services, Technology, Manufacturing"
+      "countries": [],
+      "sectors": [
+        "Professional services",
+        "Technology & telecom",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "RHYSIDA",
       "hits": 1,
-      "profile": "RaaS active since mid-2023 (317 claimed victims).",
-      "countries": "US, CA, DE, GB",
-      "sectors": "Education, Healthcare, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Healthcare & life sciences",
+        "Professional services"
+      ]
     },
     {
       "name": "SCARLETT GROUP",
       "hits": 1,
-      "profile": "First seen Oct 2026 (12 claimed victims).",
-      "countries": "US, IN, CA, MY",
-      "sectors": "Healthcare, Technology"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "SILENT RANSOM GROUP",
       "hits": 1,
-      "profile": "Active since May 2025 (197 claimed victims).",
-      "countries": "US, DE, CA",
-      "sectors": "Professional Services, Financial Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Financial services & insurance"
+      ]
     }
   ],
   "quality": {

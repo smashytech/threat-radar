@@ -128,86 +128,125 @@
     {
       "name": "Everest",
       "hits": 4,
-      "profile": "Established extortion group tracked since 2021.",
-      "countries": "Austria, South Korea, Japan, unattributed",
-      "sectors": "Transportation, Technology, Manufacturing"
+      "countries": [
+        "Austria",
+        "South Korea",
+        "Japan"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Technology & telecom",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Helix",
       "hits": 4,
-      "profile": "Posts GoFile-hosted data links with a short (12h) unlock window and cites company revenue figures. All 4 claims today were single-sourced (Ransomware.live only).",
-      "countries": "United States",
-      "sectors": "Manufacturing, Professional Services, Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Play",
       "hits": 4,
-      "profile": "Established, prolific RaaS group active since 2022. All 4 postings today came via RansomLook only, with no victim detail beyond name and group.",
-      "countries": "unattributed",
-      "sectors": "Not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 4,
-      "profile": "Newer leak-site brand. Today's 4 postings included specific named executives, addresses and founding dates, suggesting more research effort than the typical bare claim.",
-      "countries": "Andorra, United States, Italy, Thailand",
-      "sectors": "Technology, Healthcare, Education"
+      "countries": [
+        "Andorra",
+        "United States",
+        "Italy",
+        "Thailand"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Healthcare & life sciences",
+        "Education"
+      ]
     },
     {
       "name": "Bravox",
       "hits": 1,
-      "profile": "New or low-volume actor with limited track record. One single-sourced claim today.",
-      "countries": "Germany",
-      "sectors": "Not disclosed"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "BYOD",
       "hits": 1,
-      "profile": "Posts small teaser \"samples\" of larger claimed datasets. Today's listing specified a detailed schema for a ~60,544-record set.",
-      "countries": "unattributed",
-      "sectors": "Retail & E-Commerce"
+      "countries": [],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Eclipse",
       "hits": 1,
-      "profile": "Low-volume actor with limited track record. One single-sourced claim today against a logistics provider.",
-      "countries": "Singapore",
-      "sectors": "Transportation"
+      "countries": [
+        "Singapore"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "LockBit5",
       "hits": 1,
-      "profile": "Possible LockBit-branded successor/affiliate; independent confirmation of lineage not available. One single-sourced claim today naming a Malaysian telecom-infrastructure firm.",
-      "countries": "Malaysia",
-      "sectors": "Not disclosed"
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Majinahanashi",
       "hits": 1,
-      "profile": "Unfamiliar name with no established track record. One single-sourced claim today, no further detail available.",
-      "countries": "unattributed",
-      "sectors": "Not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "N0n",
       "hits": 1,
-      "profile": "Posts a high volume of anonymized \"Company #\" victims alongside occasional named ones. 6 additional masked postings this window (Company #82, #83, #84, #85, #86, #88) excluded per policy — see footer.",
-      "countries": "unattributed",
-      "sectors": "Not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 1,
-      "profile": "Established, high-volume RaaS group. Today's single claim carried no description or supporting detail of any kind.",
-      "countries": "Thailand",
-      "sectors": "Other"
+      "countries": [
+        "Thailand"
+      ],
+      "sectors": [
+        "Other"
+      ]
     },
     {
       "name": "Vexy",
       "hits": 1,
-      "profile": "Limited track record. One claim today, corroborated by both discovery feeds.",
-      "countries": "United States",
-      "sectors": "Technology"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     }
   ],
   "quality": {

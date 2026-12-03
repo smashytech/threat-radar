@@ -142,86 +142,124 @@
     {
       "name": "HYFLOCK",
       "hits": 3,
-      "profile": "RaaS brand that has appeared in Breach Wire since mid-October 2026 (№51). None came with file proof in the feeds.",
-      "countries": "South Korea, United States, Dominican Republic",
-      "sectors": "Technology, Education, not disclosed"
+      "countries": [
+        "South Korea",
+        "United States",
+        "Dominican Republic"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Education",
+        "Not disclosed"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 3,
-      "profile": "INC Ransom, active since mid-2023; spear-phishing and exploitation of Citrix/FortiGate edge devices. All three are RansomLook-only and have no country tag.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "MedusaLocker",
       "hits": 3,
-      "profile": "Long-running RaaS (since 2019) relying on exposed RDP and phishing.",
-      "countries": "United States, Germany, not disclosed",
-      "sectors": "Healthcare, not disclosed"
+      "countries": [
+        "United States",
+        "Germany"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Not disclosed"
+      ]
     },
     {
       "name": "PixelLeaks",
       "hits": 2,
-      "profile": "Posts descriptive, unnamed targets with publication deadlines and itemised record lists, rather than naming companies.",
-      "countries": "Palestine, India",
-      "sectors": "Agriculture and Food Production, Transportation"
+      "countries": [
+        "Palestine",
+        "India"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 2,
-      "profile": "Prolific RaaS (aka Agenda) since 2022; Rust/Go lockers, VMware ESXi targeting, double extortion; among 2025–26's most active groups.",
-      "countries": "United States, Hungary",
-      "sectors": "Retail & E-Commerce, Other"
+      "countries": [
+        "United States",
+        "Hungary"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Other"
+      ]
     },
     {
       "name": "Dire Wolf",
       "hits": 1,
-      "profile": "Double-extortion group that surfaced in 2025, leaning on manufacturing and technology firms; Ransomware.live tags it “direwolf”.",
-      "countries": "not disclosed",
-      "sectors": "Technology"
+      "countries": [],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "EndZone",
       "hits": 1,
-      "profile": "Little-documented leak site. Today's listing claims both encryption and 250 GB+ of exfiltration, and quotes revenue metadata.",
-      "countries": "Philippines",
-      "sectors": "Financial Services"
+      "countries": [
+        "Philippines"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
     },
     {
       "name": "N0n",
       "hits": 1,
-      "profile": "Two of those today (Company #242, #243, tagged “healthcare · United States, pending exposure”) were excluded as masked.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Panzer",
       "hits": 1,
-      "profile": "Small leak site with sparse history and no published TTP profile.",
-      "countries": "Italy",
-      "sectors": "Other"
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Other"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 1,
-      "profile": "RaaS since May 2023 (subject of a 2023 CISA advisory); hits healthcare, education, government and legal; publishes large file inventories.",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Scarlettgroup",
       "hits": 1,
-      "profile": "Small, newer leak site focused on hospitals.",
-      "countries": "France",
-      "sectors": "Healthcare"
+      "countries": [
+        "France"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 1,
-      "profile": "Group that emerged in 2025, known for deploying its locker across domains via Group Policy; mid-size, multi-sector targeting.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     }
   ],
   "quality": {

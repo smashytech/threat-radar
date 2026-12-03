@@ -3,7 +3,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { monthName, monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, tabFromHash, TABS, groupIndex, factsLine, groupKey } from "../site/breach-stats-logic.js";
+import { monthName, monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, tabFromHash, TABS, groupIndex, factsLine, groupKey, chipSplit, ledgerFacts } from "../site/breach-stats-logic.js";
 
 const SECTORS = ["Healthcare & life sciences", "Education", "Not disclosed", "Other"];
 const month = (m, victims, sectors, groups, newGroups = null, days = 30) =>
@@ -107,4 +107,20 @@ test("spec 003 A2: group keys match the Python gatekeeper's group_key", () => {
   assert.equal(groupKey("Inc. Ransom"), "incransom");
   assert.equal(groupKey("N0n"), "n0n");
   assert.equal(groupKey("Café-Crew"), "cafecrew", "accents fold like NFKD");
+});
+
+test("spec 016: chips show up to six, the rest behind '+N more'", () => {
+  assert.deepEqual(chipSplit(["a", "b"], 6), { shown: ["a", "b"], more: [] });
+  assert.deepEqual(chipSplit(["a", "b", "c", "d", "e", "f", "g", "h"], 6), { shown: ["a", "b", "c", "d", "e", "f"], more: ["g", "h"] });
+  assert.deepEqual(chipSplit("Canada; 3 unattributed", 6), { shown: [], more: [] }, "an old text field shows nothing");
+  assert.deepEqual(chipSplit(undefined, 6), { shown: [], more: [] });
+});
+
+test("spec 016: the ledger facts line", () => {
+  const g = { firstSeen: "2026-10-02", activeDays: { "2026-10": 21, "2026-12": 3 } };
+  assert.equal(ledgerFacts(g, "2026-12", "2026-10-01"), "In Breach Wire since 2 Oct 2026 · active on 3 days in December");
+  assert.equal(ledgerFacts(g, "2026-10", "2026-10-01"), "In Breach Wire since 2 Oct 2026 · active on 21 days in October");
+  assert.equal(ledgerFacts({ ...g, activeDays: { "2026-12": 1 } }, "2026-12", "2026-10-01"), "In Breach Wire since 2 Oct 2026 · active on 1 day in December");
+  assert.equal(ledgerFacts({ ...g, firstSeen: "2026-10-01" }, "2026-12", "2026-10-01"),
+    "In Breach Wire since our records began (1 Oct 2026) · active on 3 days in December");
 });

@@ -155,100 +155,145 @@
     {
       "name": "Akira",
       "hits": 3,
-      "profile": "First seen March 2023. One of the most prolific RaaS operations by victim count in 2024–2025; speculated ties to the former Conti group; known for exploiting Cisco ASA/FTD and other VPN vulnerabilities plus compromised credentials; double extortion.",
-      "countries": "Canada",
-      "sectors": "Agriculture and Food Production, Retail & E-Commerce"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "LockBit5",
       "hits": 3,
-      "profile": "Current branding generation of the long-running LockBit RaaS (active since 2019); LockBit 5.0 (“ChuongDong”) emerged Sept. 2025 following the Feb. 2024 takedown, introducing cross-platform payloads targeting Windows, Linux and VMware ESXi.",
-      "countries": "Australia, Greece, Thailand",
-      "sectors": "Hospitality, Other, Professional Services"
+      "countries": [
+        "Australia",
+        "Greece",
+        "Thailand"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Other",
+        "Professional services"
+      ]
     },
     {
       "name": "Eclipse",
       "hits": 2,
-      "profile": "First seen 2026-08-11. No established public profile yet (recently listed, smaller leak-site brand).",
-      "countries": "Japan, Taiwan",
-      "sectors": "Healthcare, Other"
+      "countries": [
+        "Japan",
+        "Taiwan"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Other"
+      ]
     },
     {
       "name": "N0n",
       "hits": 2,
-      "profile": "First seen 2026-09-18. Posts a high volume of anonymized “Company #N” placeholder listings citing pending-exposure deadlines; one such masked posting excluded this run.",
-      "countries": "not disclosed",
-      "sectors": "Professional Services, Technology"
+      "countries": [],
+      "sectors": [
+        "Professional services",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Orova",
       "hits": 2,
-      "profile": "First seen 2026-07-07. No established public profile yet (recently listed, smaller leak-site brand).",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 2,
-      "profile": "First seen 2022-10-08. Large, prolific RaaS (Agenda lineage) active since July 2022; Golang/Rust-based locker; double/triple extortion; broad international targeting.",
-      "countries": "Singapore, United States",
-      "sectors": "Education, Professional Services"
+      "countries": [
+        "Singapore",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Professional services"
+      ]
     },
     {
       "name": "Wallstreet",
       "hits": 2,
-      "profile": "No established public profile yet (recently listed, smaller leak-site brand).",
-      "countries": "United States",
-      "sectors": "Healthcare, Transportation"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "Aurora",
       "hits": 1,
-      "profile": "First seen 2026-04-29. Leak-site brand associated with a multi-purpose Go-based malware distributed by multiple criminal teams since mid-2022, also sold as an infostealer/botnet under the same name; not confirmed as the same operator throughout.",
-      "countries": "Spain",
-      "sectors": "Retail & E-Commerce"
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Deadlock",
       "hits": 1,
-      "profile": "First seen 2026-06-15. No established public profile yet (recently listed, smaller leak-site brand).",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "DragonForce",
       "hits": 1,
-      "profile": "First seen 2023-12-13.",
-      "countries": "United States",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Emperador",
       "hits": 1,
-      "profile": "First seen 2026-08-12. Mid-size newer group with diversified international targeting.",
-      "countries": "Brazil",
-      "sectors": "Healthcare"
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 1,
-      "profile": "First seen 2023-08-09. Prolific RaaS active since mid-2023, systematically targeting healthcare, government, education and manufacturing across North America and Europe.",
-      "countries": "Brazil",
-      "sectors": "Financial Services"
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
     },
     {
       "name": "Kairos",
       "hits": 1,
-      "profile": "First seen late 2024. Data-theft-only extortion group (no encryption), primarily targeting small-to-mid-sized organizations in healthcare, manufacturing and business services.",
-      "countries": "Vanuatu",
-      "sectors": "Technology"
+      "countries": [
+        "Vanuatu"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Nightspire",
       "hits": 1,
-      "profile": "First seen 2025-03-12. Rapidly claimed 250+ victims across retail, manufacturing, healthcare, finance and education; aggressive double extortion with ransom deadlines as short as two days. One masked posting excluded this run.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     }
   ],
   "quality": {

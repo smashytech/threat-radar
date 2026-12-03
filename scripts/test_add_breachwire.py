@@ -318,6 +318,65 @@ class Refused(Base):
         self.assert_refused(self.variant(lambda i: i["groups"][0].update(profile="x " * 1000)))
 
 
+class StructuredGroups(Base):
+    """Spec 016: per gang only name, hits and clean lists are stored; the note is checked, then dropped."""
+
+    def stored(self, change=None):
+        issue = self.variant(change) if change else json.loads((FIXTURES / "breachwire_valid.json").read_text("utf-8"))
+        return add_breachwire.validate_issue(issue)
+
+    def test_only_name_hits_and_lists_are_stored(self):
+        for g in self.stored()["groups"]:
+            self.assertEqual(set(g), {"name", "hits", "countries", "sectors"})
+            self.assertIsInstance(g["countries"], list)
+            self.assertIsInstance(g["sectors"], list)
+
+    def test_a_victim_name_in_a_note_is_still_refused(self):
+        self.assert_refused(self.variant(lambda i: i["groups"][0].update(
+            profile=i["groups"][0]["profile"] + " Also hit Contoso Pharmaceuticals today.")))
+
+    def test_a_link_in_a_note_is_still_refused(self):
+        self.assert_refused(self.variant(lambda i: i["groups"][0].update(profile="Mirror at abcdefghijklmnop.onion")))
+
+    def test_countries_must_be_in_the_issue_and_short_forms_are_understood(self):
+        allowed = ["United States", "Canada", "United Kingdom", "Brazil"]
+        clean = add_breachwire.clean_countries
+        self.assertEqual(clean("Canada; 3 unattributed", allowed), ["Canada"])
+        self.assertEqual(clean("not disclosed (postings: Brazil, US, UK, Narnia)", allowed), ["Brazil", "United States", "United Kingdom"])
+        self.assertEqual(clean("USA, U.S., united states", allowed), ["United States"], "one entry per country")
+        self.assertEqual(clean("not disclosed (postings span 19 countries)", allowed), [])
+        self.assertEqual(clean("", allowed), [])
+        self.assertEqual(clean("Contoso Pharmaceuticals, Canada", allowed), ["Canada"], "free text never survives")
+        self.assertEqual(clean("CA, BR, GB, DE", allowed), ["Canada", "Brazil", "United Kingdom"], "two-letter codes, only if in the issue")
+        self.assertEqual(clean("ca, br", allowed), [], "codes only in capitals, so ordinary words don't match")
+        self.assertEqual(clean("CZ, TR", ["Czech Republic", "Türkiye"]), ["Czech Republic", "Türkiye"], "a code matches whichever spelling the issue uses")
+
+    def test_sectors_map_onto_the_fixed_list(self):
+        clean = add_breachwire.clean_sectors
+        self.assertEqual(clean("Healthcare (dental insurance), retail"), ["Healthcare & life sciences", "Retail & e-commerce"])
+        self.assertEqual(clean("Energy, professional services, technology, financial services"),
+                         ["Energy, utilities & resources", "Professional services", "Technology & telecom", "Financial services & insurance"])
+        self.assertEqual(clean("Legal / Professional Services; Telecoms; Widgets"), ["Professional services", "Technology & telecom", "Other"])
+        self.assertEqual(clean("Healthcare, Hospitals, healthcare"), ["Healthcare & life sciences"], "duplicates removed")
+        self.assertEqual(clean(""), [])
+
+    def test_stored_lists_only_take_known_values(self):
+        """Re-checking stored files (--check) refuses free text slipped into the lists."""
+        good = self.stored()
+        for planted in ({"countries": ["Contoso Pharmaceuticals"]}, {"sectors": ["Contoso Pharmaceuticals"]},
+                        {"sectors": ["Education", "Education"]}):
+            bad = json.loads(json.dumps(good))
+            bad["groups"][0].update(planted)
+            with self.assertRaises(add_breachwire.IssueError, msg=planted):
+                add_breachwire.validate_issue(bad)
+        self.assertEqual(add_breachwire.validate_issue(json.loads(json.dumps(good))), good, "stored issues re-check unchanged")
+
+    def test_the_fixture_issue_is_cleaned(self):
+        akira = next(g for g in self.stored()["groups"] if g["name"] == "Akira")
+        self.assertEqual(akira["countries"], ["Canada"])
+        self.assertEqual(akira["sectors"][0], "Energy, utilities & resources")
+
+
 class HostileText(Base):
     """AC-7 (data side): markup is stored as plain text; the page renders it as text."""
 
@@ -325,7 +384,7 @@ class HostileText(Base):
         hostile = json.loads((FIXTURES / "breachwire_xss.json").read_text("utf-8"))
         self.assertEqual(self.publish(hostile), 0)
         stored = json.loads((self.out / "2026-11-04.json").read_text("utf-8"))
-        self.assertIn("<script>", stored["groups"][0]["profile"])
+        self.assertNotIn("profile", stored["groups"][0], "spec 016: notes are never stored")
 
 
 class Idempotent(Base):

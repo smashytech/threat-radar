@@ -122,3 +122,17 @@ export function factsLine(group, ym, daysCovered, since) {
 export function groupKey(name) {
   return String(name).normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 }
+
+/** Spec 016: a ledger chip list, up to `max` shown and the rest behind "+N more". Non-lists show nothing. */
+export function chipSplit(items, max = 6) {
+  const list = Array.isArray(items) ? items.filter((x) => typeof x === "string") : [];
+  return { shown: list.slice(0, max), more: list.slice(max) };
+}
+
+/** Spec 016: "In Breach Wire since 2 Oct 2026 · active on 3 days in December" for an issue's month. */
+export function ledgerFacts(group, ym, since) {
+  const first = factsLine(group, ym, 0, since);
+  const days = group.activeDays?.[ym];
+  if (!days) return first;
+  return `${first} · active on ${days} ${days === 1 ? "day" : "days"} in ${MONTHS[Number(ym.slice(5)) - 1]}`;
+}

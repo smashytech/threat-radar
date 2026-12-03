@@ -151,6 +151,72 @@ def map_sector(label: str) -> str:
     return OTHER_SECTOR
 
 
+# ---------- Spec 016: a gang's countries and sectors as clean lists ----------
+
+COUNTRY_ALIASES = {
+    "us": "United States", "usa": "United States", "unitedstatesofamerica": "United States", "america": "United States",
+    "uk": "United Kingdom", "greatbritain": "United Kingdom", "britain": "United Kingdom", "england": "United Kingdom",
+    "uae": "United Arab Emirates",
+}
+
+
+# Two-letter country codes (ISO 3166) seen in the gang fields; a code may match any of the
+# spellings Breach Wire uses. A code counts only in capitals and only if the issue lists that country.
+COUNTRY_CODES = {
+    "AE": ("United Arab Emirates",), "AR": ("Argentina",), "AT": ("Austria",), "AU": ("Australia",), "BE": ("Belgium",),
+    "BG": ("Bulgaria",), "BJ": ("Benin",), "BO": ("Bolivia",), "BR": ("Brazil",), "BW": ("Botswana",), "CA": ("Canada",),
+    "CH": ("Switzerland",), "CI": ("Côte d'Ivoire",), "CL": ("Chile",), "CM": ("Cameroon",), "CN": ("China",),
+    "CO": ("Colombia",), "CR": ("Costa Rica",), "CY": ("Cyprus",), "CZ": ("Czechia", "Czech Republic"), "DE": ("Germany",),
+    "DK": ("Denmark",), "DO": ("Dominican Republic",), "DZ": ("Algeria",), "EC": ("Ecuador",), "EG": ("Egypt",),
+    "ES": ("Spain",), "ET": ("Ethiopia",), "FI": ("Finland",), "FR": ("France",), "GB": ("United Kingdom",),
+    "GH": ("Ghana",), "GL": ("Greenland",), "GP": ("Guadeloupe",), "GR": ("Greece",), "HK": ("Hong Kong",),
+    "HR": ("Croatia",), "HU": ("Hungary",), "ID": ("Indonesia",), "IE": ("Ireland",), "IL": ("Israel",), "IN": ("India",),
+    "IR": ("Iran",), "IT": ("Italy",), "JM": ("Jamaica",), "JP": ("Japan",), "KE": ("Kenya",), "KR": ("South Korea",),
+    "KW": ("Kuwait",), "KZ": ("Kazakhstan",), "LB": ("Lebanon",), "LY": ("Libya",), "MA": ("Morocco",), "MF": ("Saint Martin",),
+    "MK": ("North Macedonia",), "MM": ("Myanmar",), "MN": ("Mongolia",), "MX": ("Mexico",), "MY": ("Malaysia",),
+    "MZ": ("Mozambique",), "NG": ("Nigeria",), "NL": ("Netherlands",), "NO": ("Norway",), "NP": ("Nepal",),
+    "NZ": ("New Zealand",), "OM": ("Oman",), "PA": ("Panama",), "PE": ("Peru",), "PH": ("Philippines",), "PK": ("Pakistan",),
+    "PL": ("Poland",), "PS": ("Palestine",), "PT": ("Portugal",), "QA": ("Qatar",), "RO": ("Romania",), "RU": ("Russia",),
+    "SA": ("Saudi Arabia",), "SE": ("Sweden",), "SG": ("Singapore",), "SI": ("Slovenia",), "SL": ("Sierra Leone",),
+    "TH": ("Thailand",), "TR": ("Türkiye", "Turkey"), "TW": ("Taiwan",), "TZ": ("Tanzania",), "UA": ("Ukraine",),
+    "US": ("United States",), "UY": ("Uruguay",), "VE": ("Venezuela",), "VN": ("Vietnam",), "VU": ("Vanuatu",),
+    "YE": ("Yemen",), "ZA": ("South Africa",), "AI": ("Anguilla",), "AD": ("Andorra",), "UK": ("United Kingdom",),
+}
+
+
+def _country_key(text: str) -> str:
+    return "".join(ch for ch in unicodedata.normalize("NFKD", text).lower() if ch.isalnum())
+
+
+def clean_countries(text: str, allowed: list[str]) -> list[str]:
+    """Countries named in a gang's free-text field, kept only if the issue itself lists them
+    (so no other text can survive). Text in parentheses counts too; short forms are understood."""
+    by_key = {_country_key(c): c for c in allowed}
+    out: list[str] = []
+    for part in re.split(r"[,;/()]|\band\b|:", text or "", flags=re.IGNORECASE):
+        key = _country_key(part)
+        token = part.strip()
+        name = by_key.get(key) or (COUNTRY_ALIASES.get(key) if COUNTRY_ALIASES.get(key) in allowed else None)
+        if not name and len(token) == 2 and token.isupper():
+            name = next((c for c in COUNTRY_CODES.get(token, ()) if c in allowed), None)
+        if name and name not in out:
+            out.append(name)
+    return out
+
+
+def clean_sectors(text: str) -> list[str]:
+    """A gang's sector labels mapped onto the fixed list (unknown → Other), without duplicates."""
+    out: list[str] = []
+    for part in re.split(r"[,;]", re.sub(r"\([^)]*\)", "", text or "")):
+        label = " ".join(part.split())
+        if len(label) < 2:
+            continue
+        sector = map_sector(label)
+        if sector not in out:
+            out.append(sector)
+    return out
+
+
 def unmapped_labels(sectors: list[dict]) -> list[str]:
     """Labels that land in Other only because no rule knows them (not a literal "Other" or "Mixed")."""
     return sorted({s["sector"] for s in sectors
@@ -227,17 +293,34 @@ def validate_issue(data: object) -> dict:
                         "count": check_int(x["count"], f"sectors[{n}].count", 1)})
     sectors = merge_sectors(sectors)
 
+    # Spec 016: the publisher's note ("profile") and free-text fields are still checked (length, no
+    # links; the name guard reads the full input), but only clean lists are stored. The note is dropped.
+    allowed_countries = [c["country"] for r in regions for c in r["countries"] if r["region"] != UNATTRIBUTED]
     groups = []
     for n, g in enumerate(check_list(top["groups"], "groups", 120), 1):
         where = f"groups[{n}]"
-        g = check_keys(g, where, {"name", "hits", "profile", "countries", "sectors"})
+        g = check_keys(g, where, {"name", "hits", "countries", "sectors"}, {"profile"})
         name = check_str(g["name"], f"{where}.name", 1, 60)
+        if isinstance(g["countries"], list) and isinstance(g["sectors"], list) and "profile" not in g:
+            # Already stored (--check, --rebuild): every entry must come from the fixed lists.
+            g_countries = [check_str(c, f"{where}.countries", 1, 80) for c in check_list(g["countries"], f"{where}.countries", 120)]
+            g_sectors = [check_str(x, f"{where}.sectors", 1, 80) for x in check_list(g["sectors"], f"{where}.sectors", 20)]
+            if any(c not in allowed_countries for c in g_countries):
+                raise IssueError(f"{where}.countries lists a country that isn't in this issue's regions")
+            if any(x not in SECTORS + [OTHER_SECTOR] for x in g_sectors) or len(set(g_sectors)) != len(g_sectors):
+                raise IssueError(f"{where}.sectors must use the fixed sector list, each once")
+            if len(set(g_countries)) != len(g_countries):
+                raise IssueError(f"{where}.countries lists a country twice")
+        else:
+            # From the publisher: check the note and free text, then keep only clean lists.
+            check_str(g.get("profile", ""), f"{where}.profile", 0, 900)
+            g_countries = clean_countries(check_str(g["countries"], f"{where}.countries", 0, 200), allowed_countries)
+            g_sectors = clean_sectors(check_str(g["sectors"], f"{where}.sectors", 0, 200))
         groups.append({
             "name": GROUP_ALIASES.get(group_key(name), name),
             "hits": check_int(g["hits"], f"{where}.hits", 1),
-            "profile": check_str(g["profile"], f"{where}.profile", 0, 900),
-            "countries": check_str(g["countries"], f"{where}.countries", 0, 200),
-            "sectors": check_str(g["sectors"], f"{where}.sectors", 0, 200),
+            "countries": g_countries,
+            "sectors": g_sectors,
         })
     keys = [group_key(g["name"]) for g in groups]
     if len(set(keys)) != len(keys):

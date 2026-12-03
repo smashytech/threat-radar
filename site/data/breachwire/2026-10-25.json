@@ -153,72 +153,145 @@
     {
       "name": "KRYBIT",
       "hits": 6,
-      "profile": "Active since Apr 2026; fast-moving extortion group that frequently posts several victims within minutes of each other.",
-      "countries": "MX, IN, DE, FR",
-      "sectors": "Professional Services, Technology, Retail & E-Commerce, Healthcare"
+      "countries": [
+        "Mexico",
+        "Germany",
+        "France"
+      ],
+      "sectors": [
+        "Professional services",
+        "Technology & telecom",
+        "Retail & e-commerce",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "N0N",
       "hits": 5,
-      "profile": "Active since Sep 2026; new entrant with a rapid victim cadence; a large share of its postings carry no sector classification.",
-      "countries": "US, KR, BR, ID",
-      "sectors": "Transportation, Healthcare, Technology (plus many unclassified)"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "QILIN",
       "hits": 4,
-      "profile": "RaaS operation active since Oct 2022; one of the most prolific leak-site groups (2,400+ claimed victims to date); broad, opportunistic targeting across nearly every sector.",
-      "countries": "US, GB, CA, FR",
-      "sectors": "Manufacturing, Professional Services, Technology, Healthcare"
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Canada",
+        "France"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "THE GENTLEMEN",
       "hits": 3,
-      "profile": "Active since Sep 2025; high-volume group (1,000+ claimed victims); frequent repeat targeting of mid-market firms.",
-      "countries": "US, GB, TH, DE",
-      "sectors": "Manufacturing, Technology, Professional Services, Healthcare"
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom",
+        "Professional services",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "EMPERADOR",
       "hits": 2,
-      "profile": "Active since Aug 2026; concentrated targeting of Brazilian and German manufacturing, transport and utilities.",
-      "countries": "BR, US, DE, AR",
-      "sectors": "Manufacturing, Transportation, Government & Defense, Energy & Utilities"
+      "countries": [
+        "United States",
+        "Germany",
+        "Argentina"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Transportation & logistics",
+        "Government & public sector",
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "CLOAK",
       "hits": 1,
-      "profile": "Established group active since Aug 2023; steady cadence; today's posting ends a 6-day quiet spell (last confirmed posting Oct 18).",
-      "countries": "US, DE, GB, CA",
-      "sectors": "Professional Services, Manufacturing, Technology (plus many unclassified)"
+      "countries": [
+        "United States",
+        "Germany",
+        "United Kingdom",
+        "Canada"
+      ],
+      "sectors": [
+        "Professional services",
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "DEADLOCK",
       "hits": 1,
-      "profile": "Active since Jun 2026; steady mid-volume group with a manufacturing/professional-services focus, mostly EU and US victims.",
-      "countries": "IT, ES, US, PL",
-      "sectors": "Manufacturing, Professional Services, Technology"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "LAMASHTU",
       "hits": 1,
-      "profile": "Active since Apr 2026; moderate volume with a manufacturing-heavy, Europe-leaning target list.",
-      "countries": "DE, FR, MY, MX",
-      "sectors": "Manufacturing, Retail & E-Commerce, Agriculture & Food Production"
+      "countries": [
+        "Germany",
+        "France",
+        "Malaysia",
+        "Mexico"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Retail & e-commerce",
+        "Food & agriculture"
+      ]
     },
     {
       "name": "PANZER",
       "hits": 1,
-      "profile": "Active since Aug 2026; small, diversified group spanning technology, manufacturing and government targets.",
-      "countries": "DE, FR, ID, BR",
-      "sectors": "Technology, Manufacturing, Professional Services, Government & Defense"
+      "countries": [
+        "Germany",
+        "France"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Government & public sector"
+      ]
     },
     {
       "name": "SECUROTROP",
       "hits": 1,
-      "profile": "Active since Jul 2025; smaller, US-manufacturing-heavy group; today's posting is its first since Sep 18 — a five-week quiet spell worth flagging as a resurgence.",
-      "countries": "US, CA, GB, CH",
-      "sectors": "Manufacturing, Professional Services, Technology"
+      "countries": [
+        "United States",
+        "Canada",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom"
+      ]
     }
   ],
   "quality": {

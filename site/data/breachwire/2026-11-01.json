@@ -114,79 +114,111 @@
     {
       "name": "Payload",
       "hits": 3,
-      "profile": "Emerged early 2026 (tracked since 2026-02-17); Babuk-derived locker for Windows and ESXi, double extortion; claimed 12 victims in seven countries within hours of launching its leak site. Today it posted three German victims within four minutes.",
-      "countries": "Germany (3)",
-      "sectors": "Education, Government & Defense, Retail & E-Commerce"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Education",
+        "Government & public sector",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Emperador",
       "hits": 2,
-      "profile": "Leak site tracked since 2026-08-12 with no published tactics profile. Postings include scheduled publication dates and short deadlines.",
-      "countries": "Switzerland, Uruguay",
-      "sectors": "Manufacturing, Retail & E-Commerce"
+      "countries": [
+        "Switzerland",
+        "Uruguay"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Interlock",
       "hits": 2,
-      "profile": "First seen September 2024; double extortion against healthcare, government, education and technology in North America and Europe (57+ claimed victims, including a major US dialysis provider). Known for fake browser-update / ClickFix lures. Today: two school postings at the same minute.",
-      "countries": "not disclosed (2)",
-      "sectors": "Education"
+      "countries": [],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "Vexy",
       "hits": 2,
-      "profile": "Tracked by Ransomware.live since 2026-09-03 as \"Vexy Ransomware\" (RansomLook: \"vexy\"); no published tactics profile.",
-      "countries": "Bulgaria, Colombia",
-      "sectors": "Technology"
+      "countries": [
+        "Bulgaria",
+        "Colombia"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "AuditTeam",
       "hits": 1,
-      "profile": "Small group tracked since 2026-04-08 (~5 known victims), mainly technology and manufacturing in East and Southeast Asia; runs a double-extortion leak site. Posted five \"AUDIT ENTITY\" entries today; four are masked and excluded.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 1,
-      "profile": "RaaS active since July 2023; one of the most prolific leak sites (200+ victims in 2025), hitting healthcare, government, education and manufacturing in North America and Europe. Affiliates have exploited edge devices and used spear-phishing.",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "N0n",
       "hits": 1,
-      "profile": "Leak site tracked since 2026-09-18.",
-      "countries": "Malaysia",
-      "sectors": "Technology"
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 1,
-      "profile": "Also known as Agenda. Golang/Rust RaaS active since July 2022 and one of the most prolific leak sites of 2025–26; double extortion, with the operator controlling encryption modes. A quiet day after 11 postings in №69.",
-      "countries": "not disclosed",
-      "sectors": "Healthcare"
+      "countries": [],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 1,
-      "profile": "RaaS since May 2023; phishing and Cobalt Strike for access; sells stolen data in auction-style lots. Today's posting has a detailed inventory, including special-education records of minors.",
-      "countries": "United States",
-      "sectors": "Education"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "Sarcoma",
       "hits": 1,
-      "profile": "Debuted October 2024 and quickly ranked among the most active groups (116+ victims by mid-2025); targets mid-market manufacturing, retail, healthcare, legal and business services, with about half of its victims in the US.",
-      "countries": "United States",
-      "sectors": "Retail & E-Commerce"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Scarlettgroup",
       "hits": 1,
-      "profile": "Little public profile.",
-      "countries": "United States",
-      "sectors": "Retail & E-Commerce"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     }
   ],
   "quality": {

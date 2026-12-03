@@ -108,79 +108,112 @@
     {
       "name": "Akira",
       "hits": 4,
-      "profile": "RaaS active since March 2023 (Ransomware.live tracking from 2023-04-26), widely linked by researchers to ex-Conti talent. Known for abusing VPN/remote-access credentials and edge-device flaws, double extortion, and “we will upload Ngb” leak notices. Today: four postings totalling 188 GB claimed.",
-      "countries": "Canada; 3 unattributed",
-      "sectors": "Energy, professional services, technology, financial services"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Professional services",
+        "Technology & telecom",
+        "Financial services & insurance"
+      ]
     },
     {
       "name": "N0n",
       "hits": 2,
-      "profile": "Data-extortion leak site tracked by Ransomware.live since 2026-09-18. Posts detailed customer-database inventories (record counts, PII fields) and “PENDING EXPOSURE” placeholders. Also posted five masked “Company #133–137” teasers this window (excluded; listed in the footer).",
-      "countries": "United States",
-      "sectors": "Healthcare (dental insurance), retail"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 2,
-      "profile": "Also known as Agenda; first observed July 2022. Golang/Rust RaaS, among the most prolific operations of 2025–26, with heavy healthcare and education targeting. Affiliates use valid accounts, phishing and public-facing exploits.",
-      "countries": "United States, Australia",
-      "sectors": "Financial services, education"
+      "countries": [
+        "United States",
+        "Australia"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Education"
+      ]
     },
     {
       "name": "Aoqin",
       "hits": 1,
-      "profile": "Brand new: Ransomware.live first tracked it on 2026-11-04. Posts include revenue, headcount and publication deadlines. No independent profile yet.",
-      "countries": "Brazil",
-      "sectors": "Pension & health benefits"
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Beast",
       "hits": 1,
-      "profile": "Beast RaaS (alias GIGAKICK), tracked since July 2025. Researchers describe it as a Monster-lineage builder with SMB scanning and geo-avoidance.",
-      "countries": "Unattributed",
-      "sectors": "Not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Dark Project",
       "hits": 1,
-      "profile": "Emerged August 2026; double extortion (data theft plus encryption). Posts long-form victim write-ups that state stolen-data volumes.",
-      "countries": "United States",
-      "sectors": "Retail / food products"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Majinahanashi",
       "hits": 1,
-      "profile": "Alias Majin, tracked by Ransomware.live since 2026-08-12. Small leak site; today’s entry is title-only.",
-      "countries": "Unattributed",
-      "sectors": "Retail (department store, per name)"
+      "countries": [],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Pear",
       "hits": 1,
-      "profile": "“Pure Extraction And Ransom” team, tracked since August 2025. Data-theft extortion; TTPs listed include phishing, PowerShell and malicious copy-paste (ClickFix-style) execution.",
-      "countries": "Unattributed",
-      "sectors": "Not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Redact",
       "hits": 1,
-      "profile": "Leak operation tracked by Ransomware.live since 2026-06-28; little public profiling so far. Today’s listing has no proof material.",
-      "countries": "United States",
-      "sectors": "Hospitality"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
     },
     {
       "name": "SilentRansomGroup",
       "hits": 1,
-      "profile": "Also known as Luna Moth / Chatty Spider / UNC3753; ex-Conti offshoot. Encryption-free data extortion via callback phishing and IT-support impersonation, with a heavy focus on US law firms. Teases masked names first, then reveals them; also posted masked “W... R...” today (excluded).",
-      "countries": "United States",
-      "sectors": "Legal"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Vexy Ransomware",
       "hits": 1,
-      "profile": "Tracked by Ransomware.live since 2026-09-03 (RansomLook: “vexy”). Small operation with little public reporting.",
-      "countries": "Vietnam",
-      "sectors": "Technology (AI)"
+      "countries": [
+        "Vietnam"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     }
   ],
   "quality": {

@@ -123,44 +123,73 @@
     {
       "name": "N0n",
       "hits": 7,
-      "profile": "Prolific, high-volume actor that posts a mix of named victims and anonymized \"Company #\" placeholders, consistently tagging named postings \"[NOT PAID — EXPOSED]\". 5 additional masked postings this window (Company #88, #89, #90, #91, #92) excluded per policy — see footer.",
-      "countries": "United States, Egypt, unattributed",
-      "sectors": "Technology, Professional Services, Manufacturing, Other, Energy & Utilities"
+      "countries": [
+        "United States",
+        "Egypt"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Professional services",
+        "Manufacturing & industrial",
+        "Other",
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "qilin",
       "hits": 6,
-      "profile": "Established, high-volume RaaS group active since 2022. All 6 of today's claims carried no description or supporting detail of any kind — treat with elevated skepticism.",
-      "countries": "Peru, United States, Malaysia, Netherlands, Germany, Italy",
-      "sectors": "Retail & E-Commerce, Education, Energy & Utilities, Transportation, Not disclosed, Manufacturing"
+      "countries": [
+        "Peru",
+        "United States",
+        "Malaysia",
+        "Netherlands",
+        "Germany",
+        "Italy"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Education",
+        "Energy, utilities & resources",
+        "Transportation & logistics",
+        "Not disclosed",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Helix",
       "hits": 2,
-      "profile": "Posts GoFile-hosted data links with a short (6h) unlock window and cites company revenue figures. Both claims today were single-sourced (Ransomware.live only).",
-      "countries": "United States",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Dragonforce",
       "hits": 1,
-      "profile": "Established multi-affiliate RaaS brand. Today's single claim came via RansomLook only, with no victim detail beyond name and group.",
-      "countries": "unattributed",
-      "sectors": "Not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "emperador",
       "hits": 1,
-      "profile": "Low-volume actor with limited track record. One claim today against a Spanish lighting company, corroborated by both feeds.",
-      "countries": "unattributed (RansomLook/Ransomware.live structured country field not populated for this entry)",
-      "sectors": "Energy & Utilities"
+      "countries": [],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "iah6477",
       "hits": 1,
-      "profile": "Unfamiliar name with no established track record in this digest; RansomLook renders the same group as \"iah647\". One claim today, corroborated by both discovery feeds.",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     }
   ],
   "quality": {

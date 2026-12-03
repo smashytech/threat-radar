@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 016-structured-ledger |
-| **Status** | Draft v1, waiting for "go" |
+| **Status** | Approved 2026-12-03 (owner: "lets try this, but lets be able to revert if needed"). In progress |
 | **Owner** | smashytech |
 | **Changes** | [003](../003-breach-wire-section/spec.md) (what the gatekeeper stores per gang; the ledger cards), [003 A2](../003-breach-wire-section/amendments.md) (the ledger (i) is removed) |
 | **Created** | 2026-12-03 |

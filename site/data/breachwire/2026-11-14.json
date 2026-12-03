@@ -101,107 +101,148 @@
     {
       "name": "PixelLeaks",
       "hits": 13,
-      "profile": "Newly tracked leak site; aggregators show its first named victim in early November 2026. Dumped 13 names on RansomLook in a single batch at one timestamp, many with descriptive detail in the title — no samples visible in the feed. Treat as low-confidence until corroborated.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Akira",
       "hits": 3,
-      "profile": "Active since March 2023; double extortion with Windows/ESXi encryptors; frequent abuse of VPN credentials without MFA. Consistently one of the most prolific groups, heavily weighted to U.S. SMB manufacturing and services.",
-      "countries": "United States, not disclosed",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 2,
-      "profile": "Active since mid-2023; double extortion; known for exploiting edge devices and spear-phishing; history of healthcare, education and public-sector victims in the U.S., UK and Australia.",
-      "countries": "United States",
-      "sectors": "Professional Services, Retail & E-Commerce"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Play",
       "hits": 2,
-      "profile": "Active since mid-2022; intermittent encryption; historically exploits FortiOS/Exchange flaws. Posts in batches with \"United States\" boilerplate descriptions.",
-      "countries": "Australia, United States",
-      "sectors": "Government & Defense, Retail & E-Commerce"
+      "countries": [
+        "Australia",
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Aoqin",
       "hits": 1,
-      "profile": "Little-documented leak site (styled \"Aoqin Leaks\" on RansomLook); posts revenue, staff counts and publication deadlines. Two of its three RansomLook entries today were reposts.",
-      "countries": "United States",
-      "sectors": "Hospitality"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
     },
     {
       "name": "Bravox",
       "hits": 1,
-      "profile": "Recently tracked leak site with sporadic postings; limited public reporting on TTPs.",
-      "countries": "United States",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Dark Project",
       "hits": 1,
-      "profile": "Little-documented leak site; posts detailed stolen-data descriptions with volume and file counts.",
-      "countries": "Canada",
-      "sectors": "not disclosed"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Doommageddon",
       "hits": 1,
-      "profile": "Little-documented operation; lists victims with negotiation status and deadline.",
-      "countries": "Turkey",
-      "sectors": "Professional Services"
+      "countries": [
+        "Turkey"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Emperador",
       "hits": 1,
-      "profile": "Little-documented leak site; posts company profile plus a sample-release countdown.",
-      "countries": "Malaysia",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Hyflock",
       "hits": 1,
-      "profile": "Unknown/new name in RansomLook; single ambiguous post.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Interlock",
       "hits": 1,
-      "profile": "Active since September 2024; fake browser-update/ClickFix initial access, RATs and data theft; education and healthcare heavy.",
-      "countries": "United States",
-      "sectors": "not disclosed"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "LeakedData",
       "hits": 1,
-      "profile": "",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Panzer",
       "hits": 1,
-      "profile": "",
-      "countries": "Germany",
-      "sectors": "Professional Services"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 1,
-      "profile": "Emerged in 2025; high-volume poster (23 RansomLook entries in the current feed, most outside this window); reported to abuse Group Policy for deployment.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Wallstreet",
       "hits": 1,
-      "profile": "Little-documented name; its only post in the window is a household-brand claim with no evidence in the feed.",
-      "countries": "United States",
-      "sectors": "Retail & E-Commerce"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     }
   ],
   "quality": {

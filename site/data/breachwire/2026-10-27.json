@@ -150,121 +150,180 @@
     {
       "name": "The Gentlemen",
       "hits": 38,
-      "profile": "First seen: 2025-09-09. RansomLook-only listing (no Ransomware.live entry); first posting observed 2025-09-09; ~1,100 victims posted to date, among the most prolific active leak sites. Today's 38 postings are single-sourced (RansomLook) and not yet corroborated by Ransomware.live.",
-      "countries": "Not disclosed (source gives no country data)",
-      "sectors": "Not disclosed (source gives no sector data)"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "qilin",
       "hits": 16,
-      "profile": "First seen: 2022-10-08. Long-running RaaS operation, active since Oct 2022; one of the highest-volume leak sites tracked. General pattern: phishing and compromised VPN/RDP credentials for initial access (group-level, not victim-specific).",
-      "countries": "Australia, Germany, Spain, United Kingdom, United States",
-      "sectors": "Energy & Utilities, Financial Services, Healthcare, Manufacturing, Other, Professional Services, Retail & E-Commerce, Technology"
+      "countries": [
+        "Australia",
+        "Germany",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Other",
+        "Professional services",
+        "Retail & e-commerce",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Safepay",
       "hits": 9,
-      "profile": "First seen: 2024-11-19. Active since Nov 2024. General pattern: compromised VPN credentials and exposed RDP (group-level, not victim-specific). Today's postings are single-sourced (RansomLook).",
-      "countries": "Not disclosed (source gives no country data)",
-      "sectors": "Not disclosed (source gives no sector data)"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "payload",
       "hits": 3,
-      "profile": "First seen: 2026-02-17. Active since Feb 2026; today's claims concentrated on German manufacturing/services targets.",
-      "countries": "Germany",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "Whitearmor",
       "hits": 3,
-      "profile": "First seen: 2026-10-20. Newly tracked group, first seen one week ago.",
-      "countries": "United States",
-      "sectors": "Other, Retail & E-Commerce, Transportation"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other",
+        "Retail & e-commerce",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "emperador",
       "hits": 2,
-      "profile": "First seen: 2026-08-12. Newer group, first seen Aug 2026.",
-      "countries": "France, Mexico",
-      "sectors": "Retail & E-Commerce, Transportation"
+      "countries": [
+        "France",
+        "Mexico"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "aurora",
       "hits": 1,
-      "profile": "First seen: 2026-04-29. Active since spring 2026.",
-      "countries": "Italy",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "BYOD",
       "hits": 1,
-      "profile": "First seen: 2026-10-05. Brand-new group, first seen this month.",
-      "countries": "United States",
-      "sectors": "Education"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "Doommageddon",
       "hits": 1,
-      "profile": "First seen: 2026-07-06. Smaller/newer group, first seen mid-2026.",
-      "countries": "Turkey",
-      "sectors": "Technology"
+      "countries": [
+        "Turkey"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "dragonforce",
       "hits": 1,
-      "profile": "First seen: 2023-12-13. Active RaaS brand since late 2023. General pattern: VPN/firewall exploitation and phishing for initial access (group-level, not victim-specific).",
-      "countries": "United States",
-      "sectors": "Energy & Utilities"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "Falcon",
       "hits": 1,
-      "profile": "First seen: 2026-08-28. Newer group, first seen Aug 2026.",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Leakeddata",
       "hits": 1,
-      "profile": "First seen: 2024-12-13. RansomLook-only label (no Ransomware.live entry); 235 historical postings. May function as a generic tag for unattributed leak claims rather than a single coherent actor — treat group attribution with caution.",
-      "countries": "Not disclosed (source gives no country data)",
-      "sectors": "Not disclosed (source gives no sector data)"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Metaencryptor",
       "hits": 1,
-      "profile": "First seen: 2023-08-16. Active since mid-2023. Today's posting is single-sourced (RansomLook).",
-      "countries": "Not disclosed (source gives no country data)",
-      "sectors": "Not disclosed (source gives no sector data)"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "N0n",
       "hits": 1,
-      "profile": "First seen: 2026-09-18. Newly tracked group, first seen last month.",
-      "countries": "Spain",
-      "sectors": "Energy & Utilities"
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "rhysida",
       "hits": 1,
-      "profile": "First seen: 2023-06-05. Active since mid-2023; opportunistic double-extortion operation. General pattern: external remote-access abuse and phishing for initial access (group-level, not victim-specific).",
-      "countries": "Malaysia",
-      "sectors": "Energy & Utilities"
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "Scarlettgroup",
       "hits": 1,
-      "profile": "First seen: 2026-10-08. Newly tracked group, first seen this month.",
-      "countries": "Malaysia",
-      "sectors": "Hospitality"
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
     },
     {
       "name": "SilentRansomGroup",
       "hits": 1,
-      "profile": "First seen: 2025-05-06. Known for callback-phishing / IT-helpdesk impersonation rather than malware-based intrusion (group-level pattern, not victim-specific).",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     }
   ],
   "quality": {

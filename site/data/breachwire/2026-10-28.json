@@ -145,114 +145,167 @@
     {
       "name": "Booba Project",
       "hits": 9,
-      "profile": "Tracked since 2026-07-06; RansomLook lists it under the alt-name \"Booba Team\" — Ransomware.live's own altname field confirms this is the same actor, not a separate group.",
-      "countries": "Belgium, Canada, Pakistan, United States",
-      "sectors": "Education, Government & Defense, Healthcare, Other"
+      "countries": [
+        "Belgium",
+        "Canada",
+        "Pakistan",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Other"
+      ]
     },
     {
       "name": "Everest",
       "hits": 8,
-      "profile": "Long-running data-leak specialist, tracked since 2021-09-09; double extortion, focuses on customer/financial data.",
-      "countries": "Italy, Singapore",
-      "sectors": "Energy & Utilities, Healthcare, Manufacturing, Professional Services, Technology"
+      "countries": [
+        "Italy",
+        "Singapore"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Play",
       "hits": 7,
-      "profile": "Established double-extortion RaaS, tracked since 2022-11-26; Latin America-origin, now global.",
-      "countries": "Denmark, United States",
-      "sectors": "Financial Services, Healthcare, Professional Services, Retail & E-Commerce, Technology, Transportation"
+      "countries": [
+        "Denmark",
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Professional services",
+        "Retail & e-commerce",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 4,
-      "profile": "RaaS since mid-2025 (tracked since 2025-09-09); 320+ claimed victims across 17+ countries, 90% affiliate split, Go-based locker hitting Windows/Linux/NAS/BSD.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Whitearmor",
       "hits": 3,
-      "profile": "Brand-new DLS, tracked only since 2026-10-20 (about a week old); no public profile yet. Also posted a self-promotional Telegram link today (excluded as non-victim, see Non-victim postings).",
-      "countries": "not disclosed",
-      "sectors": "Retail & E-Commerce, Technology"
+      "countries": [],
+      "sectors": [
+        "Retail & e-commerce",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Crypto24",
       "hits": 2,
-      "profile": "RaaS surfaced on the RAMP forum mid-2024 (tracked since 2025-04-08); targets financial services, healthcare, manufacturing and tech across Asia, Europe and North America.",
-      "countries": "Malaysia, Philippines",
-      "sectors": "Healthcare, Technology"
+      "countries": [
+        "Malaysia",
+        "Philippines"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 2,
-      "profile": "Golang-based RaaS, tracked since 2022-10-08; multiple encryption modes, double extortion.",
-      "countries": "United States",
-      "sectors": "Financial Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
     },
     {
       "name": "Aurora",
       "hits": 1,
-      "profile": "Associated with a multi-purpose Go-based malware/infostealer-botnet sold under the same name since 2022; tracked as a ransomware brand since 2026-04-29.",
-      "countries": "not disclosed",
-      "sectors": "Professional Services"
+      "countries": [],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Byod",
       "hits": 1,
-      "profile": "Very new, tracked since 2026-10-05 (about three weeks old); today's posting was an \"update\" offering free decryption for hospital-sector devices only.",
-      "countries": "not disclosed",
-      "sectors": "Education"
+      "countries": [],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "Direwolf",
       "hits": 1,
-      "profile": "Human-operated locker (Golang, Curve25519/ChaCha20), tracked since 2025-05-22; manufacturing/tech focus, ransoms reported up to $500K.",
-      "countries": "Mexico",
-      "sectors": "Energy & Utilities"
+      "countries": [
+        "Mexico"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "Dragonforce",
       "hits": 1,
-      "profile": "Major RaaS since August 2023; formal 80% affiliate program, rebranded as a \"ransomware cartel\" in 2025.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Emperador",
       "hits": 1,
-      "profile": "Tracked since 2026-08-12; no public profile yet.",
-      "countries": "not disclosed",
-      "sectors": "Manufacturing, Finance"
+      "countries": [],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Financial services & insurance"
+      ]
     },
     {
       "name": "Leaknet",
       "hits": 1,
-      "profile": "Not in Ransomware.live's tracker; RansomLook shows posting activity back to 2025-08-18 (70+ posts).",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 1,
-      "profile": "RaaS since May 2023; uses phishing and Cobalt Strike for initial access.",
-      "countries": "Belgium",
-      "sectors": "not disclosed"
+      "countries": [
+        "Belgium"
+      ],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Shiba",
       "hits": 1,
-      "profile": "Tracked since 2026-07-27; no public profile yet.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Wallstreet",
       "hits": 1,
-      "profile": "No tracker profile or first-seen date on file; limited public information.",
-      "countries": "United Kingdom",
-      "sectors": "Government & Defense"
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
     }
   ],
   "quality": {

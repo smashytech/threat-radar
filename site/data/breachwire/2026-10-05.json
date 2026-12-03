@@ -126,51 +126,82 @@
     {
       "name": "Qilin",
       "hits": 5,
-      "profile": "",
-      "countries": "Australia, Chile, Japan, Spain, United States",
-      "sectors": "Manufacturing, Other"
+      "countries": [
+        "Australia",
+        "Chile",
+        "Japan",
+        "Spain",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Other"
+      ]
     },
     {
       "name": "Krybit",
       "hits": 3,
-      "profile": "Smaller/newer leak-site operation; limited independent public profile; sustained high posting volume against small/medium businesses internationally over the past two weeks.",
-      "countries": "Colombia, France, Iran",
-      "sectors": "Healthcare, Retail & E-Commerce, Technology"
+      "countries": [
+        "Colombia",
+        "France",
+        "Iran"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Retail & e-commerce",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Play",
       "hits": 2,
-      "profile": "RaaS (aka Playcrypt) active since June 2022; double extortion with intermittent/partial encryption; broad opportunistic targeting; prior notable hits include municipal governments and cloud/hosting providers.",
-      "countries": "United States",
-      "sectors": "Agriculture and Food Production, Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Booba Project",
       "hits": 1,
-      "profile": "Smaller/newer operation posting under both \"Booba Project\" and \"Booba Team\" branding (reconciled as one actor here); limited independent public profile; prior hits concentrated in US/Canada healthcare and education.",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Direwolf",
       "hits": 1,
-      "profile": "Smaller/newer ransomware brand; limited independent public profile.",
-      "countries": "Brazil",
-      "sectors": "Technology"
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Emperador",
       "hits": 1,
-      "profile": "Smaller/newer leak-site brand first seen on Ransomware.live 2026-08-12; no independent public profile yet.",
-      "countries": "Turkey",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Turkey"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Storm",
       "hits": 1,
-      "profile": "Generic leak-site brand first seen on Ransomware.live 2026-08-07; no independent public profile yet; not linked here to any established cartel.",
-      "countries": "Canada",
-      "sectors": "Healthcare"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     }
   ],
   "quality": {

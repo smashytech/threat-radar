@@ -133,100 +133,146 @@
     {
       "name": "THE GENTLEMEN",
       "hits": 26,
-      "profile": "RaaS that emerged Jul–Aug 2025 (aka Storm-2697); Go-based locker hitting Windows/Linux/NAS/BSD; 90% affiliate revenue share; claims 320+ victims across 17+ countries.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "EVEREST",
       "hits": 5,
-      "profile": "",
-      "countries": "Netherlands, United Arab Emirates, United States, not disclosed",
-      "sectors": "Agriculture and Food Production, Manufacturing, Other, Professional Services, Transportation"
+      "countries": [
+        "Netherlands",
+        "United Arab Emirates",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Manufacturing & industrial",
+        "Other",
+        "Professional services",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "QILIN",
       "hits": 5,
-      "profile": "",
-      "countries": "Finland, Ireland, Turkey, not disclosed",
-      "sectors": "Financial Services, Manufacturing, Transportation"
+      "countries": [
+        "Finland",
+        "Ireland",
+        "Turkey"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Manufacturing & industrial",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "AKIRA",
       "hits": 2,
-      "profile": "RaaS active since March 2023; known for exploiting Cisco ASA/FTD and other VPN vulnerabilities and compromised credentials for initial access; double extortion; one of the most prolific RaaS operations by victim count in 2024–2025.",
-      "countries": "United States, not disclosed",
-      "sectors": "Agriculture and Food Production, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Professional services"
+      ]
     },
     {
       "name": "PANZER",
       "hits": 2,
-      "profile": "Smaller/newer leak-site brand; limited independent public profile.",
-      "countries": "United States, not disclosed",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "UMBRA",
       "hits": 2,
-      "profile": "Smaller/newer leak-site brand; limited independent public profile.",
-      "countries": "Egypt, United States",
-      "sectors": "Education, Other"
+      "countries": [
+        "Egypt",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Other"
+      ]
     },
     {
       "name": "3AM",
       "hits": 1,
-      "profile": "Ransomware brand first observed Sept 2023, linked to former Conti/Royal-affiliated operators; often deployed after failed LockBit/Clop intrusion attempts; email-bombing/vishing precursor tactics reported.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "DEADLOCK",
       "hits": 1,
-      "profile": "Smaller/newer leak-site brand; limited independent public profile.",
-      "countries": "Italy",
-      "sectors": "Agriculture and Food Production"
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
     },
     {
       "name": "ENDZONE",
       "hits": 1,
-      "profile": "Smaller/newer leak-site brand; limited independent public profile.",
-      "countries": "United States",
-      "sectors": "Education"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 1,
-      "profile": "",
-      "countries": "United States",
-      "sectors": "Other"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
     },
     {
       "name": "PAYOUTSKING",
       "hits": 1,
-      "profile": "",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "SILENT RANSOM GROUP",
       "hits": 1,
-      "profile": "Also tracked as Luna Moth; callback-phishing / IT-helpdesk social-engineering group — data-theft-only extortion, no encryption deployed; has concentrated on U.S. law firms through 2025–2026.",
-      "countries": "not disclosed",
-      "sectors": "Professional Services"
+      "countries": [],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "STORM",
       "hits": 1,
-      "profile": "Generic leak-site brand first seen on Ransomware.live 2026-08-07; no independent public profile yet; not linked here to any established cartel.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "VEXY RANSOMWARE",
       "hits": 1,
-      "profile": "Smaller/newer leak-site brand; limited independent public profile.",
-      "countries": "Australia",
-      "sectors": "Retail & E-Commerce"
+      "countries": [
+        "Australia"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     }
   ],
   "quality": {

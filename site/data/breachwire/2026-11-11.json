@@ -222,114 +222,218 @@
     {
       "name": "INC Ransom",
       "hits": 44,
-      "profile": "Active since mid-2023 (992 claims). All 44 today come from one RansomLook re-index that Ransomware.live has not indexed.",
-      "countries": "US, CA, DE, GB; today also SE, TH, IN",
-      "sectors": "Professional Services, Healthcare, Manufacturing"
+      "countries": [
+        "United States",
+        "Canada",
+        "Germany",
+        "United Kingdom",
+        "Thailand",
+        "India"
+      ],
+      "sectors": [
+        "Professional services",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "BOOBA PROJECT",
       "hits": 6,
-      "profile": "First seen Jul 2026 (64 claims); listed as “Booba Team” on RansomLook.",
-      "countries": "US, CA, MX",
-      "sectors": "Healthcare, Government"
+      "countries": [
+        "United States",
+        "Canada",
+        "Mexico"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Government & public sector"
+      ]
     },
     {
       "name": "PIXELLEAKS",
       "hits": 5,
-      "profile": "New, first seen 3 Nov 2026.",
-      "countries": "IT, CN, VN, PE, SA",
-      "sectors": "Technology, Healthcare"
+      "countries": [
+        "Italy",
+        "China",
+        "Vietnam",
+        "Peru",
+        "Saudi Arabia"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "PLAY",
       "hits": 3,
-      "profile": "Active since 2022 (1,348 claims; CISA AA23-352A).",
-      "countries": "US, CA, GB",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "United States",
+        "Canada",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "VORTEX",
       "hits": 3,
-      "profile": "New, first seen 9–10 Nov 2026 (14 records); 8 more were reposts.",
-      "countries": "US, DE",
-      "sectors": "Healthcare, Manufacturing"
+      "countries": [
+        "United States",
+        "Germany"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "BYOD",
       "hits": 2,
-      "profile": "First seen Oct 2026 (19 claims); sweeping claims with no samples.",
-      "countries": "US, JP, GB",
-      "sectors": "Education, Technology"
+      "countries": [
+        "United States",
+        "Japan",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Education",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "CLIMAX",
       "hits": 2,
-      "profile": "“Climax Inc” on Ransomware.live (17 records); one masked entry excluded.",
-      "countries": "NP, BR, US, IN, KR",
-      "sectors": "Energy, Manufacturing, Retail"
+      "countries": [
+        "Nepal",
+        "Brazil",
+        "United States",
+        "India",
+        "South Korea"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Manufacturing & industrial",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "DARK PROJECT",
       "hits": 2,
-      "profile": "First seen Aug 2026 (42 claims).",
-      "countries": "US, GB, AE",
-      "sectors": "Manufacturing, Healthcare"
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "United Arab Emirates"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "BRAVOX",
       "hits": 1,
-      "profile": "First seen Feb 2026 (35 claims).",
-      "countries": "US, FR, CH, DE",
-      "sectors": "Technology, Healthcare"
+      "countries": [
+        "United States",
+        "Switzerland",
+        "Germany"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "HYFLOCK",
       "hits": 1,
-      "profile": "First seen Oct 2026 (15 claims).",
-      "countries": "TR, US, AU",
-      "sectors": "Technology, Government"
+      "countries": [
+        "Turkey",
+        "United States",
+        "Australia"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Government & public sector"
+      ]
     },
     {
       "name": "KRYBIT",
       "hits": 1,
-      "profile": "First seen Apr 2026 (174 claims); bulk boilerplate posts.",
-      "countries": "MX, IN, DE, US",
-      "sectors": "Professional Services, Technology"
+      "countries": [
+        "Mexico",
+        "India",
+        "Germany",
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "MEDUSALOCKER",
       "hits": 1,
-      "profile": "Long-running RaaS (122 claims; CISA AA22-181A).",
-      "countries": "US, GB, CA",
-      "sectors": "Manufacturing, Technology"
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Canada"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "METAENCRYPTOR",
       "hits": 1,
-      "profile": "Active since Aug 2023 (66 claims).",
-      "countries": "US, DE, KR",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States",
+        "Germany",
+        "South Korea"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "N0N",
       "hits": 1,
-      "profile": "First seen Sep 2026 (284 claims, many masked).",
-      "countries": "US, CA, KR, AE",
-      "sectors": "Transportation, Technology"
+      "countries": [
+        "United States",
+        "Canada",
+        "South Korea",
+        "United Arab Emirates"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "OROVA",
       "hits": 1,
-      "profile": "First seen Aug 2026 (65 claims).",
-      "countries": "US, HK, TW, IN",
-      "sectors": "Technology, Manufacturing"
+      "countries": [
+        "United States",
+        "Hong Kong",
+        "India"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "SILENT RANSOM GROUP",
       "hits": 1,
-      "profile": "Active since May 2025 (199 claims); one masked entry excluded.",
-      "countries": "US, DE, GB",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States",
+        "Germany",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     }
   ],
   "quality": {

@@ -1,0 +1,50 @@
+[
+ {
+  "id": "AC-3",
+  "name": "The issue is on screen before the gang file arrives",
+  "ok": true,
+  "detail": "0 briefs before"
+ },
+ {
+  "id": "AC-3",
+  "name": "No newsletter notes, no \"No notes\" text and no (i) on the ledger",
+  "ok": true,
+  "detail": "18 cards"
+ },
+ {
+  "id": "AC-3",
+  "name": "Cards show the written brief where there is one, and a facts line for every known gang",
+  "ok": true,
+  "detail": "7 with brief, 18 with facts"
+ },
+ {
+  "id": "AC-3",
+  "name": "Chips match the stored lists; empty lists say \"Not disclosed\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "AC-3",
+  "name": "Chip text contrast at least 4.5:1 (light)",
+  "ok": true,
+  "detail": "5.35, 15.65"
+ },
+ {
+  "id": "AC-3",
+  "name": "No console errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "id": "AC-3",
+  "name": "\"+N more\" shows the rest on tap",
+  "ok": true,
+  "detail": "6 → +3 more → 9"
+ },
+ {
+  "id": "AC-3",
+  "name": "390 px dark: no sideways scroll; sector chip contrast at least 4.5:1",
+  "ok": true,
+  "detail": "6.36"
+ }
+]

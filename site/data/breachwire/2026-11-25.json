@@ -117,114 +117,176 @@
     {
       "name": "Play",
       "hits": 5,
-      "profile": "Play (PlayCrypt), active since mid-2022; closed group with intermittent encryption, exploits of FortiOS and Exchange, and data posted after deadlines. Today a batch of five posted 19:18 UTC (RansomLook) / 19:45–19:48 UTC (Ransomware.live).",
-      "countries": "Canada, Switzerland, United States",
-      "sectors": "Manufacturing, Retail & E-Commerce, Sector not disclosed, Technology"
+      "countries": [
+        "Canada",
+        "Switzerland",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Retail & e-commerce",
+        "Not disclosed",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 4,
-      "profile": "INC Ransom, active since mid-2023; spear-phishing and exploitation of Citrix/FortiGate edge devices; heavy US healthcare and professional-services focus. Two of today’s four are bare domain listings (“full data client/corp”).",
-      "countries": "United States",
-      "sectors": "Financial Services, Professional Services, Sector not disclosed"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Professional services",
+        "Not disclosed"
+      ]
     },
     {
       "name": "SilentRansomGroup",
       "hits": 4,
-      "profile": "SilentRansomGroup (aka Luna Moth / Chatty Spider): data-extortion crew without encryption, subject of a May 2025 FBI warning for callback-phishing and helpdesk vishing against US law firms. RansomLook tracks its site as “leakeddata”. Today: four named law-firm-style victims plus six masked “FULL DATA TIMER” teasers (excluded).",
-      "countries": "Germany, United States, not disclosed",
-      "sectors": "Professional Services, Sector not disclosed"
+      "countries": [
+        "Germany",
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Not disclosed"
+      ]
     },
     {
       "name": "PixelLeaks",
       "hits": 3,
-      "profile": "Posts descriptive, often unnamed targets with publication deadlines and itemised record lists.",
-      "countries": "India",
-      "sectors": "Education, Government & Defense, Manufacturing"
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Education",
+        "Government & public sector",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 3,
-      "profile": "Prolific RaaS (aka Agenda) since 2022; Rust/Go lockers, VMware ESXi targeting, double extortion; among the most active groups of 2025–26. Today includes a US public university.",
-      "countries": "Germany, Switzerland, United States",
-      "sectors": "Education, Manufacturing, Professional Services"
+      "countries": [
+        "Germany",
+        "Switzerland",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "Aurora",
       "hits": 2,
-      "profile": "Newer leak site posting long, sector-tagged write-ups with redacted item lists; seen daily in recent issues.",
-      "countries": "Germany, not disclosed",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Falcon",
       "hits": 2,
-      "profile": "RedPacket Security has noted its claims are unverified.",
-      "countries": "United States",
-      "sectors": "Hospitality, Technology"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Aoqin",
       "hits": 1,
-      "profile": "Aoqin / Aoqin Leaks: little-documented leak site focused on US mid-market firms; feeds use different names, merged here.",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Black X",
       "hits": 1,
-      "profile": "Little-documented leak site; today’s only listing claims full customer card data from a Spanish hotel chain, without a sample in the feed.",
-      "countries": "Spain",
-      "sectors": "Hospitality"
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
     },
     {
       "name": "Eclipse",
       "hits": 1,
-      "profile": "Small leak site seen in recent issues, posting firms with long company profiles.",
-      "countries": "Italy",
-      "sectors": "Sector not disclosed"
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "MedusaLocker",
       "hits": 1,
-      "profile": "Long-running RaaS (since 2019) relying on exposed RDP and phishing.",
-      "countries": "Spain",
-      "sectors": "Agriculture and Food Production"
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 1,
-      "profile": "RaaS since May 2023 (CISA advisory AA23-319A); hits healthcare, education, government and legal; publishes large file inventories, as with today’s dental-practice PHI dump.",
-      "countries": "not disclosed",
-      "sectors": "Retail & E-Commerce"
+      "countries": [],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "SafePay",
       "hits": 1,
-      "profile": "Active since late 2024, no affiliate program; known for fast VPN/RDP intrusions with stolen credentials.",
-      "countries": "United States",
-      "sectors": "Technology"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Scarlettgroup",
       "hits": 1,
-      "profile": "Emerging data-extortion crew first seen Oct 2026, hospital-heavy.",
-      "countries": "United States",
-      "sectors": "Education"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "secp0",
       "hits": 1,
-      "profile": "Leak site that frames postings as “security audits”, with path counts and “content-verified” evidence files.",
-      "countries": "Italy",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "SoulGroup",
       "hits": 1,
-      "profile": "Leak site posting anonymised government targets with deadlines; a similar unnamed US county posting ran in №91.",
-      "countries": "United States",
-      "sectors": "Government & Defense"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
     }
   ],
   "quality": {

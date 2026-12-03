@@ -137,128 +137,177 @@
     {
       "name": "The Gentlemen",
       "hits": 9,
-      "profile": "first seen 2025-09-09 — The Gentlemen is a RaaS group that emerged in July–August 2025, rapidly claiming over 320 victims across 17+ countries by offering affiliates a 90% revenue share, deploying a Go-based locker against Windows, Linux, NAS, and BSD systems; a compromised C2 server in 2026 revealed more than 1,570 linked victims.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 8,
-      "profile": "first seen 2023-08-09 — INC Ransom is a prolific ransomware-as-a-service operation active since July 2023 that systematically targets healthcare, government, education, and manufacturing sectors in North America and Europe, having posted over 200 victims in 2025 alone with no sector off-limits.",
-      "countries": "Germany, United States",
-      "sectors": "Education, Manufacturing, Professional Services, Transportation"
+      "countries": [
+        "Germany",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "Umbra",
       "hits": 4,
-      "profile": "first seen 2026-10-06 — no public profile yet (recently listed group).",
-      "countries": "South Africa",
-      "sectors": "Manufacturing, Technology"
+      "countries": [
+        "South Africa"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Panzer",
       "hits": 3,
-      "profile": "first seen 2026-08-05 — no public profile yet (recently listed group).",
-      "countries": "Germany",
-      "sectors": "Education"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 3,
-      "profile": "first seen 2022-10-08 — Qilin ransomware was first observed in July of 2022.",
-      "countries": "Qatar, Spain",
-      "sectors": "Agriculture and Food Production, Professional Services"
+      "countries": [
+        "Qatar",
+        "Spain"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Professional services"
+      ]
     },
     {
       "name": "Vypr",
       "hits": 3,
-      "profile": "first seen 2026-10-05 — no public profile yet (recently listed group).",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "BYOD",
       "hits": 2,
-      "profile": "first seen 2026-10-05 — no public profile yet (recently listed group).",
-      "countries": "Singapore, United States",
-      "sectors": "Financial Services, Technology"
+      "countries": [
+        "Singapore",
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "DragonForce",
       "hits": 2,
-      "profile": "",
-      "countries": "Brazil, France",
-      "sectors": "Energy & Utilities, Technology"
+      "countries": [
+        "Brazil",
+        "France"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "LockBit5",
       "hits": 2,
-      "profile": "first seen 2025-12-04 — LockBit 5.0 (\"ChuongDong\") emerged in September 2025 as the group's resurgence following the February 2024 law enforcement takedown, introducing cross-platform payloads targeting Windows, Linux, and VMware ESXi with enhanced evasion capabilities and continuing the RaaS affiliate model of its predecessors.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Anubis",
       "hits": 1,
-      "profile": "first seen 2025-02-25 — Anubis is a ransomware-as-a-service group active since December 2024 that targets healthcare, engineering, construction, and professional services sectors, offering affiliates a flexible revenue split model and an optional destructive \"wipe mode\" alongside standard encryption.",
-      "countries": "Germany",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Interlock",
       "hits": 1,
-      "profile": "first seen 2024-10-13 — Interlock is a ransomware group first observed in September 2024 that targets critical infrastructure sectors including healthcare, government, education, and technology across North America and Europe using double-extortion, with 57+ claimed victims including a major US dialysis provider exposing over two million patient records.",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Leakeddata",
       "hits": 1,
-      "profile": "newly tracked group, no established first-seen date on record — no public profile yet (recently listed group).",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "N0n",
       "hits": 1,
-      "profile": "first seen 2026-09-18 — no public profile yet (recently listed group).",
-      "countries": "United States",
-      "sectors": "Technology"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Payoutsking",
       "hits": 1,
-      "profile": "",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Shiba",
       "hits": 1,
-      "profile": "first seen 2026-07-27 — no public profile yet (recently listed group).",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Storm",
       "hits": 1,
-      "profile": "first seen 2026-08-07 — no public profile yet (recently listed group).",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Termite",
       "hits": 1,
-      "profile": "",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Vexy",
       "hits": 1,
-      "profile": "newly tracked group, no established first-seen date on record — no public profile yet (recently listed group).",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     }
   ],
   "quality": {

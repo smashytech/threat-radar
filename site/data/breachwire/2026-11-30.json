@@ -125,37 +125,61 @@
     {
       "name": "Qilin",
       "hits": 5,
-      "profile": "Prolific RaaS (aka Agenda) first observed July 2022; Golang/Rust lockers with operator-controlled encryption modes and double extortion; tooling includes Mimikatz, EDRSandBlast and BYOVD drivers. Most active group this month on Ransomware.live (74 November postings, 26 in the US). Today two batches (10:18 and 19:17 UTC), all bare “N/A” listings.",
-      "countries": "United States, Spain, Australia",
-      "sectors": "Energy & Utilities/telecoms, Financial Services, Technology, Other"
+      "countries": [
+        "United States",
+        "Spain",
+        "Australia"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Financial services & insurance",
+        "Technology & telecom",
+        "Other"
+      ]
     },
     {
       "name": "Eclipse",
       "hits": 3,
-      "profile": "Tracked by Ransomware.live since 11 Aug 2026; no profile or TTPs published. Posts mostly bare domains with no proof; 9 November postings (Kuwait and Mexico twice each, plus Ghana, Italy, US, Ireland).",
-      "countries": "Kuwait, Ghana, Mexico",
-      "sectors": "Retail & E-Commerce, Government & Defense, Energy & Utilities"
+      "countries": [
+        "Kuwait",
+        "Ghana",
+        "Mexico"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Government & public sector",
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 2,
-      "profile": "33 postings on Ransomware.live in November.",
-      "countries": "United States, United Kingdom (feed)",
-      "sectors": "Professional Services, Other"
+      "countries": [
+        "United States",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Professional services",
+        "Other"
+      ]
     },
     {
       "name": "Beast",
       "hits": 1,
-      "profile": "RaaS product (alt. name GIGAKICK), tracked since July 2025; SMB scanning, CIS geo-fencing, affiliates use Mimikatz, LaZagne and Advanced IP Scanner.",
-      "countries": "Canada",
-      "sectors": "Insurance (feed: Healthcare)"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
     },
     {
       "name": "Whitearmor",
       "hits": 1,
-      "profile": "Data-theft-and-extortion brand tracked since 20 Oct 2026 (first victim 21 Oct per Cybernews); no encryption claimed. 13 November postings, a third of them in Colombia.",
-      "countries": "not disclosed",
-      "sectors": "Technology"
+      "countries": [],
+      "sectors": [
+        "Technology & telecom"
+      ]
     }
   ],
   "quality": {

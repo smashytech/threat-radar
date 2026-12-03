@@ -193,86 +193,184 @@
     {
       "name": "THE GENTLEMEN",
       "hits": 22,
-      "profile": "Active since Sep 2025 (1,081 claims on Ransomware.live). All 22 today are a RansomLook 13:36–19:48 UTC batch; Ransomware.live has not indexed this group since 5 Nov.",
-      "countries": "US, GB, DE, FR, TH; today also JP, MX, BR, MK, SG, KE, KW, PE, AR, ZA, SA, ES, CA",
-      "sectors": "Manufacturing, Technology, Professional Services"
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Germany",
+        "France",
+        "Mexico",
+        "Brazil",
+        "North Macedonia",
+        "Singapore",
+        "Kenya",
+        "Kuwait",
+        "Peru",
+        "Argentina",
+        "South Africa",
+        "Saudi Arabia",
+        "Spain",
+        "Canada"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom",
+        "Professional services"
+      ]
     },
     {
       "name": "CURIOUS WORM",
       "hits": 9,
-      "profile": "New: first seen 11 Nov 2026 — all 9 claims posted 17:06–17:13 UTC, all marked “Leaked”, mostly US healthcare. No track record yet.",
-      "countries": "US, CA, IE, GB, SA",
-      "sectors": "Healthcare, Professional Services"
+      "countries": [
+        "United States",
+        "Canada",
+        "Ireland",
+        "United Kingdom",
+        "Saudi Arabia"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Professional services"
+      ]
     },
     {
       "name": "OSIRIS",
       "hits": 4,
-      "profile": "Small operation, first seen Dec 2025 (10 claims); posts countdowns before publishing.",
-      "countries": "US, DE, GB, PH",
-      "sectors": "Healthcare, Manufacturing"
+      "countries": [
+        "United States",
+        "Germany",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "AKIRA",
       "hits": 3,
-      "profile": "Prolific RaaS since Apr 2023 (1,678 claims; CISA AA24-109A).",
-      "countries": "US, CA, DE, GB",
-      "sectors": "Manufacturing, Professional Services, Technology"
+      "countries": [
+        "United States",
+        "Canada",
+        "Germany",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "QILIN",
       "hits": 3,
-      "profile": "Largest active RaaS by volume, since Oct 2022 (2,573 claims).",
-      "countries": "US, GB, CA, FR, DE",
-      "sectors": "Manufacturing, Professional Services, Technology"
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Canada",
+        "France",
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "N0N",
       "hits": 2,
-      "profile": "First seen Sep 2026 (222 claims, many masked); posts data-broker-style audience and identity-feed claims. 2 masked entries excluded today.",
-      "countries": "US, CA, KR, GB",
-      "sectors": "Transportation, Technology"
+      "countries": [
+        "United States",
+        "Canada",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "AOQIN",
       "hits": 1,
-      "profile": "First seen 4 Nov 2026 (8 claims); several recent posts were re-listings.",
-      "countries": "US, CO, BR, SI, CL",
-      "sectors": "Technology"
+      "countries": [
+        "United States",
+        "Brazil"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 1,
-      "profile": "Active since Aug 2023 (992 claims).",
-      "countries": "US, CA, DE, GB",
-      "sectors": "Professional Services, Healthcare, Manufacturing"
+      "countries": [
+        "United States",
+        "Canada",
+        "Germany",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Professional services",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "INTERLOCK",
       "hits": 1,
-      "profile": "Active since Oct 2024 (152 claims; CISA AA25-203A); heavy on education.",
-      "countries": "US, CA, GB, AU",
-      "sectors": "Education, Manufacturing, Healthcare"
+      "countries": [
+        "United States",
+        "Canada",
+        "United Kingdom",
+        "Australia"
+      ],
+      "sectors": [
+        "Education",
+        "Manufacturing & industrial",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "MEDUSALOCKER",
       "hits": 1,
-      "profile": "Long-running RaaS since 2019, on Ransomware.live since Nov 2022 (123 claims; CISA AA22-181A).",
-      "countries": "US, GB, CA, BR",
-      "sectors": "Manufacturing, Technology"
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Canada",
+        "Brazil"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "PANZER",
       "hits": 1,
-      "profile": "First seen Aug 2026 (48 claims).",
-      "countries": "DE, FR, ID, ES",
-      "sectors": "Professional Services, Technology, Manufacturing"
+      "countries": [
+        "Germany",
+        "France",
+        "Spain"
+      ],
+      "sectors": [
+        "Professional services",
+        "Technology & telecom",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "PLAY",
       "hits": 1,
-      "profile": "Active since 2022 (1,349 claims; CISA AA23-352A).",
-      "countries": "US, CA, GB, DE",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "United States",
+        "Canada",
+        "United Kingdom",
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     }
   ],
   "quality": {

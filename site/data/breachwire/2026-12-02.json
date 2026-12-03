@@ -197,128 +197,217 @@
     {
       "name": "Play",
       "hits": 7,
-      "profile": "Double-extortion operation active since mid-2022 (CISA AA23-352A); intermittent encryption, exploits FortiOS/Exchange flaws. Posts bare names with only a country tag. 12 November postings on Ransomware.live, mostly US.",
-      "countries": "Canada, New Zealand, United States",
-      "sectors": "Education / arts, Media (feed: Other), Not disclosed, Professional Services (energy law), Retail & E-Commerce, Technology, Technology (feed: Not Found)"
+      "countries": [
+        "Canada",
+        "New Zealand",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Media & publishing",
+        "Not disclosed",
+        "Professional services",
+        "Retail & e-commerce",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 6,
-      "profile": "RaaS active since mid-2023; spear-phishing and public-facing exploits; heavy US healthcare and education footprint. 53 November postings on Ransomware.live (30 US).",
-      "countries": "Canada, Germany, India, United States",
-      "sectors": "Healthcare, Healthcare / child care, Interior furnishing, Non-profit / social care, Real estate, Technology"
+      "countries": [
+        "Canada",
+        "Germany",
+        "India",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Other",
+        "Non-profit & associations",
+        "Construction & real estate",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Vortex",
       "hits": 6,
-      "profile": "Leak site tracked by Ransomware.live with 24 November postings (19 US), mostly healthcare and manufacturing.",
-      "countries": "United States",
-      "sectors": "Agriculture & food (feed), Healthcare (biopharma), Healthcare (distribution), Healthcare (medical devices), Healthcare (pharma), Other (feed)"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Healthcare & life sciences",
+        "Other"
+      ]
     },
     {
       "name": "Booba Project",
       "hits": 5,
-      "profile": "Posts stolen-data volumes per victim. 16 November postings, 10 in the US.",
-      "countries": "Dominican Republic, Switzerland, United States",
-      "sectors": "Biotechnology (feed: Healthcare), Engineering services (feed: Manufacturing), Government (feed: Manufacturing), Healthcare, Jewellery distribution (feed: Manufacturing)"
+      "countries": [
+        "Dominican Republic",
+        "Switzerland",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Professional services",
+        "Government & public sector",
+        "Wholesale & distribution"
+      ]
     },
     {
       "name": "Kotik",
       "hits": 4,
-      "profile": "New to the feeds: no November postings on Ransomware.live and no published profile. Posts bare domains with “Pending” status and publication dates. All four of today’s listings are on Ransomware.live only.",
-      "countries": "Switzerland, United States",
-      "sectors": "Healthcare, Technology, Transportation (private aviation)"
+      "countries": [
+        "Switzerland",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "Akira",
       "hits": 3,
-      "profile": "RaaS since March 2023 (CISA AA24-109A); enters through VPNs without MFA, targets Windows and ESXi. 32 November postings.",
-      "countries": "Italy, Peru, United States",
-      "sectors": "Healthcare / lab supplies, Manufacturing"
+      "countries": [
+        "Italy",
+        "Peru",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 3,
-      "profile": "Prolific RaaS (aka Agenda) since July 2022; Golang/Rust lockers, double extortion, BYOVD tooling. Most active group on Ransomware.live in November (80 postings). Today three “N/A” listings.",
-      "countries": "Mexico, United States",
-      "sectors": "Agriculture (RansomLook: Freight & Logistics), Construction (RansomLook; Ransomware.live: Other), Healthcare (EHR software)"
+      "countries": [
+        "Mexico",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Construction & real estate",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "HYFLOCK",
       "hits": 2,
-      "profile": "RaaS brand tracked since 13 Oct 2026; headline-style claims usually without verified proof (see №96, №98). 16 November postings across a wide spread of countries.",
-      "countries": "France, United States",
-      "sectors": "Business services / flexible offices (feed: Technology), Construction (feed: Manufacturing)"
+      "countries": [
+        "France",
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Construction & real estate"
+      ]
     },
     {
       "name": "Interlock",
       "hits": 2,
-      "profile": "Ransomware/extortion group active since autumn 2024 (CISA AA25-203A); drive-by fake-update and ClickFix lures, double extortion. 16 November postings, 13 in the US. Postings blame victims’ “lax approach to security”.",
-      "countries": "United States",
-      "sectors": "Construction (feed: Professional Services), Religious organisation (feed: Other)"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Construction & real estate",
+        "Non-profit & associations"
+      ]
     },
     {
       "name": "Takahashi",
       "hits": 2,
-      "profile": "Posts record-count inventories with a public sample and a publication deadline.",
-      "countries": "United States",
-      "sectors": "Construction (feed: Manufacturing), Technology"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Construction & real estate",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 2,
-      "profile": "Extortion group that posts detailed company profiles and file counts; its late-November re-ingests were treated as reposts in №100.",
-      "countries": "not disclosed",
-      "sectors": "Healthcare (per posting), Manufacturing (per posting)"
+      "countries": [],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Wallstreet",
       "hits": 2,
-      "profile": "Low-volume leak site (one November posting on Ransomware.live). No profile or TTPs published. Today two blurb-only listings.",
-      "countries": "Chile, United Arab Emirates",
-      "sectors": "Food processing (feed: Other), Shipping & logistics (feed: Other)"
+      "countries": [
+        "Chile",
+        "United Arab Emirates"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "Aoqin",
       "hits": 1,
-      "profile": "Aoqin Leaks: 20 November postings, 12 in the US. RansomLook entries carry structured victim cards (revenue, staff, data volume, negotiation status).",
-      "countries": "China",
-      "sectors": "Manufacturing (automotive)"
+      "countries": [
+        "China"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Deadlock",
       "hits": 1,
-      "profile": "Low-volume group with seven November postings in the Americas. Posts company profiles; no reliable TTPs published.",
-      "countries": "Malaysia",
-      "sectors": "Consumer goods (feed: Manufacturing)"
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Inception",
       "hits": 1,
-      "profile": "14 November postings, 13 in the US.",
-      "countries": "United States",
-      "sectors": "Retail & E-Commerce"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Osiris",
       "hits": 1,
-      "profile": "Small leak site with six November postings, mostly US. Uses countdown publication timers. No reliable TTPs published.",
-      "countries": "India",
-      "sectors": "Technology / media distribution"
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "SilentRansomGroup",
       "hits": 1,
-      "profile": "Data-extortion crew (aka Luna Moth; RansomLook lists its site as “leakeddata”) known for callback phishing against law firms; FBI warning in 2025. 34 November postings.",
-      "countries": "United States",
-      "sectors": "Professional Services (law firm)"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "SpaceBears",
       "hits": 1,
-      "profile": "Data-leak brand active since 2024 with corporate-style victim pages; 13 November postings, spread across the US and Europe.",
-      "countries": "Brazil",
-      "sectors": "Beverage distribution (feed: Retail & E-Commerce)"
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
     }
   ],
   "quality": {

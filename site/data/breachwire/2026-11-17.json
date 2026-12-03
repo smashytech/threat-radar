@@ -276,149 +276,247 @@
     {
       "name": "N0n",
       "hits": 59,
-      "profile": "Batch posts, few samples.",
-      "countries": "US (37), CA (11), FR (2), GB (2) …",
-      "sectors": "Financial Services (6), Healthcare (4), Professional Services (2), Biopharmaceutical (2) …"
+      "countries": [
+        "United States",
+        "Canada",
+        "France",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Professional services"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 17,
-      "profile": "Emerged 2025; high-volume, AI-style profiles; reported Group Policy abuse. All 17 today RansomLook-only.",
-      "countries": "US (6), GB, TZ, BR …",
-      "sectors": "Healthcare (4), Technology (2), Manufacturing (2), Construction (2) …"
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Tanzania"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom",
+        "Manufacturing & industrial",
+        "Construction & real estate"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 14,
-      "profile": "Most prolific RaaS of 2025–26; ESXi targeting, credential-based access. 14 name-only posts.",
-      "countries": "US (3), PH (2), AU (2), AE …",
-      "sectors": "Manufacturing (3), Transportation (2), Technology (2), Sector not disclosed …"
+      "countries": [
+        "United States",
+        "Philippines",
+        "Australia"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Transportation & logistics",
+        "Technology & telecom",
+        "Not disclosed"
+      ]
     },
     {
       "name": "ShadowByt3$",
       "hits": 5,
-      "profile": "Double extortion, first seen Oct 2025 (universities).",
-      "countries": "US (2), CA (2), n/d",
-      "sectors": "Energy & Utilities, Retail & E-Commerce, Education, Manufacturing …"
+      "countries": [
+        "United States",
+        "Canada"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Retail & e-commerce",
+        "Education",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "MetaEncryptor",
       "hits": 4,
-      "profile": "Active since 2024; 4-victim batch in 2 min.",
-      "countries": "US (3), JP",
-      "sectors": "Manufacturing (2), Technology, Retail & E-Commerce"
+      "countries": [
+        "United States",
+        "Japan"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Vortex",
       "hits": 3,
-      "profile": "New (9 Nov 2026); name + 72 h deadline only.",
-      "countries": "US, DE, GB",
-      "sectors": "Healthcare, Energy & Utilities, Financial Services"
+      "countries": [
+        "United States",
+        "Germany",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Energy, utilities & resources",
+        "Financial services & insurance"
+      ]
     },
     {
       "name": "Aoqin",
       "hits": 2,
-      "profile": "Little-documented; posts revenue, volume, deadlines.",
-      "countries": "SA, US",
-      "sectors": "Other, Retail & E-Commerce"
+      "countries": [
+        "Saudi Arabia",
+        "United States"
+      ],
+      "sectors": [
+        "Other",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Chaos",
       "hits": 2,
-      "profile": "RaaS since early 2025; spam-flood and vishing lures.",
-      "countries": "DE, n/d",
-      "sectors": "Retail & E-Commerce, Technology"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Curious Worm",
       "hits": 2,
-      "profile": "New (11 Nov 2026); US healthcare; 2 masked posts excluded.",
-      "countries": "US, DE",
-      "sectors": "Healthcare (2)"
+      "countries": [
+        "United States",
+        "Germany"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Global Secret Group",
       "hits": 2,
-      "profile": "First seen Jul 2026; posts revenue and industry.",
-      "countries": "US (2)",
-      "sectors": "Agriculture and Food Production, Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 2,
-      "profile": "Since mid-2023; edge-device exploits, spear-phishing.",
-      "countries": "MY, n/d",
-      "sectors": "Government & Defense, Not disclosed"
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Not disclosed"
+      ]
     },
     {
       "name": "RansomHouse",
       "hits": 2,
-      "profile": "",
-      "countries": "IN, n/d",
-      "sectors": "Financial Services, Not disclosed"
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Not disclosed"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 2,
-      "profile": "RaaS since mid-2023; detailed volume claims (784 GB, 384 GB).",
-      "countries": "GB, DE",
-      "sectors": "Professional Services, Retail & E-Commerce"
+      "countries": [
+        "United Kingdom",
+        "Germany"
+      ],
+      "sectors": [
+        "Professional services",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Akira",
       "hits": 1,
-      "profile": "Since 2023; VPN credentials without MFA.",
-      "countries": "US",
-      "sectors": "Other"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
     },
     {
       "name": "Daixin",
       "hits": 1,
-      "profile": "Since 2022; healthcare focus (CISA AA22-294A).",
-      "countries": "US",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "DeadLock",
       "hits": 1,
-      "profile": "First seen Jun 2026.",
-      "countries": "TH",
-      "sectors": "Professional Services"
+      "countries": [
+        "Thailand"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "netrunner",
       "hits": 1,
-      "profile": "First seen Apr 2026; usually masks names.",
-      "countries": "KW",
-      "sectors": "Technology"
+      "countries": [
+        "Kuwait"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Panzer",
       "hits": 1,
-      "profile": "Little-documented; lists data categories.",
-      "countries": "ID",
-      "sectors": "Sector not disclosed"
+      "countries": [
+        "Indonesia"
+      ],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Play",
       "hits": 1,
-      "profile": "Since 2022; FortiOS/Exchange exploitation history.",
-      "countries": "US",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Shiba",
       "hits": 1,
-      "profile": "Little-documented actor.",
-      "countries": "GB",
-      "sectors": "Financial Services"
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
     },
     {
       "name": "Soul",
       "hits": 1,
-      "profile": "Clearnet-style site; RansomLook marks records unverified.",
-      "countries": "CA",
-      "sectors": "Healthcare"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     }
   ],
   "quality": {

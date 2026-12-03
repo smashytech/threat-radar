@@ -197,128 +197,208 @@
     {
       "name": "Everest",
       "hits": 10,
-      "profile": "Russian-speaking extortion crew active since late 2020; also sells initial access; known for valid-credential/RDP intrusions. Today a 10-name burst (20:16–22:04 UTC) with “[AI generated]” profiles, several reading “N/A” — names only, no proof.",
-      "countries": "Czechia, France, not disclosed, Norway, India, Japan",
-      "sectors": "Not stated, Healthcare / biopharma, Technology, Energy, Diversified"
+      "countries": [
+        "Czechia",
+        "France",
+        "Norway",
+        "India",
+        "Japan"
+      ],
+      "sectors": [
+        "Not disclosed",
+        "Healthcare & life sciences",
+        "Technology & telecom",
+        "Energy, utilities & resources",
+        "Other"
+      ]
     },
     {
       "name": "Pear",
       "hits": 4,
-      "profile": "Data-extortion group emerging in 2025, focused on U.S./Canadian SMEs; bare one-line listings. Four names in a 2-minute batch.",
-      "countries": "United States, Canada",
-      "sectors": "Technology, Professional services, Engineering & procurement, Healthcare"
+      "countries": [
+        "United States",
+        "Canada"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Professional services",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Space Bears",
       "hits": 4,
-      "profile": "Data-leak site since April 2024 with corporate-style branding, linked by researchers to the Phobos ecosystem. Four listings in a 3-minute batch; files “for sale” after timer.",
-      "countries": "United States, United Kingdom",
-      "sectors": "Labor union, Engineering, Non-profit, Real estate"
+      "countries": [
+        "United States",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Non-profit & associations",
+        "Professional services",
+        "Construction & real estate"
+      ]
     },
     {
       "name": "Aurora",
       "hits": 3,
-      "profile": "Little-documented; long, precise corporate profiles with addresses and registration numbers.",
-      "countries": "Germany, Italy, United Kingdom",
-      "sectors": "Manufacturing, Retail / airport services"
+      "countries": [
+        "Germany",
+        "Italy",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "N0n",
       "hits": 3,
-      "profile": "Data-sale site since Sep 2026; lists victims as “Company #N” teasers, then names them as “NOT PAID — EXPOSED” (all three today were earlier teasers); T1078.",
-      "countries": "Botswana, United States, United Kingdom",
-      "sectors": "Financial services, Healthcare, Retail"
+      "countries": [
+        "Botswana",
+        "United States",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "PixelLeaks",
       "hits": 3,
-      "profile": "Data-leak brand active since early Nov 2026; boilerplate “verified set of records” notices with 4-day timers; earlier victims mostly Italian IT/hosting providers (DeXpose). Also posted 2 entries naming no company (see footer).",
-      "countries": "Sweden, Poland, Egypt",
-      "sectors": "Technology, Transportation"
+      "countries": [
+        "Sweden",
+        "Poland",
+        "Egypt"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 2,
-      "profile": "RaaS since mid-2023 (MITRE G1032); valid accounts, edge-device exploits.",
-      "countries": "United States, Italy",
-      "sectors": "Aerospace & defense, Energy & utilities"
+      "countries": [
+        "United States",
+        "Italy"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "Majinahanashi",
       "hits": 2,
-      "profile": "Little-documented, new to this digest; “PENDING” listings with scheduled publication dates. RansomLook only.",
-      "countries": "not disclosed",
-      "sectors": "Not stated"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 2,
-      "profile": "RaaS since May 2023 (CISA AA23-319A); detailed file inventories. Police department and a law firm today.",
-      "countries": "United States",
-      "sectors": "Professional services, Government"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Government & public sector"
+      ]
     },
     {
       "name": "Settra",
       "hits": 2,
-      "profile": "Little-documented; posts snippets of internal financials/SQL as proof rather than volumes. Listings carry attack date 4 Nov.",
-      "countries": "Argentina, United States",
-      "sectors": "Retail & e-commerce"
+      "countries": [
+        "Argentina",
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Akira",
       "hits": 1,
-      "profile": "RaaS since Mar 2023 (CISA AA24-109A); VPN accounts lacking MFA, double extortion.",
-      "countries": "Italy",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Barracuda",
       "hits": 1,
-      "profile": "Little-documented; “security audit” framing typical of pressure-style extortion posts.",
-      "countries": "United States",
-      "sectors": "Education"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "Blackout",
       "hits": 1,
-      "profile": "Little-documented leak site; short profiles with fixed leak deadlines.",
-      "countries": "Japan",
-      "sectors": "Stage equipment"
+      "countries": [
+        "Japan"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
     },
     {
       "name": "Climax",
       "hits": 1,
-      "profile": "Little-documented; terse sector/website listings with file counts.",
-      "countries": "Malaysia",
-      "sectors": "Automotive"
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Dark Project",
       "hits": 1,
-      "profile": "Little-documented; press-release style posts claiming data volumes.",
-      "countries": "Canada",
-      "sectors": "Real estate"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Construction & real estate"
+      ]
     },
     {
       "name": "Handsome Boy Hacking Club",
       "hits": 1,
-      "profile": "Low confidence.",
-      "countries": "Switzerland",
-      "sectors": "Sports governance"
+      "countries": [
+        "Switzerland"
+      ],
+      "sectors": [
+        "Non-profit & associations"
+      ]
     },
     {
       "name": "MedusaLocker",
       "hits": 1,
-      "profile": "RaaS since 2019 (CISA AA22-181A); RDP exploitation; healthcare a recurring target.",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Silent Ransom Group",
       "hits": 1,
-      "profile": "Luna Moth / Chatty Spider; callback phishing against U.S. law firms (FBI, May 2025); appears as “leakeddata” on RansomLook.",
-      "countries": "United States",
-      "sectors": "Professional services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     }
   ],
   "quality": {

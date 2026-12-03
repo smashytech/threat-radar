@@ -234,128 +234,224 @@
     {
       "name": "N0n",
       "hits": 45,
-      "profile": "",
-      "countries": "Benin, Canada, Denmark, France, Germany, Indonesia, Israel, Italy, Norway, United Kingdom, United States",
-      "sectors": "Healthcare, Technology, Financial, Retail, Professional Services, Manufacturing, Energy, Government"
+      "countries": [
+        "Benin",
+        "Canada",
+        "Denmark",
+        "France",
+        "Germany",
+        "Indonesia",
+        "Israel",
+        "Italy",
+        "Norway",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom",
+        "Financial services & insurance",
+        "Retail & e-commerce",
+        "Professional services",
+        "Manufacturing & industrial",
+        "Energy, utilities & resources",
+        "Government & public sector"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 33,
-      "profile": "RaaS since mid-2025 (90% affiliate share; GPO abuse, BYOVD). 33 new names, all RansomLook-only, 05:36–13:12 UTC.",
-      "countries": "not disclosed (postings span 19 countries)",
-      "sectors": "Healthcare, Manufacturing, Professional Services, Construction, Transportation, Food, Education"
+      "countries": [],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Construction & real estate",
+        "Transportation & logistics",
+        "Food & agriculture",
+        "Education"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 11,
-      "profile": "RaaS (aka Agenda) since July 2022; four batches of bare category-tag listings today.",
-      "countries": "Anguilla, Germany, Palestine, Philippines, Romania, United States",
-      "sectors": "Professional Services, Financial, Manufacturing, Transportation, Other"
+      "countries": [
+        "Anguilla",
+        "Germany",
+        "Palestine",
+        "Philippines",
+        "Romania",
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Financial services & insurance",
+        "Manufacturing & industrial",
+        "Transportation & logistics",
+        "Other"
+      ]
     },
     {
       "name": "Inception",
       "hits": 5,
-      "profile": "Batch of five at 23:17–23:53 UTC.",
-      "countries": "Switzerland, United States",
-      "sectors": "Hospitality, Transportation, Healthcare"
+      "countries": [
+        "Switzerland",
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Transportation & logistics",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Netrunner",
       "hits": 4,
-      "profile": "Posts structured profiles (“Locked, Exfiltrated”); five ingested 07:40 UTC, one a repost from №42.",
-      "countries": "not disclosed (postings: Jordan, US, Japan, Italy)",
-      "sectors": "Healthcare, Manufacturing, Hospitality, Telecoms"
+      "countries": [
+        "United States",
+        "Italy"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Hospitality & leisure",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Aoqin",
       "hits": 3,
-      "profile": "No published profile; structured fields (volume, publication date, “not_paid”).",
-      "countries": "Canada, Spain",
-      "sectors": "Education, Retail, Other"
+      "countries": [
+        "Canada",
+        "Spain"
+      ],
+      "sectors": [
+        "Education",
+        "Retail & e-commerce",
+        "Other"
+      ]
     },
     {
       "name": "Lamashtu",
       "hits": 3,
-      "profile": "Small brand, one-line domain blurbs; batch of three at 02:16–03:16 UTC.",
-      "countries": "Czechia, Thailand, United States",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "Czechia",
+        "Thailand",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "Akira",
       "hits": 2,
-      "profile": "Since March 2023, suspected ex-Conti ties; VPN-without-MFA entry (CISA AA24-109A).",
-      "countries": "Italy, 1 unattributed",
-      "sectors": "Manufacturing, Professional Services"
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "RansomHouse",
       "hits": 2,
-      "profile": "Data-theft extortion since late 2021.",
-      "countries": "China, 1 unattributed",
-      "sectors": "Healthcare"
+      "countries": [
+        "China"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Vortex",
       "hits": 2,
-      "profile": "Mostly US healthcare; its 1 Dec batch ran in №101.",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Whitearmor",
       "hits": 2,
-      "profile": "",
-      "countries": "Brazil, United States",
-      "sectors": "Healthcare, Retail"
+      "countries": [
+        "Brazil",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "BYOD",
       "hits": 1,
-      "profile": "No published profile; “[PSA]” post claiming patient PII and network access.",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Cl0p",
       "hits": 1,
-      "profile": "Mass exploitation of file-transfer software (MOVEit, Cleo); bare-domain waves.",
-      "countries": "not disclosed",
-      "sectors": "Professional Services"
+      "countries": [],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Dark Project",
       "hits": 1,
-      "profile": "No published profile.",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Falcon",
       "hits": 1,
-      "profile": "",
-      "countries": "United States",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 1,
-      "profile": "",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "PayoutsKing",
       "hits": 1,
-      "profile": "Active through 2026; one bare RansomLook listing.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Redwire",
       "hits": 1,
-      "profile": "No published profile; dump claimed at 2.1 M patient records.",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     }
   ],
   "quality": {

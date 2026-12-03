@@ -107,135 +107,182 @@
     {
       "name": "INC Ransom",
       "hits": 5,
-      "profile": "RaaS double-extortion operator active since 2023; frequently targets US healthcare, manufacturing and public-sector victims.",
-      "countries": "United States",
-      "sectors": "Healthcare, Manufacturing, Other"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Other"
+      ]
     },
     {
       "name": "genesis",
       "hits": 4,
-      "profile": "Leak-site operator seen across US healthcare and retail SMB targets; limited independent reporting beyond leak-site activity.",
-      "countries": "United States",
-      "sectors": "Healthcare, Retail & E-Commerce"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "akira",
       "hits": 3,
-      "profile": "RaaS active since 2023; double extortion with Windows and Linux/ESXi encryptors; broad sector targeting.",
-      "countries": "United States",
-      "sectors": "Manufacturing, Other, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Other",
+        "Professional services"
+      ]
     },
     {
       "name": "audit team",
       "hits": 2,
-      "profile": "Leak-site operator posting under an \"Audit Entity:\" naming convention; limited independent reporting.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Booba Project",
       "hits": 2,
-      "profile": "Leak-site operator tracked under two aliases across sources (\"Booba Project\" / \"Booba Team\"); limited independent reporting.",
-      "countries": "Brazil, United States",
-      "sectors": "Government & Defense, Healthcare"
+      "countries": [
+        "Brazil",
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "krybit",
       "hits": 2,
-      "profile": "Smaller leak-site operator; limited independent reporting.",
-      "countries": "United States",
-      "sectors": "Manufacturing, Technology"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "aurora",
       "hits": 1,
-      "profile": "Leak-site operator; limited independent reporting.",
-      "countries": "Argentina",
-      "sectors": "Healthcare"
+      "countries": [
+        "Argentina"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "black x",
       "hits": 1,
-      "profile": "Leak-site operator; limited independent reporting.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "chaos",
       "hits": 1,
-      "profile": "Ransomware family/builder with multiple affiliate incarnations since 2021; variable sophistication across users.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "emperador",
       "hits": 1,
-      "profile": "Leak-site operator; limited independent reporting.",
-      "countries": "Mexico",
-      "sectors": "Agriculture and Food Production"
+      "countries": [
+        "Mexico"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
     },
     {
       "name": "kairos",
       "hits": 1,
-      "profile": "Leak-site operator; limited independent reporting.",
-      "countries": "United States",
-      "sectors": "Education"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "lockbit5",
       "hits": 1,
-      "profile": "Leak-site branding following the LockBit lineage; successor activity after repeated law-enforcement disruption of earlier LockBit infrastructure.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "morpheus",
       "hits": 1,
-      "profile": "Leak-site operator; limited independent reporting.",
-      "countries": "not disclosed",
-      "sectors": "Manufacturing"
+      "countries": [],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "n0n",
       "hits": 1,
-      "profile": "Leak-site operator; limited independent reporting.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "pear",
       "hits": 1,
-      "profile": "Leak-site operator; limited independent reporting.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "qilin",
       "hits": 1,
-      "profile": "RaaS (aka Agenda) active since 2022; double extortion with frequent healthcare targeting.",
-      "countries": "United Kingdom",
-      "sectors": "Professional Services"
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "ransomhouse",
       "hits": 1,
-      "profile": "Data-extortion group active since 2021; typically skips encryption in favor of data theft and leak-site pressure.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Redact",
       "hits": 1,
-      "profile": "Leak-site operator; limited independent reporting.",
-      "countries": "United States",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "the gentlemen",
       "hits": 1,
-      "profile": "Leak-site operator; limited independent reporting.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     }
   ],
   "quality": {

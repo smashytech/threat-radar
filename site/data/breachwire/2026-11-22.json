@@ -156,79 +156,124 @@
     {
       "name": "SafePay",
       "hits": 9,
-      "profile": "Non-RaaS crew active since late 2024; Oct 2026 joint FBI/CISA advisory ties it to 600+ victims. Gains access via Cisco ASA/FTD edge-device flaws and stolen VPN credentials; double extortion. Posted all 9 of today's listings in a single ~6-minute batch (18:28–18:34 UTC).",
-      "countries": "Argentina, Chile, Ecuador, Israel, Philippines, Singapore, Spain, Taiwan",
-      "sectors": "Energy & Utilities, Financial Services, Healthcare, Hospitality, Other, Professional Services, Technology"
+      "countries": [
+        "Argentina",
+        "Chile",
+        "Ecuador",
+        "Israel",
+        "Philippines",
+        "Singapore",
+        "Spain",
+        "Taiwan"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Hospitality & leisure",
+        "Other",
+        "Professional services",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Pear",
       "hits": 2,
-      "profile": "Data-extortion operation that posts in batches (four U.S. victims on 20 Nov); leans on U.S. professional-services and small manufacturers.",
-      "countries": "United States, not disclosed",
-      "sectors": "Professional Services, not disclosed"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Not disclosed"
+      ]
     },
     {
       "name": "Barracuda",
       "hits": 1,
-      "profile": "",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Eclipse",
       "hits": 1,
-      "profile": "Small leak site with sparse history; posts few victims, no published TTP profile.",
-      "countries": "Ireland",
-      "sectors": "Technology"
+      "countries": [
+        "Ireland"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 1,
-      "profile": "INC Ransom, active since mid-2023; heavy U.S. healthcare and public-sector focus; known for spear-phishing and exploitation of Citrix/FortiGate edge devices.",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Inception",
       "hits": 1,
-      "profile": "",
-      "countries": "United States",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "LockBit 5.0",
       "hits": 1,
-      "profile": "LockBit 5.0 relaunch of the LockBit RaaS brand; LockBit has a record of recycled and inflated claims, hence the caution flag.",
-      "countries": "Venezuela",
-      "sectors": "Other"
+      "countries": [
+        "Venezuela"
+      ],
+      "sectors": [
+        "Other"
+      ]
     },
     {
       "name": "MedusaLocker",
       "hits": 1,
-      "profile": "Long-running RaaS (since 2019) relying on exposed RDP and phishing; today's listing is an auto-generated \"emails extracted\" stub.",
-      "countries": "Saint Martin",
-      "sectors": "Technology"
+      "countries": [
+        "Saint Martin"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Osiris",
       "hits": 1,
-      "profile": "Newer leak site using countdown timers with revenue/employee metadata; today's Taiwan school listing is still pre-publication.",
-      "countries": "Taiwan",
-      "sectors": "Education"
+      "countries": [
+        "Taiwan"
+      ],
+      "sectors": [
+        "Education"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 1,
-      "profile": "Prolific RaaS (aka Agenda) since 2022; Rust/Go lockers, VMware ESXi targeting, double extortion; among 2025–26's most active groups.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "SoulGroup",
       "hits": 1,
-      "profile": "High-volume poster — mass-dumped ~25 victims on 19 Nov per the Ransomware.live feed; today's entry withholds the victim's name.",
-      "countries": "United States",
-      "sectors": "Government & Defense"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
     }
   ],
   "quality": {

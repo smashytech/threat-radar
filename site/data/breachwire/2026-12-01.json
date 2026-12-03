@@ -183,156 +183,239 @@
     {
       "name": "INC Ransom",
       "hits": 7,
-      "profile": "RaaS active since July 2023, heavy on healthcare, government, education and manufacturing in North America and Europe; 54 November postings. Today a 00:17–00:56 UTC batch of five, three of them Japanese.",
-      "countries": "Canada, Japan, United States",
-      "sectors": "Technology, Professional Services, Manufacturing, Construction, Energy"
+      "countries": [
+        "Canada",
+        "Japan",
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Professional services",
+        "Manufacturing & industrial",
+        "Construction & real estate",
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 6,
-      "profile": "RaaS (aka Agenda) first observed July 2022; Golang/Rust lockers with operator-controlled encryption modes, double extortion. 80 November postings on Ransomware.live, third-highest. Today one 17:45–18:23 UTC batch of four bare “N/A” listings plus two singles.",
-      "countries": "Brazil, Chile, Germany, Spain, United Kingdom, United States",
-      "sectors": "Hospitality, Professional Services, Education, Construction, Retail & E-Commerce, Energy, Utilities & Waste"
+      "countries": [
+        "Brazil",
+        "Chile",
+        "Germany",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Professional services",
+        "Education",
+        "Construction & real estate",
+        "Retail & e-commerce",
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "Akira",
       "hits": 3,
-      "profile": "Emerged March 2023 with suspected ex-Conti ties; Windows and ESXi lockers, frequent VPN-without-MFA entry. 32 November postings. Three listings at 13:56–13:57 UTC.",
-      "countries": "Italy",
-      "sectors": "Hospitality, Other, Professional Services"
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Other",
+        "Professional services"
+      ]
     },
     {
       "name": "Aoqin",
       "hits": 2,
-      "profile": "Tracked on Ransomware.live without a published profile; postings carry structured fields (data volume, type, publication date, “not_paid”). 20 November postings.",
-      "countries": "United States",
-      "sectors": "Construction, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Construction & real estate",
+        "Professional services"
+      ]
     },
     {
       "name": "Interlock",
       "hits": 2,
-      "profile": "First observed September 2024; double extortion against healthcare, government, education and tech in North America and Europe (CISA AA25-203A). 16 November postings.",
-      "countries": "United Kingdom, United States",
-      "sectors": "Professional Services, Real estate"
+      "countries": [
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Construction & real estate"
+      ]
     },
     {
       "name": "LockBit 5.0",
       "hits": 2,
-      "profile": "LockBit’s September 2025 resurgence after the February 2024 takedown, with cross-platform payloads; LockBit brands have re-listed old or third-party victims before. 16 November postings.",
-      "countries": "Spain, United States",
-      "sectors": "Energy & Utilities, Manufacturing"
+      "countries": [
+        "Spain",
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Nightspire",
       "hits": 2,
-      "profile": "First seen March 2025, 250+ claimed victims across retail, manufacturing, healthcare; often lists victims before data is ready (“Data is not available now”).",
-      "countries": "Türkiye, United States",
-      "sectors": "Healthcare, Technology"
+      "countries": [
+        "Türkiye",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "SilentRansomGroup",
       "hits": 2,
-      "profile": "Data-theft extortion crew (aka Luna Moth / Chatty Spider / UNC3753), a former Conti team; callback phishing aimed largely at US law firms. 34 November postings. RansomLook tracks the site as “Leakeddata”; one further masked teaser today.",
-      "countries": "Germany",
-      "sectors": "Professional Services"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Termite",
       "hits": 2,
-      "profile": "Today two bare-URL listings.",
-      "countries": "not disclosed",
-      "sectors": "Financial Services, Food & Beverage"
+      "countries": [],
+      "sectors": [
+        "Financial services & insurance",
+        "Food & agriculture"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 2,
-      "profile": "RaaS since mid-2025 offering affiliates a 90% share; Go-based locker, GPO abuse and BYOVD. 110 November postings, second only to N0n. Ransomware.live re-ingested 27 older Gentlemen postings in the window (all reposts, see footer); only two new names today, both RansomLook-only.",
-      "countries": "not disclosed",
-      "sectors": "Facility services, Automotive services"
+      "countries": [],
+      "sectors": [
+        "Other",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "APT73",
       "hits": 1,
-      "profile": "Self-styled “APT” that emerged April 2024; RansomLook tracks it as “Eraleign (Apt73)”.",
-      "countries": "United States",
-      "sectors": "Transportation"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "Aurora",
       "hits": 1,
-      "profile": "Name tied to a Go-based multi-purpose malware sold since mid-2022; leak site active this month (19 postings), often with detailed dataset descriptions.",
-      "countries": "not disclosed",
-      "sectors": "Aerospace & Defense"
+      "countries": [],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Barracuda",
       "hits": 1,
-      "profile": "Small leak brand (8 November postings), no published profile; frames victims as having “refused” its “recommendations”.",
-      "countries": "United States",
-      "sectors": "Government & Defense"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
     },
     {
       "name": "Black X",
       "hits": 1,
-      "profile": "Small group with ~17 tracked victims since June 2026, several in the Philippines.",
-      "countries": "not disclosed",
-      "sectors": "Professional Services"
+      "countries": [],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Black-Eris",
       "hits": 1,
-      "profile": "Ransomware.live lists it as a rebrand of Stormous. Today a detailed infrastructure-access claim against a Saudi hospital.",
-      "countries": "Saudi Arabia",
-      "sectors": "Healthcare"
+      "countries": [
+        "Saudi Arabia"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Bravox",
       "hits": 1,
-      "profile": "",
-      "countries": "Israel",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Israel"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Eclipse",
       "hits": 1,
-      "profile": "Tracked since August 2026, no profile or TTPs published; mostly bare-domain listings (10 November postings).",
-      "countries": "China",
-      "sectors": "Manufacturing"
+      "countries": [
+        "China"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Hyflock",
       "hits": 1,
-      "profile": "No published profile; 16 November postings, including the Indonesian immigration/passport claim in №96.",
-      "countries": "South Korea",
-      "sectors": "Manufacturing"
+      "countries": [
+        "South Korea"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Inception",
       "hits": 1,
-      "profile": "",
-      "countries": "United States",
-      "sectors": "Retail & E-Commerce"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     },
     {
       "name": "Panzer",
       "hits": 1,
-      "profile": "No published profile; 7 November postings.",
-      "countries": "Singapore",
-      "sectors": "Energy"
+      "countries": [
+        "Singapore"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 1,
-      "profile": "RaaS since May 2023 (CISA AA23-319A); publishes detailed file inventories. 34 November postings.",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Takahashi",
       "hits": 1,
-      "profile": "New or obscure name with no profile on Ransomware.live; RansomLook-only posting with no text.",
-      "countries": "not disclosed",
-      "sectors": "Construction"
+      "countries": [],
+      "sectors": [
+        "Construction & real estate"
+      ]
     }
   ],
   "quality": {

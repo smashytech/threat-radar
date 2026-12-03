@@ -12,7 +12,7 @@
 import { el, svgEl, numberFmt, formatDate, formatLongDate, formatShortDay, localToday, loadJSON, infoTip, enableInfoTips } from "../ui.js";
 import { pickIssueDate } from "../sitrep-logic.js";
 import { swedenStatus, regionTotals, ransomwareKev, chartBars, archiveNote } from "../breachwire-logic.js";
-import { monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, monthName, tabFromHash, TABS, groupIndex, factsLine, groupKey } from "../breach-stats-logic.js";
+import { monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, monthName, tabFromHash, TABS, groupIndex, factsLine, groupKey, chipSplit, ledgerFacts } from "../breach-stats-logic.js";
 import { inStack } from "../stack-logic.js";
 import { readStack, renderStackLine } from "../stack-page.js";
 
@@ -221,7 +221,7 @@ function renderIssue(issue) {
   renderRegions(issue.regions, issue.stats.victims);
   renderBars($("sectors"), issue.sectors.map((s) => ({ label: s.sector, count: s.count })), issue.stats.victims);
   renderLedger(issue.groups);
-  addLedgerTips(issue).catch((err) => console.error(err)); // extra; the issue stays usable without it
+  addLedgerBriefs(issue).catch((err) => console.error(err)); // extra; the issue stays usable without it
   renderQuality(issue);
   $("issue-body").hidden = false;
 }
@@ -254,27 +254,50 @@ function renderRegions(regions, victims) {
   if (!blocks.length) $("regions").replaceChildren(el("p", { className: "muted", text: "No claimed victims in this window." }));
 }
 
+// Spec 016: each card is built only from data we control: the stored lists (countries,
+// sectors) and, once the gang file arrives, the written brief and a facts line.
+function chipRow(label, items, className) {
+  const { shown, more } = chipSplit(items, 6);
+  const list = el("ul", { className: "chips", attrs: { "aria-label": label } },
+    shown.length ? shown.map((x) => el("li", { className: `chip ${className}`, text: x }))
+                 : [el("li", { className: "chip chip--none", text: "Not disclosed" })]);
+  if (more.length) {
+    const button = el("button", { className: "chip chip--more", text: `+${more.length} more`, attrs: { type: "button", "aria-label": `Show ${more.length} more ${label.toLowerCase()}` } });
+    button.addEventListener("click", () => {
+      button.parentElement.replaceWith(...more.map((x) => el("li", { className: `chip ${className}`, text: x })));
+    });
+    list.append(el("li", {}, [button]));
+  }
+  return el("div", { className: "ledger__row" }, [el("span", { className: "ledger__label", text: label }), list]);
+}
+
 function renderLedger(groups) {
-  const cards = groups.map((g) => el("li", { className: "ledger__card" }, [
+  const cards = groups.map((g) => el("li", { className: "ledger__card", attrs: { "data-group": g.name } }, [
     el("p", { className: "ledger__top" }, [
-      el("span", { className: "ledger__name", text: g.name, attrs: { "data-group": g.name } }),
+      el("span", { className: "ledger__name", text: g.name }),
       el("span", { className: "badge badge--ransom", text: `${g.hits} ${g.hits === 1 ? "posting" : "postings"}` }),
     ]),
-    g.profile ? el("p", { className: "ledger__profile", text: g.profile }) : el("p", { className: "muted", text: "No notes on this gang today." }),
-    el("p", { className: "ledger__meta" }, [el("strong", { text: "Countries: " }), document.createTextNode(g.countries || "Not disclosed")]),
-    el("p", { className: "ledger__meta" }, [el("strong", { text: "Sectors: " }), document.createTextNode(g.sectors || "Not disclosed")]),
+    el("p", { className: "ledger__brief", attrs: { hidden: "" } }),
+    el("p", { className: "ledger__facts", attrs: { hidden: "" } }),
+    chipRow("Countries", g.countries, "chip--country"),
+    chipRow("Sectors", g.sectors, "chip--sector"),
   ]));
   $("ledger").replaceChildren(...cards);
   if (!cards.length) $("ledger").replaceChildren(el("li", { className: "muted", text: "No active groups in this window." }));
 }
 
-/** Spec 003 A2: the Trends (i) on every ledger gang, added once the gang file has arrived (the issue never waits). */
-async function addLedgerTips(issue) {
+/** Spec 016: the brief and facts line, added once the gang file has arrived (the issue never waits). */
+async function addLedgerBriefs(issue) {
   await loadGroupInfo();
   const month = issue.window.slice(0, 7);
-  document.querySelectorAll("#ledger .ledger__name[data-group]").forEach((span, n) => {
-    const tip = groupTip(span.dataset.group, `ledger-${n}`, month, 0);
-    if (tip.length) span.append(...tip);
+  document.querySelectorAll("#ledger .ledger__card[data-group]").forEach((card) => {
+    const name = card.dataset.group;
+    const g = groupInfo.get(name) ?? groupInfoByKey.get(groupKey(name));
+    if (!g) return;
+    const brief = card.querySelector(".ledger__brief"), facts = card.querySelector(".ledger__facts");
+    if (g.brief) { brief.textContent = g.brief; brief.hidden = false; }
+    facts.textContent = ledgerFacts(g, month, statsFrom);
+    facts.hidden = false;
   });
 }
 

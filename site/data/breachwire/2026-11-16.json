@@ -97,37 +97,61 @@
     {
       "name": "N0n",
       "hits": 10,
-      "profile": "Data-extortion crew first seen Sep 2026; RansomLook counts 304 posts all-time, 86 in the last 7 days. Posts numbered \"Company #NNN\" placeholders before naming victims, and often re-lists names. Today's batch of 10 household-name and SMB retail/finance brands landed at a single timestamp, RansomLook-only. RedPacket Security has cautioned that N0n listings include unverified claims.",
-      "countries": "US, CA, KR",
-      "sectors": "Retail, apparel, consumer electronics, financial services, media"
+      "countries": [
+        "United States",
+        "Canada",
+        "South Korea"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Financial services & insurance",
+        "Media & publishing"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 6,
-      "profile": "Most prolific RaaS of 2025–26 (active since Oct 2022); Rust/Go encryptors, ESXi targeting, credential-based initial access. All six were name-only posts in both feeds.",
-      "countries": "US",
-      "sectors": "Manufacturing, construction, professional services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Construction & real estate",
+        "Professional services"
+      ]
     },
     {
       "name": "PixelLeaks",
       "hits": 4,
-      "profile": "Leak site first seen 3 Nov 2026. Posts uniform \"verified set of records\" notices with 3–4-day publication deadlines and platform names in titles. Ransomware.live back-filled 19 of its earlier victims today (all already in №80, №83, №84).",
-      "countries": "IN, ID",
-      "sectors": "Manufacturing, healthcare, technology"
+      "countries": [
+        "India",
+        "Indonesia"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "INC Ransom",
       "hits": 1,
-      "profile": "Double-extortion operation active since mid-2023; exploits edge devices and spear-phishing; heavy on healthcare, education and public sector.",
-      "countries": "ID",
-      "sectors": "Restaurants / food service"
+      "countries": [
+        "Indonesia"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
     },
     {
       "name": "LockBit5",
       "hits": 1,
-      "profile": "LockBit 5.0, the rebuilt LockBit brand after the 2024 Operation Cronos takedown; cross-platform builds (Windows, Linux, ESXi) and renewed hospital targeting in Asia (per DeXpose, Brinztech).",
-      "countries": "MY",
-      "sectors": "Healthcare"
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     }
   ],
   "quality": {

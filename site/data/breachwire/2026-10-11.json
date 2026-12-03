@@ -114,72 +114,100 @@
     {
       "name": "Qilin",
       "hits": 4,
-      "profile": "Prolific double-extortion RaaS active since 2022; one of the most active leak-site operators in 2025–26.",
-      "countries": "Chile, Colombia, United States",
-      "sectors": "Hospitality, Manufacturing, Other"
+      "countries": [
+        "Chile",
+        "Colombia",
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Manufacturing & industrial",
+        "Other"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 3,
-      "profile": "Newer brand first tracked on leak sites within the past year; high posting volume, mostly opportunistic SME targets.",
-      "countries": "Thailand",
-      "sectors": "Government & Defense"
+      "countries": [
+        "Thailand"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
     },
     {
       "name": "LockBit 5.0",
       "hits": 2,
-      "profile": "Encryptor lineage from the LockBit RaaS family, continuing to post after the 2024 law-enforcement takedown of LockBit 3.0 infrastructure.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "SafePay",
       "hits": 2,
-      "profile": "Opportunistic RaaS first publicly observed in 2024; moderate output across varied sectors.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "Chaos",
       "hits": 1,
-      "profile": "Ransomware strain derived from the leaked/commodity \"Chaos\" builder; associated with lower-sophistication, opportunistic actors.",
-      "countries": "not disclosed",
-      "sectors": "not disclosed"
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
     },
     {
       "name": "DragonForce",
       "hits": 1,
-      "profile": "RaaS first surfaced in 2023, has distributed builders derived from other leaked ransomware code; global targeting.",
-      "countries": "Taiwan",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Taiwan"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Exitium",
       "hits": 1,
-      "profile": "Emerging name with limited public reporting to date.",
-      "countries": "Japan",
-      "sectors": "Manufacturing"
+      "countries": [
+        "Japan"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Redact",
       "hits": 1,
-      "profile": "Emerging name with limited public reporting to date.",
-      "countries": "United States",
-      "sectors": "Healthcare"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 1,
-      "profile": "",
-      "countries": "United States",
-      "sectors": "Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "UmBra",
       "hits": 1,
-      "profile": "Emerging name with limited public reporting to date.",
-      "countries": "Egypt",
-      "sectors": "Education"
+      "countries": [
+        "Egypt"
+      ],
+      "sectors": [
+        "Education"
+      ]
     }
   ],
   "quality": {

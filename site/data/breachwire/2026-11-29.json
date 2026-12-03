@@ -97,37 +97,59 @@
     {
       "name": "Rhysida",
       "hits": 4,
-      "profile": "31 postings on Ransomware.live so far in November.",
-      "countries": "United States, Mexico (feed), South Africa (feed), not disclosed",
-      "sectors": "Professional Services, Healthcare, Manufacturing, Technology"
+      "countries": [
+        "United States",
+        "Mexico",
+        "South Africa"
+      ],
+      "sectors": [
+        "Professional services",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Pear",
       "hits": 3,
-      "profile": "“Pure Extraction And Ransom” team, tracked by Ransomware.live since 5 Aug 2025; data-theft-and-extortion model with no encryption reported; maps to Valid Accounts and Phishing. Almost entirely US targets (12 of 13 November postings). Today three names in one 09:18 UTC batch, all with blurbs only.",
-      "countries": "United States",
-      "sectors": "Healthcare, Technology, Professional Services"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom",
+        "Professional services"
+      ]
     },
     {
       "name": "Payload",
       "hits": 1,
-      "profile": "Emerged early 2026 (tracked since 17 Feb 2026); Babuk-derived Windows/ESXi locker with RC4-obfuscated strings and self-deletion; double extortion. Mostly German victims this month (4 of 7).",
-      "countries": "Italy",
-      "sectors": "Engineering / surveying (feed: Other)"
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Puppeteer",
       "hits": 1,
-      "profile": "Newly added to Ransomware.live tracking (27 Nov 2026); no profile or TTPs published.",
-      "countries": "Argentina",
-      "sectors": "Technology"
+      "countries": [
+        "Argentina"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 1,
-      "profile": "Prolific RaaS (aka Agenda) first seen July 2022; Golang/Rust lockers, operator-controlled encryption modes, double extortion; tooling includes Mimikatz, Cobalt Strike, BYOVD drivers.",
-      "countries": "Canada",
-      "sectors": "Retail & E-Commerce"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
     }
   ],
   "quality": {

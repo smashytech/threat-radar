@@ -20,12 +20,13 @@ VALID = json.loads((FIXTURES / "breachwire_valid.json").read_text("utf-8"))
 SECRET = "Zyxwvut Holdings"   # a made-up victim name; must never be printed
 
 
-def issue(window="2026-11-10", profile=None):
+def issue(window="2026-11-10", plant=None):
+    """`plant` puts text into a field that is still stored after spec 016 (a run-health source name)."""
     i = copy.deepcopy(VALID)
     i["window"] = window
     i["date"] = (date.fromisoformat(window).replace(day=date.fromisoformat(window).day + 1)).isoformat()
-    if profile:
-        i["groups"][0]["profile"] = profile
+    if plant:
+        i["health"]["sources"][0]["source"] = plant
     return add_breachwire.validate_issue(i)
 
 
@@ -81,19 +82,19 @@ class Matching(unittest.TestCase):
     def test_a_name_missing_from_the_bots_list_is_caught(self):
         """AC-1: the bot leaked a name into a profile and left it off its own list."""
         src = FakeSource({"2026-11": victims("2026-11-10", extra=[(SECRET, "2026-11-10")])})
-        report = cvn.run([issue(profile=f"Today they posted {SECRET} and others.")], src, sleep=lambda s: None)
+        report = cvn.run([issue(plant=SECRET)], src, sleep=lambda s: None)
         self.assertEqual(report["outcome"], "found")
         found = report["issues"][0]
         self.assertEqual(found["outcome"], "found")
         self.assertIsInstance(found["line"], int)
-        self.assertEqual(found["details"][0]["where"], ["groups[0].profile"])
+        self.assertEqual(found["details"][0]["where"], ["health.sources[0].source"])
         self.assertEqual((found["details"][0]["words"], found["details"][0]["chars"]), (2, len("zyxwvut holdings")))
         self.assertNotIn("Zyxwvut", json.dumps(report))
 
     def test_a_match_says_how_common_the_word_is(self):
         src = FakeSource({"2026-11": victims("2026-11-10", extra=[(SECRET, "2026-11-10")])})
         corpus = {"2026-11-01": " zyxwvut holdings ", "2026-11-02": " nothing "}
-        report = cvn.run([issue(profile=f"{SECRET} posted")], src, sleep=lambda s: None, corpus=corpus)
+        report = cvn.run([issue(plant=SECRET)], src, sleep=lambda s: None, corpus=corpus)
         self.assertEqual(report["issues"][0]["details"][0]["inOtherIssues"], 1)
 
     def test_a_clean_issue_passes_and_reports_how_many_names_were_checked(self):
@@ -126,7 +127,7 @@ class Matching(unittest.TestCase):
         profile = "Uses titles (An independent asset management firm in Casablanca) and Name upcoming; Company #242 masked."
         words = [("An independent asset management firm in Casablanca", "2026-11-10"), ("Name upcoming", "2026-11-10"),
                  ("Company #242", "2026-11-10"), ("Disclosed", "2026-11-10")]
-        i = issue(profile=profile)
+        i = issue()
         i["sectors"][0]["sector"] = "Not disclosed"
         src = FakeSource({"2026-11": victims("2026-11-10", extra=words)})
         report = cvn.run([i], src, sleep=lambda s: None)
@@ -154,7 +155,7 @@ class Outcomes(unittest.TestCase):
 
     def test_a_found_name_wins_over_a_held_issue(self):
         src = FakeSource({"2026-11": victims("2026-11-10", extra=[(SECRET, "2026-11-10")])})
-        report = cvn.run([issue(profile=f"{SECRET} posted"), issue("2026-11-25")], src, sleep=lambda s: None)
+        report = cvn.run([issue(plant=SECRET), issue("2026-11-25")], src, sleep=lambda s: None)
         self.assertEqual([i["outcome"] for i in report["issues"]], ["found", "held"])
         self.assertEqual(report["outcome"], "found")
 
@@ -225,7 +226,7 @@ class Cli(unittest.TestCase):
             git(repo, "init", "-q", "-b", "main")
             git(repo, "config", "user.email", "t@example.invalid")
             git(repo, "config", "user.name", "t")
-            i = issue(profile=f"{SECRET} posted")
+            i = issue(plant=SECRET)
             (repo / cvn.DATA).mkdir(parents=True)
             (repo / cvn.DATA / f"{i['date']}.json").write_text(add_breachwire.to_json(i), "utf-8")
             git(repo, "add", "-A")

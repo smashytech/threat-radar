@@ -213,114 +213,195 @@
     {
       "name": "PixelLeaks",
       "hits": 7,
-      "profile": "New leak site, first seen early Nov 2026. Posts “verified set of records” write-ups with ~4-day “full data leak” timers, often after a “Name upcoming” placeholder. Mixed geography, many SMEs in the Americas and Africa.",
-      "countries": "Mexico, United States, South Africa, Vietnam, Botswana",
-      "sectors": "Retail, IT services, manufacturing, healthcare, security services, payments, SaaS"
+      "countries": [
+        "Mexico",
+        "United States",
+        "South Africa",
+        "Vietnam",
+        "Botswana"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Technology & telecom",
+        "Manufacturing & industrial",
+        "Healthcare & life sciences",
+        "Professional services",
+        "Financial services & insurance"
+      ]
     },
     {
       "name": "LockBit5",
       "hits": 5,
-      "profile": "LockBit 5.0, the RaaS relaunched in 2025 after the 2024 Operation Cronos takedown. Today’s posts are bare domain listings with truncated blurbs, posted in a 5-minute burst.",
-      "countries": "Vietnam, India, Ecuador, United States",
-      "sectors": "Healthcare, retail, other"
+      "countries": [
+        "Vietnam",
+        "India",
+        "Ecuador",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Retail & e-commerce",
+        "Other"
+      ]
     },
     {
       "name": "HYFLOCK",
       "hits": 4,
-      "profile": "Active since Oct 2026 (DeXpose), with victims across Asia, the Middle East, Africa, Europe and Australia. RedPacket flags HYFLOCK listings as possibly unverified/fabricated, so treat as low-confidence. Uses descriptive titles (“An independent asset management firm in Casablanca”) in place of names.",
-      "countries": "Taiwan, India, Colombia, Morocco",
-      "sectors": "Media, textiles, real estate, asset management"
+      "countries": [
+        "Taiwan",
+        "India",
+        "Colombia",
+        "Morocco"
+      ],
+      "sectors": [
+        "Media & publishing",
+        "Manufacturing & industrial",
+        "Construction & real estate",
+        "Other"
+      ]
     },
     {
       "name": "The Gentlemen",
       "hits": 4,
-      "profile": "First seen July 2025; ~700 claimed victims in a year (Cybernews), reportedly grew out of a Qilin affiliate cluster. Known for GPO-based deployment, scheduled tasks, PowerShell and log clearing (Huntress).",
-      "countries": "United States, Sweden, Taiwan, not disclosed",
-      "sectors": "Technology, manufacturing, EMS"
+      "countries": [
+        "United States",
+        "Sweden",
+        "Taiwan"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Manufacturing & industrial",
+        "Other"
+      ]
     },
     {
       "name": "Akira",
       "hits": 3,
-      "profile": "Active since March 2023 (CISA AA24-109A). Double extortion with Windows/ESXi encryptors; frequently abuses VPNs without MFA. Standard “we will upload N GB” posts.",
-      "countries": "United States, Spain, not disclosed",
-      "sectors": "Hospitality, engineering, lending"
+      "countries": [
+        "United States",
+        "Spain"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Professional services",
+        "Other"
+      ]
     },
     {
       "name": "Helix",
       "hits": 2,
-      "profile": "Little-documented. Claims publication via GoFile archive tiers (T1–T4) with record and file counts.",
-      "countries": "United States, not disclosed",
-      "sectors": "Packaging/distribution"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Wholesale & distribution"
+      ]
     },
     {
       "name": "N0n",
       "hits": 2,
-      "profile": "Data-sale/extortion site tracked since Sep 2026. Today it dumped 25 anonymous entries (#217–#241, all masked). Ransomware.live maps it to Valid Accounts (T1078).",
-      "countries": "Ethiopia, Qatar; Ireland (late)",
-      "sectors": "Education, electrical contracting, biopharma"
+      "countries": [
+        "Ethiopia",
+        "Qatar"
+      ],
+      "sectors": [
+        "Education",
+        "Other",
+        "Healthcare & life sciences"
+      ]
     },
     {
       "name": "Qilin",
       "hits": 2,
-      "profile": "Prolific RaaS (Agenda) since 2022, among the most active brands of 2025–26.",
-      "countries": "United States, Japan",
-      "sectors": "Finance, manufacturing"
+      "countries": [
+        "United States",
+        "Japan"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Manufacturing & industrial"
+      ]
     },
     {
       "name": "Rhysida",
       "hits": 2,
-      "profile": "RaaS since May 2023 (CISA AA23-319A). Auctions data and publishes detailed inventories of accounting books, mailboxes and AD databases.",
-      "countries": "Canada, not disclosed",
-      "sectors": "Manufacturing, law firm"
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
     },
     {
       "name": "Silent Ransom Group",
       "hits": 2,
-      "profile": "Also known as Luna Moth / Chatty Spider; runs callback-phishing data-theft extortion without encryption, and the FBI warned in May 2025 that it targets U.S. law firms. Shown as “leakeddata” on RansomLook.",
-      "countries": "United States",
-      "sectors": "Law firms"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
     },
     {
       "name": "Aoqin",
       "hits": 1,
-      "profile": "“AOQIN Leaks”, tracked since 4 Nov 2026. Posts revenue, staff, data types and publication dates with “not paid” status.",
-      "countries": "Argentina",
-      "sectors": "Retail software"
+      "countries": [
+        "Argentina"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Direwolf",
       "hits": 1,
-      "profile": "Double-extortion brand tracked since 2025. Today’s post is a bare listing.",
-      "countries": "United States",
-      "sectors": "Software"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
     },
     {
       "name": "Emperador",
       "hits": 1,
-      "profile": "Little-documented leak site. Posts document counts, size and a ~10-day publication date.",
-      "countries": "Germany",
-      "sectors": "Auto service"
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Other"
+      ]
     },
     {
       "name": "Krybit",
       "hits": 1,
-      "profile": "Little-documented. Bare domain listings with truncated directory-style profiles.",
-      "countries": "Singapore",
-      "sectors": "Automatic doors"
+      "countries": [
+        "Singapore"
+      ],
+      "sectors": [
+        "Other"
+      ]
     },
     {
       "name": "MedusaLocker",
       "hits": 1,
-      "profile": "RaaS since 2019 (CISA AA22-181A), mainly via exposed RDP. Today’s post cites only an email-count extract.",
-      "countries": "Mozambique",
-      "sectors": "Port/transport"
+      "countries": [
+        "Mozambique"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
     },
     {
       "name": "Whitearmor",
       "hits": 1,
-      "profile": "Emerged Oct 2026 (first victim 21 Oct per Cybernews).",
-      "countries": "United States",
-      "sectors": "Manufacturing"
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
     }
   ],
   "quality": {
