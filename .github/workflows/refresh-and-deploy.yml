@@ -88,6 +88,11 @@ jobs:
           [ "$APPROVE" = "true" ] && flags+=(--approve-publisher-commits)
           python3 scripts/deploy_gate.py "${flags[@]}"
 
+      # Spec 021: every "curator:" commit since the last deploy stays within its rules
+      # (no state-backed changes, nothing removed, approved briefs untouched, CISA/MITRE sources, weekly limits).
+      - name: Check the curator's commits
+        run: python3 scripts/check_curator.py
+
       - name: Run tests
         run: |
           python3 -m unittest discover -s scripts -p "test_*.py" -v
