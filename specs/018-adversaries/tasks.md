@@ -12,7 +12,7 @@
 - [x] **T03** Tests, then the page logic. **→ AC-3**
 - [x] **T04** Overview and profile pages; "Breaches ▾" menu; phone-menu sizes. **→ AC-4, AC-5**
 - [x] **T05** Links from Trends and Breach Wire. **→ AC-4**
-- [ ] **T06** Browser check; deploy; `verification.md`; `specs/README.md`. **→ AC-4, AC-5**
+- [x] **T06** Browser check; deploy; `verification.md`; `specs/README.md`. **→ AC-4, AC-5**
 
 **Step 2** (own "go")
 

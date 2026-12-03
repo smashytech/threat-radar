@@ -4,7 +4,7 @@
 |---|---|
 | **Spec** | [spec.md](./spec.md) · [plan.md](./plan.md) · [tasks.md](./tasks.md) |
 | **Date** | 2026-12-03 |
-| **Result** | Step 1 built and checked locally; deploy waits for the owner's approval of the curated entries (T02) |
+| **Result** | Step 1 done. Curated entries (Akira, Play, Rhysida incl. Zerologon, INC Ransom, N0n as extortion) approved by the owner 2026-12-03 15:38 ("approved") |
 
 | AC | How it was checked | Result |
 |---|---|---|
