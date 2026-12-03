@@ -42,6 +42,22 @@ class LaneTest(unittest.TestCase):
             ("e5", ["site/today.js"]),
         ])
 
+    def test_curator_lane(self):
+        """Spec 021: the curator may change only the two content files."""
+        self.assertEqual(gate.lane_for("curator: week 49"), "curator")
+        commits = [
+            {"sha": "a1", "subject": "curator: week 49", "files": ["content/group-briefs.json", "content/adversaries.json"]},
+            {"sha": "b2", "subject": "curator: week 50", "files": ["content/group-briefs.json", "scripts/build_adversaries.py"]},
+            {"sha": "c3", "subject": "curator: sneaky", "files": ["content/../site/app.js"]},
+        ]
+        self.assertEqual([(v["sha"], v["files"]) for v in gate.lane_violations(commits)],
+                         [("b2", ["scripts/build_adversaries.py"]), ("c3", ["content/../site/app.js"])])
+
+    def test_curated_content_is_not_code(self):
+        """Spec 021: the weekly curator commit shouldn't raise a code-change heads-up."""
+        self.assertEqual(gate.outside_data(["content/group-briefs.json", "content/adversaries.json", "content/other.json"]),
+                         ["content/other.json"])
+
     def test_lane_paths_cannot_be_escaped(self):
         commits = [{"sha": "a1", "subject": "sitrep: x", "files": ["site/data/sitrep/../../app.js", "site/data/sitrepX/a.json"]}]
         self.assertEqual(gate.lane_violations(commits)[0]["files"], ["site/data/sitrep/../../app.js", "site/data/sitrepX/a.json"])

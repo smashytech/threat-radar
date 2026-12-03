@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Spec** | [spec.md](./spec.md) |
-| **Status** | Draft, waiting for "go" |
+| **Status** | Approved 2026-12-03 ("go", 19:17). In progress |
 
 ```
-Monday 07:23 ─► curator task (scheduled)
+Sunday 01:41 ─► curator task (scheduled)
                  ├─ reads: Trends ranks, briefs, curated file, CISA/MITRE pages
                  ├─ gang briefs, gang CVEs/techniques ──► commit "curator: …" ──► push to main
                  │                                              │

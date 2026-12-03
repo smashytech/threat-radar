@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 021-curator |
-| **Status** | Draft, waiting for the owner's "go" |
+| **Status** | Approved 2026-12-03 ("go", 19:17). In progress |
 | **Owner** | smashytech |
 | **Builds on** | [015](../015-group-briefs/spec.md) (briefs), [018](../018-adversaries/spec.md) (curated facts), [008](../008-security-hardening/spec.md) (deploy gate, lanes), [011](../011-victim-name-check/spec.md) (independent name check) |
 | **Created** | 2026-12-03, from "my goal is to make this site so autonomous as possible" (19:12) and the owner's choice of level 2, "mixed" (19:13) |
@@ -32,7 +32,7 @@ claim that a country is behind a group keeps a human check.
 
 | Question | Proposal | Why |
 |---|---|---|
-| Schedule | Mondays 07:23 (Stockholm), before the publishers at 08:45 | Weekly is enough; new briefs are live by breakfast |
+| Schedule | **Sundays 01:41** (Stockholm). Owner (19:17): "sunday at 02:00, or when a new token-window opens so we always start fresh". A scheduled task can't follow a usage-limit reset, so a quiet night slot stands in for it; 01:41 rather than 02:00 because on-the-hour runs queue | A fresh start each week, nothing else running |
 | Which gangs get a brief | Gangs in Trends' top 15 this month or last month without a brief; at most **5 per week**, busiest first | The gangs people actually see |
 | Brief rules | As spec 015: ≤160 characters, plain text, no addresses, in the curator's own words from at least two public sources (never copied: Ransomware.live's terms forbid republishing its descriptions); the sources are recorded in the commit message | Same standard as the 23 approved briefs |
 | Gangs' CVEs and techniques | Added or updated only from a CISA advisory or MITRE ATT&CK page that names the gang; every CVE must be in CISA's catalog; source links must be on `cisa.gov`, `ic3.gov` or `attack.mitre.org`. At most **3 gangs per week** | Only sources the owner already trusts |

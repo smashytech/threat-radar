@@ -42,7 +42,10 @@ LANES = {
     "sitrep": {"prefix": "sitrep:", "dirs": ["site/data/sitrep/"], "files": []},
     "breachwire": {"prefix": "breachwire:", "dirs": ["site/data/breachwire/"], "files": []},
     "kev": {"prefix": "data:", "dirs": [], "files": ["site/data/kev.json", "site/data/meta.json", "site/data/status.json"]},
+    # Spec 021: the weekly curator writes gang briefs and curated facts, nothing else.
+    "curator": {"prefix": "curator:", "dirs": [], "files": ["content/group-briefs.json", "content/adversaries.json"]},
 }
+CURATED_CONTENT = LANES["curator"]["files"]  # content, not code: no code-change heads-up
 
 # Gatekeepers checked against their previous version when they change.
 # "files" are fetched together, since add_breachwire.py imports add_sitrep.py.
@@ -81,7 +84,7 @@ def lane_violations(commits: list[dict]) -> list[dict]:
 
 
 def outside_data(files: list[str]) -> list[str]:
-    return sorted(f for f in files if not f.startswith("site/data/"))
+    return sorted(f for f in files if not f.startswith("site/data/") and f not in CURATED_CONTENT)
 
 
 # ---------- Git ----------
