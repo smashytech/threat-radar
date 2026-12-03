@@ -41,6 +41,9 @@ const LIGHT_BG = 'rgb(246, 247, 249)';
 const DARK_BG = 'rgb(14, 17, 22)';
 
 (async () => {
+  // The Today page reads kev-recent.json, which the deploy builds from kev.json. Rebuild it here
+  // so the check never compares a stale local copy with today's catalog (false failure, 2026-12-03).
+  require('child_process').execFileSync('python3', [path.join(__dirname, '..', '..', 'scripts', 'build_recent.py')], { stdio: 'ignore' });
   const { firstSentence, weekLine, todayNumbers, newest } = await import(path.join(__dirname, '..', '..', 'site', 'today-logic.js'));
   const kev = JSON.parse(fs.readFileSync(path.join(DATA, 'kev.json'), 'utf8'));
   const sitrep = JSON.parse(fs.readFileSync(path.join(DATA, 'sitrep', 'index.json'), 'utf8')).issues[0];
