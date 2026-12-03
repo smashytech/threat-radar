@@ -1,6 +1,6 @@
 // group.js: one group's profile (spec 018), chosen by ?g=<key>. Reads only the site's own
 // adversaries.json and My stack (this browser). No victim names exist in the data.
-import { el, svgEl, formatDate, formatShortDay, numberFmt, loadJSON, externalLink, debounce } from "../../ui.js";
+import { el, svgEl, formatDate, formatShortDay, numberFmt, loadJSON, externalLink, debounce, SITE_LOCALE } from "../../ui.js";
 import { findGroup, stackCves, targetsStack, TYPE_LABEL, risingLine, attributionLine,
   dailySlots, peakDay, dailySummary, rankLine, monthKeys } from "../../adversaries-logic.js";
 import { readStack } from "../../stack-page.js";
@@ -13,7 +13,9 @@ function fact(label, value) {
   return el("div", {}, [el("dt", { text: label }), el("dd", { text: value })]);
 }
 
-const monthName = (ym) => new Date(`${ym}-01T00:00:00Z`).toLocaleString("en-GB", { month: "long", timeZone: "UTC" });
+// Month names in the site's language, never the browser's (site rule, tests/site.test.mjs).
+const monthFmt = new Intl.DateTimeFormat(SITE_LOCALE, { month: "long", timeZone: "UTC" });
+const monthName = (ym) => monthFmt.format(new Date(`${ym}-01T00:00:00Z`));
 
 /** Spec 020: claims per day for the last 60 days; empty days stay visible as a thin line. */
 function dailyChart(group, to) {
