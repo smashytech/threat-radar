@@ -1,0 +1,71 @@
+// adversaries-logic.js: the Adversaries pages' logic (spec 018), kept free of the page so it can be tested.
+import { inStack } from "./stack-logic.js";
+import { groupKey } from "./breach-stats-logic.js";
+
+export const TYPE_LABEL = { ransomware: "Ransomware", extortion: "Extortion" };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const byName = (a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" });
+const growth = (g) => g.last30 / Math.max(g.prev30, 1);
+
+const SORTS = {
+  active: (a, b) => b.last30 - a.last30 || b.claims - a.claims || byName(a, b),
+  rising: (a, b) => Number(b.rising) - Number(a.rising) || growth(b) - growth(a) || b.last30 - a.last30 || byName(a, b),
+  newest: (a, b) => b.firstSeen.localeCompare(a.firstSeen) || byName(a, b),
+  az: byName,
+};
+
+/** A sorted copy: "active" (last 30 days), "rising", "newest" or "az". Unknown modes sort by activity. */
+export function sortGroups(groups, mode) {
+  return [...groups].sort(SORTS[mode] ?? SORTS.active);
+}
+
+/** The group's curated CVEs that match My stack (the catalog's vendor and product, as stored in the data file). */
+export function stackCves(group, vendors) {
+  const hits = (group.cves ?? []).filter((c) => inStack({ vendorProject: c.vendor, product: c.product }, vendors));
+  return new Set(hits.map((c) => c.id));
+}
+
+/** "Targets your stack": at least one curated CVE is in My stack (spec 018 §3). */
+export function targetsStack(group, vendors) {
+  return stackCves(group, vendors).size > 0;
+}
+
+/** Filters: "all", "ransom" (ransomware and extortion gangs) or "mine" (targets your stack). */
+export function filterGroups(groups, filter, vendors) {
+  if (filter === "mine") return groups.filter((g) => targetsStack(g, vendors));
+  if (filter === "ransom") return groups.filter((g) => g.type in TYPE_LABEL);
+  return groups;
+}
+
+/** Cards for gangs with an approved brief; every other gang goes in the compact list. */
+export function splitOverview(groups) {
+  return { cards: groups.filter((g) => g.brief), others: groups.filter((g) => !g.brief) };
+}
+
+/** One bar per month from the start of the records to the newest day; the newest month is "so far". */
+export function monthBars(months, from, to) {
+  if (!from || !to) return [];
+  const out = [];
+  let [y, m] = from.slice(0, 7).split("-").map(Number);
+  const end = to.slice(0, 7);
+  for (;;) {
+    const key = `${y}-${String(m).padStart(2, "0")}`;
+    out.push({ month: key, label: MONTHS[m - 1], claims: months?.[key] ?? 0, partial: key === end });
+    if (key >= end) break;
+    [y, m] = m === 12 ? [y + 1, 1] : [y, m + 1];
+  }
+  const max = Math.max(1, ...out.map((b) => b.claims));
+  return out.map((b) => ({ ...b, share: b.claims / max }));
+}
+
+/** The group for ?g=…, matched by key (case and punctuation don't matter); null if there is none. */
+export function findGroup(data, g) {
+  const key = groupKey(g ?? "");
+  if (!key || !data?.groups) return null;
+  return data.groups.find((x) => x.key === key) ?? null;
+}
+
+export function risingLine({ last30, prev30 }) {
+  return `${last30} claim${last30 === 1 ? "" : "s"} in the last 30 days (${prev30} the 30 days before)`;
+}

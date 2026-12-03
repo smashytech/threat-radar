@@ -1,0 +1,77 @@
+// Spec 018 (Adversaries), AC-3: the page logic.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  sortGroups, filterGroups, targetsStack, stackCves, splitOverview, monthBars, findGroup, TYPE_LABEL, risingLine,
+} from "../site/adversaries-logic.js";
+
+const G = (key, more = {}) => ({ key, name: key.toUpperCase(), type: "ransomware", claims: 10, last30: 5, prev30: 5,
+  rising: false, firstSeen: "2026-10-01", months: {}, ...more });
+
+const groups = [
+  G("akira", { brief: "b", last30: 32, prev30: 21, rising: true, firstSeen: "2026-10-01",
+    cves: [{ id: "CVE-2024-40766", vendor: "SonicWall", product: "SonicOS", ransomware: true },
+      { id: "CVE-2024-40711", vendor: "Veeam", product: "Backup & Replication", ransomware: true }] }),
+  G("n0n", { brief: "b", type: "extortion", last30: 168, prev30: 40, rising: true, firstSeen: "2026-10-03" }),
+  G("qilin", { brief: "b", last30: 83, prev30: 114, firstSeen: "2026-10-01" }),
+  G("zzz", { last30: 1, prev30: 0, firstSeen: "2026-11-30" }),
+];
+
+test("sort: most active, rising, newest, A–Z", () => {
+  assert.deepEqual(sortGroups(groups, "active").map((g) => g.key), ["n0n", "qilin", "akira", "zzz"]);
+  assert.deepEqual(sortGroups(groups, "rising").map((g) => g.key), ["n0n", "akira", "zzz", "qilin"]); // rising first, then by growth (Qilin is shrinking)
+  assert.deepEqual(sortGroups(groups, "newest").map((g) => g.key), ["zzz", "n0n", "akira", "qilin"]);
+  assert.deepEqual(sortGroups(groups, "az").map((g) => g.key), ["akira", "n0n", "qilin", "zzz"]);
+  assert.deepEqual(sortGroups(groups, "nonsense").map((g) => g.key), ["n0n", "qilin", "akira", "zzz"]); // falls back to active
+  assert.equal(groups[0].key, "akira", "does not reorder the input");
+});
+
+test("filter: all, ransomware & extortion, targets your stack", () => {
+  const vendors = { SonicWall: [] };
+  assert.equal(filterGroups(groups, "all", vendors).length, 4);
+  assert.equal(filterGroups(groups, "ransom", vendors).length, 4);
+  assert.deepEqual(filterGroups(groups, "mine", vendors).map((g) => g.key), ["akira"]);
+  assert.deepEqual(filterGroups(groups, "mine", {}).map((g) => g.key), []);
+});
+
+test("targets your stack: vendor with all products, or the exact product", () => {
+  const akira = groups[0];
+  assert.equal(targetsStack(akira, { SonicWall: [] }), true);
+  assert.equal(targetsStack(akira, { Veeam: ["Backup & Replication"] }), true);
+  assert.equal(targetsStack(akira, { Veeam: ["ONE"] }), false);
+  assert.equal(targetsStack(akira, null), false);
+  assert.equal(targetsStack(groups[2], { SonicWall: [] }), false); // no curated CVEs
+  assert.deepEqual(stackCves(akira, { Veeam: [] }), new Set(["CVE-2024-40711"]));
+});
+
+test("overview: cards for gangs with a brief, the rest listed", () => {
+  const { cards, others } = splitOverview(groups);
+  assert.deepEqual(cards.map((g) => g.key), ["akira", "n0n", "qilin"]);
+  assert.deepEqual(others.map((g) => g.key), ["zzz"]);
+});
+
+test("month bars: every month from the first, current month marked so far", () => {
+  const bars = monthBars({ "2026-10": 24, "2026-12": 8 }, "2026-10-01", "2026-12-02");
+  assert.deepEqual(bars.map((b) => [b.month, b.claims, b.partial]), [["2026-10", 24, false], ["2026-11", 0, false], ["2026-12", 8, true]]);
+  assert.equal(bars[0].label, "Oct");
+  assert.equal(bars[0].share, 1);
+  assert.equal(bars[2].share, 8 / 24);
+  assert.deepEqual(monthBars({}, null, null), []);
+});
+
+test("find a group by its key, forgiving case and punctuation", () => {
+  const data = { groups };
+  assert.equal(findGroup(data, "akira").key, "akira");
+  assert.equal(findGroup(data, "AKIRA").key, "akira");
+  assert.equal(findGroup(data, "n-0-n").key, "n0n");
+  assert.equal(findGroup(data, "nope"), null);
+  assert.equal(findGroup(data, ""), null);
+  assert.equal(findGroup(null, "akira"), null);
+});
+
+test("labels", () => {
+  assert.equal(TYPE_LABEL.ransomware, "Ransomware");
+  assert.equal(TYPE_LABEL.extortion, "Extortion");
+  assert.equal(risingLine({ last30: 32, prev30: 21 }), "32 claims in the last 30 days (21 the 30 days before)");
+  assert.equal(risingLine({ last30: 1, prev30: 0 }), "1 claim in the last 30 days (0 the 30 days before)");
+});
