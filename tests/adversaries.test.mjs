@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  sortGroups, filterGroups, targetsStack, stackCves, splitOverview, monthBars, findGroup, TYPE_LABEL, risingLine,
+  sortGroups, filterGroups, targetsStack, stackCves, splitOverview, monthBars, findGroup, TYPE_LABEL, risingLine, attributionLine,
 } from "../site/adversaries-logic.js";
 
 const G = (key, more = {}) => ({ key, name: key.toUpperCase(), type: "ransomware", claims: 10, last30: 5, prev30: 5,
@@ -74,4 +74,30 @@ test("labels", () => {
   assert.equal(TYPE_LABEL.extortion, "Extortion");
   assert.equal(risingLine({ last30: 32, prev30: 21 }), "32 claims in the last 30 days (21 the 30 days before)");
   assert.equal(risingLine({ last30: 1, prev30: 0 }), "1 claim in the last 30 days (0 the 30 days before)");
+});
+
+// Step 2 (AC-6): state-backed groups have no leak-site activity.
+const vt = { key: "volttyphoon", name: "Volt Typhoon", type: "state", brief: "b", attribution: { to: "China", by: "US" },
+  cves: [{ id: "CVE-2023-20269", vendor: "Cisco", product: "ASA", ransomware: true }], news: [] };
+const apt = { key: "apt29", name: "APT29", type: "state", brief: "b", attribution: { to: "Russia (SVR)", by: "US" }, news: [] };
+const mixed = [...groups, vt, apt];
+
+test("step 2: State-backed filter, and gangs filter without them", () => {
+  assert.deepEqual(filterGroups(mixed, "state", {}).map((g) => g.key), ["volttyphoon", "apt29"]);
+  assert.equal(filterGroups(mixed, "ransom", {}).some((g) => g.type === "state"), false);
+  assert.deepEqual(filterGroups(mixed, "mine", { Cisco: [] }).map((g) => g.key), ["volttyphoon"]);
+  assert.equal(TYPE_LABEL.state, "State-backed");
+});
+
+test("step 2: state groups sort after the gangs, by name; A–Z mixes everyone", () => {
+  for (const mode of ["active", "rising", "newest"]) {
+    assert.deepEqual(sortGroups(mixed, mode).slice(-2).map((g) => g.key), ["apt29", "volttyphoon"], mode);
+  }
+  assert.deepEqual(sortGroups(mixed, "az").map((g) => g.key), ["akira", "apt29", "n0n", "qilin", "volttyphoon", "zzz"]);
+  assert.deepEqual(splitOverview(mixed).cards.map((g) => g.key).slice(-2), ["volttyphoon", "apt29"]);
+});
+
+test("step 2: attribution line", () => {
+  assert.equal(attributionLine(vt), "Attributed by US to China");
+  assert.equal(attributionLine(groups[0]), "");
 });

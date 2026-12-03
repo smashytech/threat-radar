@@ -1,7 +1,7 @@
 // adversaries.js: the Adversaries overview (spec 018). Reads only the site's own adversaries.json
 // (built at deploy) and My stack (this browser). No victim names exist in the data.
 import { el, svgEl, formatDate, numberFmt, loadJSON } from "../ui.js";
-import { sortGroups, filterGroups, targetsStack, splitOverview, monthBars, TYPE_LABEL, risingLine } from "../adversaries-logic.js";
+import { sortGroups, filterGroups, targetsStack, splitOverview, monthBars, TYPE_LABEL, risingLine, attributionLine } from "../adversaries-logic.js";
 import { readStack } from "../stack-page.js";
 
 const $ = (id) => document.getElementById(id);
@@ -36,6 +36,26 @@ function card(group) {
     el("h2", { className: "adv-card__name" }, [el("a", { text: group.name, attrs: { href } })]),
     ...(group.aliases ? [el("p", { className: "adv-card__aka muted", text: `Also: ${group.aliases.join(", ")}` })] : []),
     el("p", { className: "adv-card__brief", text: group.brief }),
+    ...(group.type === "state" ? stateFacts(group) : gangFacts(group)),
+  ]);
+}
+
+/** Step 2: state-backed groups have no leak site; show who attributed them instead. */
+function stateFacts(group) {
+  const mentions = group.news.length;
+  return [
+    el("p", { className: "adv-card__attr" }, [el("strong", { text: attributionLine(group) }),
+      ...(group.attackId ? [el("span", { className: "muted", text: ` · MITRE ATT&CK ${group.attackId}` })] : [])]),
+    el("p", { className: "adv-card__foot" }, [
+      el("span", { className: "muted", text: mentions ? `In ${mentions} Cyber Sitrep issue${mentions === 1 ? "" : "s"}` : "Not in the Cyber Sitrep yet" }),
+      el("a", { text: "Profile →", attrs: { href: `group/?g=${encodeURIComponent(group.key)}`, "aria-label": `${group.name} profile` } }),
+    ]),
+  ];
+}
+
+function gangFacts(group) {
+  const href = `group/?g=${encodeURIComponent(group.key)}`;
+  return [
     el("div", { className: "adv-card__stats" }, [
       el("p", { className: "adv-card__total" }, [
         el("strong", { text: numberFmt.format(group.claims) }),
@@ -47,7 +67,7 @@ function card(group) {
       el("span", { className: "muted", text: `${numberFmt.format(group.last30)} in the last 30 days` }),
       el("a", { text: "Profile →", attrs: { href, "aria-label": `${group.name} profile` } }),
     ]),
-  ]);
+  ];
 }
 
 function other(group) {
@@ -86,7 +106,7 @@ async function init() {
     return;
   }
   $("adv-since").textContent = `From Breach Wire, ${formatDate(state.data.from)} to ${formatDate(state.data.to)}. ` +
-    "Flaws and techniques only where CISA or MITRE ATT&CK has published them. No victim names, ever.";
+    "State-backed groups only where governments have named them. Flaws and techniques only where CISA or MITRE ATT&CK has published them. No victim names, ever.";
   render();
 }
 

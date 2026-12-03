@@ -8,13 +8,13 @@
         content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Adversaries: Threat Radar</title>
-  <meta name="description" content="The ransomware and extortion gangs behind the attacks: how active they are, what they hit, how they get in, and which flaws in your stack they use.">
+  <meta name="description" content="The ransomware gangs and state-backed groups behind the attacks: what they hit, how they get in, and which flaws in your stack they use.">
   <!-- Link previews in Slack, LinkedIn, Teams (spec 009; written by scripts/site_chrome.py) -->
   <!-- social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Radar">
   <meta property="og:title" content="Adversaries: Threat Radar">
-  <meta property="og:description" content="The ransomware and extortion gangs behind the attacks: how active they are, what they hit, how they get in, and which flaws in your stack they use.">
+  <meta property="og:description" content="The ransomware gangs and state-backed groups behind the attacks: what they hit, how they get in, and which flaws in your stack they use.">
   <meta property="og:url" content="https://zelin.se/adversaries/">
   <meta property="og:image" content="https://zelin.se/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -72,7 +72,7 @@
       <div class="masthead__text">
         <p class="eyebrow">Who is behind the attacks</p>
         <h1>Adversaries</h1>
-        <p class="lede">The ransomware and extortion gangs in Breach Wire: how active they are, what they hit, how they get in, and which flaws in <em>your stack</em> they use.</p>
+        <p class="lede">The ransomware and extortion gangs in Breach Wire, and the state-backed groups named in government advisories: what they hit, how they get in, and which flaws in <em>your stack</em> they use.</p>
         <noscript><p class="notice noscript-note">Threat Radar builds this page with JavaScript, from this site only (no trackers). Turn it on to see it, or follow the same data in a feed reader: <a href="../feeds/">Feeds</a>.</p></noscript>
       </div>
     </div>
@@ -85,6 +85,7 @@
       <div class="adv-filters" role="group" aria-label="Show">
         <button type="button" class="adv-filter" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="adv-filter" data-filter="ransom" aria-pressed="false">Ransomware &amp; extortion</button>
+        <button type="button" class="adv-filter" data-filter="state" aria-pressed="false">State-backed</button>
         <button type="button" class="adv-filter" data-filter="mine" aria-pressed="false">Targets your stack</button>
       </div>
       <label class="adv-sort">Sort

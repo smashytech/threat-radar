@@ -2,16 +2,20 @@
 import { inStack } from "./stack-logic.js";
 import { groupKey } from "./breach-stats-logic.js";
 
-export const TYPE_LABEL = { ransomware: "Ransomware", extortion: "Extortion" };
+export const TYPE_LABEL = { ransomware: "Ransomware", extortion: "Extortion", state: "State-backed" };
+const GANG = new Set(["ransomware", "extortion"]);
+const isState = (g) => g.type === "state";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const byName = (a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" });
 const growth = (g) => g.last30 / Math.max(g.prev30, 1);
 
+// Step 2: state-backed groups have no claims or first-seen date, so they follow the gangs, by name.
+const statesLast = (sort) => (a, b) => Number(isState(a)) - Number(isState(b)) || (isState(a) ? byName(a, b) : sort(a, b));
 const SORTS = {
-  active: (a, b) => b.last30 - a.last30 || b.claims - a.claims || byName(a, b),
-  rising: (a, b) => Number(b.rising) - Number(a.rising) || growth(b) - growth(a) || b.last30 - a.last30 || byName(a, b),
-  newest: (a, b) => b.firstSeen.localeCompare(a.firstSeen) || byName(a, b),
+  active: statesLast((a, b) => b.last30 - a.last30 || b.claims - a.claims || byName(a, b)),
+  rising: statesLast((a, b) => Number(b.rising) - Number(a.rising) || growth(b) - growth(a) || b.last30 - a.last30 || byName(a, b)),
+  newest: statesLast((a, b) => b.firstSeen.localeCompare(a.firstSeen) || byName(a, b)),
   az: byName,
 };
 
@@ -31,11 +35,17 @@ export function targetsStack(group, vendors) {
   return stackCves(group, vendors).size > 0;
 }
 
-/** Filters: "all", "ransom" (ransomware and extortion gangs) or "mine" (targets your stack). */
+/** Filters: "all", "ransom" (ransomware and extortion gangs), "state" (step 2) or "mine" (targets your stack). */
 export function filterGroups(groups, filter, vendors) {
   if (filter === "mine") return groups.filter((g) => targetsStack(g, vendors));
-  if (filter === "ransom") return groups.filter((g) => g.type in TYPE_LABEL);
+  if (filter === "ransom") return groups.filter((g) => GANG.has(g.type));
+  if (filter === "state") return groups.filter(isState);
   return groups;
+}
+
+/** Step 2: "Attributed by US and partners to China"; empty for gangs. */
+export function attributionLine(group) {
+  return group.attribution ? `Attributed by ${group.attribution.by} to ${group.attribution.to}` : "";
 }
 
 /** Cards for gangs with an approved brief; every other gang goes in the compact list. */

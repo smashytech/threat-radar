@@ -1,7 +1,7 @@
 // group.js: one group's profile (spec 018), chosen by ?g=<key>. Reads only the site's own
 // adversaries.json and My stack (this browser). No victim names exist in the data.
 import { el, svgEl, formatDate, formatShortDay, numberFmt, loadJSON, externalLink } from "../../ui.js";
-import { findGroup, monthBars, stackCves, targetsStack, TYPE_LABEL, risingLine } from "../../adversaries-logic.js";
+import { findGroup, monthBars, stackCves, targetsStack, TYPE_LABEL, risingLine, attributionLine } from "../../adversaries-logic.js";
 import { readStack } from "../../stack-page.js";
 
 const $ = (id) => document.getElementById(id);
@@ -42,34 +42,7 @@ function rows(list) {
   ]));
 }
 
-function dateLinks(dates, href) {
-  return dates.flatMap((d, i) => [...(i ? [document.createTextNode(" · ")] : []), el("a", { text: formatShortDay(d), attrs: { href: href(d) } })]);
-}
-
-function render(group, data) {
-  const vendors = readStack().vendors;
-  document.title = `${group.name}: Adversaries: Threat Radar`;
-  $("g-name").textContent = group.name;
-  const tags = [el("span", { className: `badge badge--${group.type}`, text: TYPE_LABEL[group.type] ?? "Ransomware" })];
-  if (targetsStack(group, vendors)) tags.push(el("span", { className: "badge badge--mine", text: "Targets your stack" }));
-  if (group.rising) tags.push(el("span", { className: "badge badge--new", text: "▲ Rising", attrs: { title: risingLine(group) } }));
-  $("g-tags").replaceChildren(...tags);
-  const aka = [...(group.aliases ? [`Also: ${group.aliases.join(", ")}`] : [])];
-  if (aka.length || group.attackId) {
-    $("g-aka").replaceChildren(document.createTextNode(aka.join("")), ...(group.attackId
-      ? [document.createTextNode(aka.length ? " · " : ""), externalLink(`MITRE ATT&CK ${group.attackId} ↗`, `https://attack.mitre.org/groups/${group.attackId}/`)] : []));
-    $("g-aka").hidden = false;
-  }
-  if (group.brief) { $("g-brief").textContent = group.brief; $("g-brief").hidden = false; }
-
-  $("g-facts").replaceChildren(
-    fact(`Claims since ${formatDate(data.from)}`, numberFmt.format(group.claims)),
-    fact("Last 30 days", `${numberFmt.format(group.last30)} (${numberFmt.format(group.prev30)} the 30 days before)`),
-    fact("Days with claims", numberFmt.format(group.days)),
-    fact("First and last seen", `${formatDate(group.firstSeen)} – ${formatDate(group.lastSeen)}`));
-  $("g-chart").replaceChildren(chart(group, data.from, data.to));
-  $("g-chart-note").textContent = `*${formatDate(data.to)} is the newest day in Breach Wire, so this month is not complete.`;
-
+function renderHowIn(group, vendors) {
   const mine = stackCves(group, vendors);
   if (group.cves?.length) {
     $("g-cves").replaceChildren(...group.cves.map((c) => el("li", { className: "adv-cve" }, [
@@ -91,12 +64,58 @@ function render(group, data) {
       ...group.sources.flatMap((s, i) => [...(i ? [document.createTextNode(" · ")] : []), externalLink(`${s.title} ↗`, s.url)]));
   }
   $("g-howin").hidden = !(group.cves?.length || group.techniques?.length);
+}
 
-  $("g-sectors").replaceChildren(...rows(group.sectors));
-  $("g-countries").replaceChildren(...rows(group.countries));
+/** Step 2: a state-backed group has no leak site: attribution, flaws, techniques and news only. */
+function renderState(group) {
+  $("g-attr").textContent = `${attributionLine(group)}.`;
+  $("g-attr").hidden = false;
+  for (const id of ["g-activity", "g-sectors-box", "g-countries-box", "g-issues-box"]) $(id).hidden = true;
+  renderHowIn(group, readStack().vendors);
+  renderNews(group);
+  $("g-profile").hidden = false;
+}
+
+function renderNews(group) {
   $("g-news").replaceChildren(...(group.news.length
     ? [document.createTextNode("Cyber Sitrep: "), ...dateLinks(group.news, (d) => `../../sitrep/?d=${encodeURIComponent(d)}`)]
     : [el("span", { className: "muted", text: "The Cyber Sitrep hasn't mentioned it." })]));
+}
+
+function dateLinks(dates, href) {
+  return dates.flatMap((d, i) => [...(i ? [document.createTextNode(" · ")] : []), el("a", { text: formatShortDay(d), attrs: { href: href(d) } })]);
+}
+
+function render(group, data) {
+  const vendors = readStack().vendors;
+  document.title = `${group.name}: Adversaries: Threat Radar`;
+  $("g-name").textContent = group.name;
+  const tags = [el("span", { className: `badge badge--${group.type}`, text: TYPE_LABEL[group.type] ?? "Ransomware" })];
+  if (targetsStack(group, vendors)) tags.push(el("span", { className: "badge badge--mine", text: "Targets your stack" }));
+  if (group.rising) tags.push(el("span", { className: "badge badge--new", text: "▲ Rising", attrs: { title: risingLine(group) } }));
+  $("g-tags").replaceChildren(...tags);
+  const aka = [...(group.aliases ? [`Also: ${group.aliases.join(", ")}`] : [])];
+  if (aka.length || group.attackId) {
+    $("g-aka").replaceChildren(document.createTextNode(aka.join("")), ...(group.attackId
+      ? [document.createTextNode(aka.length ? " · " : ""), externalLink(`MITRE ATT&CK ${group.attackId} ↗`, `https://attack.mitre.org/groups/${group.attackId}/`)] : []));
+    $("g-aka").hidden = false;
+  }
+  if (group.brief) { $("g-brief").textContent = group.brief; $("g-brief").hidden = false; }
+  if (group.type === "state") return renderState(group);
+
+  $("g-facts").replaceChildren(
+    fact(`Claims since ${formatDate(data.from)}`, numberFmt.format(group.claims)),
+    fact("Last 30 days", `${numberFmt.format(group.last30)} (${numberFmt.format(group.prev30)} the 30 days before)`),
+    fact("Days with claims", numberFmt.format(group.days)),
+    fact("First and last seen", `${formatDate(group.firstSeen)} – ${formatDate(group.lastSeen)}`));
+  $("g-chart").replaceChildren(chart(group, data.from, data.to));
+  $("g-chart-note").textContent = `*${formatDate(data.to)} is the newest day in Breach Wire, so this month is not complete.`;
+
+  renderHowIn(group, vendors);
+
+  $("g-sectors").replaceChildren(...rows(group.sectors));
+  $("g-countries").replaceChildren(...rows(group.countries));
+  renderNews(group);
   const shown = group.issues.slice(0, ISSUES_SHOWN);
   $("g-issues").replaceChildren(
     document.createTextNode(`Named in ${group.issues.length} issue${group.issues.length === 1 ? "" : "s"}: `),

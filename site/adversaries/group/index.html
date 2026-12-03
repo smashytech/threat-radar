@@ -8,13 +8,13 @@
         content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>Group profile: Adversaries: Threat Radar</title>
-  <meta name="description" content="A ransomware or extortion group's profile: activity, sectors and countries, the flaws it uses and the techniques it is known for.">
+  <meta name="description" content="A ransomware gang's or state-backed group's profile: what it hits, the flaws it uses and the techniques it is known for.">
   <!-- Link previews in Slack, LinkedIn, Teams (spec 009; written by scripts/site_chrome.py) -->
   <!-- social -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Threat Radar">
   <meta property="og:title" content="Group profile: Adversaries: Threat Radar">
-  <meta property="og:description" content="A ransomware or extortion group's profile: activity, sectors and countries, the flaws it uses and the techniques it is known for.">
+  <meta property="og:description" content="A ransomware gang's or state-backed group's profile: what it hits, the flaws it uses and the techniques it is known for.">
   <meta property="og:url" content="https://zelin.se/adversaries/group/">
   <meta property="og:image" content="https://zelin.se/social-card.png">
   <meta property="og:image:width" content="1200">
@@ -74,6 +74,7 @@
         <p class="adv-tags" id="g-tags"></p>
         <h1 id="g-name">Group profile</h1>
         <p class="adv-aka muted" id="g-aka" hidden></p>
+        <p class="adv-attr" id="g-attr" hidden></p>
         <p class="lede" id="g-brief" hidden></p>
         <noscript><p class="notice noscript-note">Threat Radar builds this page with JavaScript, from this site only (no trackers). Turn it on to see it, or follow the same data in a feed reader: <a href="../../feeds/">Feeds</a>.</p></noscript>
       </div>
@@ -90,7 +91,7 @@
 
     <div class="adv-profile" id="g-profile" hidden>
       <div class="adv-profile__main">
-        <section class="adv-box" aria-labelledby="g-activity-title">
+        <section class="adv-box" id="g-activity" aria-labelledby="g-activity-title">
           <h2 class="adv-box__title" id="g-activity-title">Activity</h2>
           <dl class="adv-facts" id="g-facts"></dl>
           <figure class="adv-chart">
@@ -116,11 +117,11 @@
       </div>
 
       <aside class="adv-profile__side">
-        <section class="adv-box" aria-labelledby="g-sectors-title">
+        <section class="adv-box" id="g-sectors-box" aria-labelledby="g-sectors-title">
           <h2 class="adv-box__title" id="g-sectors-title">Sectors</h2>
           <ul class="adv-rows" id="g-sectors"></ul>
         </section>
-        <section class="adv-box" aria-labelledby="g-countries-title">
+        <section class="adv-box" id="g-countries-box" aria-labelledby="g-countries-title">
           <h2 class="adv-box__title" id="g-countries-title">Countries</h2>
           <ul class="adv-rows" id="g-countries"></ul>
           <p class="muted adv-box__note">Listed on N days: the number of Breach Wire issues that named the sector or country for this group. Not victim counts.</p>
@@ -129,7 +130,7 @@
           <h2 class="adv-box__title" id="g-news-title">In the news</h2>
           <p id="g-news"></p>
         </section>
-        <section class="adv-box" aria-labelledby="g-issues-title">
+        <section class="adv-box" id="g-issues-box" aria-labelledby="g-issues-title">
           <h2 class="adv-box__title" id="g-issues-title">In Breach Wire</h2>
           <p id="g-issues"></p>
         </section>
