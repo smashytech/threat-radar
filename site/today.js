@@ -9,11 +9,23 @@ import { el, numberFmt, formatDate, formatLongDate, formatShortDay, monthFmt, mo
 import { monthlyCounts } from "./stats.js";
 import { teaserLabel, newsIndex } from "./sitrep-logic.js";
 import {
-  firstSentence, weekLine, weekEntries, newest, dueStatus, todayNumbers, wireBars, busiestMonth, stackWeekCount,
+  firstSentence, weekLine, weekEntries, newest, dueStatus, todayNumbers, wireBars, busiestMonth, stackWeekCount, OVERDUE_HELP,
 } from "./today-logic.js";
 import { readStack } from "./stack-page.js";
+import { normaliseCve } from "./cve-logic.js";
 
 enableInfoTips(); // tap/Escape behaviour for the (i) tips (spec 007 A1)
+
+// Spec 019: the "Look up a CVE" box. The security policy blocks form submissions, so script opens the page.
+document.getElementById("lookup-form")?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const input = document.getElementById("lookup-input");
+  const error = document.getElementById("lookup-error");
+  const id = normaliseCve(input.value);
+  error.hidden = Boolean(id);
+  error.textContent = id ? "" : "That isn't a CVE number (format: CVE-2026-12345).";
+  if (id) location.href = `cve/?id=${encodeURIComponent(id)}`;
+});
 const $ = (id) => document.getElementById(id);
 
 // Old links (bookmarks, feeds, Slack) pointed at the Radar on the front page:
@@ -110,8 +122,6 @@ function renderWireNumbers(bw) {
   sweden.classList.toggle("glance__n--ok", n.sweden === 0);
 }
 
-const OVERDUE_HELP = "CISA's patch deadline for this flaw has passed. The deadline binds US federal agencies; " +
-  "for everyone else it shows how urgent CISA thinks it is. This site can't see whether you've patched.";
 
 function renderKev(kev, today) {
   const items = newest(kev, 4).map((e, i) => {

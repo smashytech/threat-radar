@@ -25,6 +25,7 @@ the table says so.
 | [015 Group briefs](015-group-briefs) | Short written briefs per gang (reviewed by the owner) plus facts computed from the data, in the Trends (i) | |
 | [016 Structured ledger](016-structured-ledger) | Ledger cards built only from data we control (brief, facts, country and sector chips); the newsletter's notes are no longer stored | |
 | [017 CVE links](017-cve-links) | "In the news" on KEV entries (Exploited, Today) linking to the Sitrep; a "Ransomware" tag on the Sitrep's KEV chips | |
+| [019 CVE lookup](019-cve-lookup) | A `/cve/` page that answers any CVE number (in CISA's catalog or not, fix-by date, ransomware, your stack, Sitrep mentions); reached from a box on Today and from Exploited's search | 018 (gang pages) is on hold |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,

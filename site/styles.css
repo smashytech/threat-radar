@@ -973,3 +973,29 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 .chip--sector { background: var(--accent-soft); color: var(--accent); }
 .chip--none { background: none; color: var(--text-2); padding-left: 0; }
 .chip--more { font: inherit; font-size: 13px; border: 0; cursor: pointer; background: none; color: var(--text-2); text-decoration: underline; }
+
+/* ---------- CVE lookup (spec 019) ---------- */
+.cve-page { padding-top: 28px; padding-bottom: 48px; }
+.cve-page > * { max-width: 760px; }
+.cve-form__label { display: block; font-weight: 600; margin-bottom: 6px; }
+.cve-form__row { display: flex; gap: 8px; flex-wrap: wrap; }
+.cve-form__row input { flex: 1 1 220px; min-width: 0; font: 500 16px var(--mono); padding: 10px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.cve-form__row input[aria-invalid="true"] { border-color: var(--alert); }
+.cve-form__error { color: var(--alert); margin: 8px 0 0; font-size: 14px; }
+.cve-answer { margin-top: 24px; padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.cve-answer__id { color: var(--accent); margin: 0 0 4px; }
+.cve-answer__verdict { font-size: 22px; margin: 0 0 10px; }
+.cve-answer__verdict--clear { color: var(--text); }
+.cve-answer__note, .cve-answer__desc { margin: 0 0 14px; }
+.cve-answer__news { margin: 14px 0 8px; font-size: 14px; }
+.cve-answer__links { margin: 8px 0 0; font-size: 14px; }
+.cve-answer .info-tip { vertical-align: middle; }
+.cve-answer__verdict--exploited { color: var(--alert); }
+.cve-answer__name { font-weight: 600; margin: 0 0 8px; }
+
+/* Today page lookup box (spec 019) */
+.today-lookup { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 28px 0 0; }
+.today-lookup__label { font-weight: 600; }
+.today-lookup input { flex: 1 1 200px; max-width: 280px; min-width: 0; font: 500 15px var(--mono); padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); color: var(--text); }
+.today-lookup__error { flex-basis: 100%; margin: 0; color: var(--alert); font-size: 14px; }
+.empty__lookup { margin: 12px 0 0; }

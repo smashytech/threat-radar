@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 018-gang-pages |
-| **Status** | Draft v1, waiting for "go" |
+| **Status** | On hold (owner, 2026-12-03: "its pretty heavy so im not in the mood for that right now") |
 | **Owner** | smashytech |
 | **Builds on** | [010](../010-breach-statistics/spec.md) (Trends), [015](../015-group-briefs/spec.md) (briefs), [016](../016-structured-ledger/spec.md) (clean per-gang lists) |
 | **Created** | 2026-12-03 |

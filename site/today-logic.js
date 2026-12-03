@@ -96,3 +96,7 @@ export function busiestMonth(months) {
 export function stackWeekCount(entries, vendors, today) {
   return weekEntries(entries, today).filter((e) => inStack(e, vendors)).length;
 }
+
+/** The (i) text next to "Overdue" (spec 007 A1); shared with the CVE lookup (spec 019). */
+export const OVERDUE_HELP = "CISA's patch deadline for this flaw has passed. The deadline binds US federal agencies; " +
+  "for everyone else it shows how urgent CISA thinks it is. This site can't see whether you've patched.";

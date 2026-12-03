@@ -123,6 +123,14 @@
       <div class="today-chart" id="today-chart"></div>
     </section>
 
+    <!-- Spec 019: jumps to the CVE lookup page; nothing is sent anywhere. -->
+    <form class="today-lookup needs-js" id="lookup-form" role="search" novalidate>
+      <label class="today-lookup__label" for="lookup-input">Look up a CVE</label>
+      <input type="text" id="lookup-input" placeholder="CVE-2026-12345" autocomplete="off" spellcheck="false" aria-describedby="lookup-error">
+      <button type="submit" class="button">Look up</button>
+      <p class="today-lookup__error" id="lookup-error" role="alert" hidden></p>
+    </form>
+
     <p class="today-more">Looking for search, filters and the full list? <a href="exploited/">Open Exploited →</a></p>
   </main>
 

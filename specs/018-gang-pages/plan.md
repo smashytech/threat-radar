@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec** | [spec.md](./spec.md) |
-| **Status** | Draft v1, waiting for "go" |
+| **Status** | On hold (owner, 2026-12-03: "its pretty heavy so im not in the mood for that right now") |
 
 ```
  stored issues (clean lists, spec 016) + briefs (spec 015)
