@@ -89,3 +89,44 @@ export function findGroup(data, g) {
 export function risingLine({ last30, prev30 }) {
   return `${last30} claim${last30 === 1 ? "" : "s"} in the last 30 days (${prev30} the 30 days before)`;
 }
+
+// ---------- Spec 020: daily activity and rank ----------
+
+export const DAILY_DAYS = 60;
+
+/** One slot per day for the 60 days ending on `to` (the newest day in Breach Wire); days without claims are 0. */
+export function dailySlots(daily, to, days = DAILY_DAYS) {
+  if (!to) return [];
+  const end = new Date(`${to}T00:00:00Z`);
+  return Array.from({ length: days }, (_, i) => {
+    const d = new Date(end);
+    d.setUTCDate(end.getUTCDate() - (days - 1 - i));
+    const date = d.toISOString().slice(0, 10);
+    return { date, claims: daily?.[date] ?? 0 };
+  });
+}
+
+/** The busiest day (the first of equal days), or null when there were no claims. */
+export function peakDay(slots) {
+  return slots.reduce((best, s) => (s.claims > (best?.claims ?? 0) ? s : best), null);
+}
+
+/** For screen readers: "Last 60 days: 85 claims on 3 days, most on Thu 19 Nov: 41." */
+export function dailySummary(slots, formatDay) {
+  const total = slots.reduce((sum, s) => sum + s.claims, 0);
+  if (!total) return `Last ${slots.length} days: no claims.`;
+  const active = slots.filter((s) => s.claims > 0).length;
+  const peak = peakDay(slots);
+  return `Last ${slots.length} days: ${total} claim${total === 1 ? "" : "s"} on ${active} day${active === 1 ? "" : "s"}, most on ${formatDay(peak.date)}: ${peak.claims}.`;
+}
+
+export function rankLine(r) {
+  return r ? `#${r.rank} of ${r.of}` : "not active";
+}
+
+/** The month of the newest day ("so far") and the month before it. */
+export function monthKeys(to) {
+  const [y, m] = to.slice(0, 7).split("-").map(Number);
+  const before = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+  return { now: to.slice(0, 7), before };
+}

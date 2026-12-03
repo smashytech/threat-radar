@@ -1,7 +1,8 @@
 // group.js: one group's profile (spec 018), chosen by ?g=<key>. Reads only the site's own
 // adversaries.json and My stack (this browser). No victim names exist in the data.
-import { el, svgEl, formatDate, formatShortDay, numberFmt, loadJSON, externalLink } from "../../ui.js";
-import { findGroup, monthBars, stackCves, targetsStack, TYPE_LABEL, risingLine, attributionLine } from "../../adversaries-logic.js";
+import { el, svgEl, formatDate, formatShortDay, numberFmt, loadJSON, externalLink, debounce } from "../../ui.js";
+import { findGroup, stackCves, targetsStack, TYPE_LABEL, risingLine, attributionLine,
+  dailySlots, peakDay, dailySummary, rankLine, monthKeys } from "../../adversaries-logic.js";
 import { readStack } from "../../stack-page.js";
 
 const $ = (id) => document.getElementById(id);
@@ -12,18 +13,34 @@ function fact(label, value) {
   return el("div", {}, [el("dt", { text: label }), el("dd", { text: value })]);
 }
 
-function chart(group, from, to) {
-  const bars = monthBars(group.months, from, to);
-  const w = 48, gap = 16, h = 120, top = 18;
-  const width = bars.length * (w + gap) - gap;
-  const svg = svgEl("svg", { class: "adv-chart__svg", viewBox: `0 0 ${width} ${h + top + 22}`, width, height: h + top + 22, role: "img",
-    "aria-label": `Claims per month: ${bars.map((b) => `${b.label} ${b.claims}${b.partial ? " so far" : ""}`).join(", ")}` });
-  bars.forEach((b, i) => {
-    const x = i * (w + gap), bh = Math.max(2, Math.round(b.share * h));
-    svg.append(svgEl("rect", { class: `adv-bar${b.partial ? " adv-bar--partial" : ""}`, x, y: top + h - bh, width: w, height: bh, rx: 4 }));
-    svg.append(svgEl("text", { class: "adv-chart__value", x: x + w / 2, y: top + h - bh - 5, "text-anchor": "middle" }, numberFmt.format(b.claims)));
-    svg.append(svgEl("text", { class: "adv-chart__label", x: x + w / 2, y: top + h + 17, "text-anchor": "middle" }, b.label + (b.partial ? "*" : "")));
+const monthName = (ym) => new Date(`${ym}-01T00:00:00Z`).toLocaleString("en-GB", { month: "long", timeZone: "UTC" });
+
+/** Spec 020: claims per day for the last 60 days; empty days stay visible as a thin line. */
+function dailyChart(group, to) {
+  const slots = dailySlots(group.daily, to);
+  const peak = peakDay(slots);
+  // Bars sized to the space available, so the dates stay readable on a phone (5–10 px per day).
+  const step = Math.max(5, Math.min(10, Math.floor((($("g-chart").clientWidth || 598) + 2) / slots.length)));
+  const gap = step >= 8 ? 2 : 1, w = step - gap, h = 96, top = 18, bottom = 22;
+  const width = slots.length * (w + gap) - gap;
+  const svg = svgEl("svg", { class: "adv-chart__svg", viewBox: `0 0 ${width} ${top + h + bottom}`, width, height: top + h + bottom,
+    role: "img", "aria-label": dailySummary(slots, formatShortDay) });
+  const max = Math.max(1, peak?.claims ?? 0);
+  slots.forEach((s, i) => {
+    const x = i * (w + gap);
+    if (!s.claims) {
+      svg.append(svgEl("rect", { class: "adv-daily__empty", x, y: top + h - 1, width: w, height: 1 }));
+      return;
+    }
+    const bh = Math.max(2, Math.round((s.claims / max) * h));
+    svg.append(svgEl("rect", { class: "adv-bar", x, y: top + h - bh, width: w, height: bh, rx: 1.5 }, ));
+    if (s === peak) svg.append(svgEl("text", { class: "adv-chart__value", x: x + w / 2, y: top + h - bh - 5, "text-anchor": "middle" }, String(s.claims)));
   });
+  for (const i of [0, Math.floor((slots.length - 1) / 2), slots.length - 1]) {
+    const anchor = i === 0 ? "start" : i === slots.length - 1 ? "end" : "middle";
+    const x = i === 0 ? 0 : i === slots.length - 1 ? width : i * (w + gap) + w / 2;
+    svg.append(svgEl("text", { class: "adv-chart__label", x, y: top + h + 17, "text-anchor": anchor }, formatShortDay(slots[i].date)));
+  }
   return svg;
 }
 
@@ -103,13 +120,16 @@ function render(group, data) {
   if (group.brief) { $("g-brief").textContent = group.brief; $("g-brief").hidden = false; }
   if (group.type === "state") return renderState(group);
 
+  // Spec 020: lead with what the card can't show: where it ranks, and day-by-day activity.
+  const { now, before } = monthKeys(data.to);
+  const ranks = group.ranks ?? {};
   $("g-facts").replaceChildren(
-    fact(`Claims since ${formatDate(data.from)}`, numberFmt.format(group.claims)),
-    fact("Last 30 days", `${numberFmt.format(group.last30)} (${numberFmt.format(group.prev30)} the 30 days before)`),
+    fact(`Rank in ${monthName(now)} (so far)`, rankLine(ranks[now])),
+    fact(`Rank in ${monthName(before)}`, rankLine(ranks[before])),
+    fact(`Share of all claims in ${monthName(now)}`, ranks[now] ? `${ranks[now].share.toFixed(1)} %` : "–"),
     fact("Days with claims", numberFmt.format(group.days)),
     fact("First and last seen", `${formatDate(group.firstSeen)} – ${formatDate(group.lastSeen)}`));
-  $("g-chart").replaceChildren(chart(group, data.from, data.to));
-  $("g-chart-note").textContent = `*${formatDate(data.to)} is the newest day in Breach Wire, so this month is not complete.`;
+  $("g-chart-note").textContent = `Counted on the day the claims were posted. Rank and share are worked out exactly as in Trends. Newest day: ${formatDate(data.to)}.`;
 
   renderHowIn(group, vendors);
 
@@ -117,11 +137,14 @@ function render(group, data) {
   $("g-countries").replaceChildren(...rows(group.countries));
   renderNews(group);
   const shown = group.issues.slice(0, ISSUES_SHOWN);
+  const drawChart = () => $("g-chart").replaceChildren(dailyChart(group, data.to));
   $("g-issues").replaceChildren(
     document.createTextNode(`Named in ${group.issues.length} issue${group.issues.length === 1 ? "" : "s"}: `),
     ...dateLinks(shown, (d) => `../../breaches/?d=${encodeURIComponent(d)}`),
     ...(group.issues.length > ISSUES_SHOWN ? [el("span", { className: "muted", text: ` and ${group.issues.length - ISSUES_SHOWN} earlier` })] : []));
   $("g-profile").hidden = false;
+  drawChart(); // after the profile is shown, so the chart can measure its width
+  window.addEventListener("resize", debounce(drawChart, 150));
 }
 
 async function init() {

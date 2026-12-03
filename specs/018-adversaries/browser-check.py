@@ -85,7 +85,14 @@ with sync_playwright() as p:
         settle(pg, B + "adversaries/group/?g=akira", "#g-profile:not([hidden])")
         ok(f"{tag} profile: name, brief, ATT&CK", pg.inner_text("#g-name") == "Akira" and pg.inner_text("#g-brief") == a["brief"]
            and "G1024" in pg.inner_text("#g-aka"))
-        ok(f"{tag} profile: chart has a bar per month", pg.locator("#g-chart rect.adv-bar").count() == N_MONTHS)
+        # Spec 020: daily chart (60 slots, peak matches the file) and rank lines instead of the monthly chart
+        slots = pg.locator("#g-chart rect.adv-bar").count() + pg.locator("#g-chart rect.adv-daily__empty").count()
+        ok(f"{tag} 020: daily chart has 60 day slots", slots == 60)
+        ok(f"{tag} 020: peak label matches the file", pg.text_content("#g-chart text.adv-chart__value") == str(max(a["daily"].values())))
+        ok(f"{tag} 020: chart has a summary for screen readers", pg.get_attribute("#g-chart svg", "aria-label").startswith("Last 60 days:"))
+        now = DATA["to"][:7]
+        ok(f"{tag} 020: rank this month matches the file", f"#{a['ranks'][now]['rank']} of {a['ranks'][now]['of']}" in pg.inner_text("#g-facts"))
+        ok(f"{tag} 020: no 'claims since' on the profile", "Claims since" not in pg.inner_text("#g-facts"))
         ok(f"{tag} profile: 8 flaws, SonicWall marked yours", pg.locator("#g-cves li").count() == len(a["cves"])
            and pg.locator("#g-cves li:has-text('CVE-2024-40766') .badge--mine").count() == 1
            and pg.locator("#g-cves .badge--mine").count() == 1)
@@ -111,6 +118,16 @@ with sync_playwright() as p:
         ok(f"{tag} profile without curated facts hides 'How it gets in'", pg.is_hidden("#g-howin") and pg.inner_text("#g-name") == BY["qilin"]["name"])
         settle(pg, B + "adversaries/group/?g=nobody-here", "#g-missing:not([hidden])")
         ok(f"{tag} unknown key: message and link", pg.is_visible("#g-missing a[href='../']") and pg.is_hidden("#g-profile"))
+
+        # Spec 020: Trends' #1 this month says "#1" on its profile, with the same share
+        settle(pg, B + "breaches/#trends", "#top-groups li")
+        top = pg.locator("#top-groups li:first-child")
+        tname = top.locator(".top-groups__name a.group-link").inner_text()
+        tshare = top.locator(".top-groups__hits").inner_text().split("·")[1].strip().replace(" %", "").replace("\u202f%", "").replace("%", "").strip()
+        top.locator(".top-groups__name a.group-link").click()
+        pg.wait_for_selector("#g-profile:not([hidden])")
+        facts = pg.inner_text("#g-facts")
+        ok(f"{tag} 020: Trends #1 ({tname}) is #1 on its profile, same share", "#1 of" in facts and tshare.replace(",", ".") in facts.replace(",", "."))
 
         # Ways in: Trends, Breach Wire, menu
         settle(pg, B + "breaches/#trends", "#top-groups li")

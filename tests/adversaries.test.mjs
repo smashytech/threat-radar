@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  sortGroups, filterGroups, targetsStack, stackCves, splitOverview, monthBars, findGroup, TYPE_LABEL, risingLine, attributionLine, firstSeenLine,
+  sortGroups, filterGroups, targetsStack, stackCves, splitOverview, monthBars, findGroup, TYPE_LABEL, risingLine, attributionLine, firstSeenLine, dailySlots, peakDay, dailySummary, rankLine, monthKeys,
 } from "../site/adversaries-logic.js";
 
 const G = (key, more = {}) => ({ key, name: key.toUpperCase(), type: "ransomware", claims: 10, last30: 5, prev30: 5,
@@ -113,4 +113,30 @@ test("A1: first-seen line", () => {
   assert.equal(firstSeenLine({ firstSeen: "2026-10-01" }, "2026-10-01"), "since-start");
   assert.equal(firstSeenLine({ firstSeen: "2026-11-09" }, "2026-10-01"), "dated");
   assert.equal(firstSeenLine({}, "2026-10-01"), null);
+});
+
+// Spec 020 (AC-2): daily activity and rank lines.
+test("020: 60 day slots ending on the newest day, zeros filled in", () => {
+  const slots = dailySlots({ "2026-12-02": 4, "2026-10-04": 5, "2026-11-01": 7 }, "2026-12-02");
+  assert.equal(slots.length, 60);
+  assert.deepEqual(slots.at(-1), { date: "2026-12-02", claims: 4 });
+  assert.equal(slots[0].date, "2026-10-04");
+  assert.equal(slots[0].claims, 5);
+  assert.equal(slots.filter((s) => s.claims > 0).length, 3);
+  assert.deepEqual(dailySlots({}, null), []);
+});
+
+test("020: peak day and summary", () => {
+  const slots = dailySlots({ "2026-11-19": 41, "2026-11-20": 41, "2026-12-01": 3 }, "2026-12-02");
+  assert.deepEqual(peakDay(slots), { date: "2026-11-19", claims: 41 }); // first of equal days
+  assert.equal(peakDay(dailySlots({}, "2026-12-02")), null);
+  assert.equal(dailySummary(slots, (d) => d), "Last 60 days: 85 claims on 3 days, most on 2026-11-19: 41.");
+  assert.equal(dailySummary(dailySlots({}, "2026-12-02"), (d) => d), "Last 60 days: no claims.");
+});
+
+test("020: rank lines", () => {
+  assert.equal(rankLine({ rank: 2, of: 61, share: 14.2 }), "#2 of 61");
+  assert.equal(rankLine(undefined), "not active");
+  assert.deepEqual(monthKeys("2026-12-02"), { now: "2026-12", before: "2026-11" });
+  assert.deepEqual(monthKeys("2027-01-05"), { now: "2027-01", before: "2026-12" });
 });
