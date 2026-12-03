@@ -28,4 +28,6 @@
 |---|---|---|
 | **AC-6** | Builder tests: a state entry needs name, brief (≤160), attribution (`to` and `by`) and a source; the key must be the name's key; gangs may not carry these fields; a state key may not clash with a gang; state groups get no activity fields; Sitrep matching needs no ransomware context and skips aliases under 5 characters. Page-logic tests: State-backed filter, gangs filter without them, state groups after the gangs. Browser check (390 and 1280 px): the filter shows exactly the six; cards say who attributed them; profiles show the attribution line and hide the leak-site sections; flaws, techniques, sources and news match the file. All 12 CVEs are in CISA's catalog; the 6 Sitrep matches were checked by hand and are genuine. 126 checks in total, all pass | ✅ |
 
+Owner approved the six state-backed entries 2026-12-03 15:53 ("approved").
+
 Volt Typhoon has no CVEs: the advisory's own CVE list couldn't be read from the official source, so none were taken from secondary write-ups. CyberAv3ngers has no ATT&CK group ID (not confirmed).

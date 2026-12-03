@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 018-adversaries (was 018-gang-pages) |
-| **Status** | Step 1 done 2026-12-03 ("go" 15:27; curated entries approved 15:38). Step 2 approved ("go", 15:46), in progress |
+| **Status** | Step 1 done 2026-12-03 ("go" 15:27; curated entries approved 15:38). Step 2 done ("go" 15:46; entries approved 15:53) |
 | **Owner** | smashytech |
 | **Builds on** | [010](../010-breach-statistics/spec.md) (Trends), [015](../015-group-briefs/spec.md) (briefs), [016](../016-structured-ledger/spec.md) (clean per-gang lists), [019](../019-cve-lookup/spec.md) (CVE lookup), [007 A6](../007-briefing-redesign/amendments.md) (dropdown menu) |
 | **Created** | 2026-12-03 · rescoped 2026-12-03 15:10 from the mockup ("this is very very cool, i want this!") |
