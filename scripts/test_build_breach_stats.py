@@ -146,6 +146,12 @@ class GroupFactsTest(unittest.TestCase):
         qilin = next(e for e in g["groups"] if e["name"] == "Qilin")
         self.assertEqual((qilin["firstSeen"], qilin["activeDays"]), ("2026-11-01", {"2026-11": 1}))
 
+    def test_records_start_is_included(self):
+        """Spec 003 A2: the ledger's (i) needs the first day of our records without loading the statistics."""
+        g = self.build([issue("2026-10-30", issue_no=1), issue("2026-11-01", issue_no=2)])
+        self.assertEqual(g["from"], "2026-10-30")
+        self.assertIsNone(self.build([])["from"])
+
     def test_brief_is_attached_by_group_key(self):
         briefs = {"akira": {"name": "Akira", "brief": "Ransomware group active since 2023."}}
         g = self.build([issue("2026-11-01", groups=[("Akira", V - 1), ("Qilin", 1)])], briefs)
@@ -159,6 +165,7 @@ class GroupFactsTest(unittest.TestCase):
         g = self.build([i])
         self.assertNotIn("PLANTED", json.dumps(g))
         self.assertEqual(set(g["groups"][0]), {"name", "firstSeen", "activeDays", "latestIssue"})
+        self.assertEqual(set(g), {"from", "groups"})
 
     def test_names_match_trends(self):
         issues = [issue("2026-11-01", issue_no=1, groups=[("The Gentlemen", V)]), issue("2026-11-02", issue_no=2, groups=[("THE GENTLEMEN", V)]),

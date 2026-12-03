@@ -38,7 +38,7 @@ async function open(browser, opts = {}, route) {
     await p.click('#tab-trends');
     await p.waitForSelector('#trends:not([hidden])');
     const after = requests.filter((u) => /breachwire-groups\.json/.test(u)).length;
-    check('AC-4', 'The profiles are fetched only when Trends is opened', before === 0 && after === 1, `${before} → ${after}`);
+    check('AC-4', 'The gang file is fetched once, with the issue (spec 003 A2), and reused by Trends', before === 1 && after === 1, `${before} → ${after}`);
     await ctx.close();
   }
 

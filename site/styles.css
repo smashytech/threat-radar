@@ -958,3 +958,7 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 .not-found__title { font-size: 18px; margin: 0 0 12px; }
 .not-found__links { margin: 0; padding-left: 20px; line-height: 1.9; }
 .not-found__links a { font-weight: 600; }
+
+/* ---------- Ledger: the gang (i) (spec 003 amendment A2) ---------- */
+.ledger__top { position: relative; }
+.ledger__name { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }

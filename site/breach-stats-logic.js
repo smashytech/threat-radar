@@ -117,3 +117,8 @@ export function factsLine(group, ym, daysCovered, since) {
   if (!active || !daysCovered) return first;
   return `${first} · active on ${active} of ${daysCovered} days in ${MONTHS[Number(ym.slice(5)) - 1]}`;
 }
+
+/** Spec 003 A2: the same key as the gatekeeper's group_key (NFKD, lower case, letters and digits only). */
+export function groupKey(name) {
+  return String(name).normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+}

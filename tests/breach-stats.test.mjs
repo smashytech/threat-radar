@@ -3,7 +3,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { monthName, monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, tabFromHash, TABS, groupIndex, factsLine } from "../site/breach-stats-logic.js";
+import { monthName, monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, tabFromHash, TABS, groupIndex, factsLine, groupKey } from "../site/breach-stats-logic.js";
 
 const SECTORS = ["Healthcare & life sciences", "Education", "Not disclosed", "Other"];
 const month = (m, victims, sectors, groups, newGroups = null, days = 30) =>
@@ -98,4 +98,13 @@ test("spec 015: the facts line follows the picked month and says when our record
   assert.equal(factsLine({ ...g, firstSeen: "2026-10-01" }, "2026-11", 24, "2026-10-01"),
     "In Breach Wire since our records began (1 Oct 2026) · active on 23 of 24 days in November");
   assert.equal(factsLine(g, "2026-12", 0, "2026-10-01"), "In Breach Wire since 2 Oct 2026");
+});
+
+test("spec 003 A2: group keys match the Python gatekeeper's group_key", () => {
+  assert.equal(groupKey("The Gentlemen"), "thegentlemen");
+  assert.equal(groupKey("THE GENTLEMEN"), "thegentlemen");
+  assert.equal(groupKey("INC Ransom"), "incransom");
+  assert.equal(groupKey("Inc. Ransom"), "incransom");
+  assert.equal(groupKey("N0n"), "n0n");
+  assert.equal(groupKey("Café-Crew"), "cafecrew", "accents fold like NFKD");
 });

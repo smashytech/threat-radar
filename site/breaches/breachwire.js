@@ -12,7 +12,7 @@
 import { el, svgEl, numberFmt, formatDate, formatLongDate, formatShortDay, localToday, loadJSON, infoTip, enableInfoTips } from "../ui.js";
 import { pickIssueDate } from "../sitrep-logic.js";
 import { swedenStatus, regionTotals, ransomwareKev, chartBars, archiveNote } from "../breachwire-logic.js";
-import { monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, monthName, tabFromHash, TABS, groupIndex, factsLine } from "../breach-stats-logic.js";
+import { monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, monthName, tabFromHash, TABS, groupIndex, factsLine, groupKey } from "../breach-stats-logic.js";
 import { inStack } from "../stack-logic.js";
 import { readStack, renderStackLine } from "../stack-page.js";
 
@@ -83,13 +83,26 @@ function setupTabs() {
 
 let trendsLoading = null;
 let groupInfo = new Map();
+let groupInfoByKey = new Map();
+let groupInfoLoading = null;
+/** Spec 015 / 003 A2: the gangs' briefs and facts, fetched once and shared by the ledger and Trends. */
+function loadGroupInfo() {
+  groupInfoLoading ??= loadJSON("../data/breachwire-groups.json", { optional: true })
+    .catch(() => null)
+    .then((data) => {
+      groupInfo = groupIndex(data);
+      groupInfoByKey = new Map([...groupInfo.values()].map((g) => [groupKey(g.name), g]));
+      if (data && typeof data.from === "string") statsFrom = data.from;
+    });
+  return groupInfoLoading;
+}
 function loadTrends() {
   trendsLoading ??= (async () => {
     try {
       // Spec 013/015: briefs and facts per gang come with the statistics; Trends works without them.
-      const groupsPromise = loadJSON("../data/breachwire-groups.json", { optional: true }).catch(() => null);
+      const groupsPromise = loadGroupInfo();
       const stats = await loadJSON("../data/breachwire-stats.json", { optional: true });
-      groupInfo = groupIndex(await groupsPromise);
+      await groupsPromise;
       if (!stats || !Array.isArray(stats.months) || !stats.months.length) {
         $("trends-status").textContent = "No statistics yet.";
         return;
@@ -154,10 +167,10 @@ const MOVES = {
 };
 
 /** Spec 015: an (i) with the gang's written brief (if any), facts for the picked month and its latest issue. */
-function groupTip(name, rank, month, daysCovered) {
-  const g = groupInfo.get(name);
+function groupTip(name, id, month, daysCovered) {
+  const g = groupInfo.get(name) ?? groupInfoByKey.get(groupKey(name));
   if (!g) return [];
-  return infoTip(`group-tip-${rank}`, `About ${name}`, [
+  return infoTip(`group-tip-${id}`, `About ${name}`, [
     el("strong", { className: "group-tip__name", text: name }),
     ...(g.brief ? [el("span", { className: "group-tip__brief", text: g.brief })] : []),
     el("span", { className: "group-tip__facts", text: factsLine(g, month, daysCovered, statsFrom) }),
@@ -169,7 +182,7 @@ function groupTip(name, rank, month, daysCovered) {
 
 let statsFrom = null;
 function renderTopGroups(stats, month) {
-  statsFrom = stats.from;
+  statsFrom = stats.from ?? statsFrom;
   const daysCovered = stats.months.find((m) => m.month === month)?.days ?? 0;
   const items = topGroups(stats, month, 10).map((g) => {
     const mark = g.move ? MOVES[g.move.kind](g.move) : null;
@@ -208,6 +221,7 @@ function renderIssue(issue) {
   renderRegions(issue.regions, issue.stats.victims);
   renderBars($("sectors"), issue.sectors.map((s) => ({ label: s.sector, count: s.count })), issue.stats.victims);
   renderLedger(issue.groups);
+  addLedgerTips(issue).catch((err) => console.error(err)); // extra; the issue stays usable without it
   renderQuality(issue);
   $("issue-body").hidden = false;
 }
@@ -243,15 +257,25 @@ function renderRegions(regions, victims) {
 function renderLedger(groups) {
   const cards = groups.map((g) => el("li", { className: "ledger__card" }, [
     el("p", { className: "ledger__top" }, [
-      el("span", { className: "ledger__name", text: g.name }),
+      el("span", { className: "ledger__name", text: g.name, attrs: { "data-group": g.name } }),
       el("span", { className: "badge badge--ransom", text: `${g.hits} ${g.hits === 1 ? "posting" : "postings"}` }),
     ]),
-    g.profile ? el("p", { className: "ledger__profile", text: g.profile }) : el("p", { className: "muted", text: "No profile yet." }),
+    g.profile ? el("p", { className: "ledger__profile", text: g.profile }) : el("p", { className: "muted", text: "No notes on this gang today." }),
     el("p", { className: "ledger__meta" }, [el("strong", { text: "Countries: " }), document.createTextNode(g.countries || "Not disclosed")]),
     el("p", { className: "ledger__meta" }, [el("strong", { text: "Sectors: " }), document.createTextNode(g.sectors || "Not disclosed")]),
   ]));
   $("ledger").replaceChildren(...cards);
   if (!cards.length) $("ledger").replaceChildren(el("li", { className: "muted", text: "No active groups in this window." }));
+}
+
+/** Spec 003 A2: the Trends (i) on every ledger gang, added once the gang file has arrived (the issue never waits). */
+async function addLedgerTips(issue) {
+  await loadGroupInfo();
+  const month = issue.window.slice(0, 7);
+  document.querySelectorAll("#ledger .ledger__name[data-group]").forEach((span, n) => {
+    const tip = groupTip(span.dataset.group, `ledger-${n}`, month, 0);
+    if (tip.length) span.append(...tip);
+  });
 }
 
 function renderQuality(issue) {

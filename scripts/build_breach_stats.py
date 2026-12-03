@@ -150,7 +150,8 @@ def build_groups(issues: dict[str, dict], briefs: dict) -> dict:
             entry["brief"] = briefs[key]["brief"]
         entry.update(firstSeen=first[key], activeDays=dict(sorted(active[key].items())), latestIssue=latest[key])
         out.append(entry)
-    return {"groups": sorted(out, key=lambda e: (e["name"].lower(), e["name"]))}
+    since = min((i["window"] for i in issues.values()), default=None)  # spec 003 A2: first day of our records
+    return {"from": since, "groups": sorted(out, key=lambda e: (e["name"].lower(), e["name"]))}
 
 
 def to_text(stats: dict) -> str:
