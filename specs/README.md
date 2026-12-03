@@ -26,7 +26,7 @@ the table says so.
 | [016 Structured ledger](016-structured-ledger) | Ledger cards built only from data we control (brief, facts, country and sector chips); the newsletter's notes are no longer stored | |
 | [017 CVE links](017-cve-links) | "In the news" on KEV entries (Exploited, Today) linking to the Sitrep; a "Ransomware" tag on the Sitrep's KEV chips | |
 | [019 CVE lookup](019-cve-lookup) | A `/cve/` page that answers any CVE number (in CISA's catalog or not, fix-by date, ransomware, your stack, Sitrep mentions); reached from the "Exploited ▾" menu, a box on Today and Exploited's search | |
-| [018 Adversaries](018-adversaries) | Draft: an Adversaries overview and a profile per group (activity, sectors, countries, flaws, techniques, your stack); step 1 gangs, step 2 state-backed groups | Waiting for "go" |
+| [018 Adversaries](018-adversaries) | `/adversaries/` overview and `/adversaries/group/?g=…` profiles (activity, sectors and countries as days listed, flaws and ATT&CK techniques from owner-approved sources, your stack, Sitrep mentions); in the "Breaches ▾" menu; gang names in Trends and Breach Wire link to them | Step 1 built; step 2 (state-backed groups) needs its own "go" |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,

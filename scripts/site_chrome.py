@@ -39,6 +39,9 @@ PAGES = {
     "404.html": ("/", None, None),
     # Spec 019; in the "Exploited ▾" menu (007 A6).
     "cve/index.html": ("../", "CVE lookup", None),
+    # Spec 018; in the "Breaches ▾" menu.
+    "adversaries/index.html": ("../", "Adversaries", None),
+    "adversaries/group/index.html": ("../../", "Adversaries", None),
 }
 
 # Old addresses that forward to a page's new address (spec 003 amendment A1). Kept
@@ -58,7 +61,9 @@ SUN = ('<svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 
 
 
 # 007 A6: pages listed in a small menu next to a top-level item, as (name, href).
-SUBNAV = {"Exploited": [("All exploited", "exploited/"), ("CVE lookup", "cve/")]}
+SUBNAV = {"Exploited": [("All exploited", "exploited/"), ("CVE lookup", "cve/")],
+          # Spec 018: the Adversaries pages belong to the Breaches section.
+          "Breaches": [("Breach Wire", "breaches/"), ("Trends", "breaches/#trends"), ("Adversaries", "adversaries/")]}
 CHEVRON = ('<svg class="site-nav__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">'
            '<path d="M2.5 4.5 6 8l3.5-3.5"/></svg>')
 

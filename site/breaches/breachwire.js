@@ -180,6 +180,11 @@ function groupTip(name, id, month, daysCovered) {
   ], { className: "info-tip--group" });
 }
 
+/** Spec 018: every gang in Breach Wire has a profile on the Adversaries pages. */
+function profileLink(name) {
+  return el("a", { className: "group-link", text: name, attrs: { href: `../adversaries/group/?g=${encodeURIComponent(groupKey(name))}` } });
+}
+
 let statsFrom = null;
 function renderTopGroups(stats, month) {
   statsFrom = stats.from ?? statsFrom;
@@ -188,7 +193,7 @@ function renderTopGroups(stats, month) {
     const mark = g.move ? MOVES[g.move.kind](g.move) : null;
     return el("li", { className: "top-groups__row" }, [
       el("span", { className: "top-groups__rank", text: String(g.rank) }),
-      el("span", { className: "top-groups__name" }, [document.createTextNode(g.name), ...groupTip(g.name, g.rank, month, daysCovered)]),
+      el("span", { className: "top-groups__name" }, [profileLink(g.name), ...groupTip(g.name, g.rank, month, daysCovered)]),
       el("span", { className: "top-groups__hits", text: `${numberFmt.format(g.hits)} · ${g.share.toFixed(1)} %` }),
       mark ? el("span", { className: `move move--${mark[0]}`, text: mark[1], attrs: { title: mark[2], "aria-label": mark[2] } })
         : el("span", { className: "move" }),
@@ -274,7 +279,7 @@ function chipRow(label, items, className) {
 function renderLedger(groups) {
   const cards = groups.map((g) => el("li", { className: "ledger__card", attrs: { "data-group": g.name } }, [
     el("p", { className: "ledger__top" }, [
-      el("span", { className: "ledger__name", text: g.name }),
+      el("span", { className: "ledger__name" }, [profileLink(g.name)]),
       el("span", { className: "badge badge--ransom", text: `${g.hits} ${g.hits === 1 ? "posting" : "postings"}` }),
     ]),
     el("p", { className: "ledger__brief", attrs: { hidden: "" } }),

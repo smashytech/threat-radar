@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Same strict Content-Security-Policy as every other page: only files from this site. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Adversaries: Threat Radar</title>
+  <meta name="description" content="The ransomware and extortion gangs behind the attacks: how active they are, what they hit, how they get in, and which flaws in your stack they use.">
+  <!-- Link previews in Slack, LinkedIn, Teams (spec 009; written by scripts/site_chrome.py) -->
+  <!-- social -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Threat Radar">
+  <meta property="og:title" content="Adversaries: Threat Radar">
+  <meta property="og:description" content="The ransomware and extortion gangs behind the attacks: how active they are, what they hit, how they get in, and which flaws in your stack they use.">
+  <meta property="og:url" content="https://zelin.se/adversaries/">
+  <meta property="og:image" content="https://zelin.se/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Threat Radar: what attackers are exploiting right now, a daily briefing at zelin.se">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /social -->
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <noscript><link rel="stylesheet" href="../noscript.css"></noscript>
+  <!-- Not a module and not deferred: picks light or dark before anything is drawn (spec 007). -->
+  <script src="../theme.js"></script>
+  <script type="module" src="adversaries.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#adv-cards">Skip to the groups</a>
+
+  <!-- site-header -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="../"><svg class="brand__mark" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><circle class="brand__ring" cx="14" cy="14" r="12.5"/><circle class="brand__ring brand__ring--inner" cx="14" cy="14" r="7"/><path class="brand__arm" d="M14 14 L24 7"/><circle class="brand__blip" cx="19" cy="18" r="2.2"/></svg><span class="brand__name">Threat Radar</span></a>
+      <nav class="site-nav" aria-label="Sections">
+        <a class="site-nav__link" href="../">Today</a>
+        <span class="site-nav__group">
+          <a class="site-nav__link" href="../exploited/">Exploited</a>
+          <details class="site-nav__more">
+            <summary class="site-nav__toggle" aria-label="More in Exploited"><svg class="site-nav__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+            <div class="site-nav__menu">
+            <a class="site-nav__menu-link" href="../exploited/">All exploited</a>
+            <a class="site-nav__menu-link" href="../cve/">CVE lookup</a>
+            </div>
+          </details>
+        </span>
+        <a class="site-nav__link" href="../sitrep/">Sitrep</a>
+        <span class="site-nav__group">
+          <a class="site-nav__link site-nav__link--section" href="../breaches/">Breaches</a>
+          <details class="site-nav__more">
+            <summary class="site-nav__toggle" aria-label="More in Breaches"><svg class="site-nav__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></summary>
+            <div class="site-nav__menu">
+            <a class="site-nav__menu-link" href="../breaches/">Breach Wire</a>
+            <a class="site-nav__menu-link" href="../breaches/#trends">Trends</a>
+            <a class="site-nav__menu-link" href="../adversaries/" aria-current="page">Adversaries</a>
+            </div>
+          </details>
+        </span>
+        <a class="site-nav__link" href="../feeds/">Feeds</a>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode"><svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </header>
+  <!-- /site-header -->
+
+  <div class="masthead masthead--compact">
+    <div class="masthead__inner masthead__inner--text">
+      <div class="masthead__text">
+        <p class="eyebrow">Who is behind the attacks</p>
+        <h1>Adversaries</h1>
+        <p class="lede">The ransomware and extortion gangs in Breach Wire: how active they are, what they hit, how they get in, and which flaws in <em>your stack</em> they use.</p>
+        <noscript><p class="notice noscript-note">Threat Radar builds this page with JavaScript, from this site only (no trackers). Turn it on to see it, or follow the same data in a feed reader: <a href="../feeds/">Feeds</a>.</p></noscript>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spec 018: built from Breach Wire, the approved briefs and owner-approved curated facts. No victim names. -->
+  <main class="page adv-page needs-js">
+    <p class="adv-since muted" id="adv-since"></p>
+    <div class="adv-controls">
+      <div class="adv-filters" role="group" aria-label="Show">
+        <button type="button" class="adv-filter" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="adv-filter" data-filter="ransom" aria-pressed="false">Ransomware &amp; extortion</button>
+        <button type="button" class="adv-filter" data-filter="mine" aria-pressed="false">Targets your stack</button>
+      </div>
+      <label class="adv-sort">Sort
+        <select id="adv-sort">
+          <option value="active">Most active</option>
+          <option value="rising">Rising</option>
+          <option value="newest">Newest</option>
+          <option value="az">A–Z</option>
+        </select>
+      </label>
+    </div>
+    <p class="notice" id="adv-error" role="alert" hidden></p>
+    <p class="adv-empty muted" id="adv-empty" hidden></p>
+    <ul class="adv-cards" id="adv-cards"></ul>
+
+    <section class="adv-others" id="adv-others-section" aria-labelledby="adv-others-title" hidden>
+      <h2 class="section-title" id="adv-others-title">Other groups</h2>
+      <p class="muted">Groups without a written brief yet, with their claims since Breach Wire began.</p>
+      <ul class="adv-others__list" id="adv-others"></ul>
+    </section>
+  </main>
+
+  <!-- site-footer -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>Data: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" rel="noopener noreferrer">CISA Known Exploited Vulnerabilities catalog</a> (US government, public domain; not affiliated with CISA). Leak-site claims via <a href="https://www.ransomware.live/" rel="noopener noreferrer">Ransomware.live</a> and <a href="https://www.ransomlook.io/" rel="noopener noreferrer">RansomLook</a>.</p>
+      <p>Your stack is kept only in this browser, and only if you tick Remember. Follow along in a feed reader, Slack or an automation tool: <a href="../feeds/">Feeds</a>.</p>
+      <p>No ads, no trackers, no cookies, no third-party code. If Threat Radar helps you, you can <a class="coffee-link" href="https://buymeacoffee.com/devzelin" target="_blank" rel="noopener noreferrer"><svg class="coffee-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-.6.8-.6 1.7 0 2.5M12 3c-.6.8-.6 1.7 0 2.5"/></svg>buy me a coffee</a>.</p>
+      <p><a class="linkedin-link" href="https://www.linkedin.com/in/rikardzelin/" target="_blank" rel="noopener noreferrer"><svg class="link-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13.5a2.5 2.5 0 0 1 5 0v3"/></svg>Connect with me on LinkedIn</a> · <a href="https://github.com/smashytech/threat-radar" rel="noopener noreferrer">How this site works ↗</a></p>
+    </div>
+  </footer>
+  <!-- /site-footer -->
+</body>
+</html>

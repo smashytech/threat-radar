@@ -38,6 +38,7 @@ class SiteChromeTest(unittest.TestCase):
             block = site_chrome.header(root, current)
             self.assertEqual(block.count('aria-current="page"'), 0 if current is None else 1, path)
             for href in re.findall(r'href="([^"]+)"', block):
+                href = href.split("#")[0] or "./"  # "breaches/#trends" is the Breaches page (spec 018)
                 target = site_chrome.ROOT / href.lstrip("/") if href.startswith("/") else (site_chrome.ROOT / path).parent / href
                 self.assertTrue((target / "index.html").exists() if href.endswith("/") or href == "./" else target.exists(), f"{path}: {href}")
 
@@ -45,8 +46,9 @@ class SiteChromeTest(unittest.TestCase):
         """007 A6: "Exploited" stays a link; a <details> menu next to it holds All exploited and CVE lookup."""
         for path, (root, current, _note) in site_chrome.PAGES.items():
             block = site_chrome.header(root, current)
-            self.assertEqual(block.count('<details class="site-nav__more"'), 1, path)
-            menu = block[block.index('<details'):block.index('</details>')]
+            self.assertEqual(block.count('<details class="site-nav__more"'), 2, path)  # Exploited ▾ and Breaches ▾ (018)
+            start = block.index('aria-label="More in Exploited"')
+            menu = block[start:block.index('</details>', start)]
             self.assertIn('>All exploited</a>', menu, path)
             self.assertIn('>CVE lookup</a>', menu, path)
             self.assertIn('aria-label="More in Exploited"', menu, path)
@@ -54,6 +56,21 @@ class SiteChromeTest(unittest.TestCase):
         self.assertIn('class="site-nav__link site-nav__link--section"', cve, "Exploited underlined as the section")
         self.assertRegex(cve, r'href="\.\./cve/" aria-current="page">CVE lookup<')
         self.assertEqual(site_chrome.PAGES["cve/index.html"][1], "CVE lookup")
+
+    def test_breaches_dropdown(self):
+        """Spec 018: "Breaches ▾" holds Breach Wire, Trends and Adversaries; the Adversaries pages sit in that section."""
+        for path, (root, current, _note) in site_chrome.PAGES.items():
+            block = site_chrome.header(root, current)
+            start = block.index('aria-label="More in Breaches"')
+            menu = block[start:block.index('</details>', start)]
+            for name in ("Breach Wire", "Trends", "Adversaries"):
+                self.assertIn(f'>{name}</a>', menu, path)
+            self.assertIn('breaches/#trends"', menu, path)
+        for page in ("adversaries/index.html", "adversaries/group/index.html"):
+            root, current, _ = site_chrome.PAGES[page]
+            block = site_chrome.header(root, current)
+            self.assertIn('site-nav__link--section" href="' + root + 'breaches/"', block, page)
+            self.assertRegex(block, r'adversaries/" aria-current="page">Adversaries<', page)
 
     def test_page_not_found(self):
         """Spec 014: GitHub Pages serves site/404.html for any missing address, at any depth,

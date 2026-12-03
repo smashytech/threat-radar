@@ -1,0 +1,154 @@
+"""Spec 018 (Adversaries) step 1, browser check for AC-4 and AC-5.
+Run: python3 specs/018-adversaries/browser-check.py (needs Playwright; builds the derived data first)."""
+import json, pathlib, subprocess, sys, time
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+SITE = ROOT / "site"
+for script in ("build_recent.py", "build_breach_stats.py", "build_cve_news.py", "build_adversaries.py"):
+    subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, stdout=subprocess.DEVNULL)
+DATA = json.loads((SITE / "data" / "adversaries.json").read_text())
+BY = {g["key"]: g for g in DATA["groups"]}
+(fy, fm), (ty, tm) = (map(int, DATA[k][:7].split("-")) for k in ("from", "to"))
+N_MONTHS = (ty - fy) * 12 + tm - fm + 1
+STACK = json.dumps({"v": 1, "active": "My stack", "lastSeen": None,
+                    "presets": [{"name": "My stack", "myStackOnly": False, "vendors": {"SonicWall": []}}]})
+PORT = 8731
+B = f"http://localhost:{PORT}/"
+srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "-d", str(SITE)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+time.sleep(1)
+res = []
+
+
+def ok(name, cond):
+    res.append(("PASS " if cond else "FAIL ") + name)
+
+
+def settle(pg, url, sel):
+    pg.goto(url, wait_until="commit")
+    pg.wait_for_load_state("load")
+    pg.wait_for_selector(sel)
+
+
+with sync_playwright() as p:
+    br = p.chromium.launch()
+    for w, theme in [(360, "dark"), (390, "light"), (1280, "dark"), (1280, "light")]:
+        tag = f"[{w} {theme}]"
+        ctx = br.new_context(viewport={"width": w, "height": 900}, color_scheme=theme)
+        pg = ctx.new_page()
+        errs, ext = [], []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.on("console", lambda m: m.type == "error" and errs.append(m.text))
+        pg.on("request", lambda r: not r.url.startswith(B) and not r.url.startswith("data:") and ext.append(r.url))
+
+        # Overview
+        settle(pg, B + "adversaries/", "#adv-cards li")
+        with_brief = [g for g in DATA["groups"] if g.get("brief")]
+        ok(f"{tag} overview: a card per gang with a brief", pg.locator("#adv-cards > li").count() == len(with_brief))
+        ok(f"{tag} overview: every other gang listed", pg.locator("#adv-others li").count() == len(DATA["groups"]) - len(with_brief))
+        first = max(with_brief, key=lambda g: (g["last30"], g["claims"]))
+        ok(f"{tag} overview: busiest first, numbers match the file",
+           pg.inner_text("#adv-cards > li:first-child .adv-card__name") == first["name"]
+           and pg.inner_text("#adv-cards > li:first-child .adv-card__total strong").replace(" ", "").replace("\xa0", "").replace(",", "").replace(" ", "") == str(first["claims"]))
+        pg.select_option("#adv-sort", "az")
+        names = pg.locator("#adv-cards .adv-card__name").all_inner_texts()
+        ok(f"{tag} sort A–Z", names == sorted(names, key=str.lower))
+        pg.select_option("#adv-sort", "active")
+        pg.click(".adv-filter[data-filter=mine]")
+        ok(f"{tag} 'Targets your stack' with no stack: link to My stack", pg.is_visible("#adv-empty a[href='../exploited/#mystack']"))
+        pg.evaluate(f"localStorage.setItem('threat-radar.presets.v1', {json.dumps(STACK)})")
+        settle(pg, B + "adversaries/", "#adv-cards li")
+        pg.click(".adv-filter[data-filter=mine]")
+        ok(f"{tag} 'Targets your stack' (SonicWall) shows only Akira",
+           pg.locator("#adv-cards .adv-card__name").all_inner_texts() == ["Akira"])
+        ok(f"{tag} filter button state", pg.get_attribute(".adv-filter[data-filter=mine]", "aria-pressed") == "true")
+        if w == 1280 and theme == "dark":
+            pg.click(".adv-filter[data-filter=all]")
+            pg.screenshot(path="/tmp/adv-overview-1280.png", full_page=False)
+        ok(f"{tag} overview: no sideways scroll", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        tops = pg.eval_on_selector_all(".site-nav > *", "els => els.map(e => Math.round(e.getBoundingClientRect().top))")
+        ok(f"{tag} menu on one line", len(set(tops)) == 1)
+
+        # Profile: Akira
+        a = BY["akira"]
+        settle(pg, B + "adversaries/group/?g=akira", "#g-profile:not([hidden])")
+        ok(f"{tag} profile: name, brief, ATT&CK", pg.inner_text("#g-name") == "Akira" and pg.inner_text("#g-brief") == a["brief"]
+           and "G1024" in pg.inner_text("#g-aka"))
+        ok(f"{tag} profile: chart has a bar per month", pg.locator("#g-chart rect.adv-bar").count() == N_MONTHS)
+        ok(f"{tag} profile: 8 flaws, SonicWall marked yours", pg.locator("#g-cves li").count() == len(a["cves"])
+           and pg.locator("#g-cves li:has-text('CVE-2024-40766') .badge--mine").count() == 1
+           and pg.locator("#g-cves .badge--mine").count() == 1)
+        ok(f"{tag} profile: techniques link to MITRE", pg.locator("#g-tech a[href^='https://attack.mitre.org/techniques/']").count() == len(a["techniques"]))
+        ok(f"{tag} profile: sources are https links", pg.locator("#g-sources a").count() == len(a["sources"])
+           and all(h.startswith("https://") for h in pg.eval_on_selector_all("#g-sources a", "els => els.map(e => e.href)")))
+        ok(f"{tag} profile: sectors and countries as days", pg.locator("#g-sectors .adv-row").count() == len(a["sectors"])
+           and pg.locator("#g-countries .adv-row").count() == len(a["countries"]) and "day" in pg.inner_text("#g-sectors"))
+        ok(f"{tag} profile: issue links", pg.locator("#g-issues a").count() == min(12, len(a["issues"])))
+        ok(f"{tag} profile: Rising badge matches the file", (pg.locator("#g-tags .badge--new").count() == 1) == a["rising"])
+        if w == 1280 and theme == "dark":
+            pg.screenshot(path="/tmp/adv-profile-1280.png", full_page=True)
+        if w == 390:
+            pg.screenshot(path="/tmp/adv-profile-390.png", full_page=True)
+        ok(f"{tag} profile: no sideways scroll", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+        pg.click("#g-cves li:has-text('CVE-2024-40766') a")
+        pg.wait_for_url("**/cve/?id=CVE-2024-40766")
+        pg.wait_for_selector("#cve-answer:not([hidden])")
+        ok(f"{tag} 'Look up' opens the CVE lookup", "Known to be exploited" in pg.inner_text("#cve-answer"))
+
+        # A gang without curated facts, a key in other capitals, and an unknown key
+        settle(pg, B + "adversaries/group/?g=QILIN", "#g-profile:not([hidden])")
+        ok(f"{tag} profile without curated facts hides 'How it gets in'", pg.is_hidden("#g-howin") and pg.inner_text("#g-name") == BY["qilin"]["name"])
+        settle(pg, B + "adversaries/group/?g=nobody-here", "#g-missing:not([hidden])")
+        ok(f"{tag} unknown key: message and link", pg.is_visible("#g-missing a[href='../']") and pg.is_hidden("#g-profile"))
+
+        # Ways in: Trends, Breach Wire, menu
+        settle(pg, B + "breaches/#trends", "#top-groups li")
+        link = pg.locator("#top-groups li:first-child .top-groups__name a.group-link")
+        want = link.inner_text()
+        link.click()
+        pg.wait_for_selector("#g-profile:not([hidden])")
+        ok(f"{tag} Trends name opens its profile", pg.inner_text("#g-name").lower() == want.lower())
+        settle(pg, B + "breaches/", ".ledger__card")
+        card = pg.locator(".ledger__card .ledger__name a").first
+        want = card.inner_text()
+        card.click()
+        pg.wait_for_selector("#g-profile:not([hidden]), #g-missing:not([hidden])")
+        ok(f"{tag} Breach Wire card name opens its profile", pg.is_visible("#g-profile") and pg.inner_text("#g-name").lower().replace(" ", "") == want.lower().replace(" ", ""))
+        settle(pg, B + "sitrep/", ".site-nav__toggle")
+        pg.locator(".site-nav__toggle").nth(1).click()
+        pg.click(".site-nav__menu-link:has-text('Adversaries')")
+        pg.wait_for_selector("#adv-cards li")
+        ok(f"{tag} menu: Breaches ▾ → Adversaries; Breaches marked as the section",
+           pg.locator(".site-nav__link--section").inner_text().startswith("Breaches"))
+
+        ok(f"{tag} no console errors", not errs)
+        ok(f"{tag} no requests to other sites", not ext)
+        if errs:
+            print(errs[:3])
+        if ext:
+            print(ext[:3])
+        ctx.close()
+
+    # Without JavaScript: the note, nothing broken
+    ctx = br.new_context(java_script_enabled=False)
+    pg = ctx.new_page()
+    for path in ("adversaries/", "adversaries/group/?g=akira"):
+        pg.goto(B + path)
+        ok(f"no JS: /{path} shows the note and hides the JS parts", pg.is_visible(".noscript-note") and pg.is_hidden("main.needs-js"))
+    # Data file missing: a clear message
+    ctx = br.new_context()
+    pg = ctx.new_page()
+    pg.route("**/adversaries.json", lambda r: r.fulfill(status=404))
+    pg.goto(B + "adversaries/")
+    pg.wait_for_selector("#adv-error:not([hidden])")
+    ok("data missing: overview says so", "Couldn't load" in pg.inner_text("#adv-error"))
+    br.close()
+srv.terminate()
+
+# The page's security policy is the same as everywhere else
+csp = lambda f: next(l for l in (SITE / f).read_text().splitlines() if "default-src" in l).strip()
+ok("security policy unchanged", csp("adversaries/index.html") == csp("feeds/index.html") == csp("adversaries/group/index.html"))
+fails = [r for r in res if r.startswith("FAIL")]
+print(f"{len(res) - len(fails)} pass; {len(fails)} fail")
+print("\n".join(fails))
+sys.exit(1 if fails else 0)
