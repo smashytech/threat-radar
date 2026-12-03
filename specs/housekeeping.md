@@ -57,4 +57,4 @@ spec's `amendments.md`: request, decision, acceptance check, verification.
 - **Request:** owner, 18:19: "yeah, do that", to the finding that GitHub's test runs only covered a hand-written list of test files, so the CVE lookup (019) and Adversaries (018, 020) tests ran locally but not before a deploy.
 - **Decision:** both workflows (`tests.yml` and `refresh-and-deploy.yml`) run `node --test tests/*.test.mjs`, every file in `tests/`, instead of a list. A new test file can't be left out again. The Swedish-locale run of `ui.test.mjs` stays as it is.
 - **Check:** on a fresh checkout (no files built at deploy) all test files pass; the next GitHub runs report the same count as a local run.
-- **Verified:** *(after the next run)*
+- **Verified 2026-12-03:** a fresh checkout passes all 203 tests in 15 files; GitHub's deploy run for commit 4c97d57 reported 203 tests, 203 passed (before: 13 of the 15 files), and the Swedish-locale run 5 of 5.
