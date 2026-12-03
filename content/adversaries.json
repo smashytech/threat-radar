@@ -1,0 +1,75 @@
+{
+ "akira": {
+  "aliases": ["GOLD SAHARA", "PUNK SPIDER", "Howling Scorpius"],
+  "attackId": "G1024",
+  "cves": ["CVE-2020-3259", "CVE-2023-20269", "CVE-2020-3580", "CVE-2024-40766", "CVE-2023-27532", "CVE-2024-40711", "CVE-2023-28252", "CVE-2024-37085"],
+  "techniques": [
+   {"id": "T1133", "name": "External Remote Services"},
+   {"id": "T1190", "name": "Exploit Public-Facing Application"},
+   {"id": "T1078", "name": "Valid Accounts"},
+   {"id": "T1110.003", "name": "Password Spraying"},
+   {"id": "T1003.001", "name": "LSASS Memory"},
+   {"id": "T1219", "name": "Remote Access Software"},
+   {"id": "T1567.002", "name": "Exfiltration to Cloud Storage"},
+   {"id": "T1486", "name": "Data Encrypted for Impact"},
+   {"id": "T1490", "name": "Inhibit System Recovery"}
+  ],
+  "sources": [
+   {"title": "CISA #StopRansomware: Akira Ransomware (AA24-109A, updated Nov 2025)", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-109a"},
+   {"title": "MITRE ATT&CK: Akira (G1024)", "url": "https://attack.mitre.org/groups/G1024/"}
+  ]
+ },
+ "play": {
+  "aliases": ["Playcrypt"],
+  "attackId": "G1040",
+  "cves": ["CVE-2018-13379", "CVE-2020-12812", "CVE-2022-41040", "CVE-2022-41082", "CVE-2024-57727"],
+  "techniques": [
+   {"id": "T1190", "name": "Exploit Public-Facing Application"},
+   {"id": "T1133", "name": "External Remote Services"},
+   {"id": "T1078", "name": "Valid Accounts"},
+   {"id": "T1562.001", "name": "Disable or Modify Tools"},
+   {"id": "T1003", "name": "OS Credential Dumping"},
+   {"id": "T1484.001", "name": "Group Policy Modification"},
+   {"id": "T1560.001", "name": "Archive via Utility"},
+   {"id": "T1048", "name": "Exfiltration Over Alternative Protocol"},
+   {"id": "T1486", "name": "Data Encrypted for Impact"}
+  ],
+  "sources": [
+   {"title": "CISA #StopRansomware: Play Ransomware (AA23-352A, updated June 2025)", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-352a"},
+   {"title": "MITRE ATT&CK: Play (G1040)", "url": "https://attack.mitre.org/groups/G1040/"}
+  ]
+ },
+ "rhysida": {
+  "cves": ["CVE-2020-1472"],
+  "techniques": [
+   {"id": "T1133", "name": "External Remote Services"},
+   {"id": "T1078", "name": "Valid Accounts"},
+   {"id": "T1059.001", "name": "PowerShell"},
+   {"id": "T1003.003", "name": "NTDS"},
+   {"id": "T1021.001", "name": "Remote Desktop Protocol"},
+   {"id": "T1219", "name": "Remote Access Software"},
+   {"id": "T1070.001", "name": "Clear Windows Event Logs"},
+   {"id": "T1486", "name": "Data Encrypted for Impact"}
+  ],
+  "sources": [
+   {"title": "CISA #StopRansomware: Rhysida Ransomware (AA23-319A, updated April 2025)", "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-319a"}
+  ]
+ },
+ "incransom": {
+  "aliases": ["GOLD IONIC"],
+  "attackId": "G1032",
+  "techniques": [
+   {"id": "T1078", "name": "Valid Accounts"},
+   {"id": "T1566", "name": "Phishing"},
+   {"id": "T1059.003", "name": "Windows Command Shell"},
+   {"id": "T1069.002", "name": "Domain Groups"},
+   {"id": "T1486", "name": "Data Encrypted for Impact"}
+  ],
+  "sources": [
+   {"title": "MITRE ATT&CK: INC Ransom (G1032)", "url": "https://attack.mitre.org/groups/G1032/"}
+  ]
+ },
+ "n0n": {
+  "type": "extortion"
+ }
+}
