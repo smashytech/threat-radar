@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec** | [spec.md](./spec.md) |
-| **Status** | Approved 2026-12-03 ("lets try this, but lets be able to revert if needed", 12:16). In progress |
+| **Status** | Approved 2026-12-03 ("lets try this, but lets be able to revert if needed", 12:16). Done, see [verification.md](./verification.md) |
 
 ```
  publisher input (unchanged)  ──► name guard (full input, notes included)

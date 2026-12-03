@@ -23,10 +23,11 @@ the table says so.
 | [013 Group info](013-group-info) | An (i) on each gang in Trends with its latest published profile and the issue it came from | 015 (popup content) |
 | [014 First impressions](014-first-impressions) | A note for visitors with JavaScript off; a "Page not found" page in the site's own look | |
 | [015 Group briefs](015-group-briefs) | Short written briefs per gang (reviewed by the owner) plus facts computed from the data, in the Trends (i) | |
+| [016 Structured ledger](016-structured-ledger) | Ledger cards built only from data we control (brief, facts, country and sector chips); the newsletter's notes are no longer stored | |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,
-page headings, phone menu), [003 amendments](003-breach-wire-section/amendments.md) (`/breaches/` address; gang (i) in the ledger), [005 amendments](005-feeds-and-alerts/amendments.md) (source credit in feed and alerts), [010 amendments](010-breach-statistics/amendments.md) (Trends tab)
+page headings, phone menu), [003 amendments](003-breach-wire-section/amendments.md) (`/breaches/` address; gang (i) in the ledger, since replaced by 016), [005 amendments](005-feeds-and-alerts/amendments.md) (source credit in feed and alerts), [010 amendments](010-breach-statistics/amendments.md) (Trends tab)
 and [housekeeping](housekeeping.md) for repo-wide changes
 (commit identity, README). How a change is sized (feature, small change, trivial) is
 set out in [`CLAUDE.md`](../CLAUDE.md).
