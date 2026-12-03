@@ -9,6 +9,7 @@ for script in ("build_recent.py", "build_breach_stats.py", "build_cve_news.py", 
     subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True, stdout=subprocess.DEVNULL)
 DATA = json.loads((SITE / "data" / "adversaries.json").read_text())
 BY = {g["key"]: g for g in DATA["groups"]}
+BY_NAME = {g["name"]: g for g in DATA["groups"]}
 (fy, fm), (ty, tm) = (map(int, DATA[k][:7].split("-")) for k in ("from", "to"))
 N_MONTHS = (ty - fy) * 12 + tm - fm + 1
 STACK = json.dumps({"v": 1, "active": "My stack", "lastSeen": None,
@@ -49,7 +50,17 @@ with sync_playwright() as p:
         first = max((g for g in with_brief if g["type"] != "state"), key=lambda g: (g["last30"], g["claims"]))
         ok(f"{tag} overview: busiest first, numbers match the file",
            pg.inner_text("#adv-cards > li:first-child .adv-card__name") == first["name"]
-           and pg.inner_text("#adv-cards > li:first-child .adv-card__total strong").replace(" ", "").replace("\xa0", "").replace(",", "").replace(" ", "") == str(first["claims"]))
+           and pg.inner_text("#adv-cards > li:first-child .adv-card__total strong").replace(" ", "").replace("\xa0", "").replace(",", "").replace(" ", "") == str(first["last30"]))
+        # Amendment A1: the big number is the sort key, so it never increases down the page
+        nums = [int("".join(ch for ch in t if ch.isdigit())) for t in pg.locator("#adv-cards .adv-card__total strong").all_inner_texts()]
+        ok(f"{tag} A1: Most active numbers never increase", nums == sorted(nums, reverse=True) and len(nums) > 5)
+        pg.select_option("#adv-sort", "newest")
+        gangs = [x for x in pg.locator("#adv-cards .adv-card__foot span").all_inner_texts() if "since" in x]
+        starts = [("since records began" in x) for x in gangs]
+        ok(f"{tag} A1: Newest: day-one gangs after the dated ones", starts == sorted(starts) and any(starts) and not all(starts))
+        dated = [g["firstSeen"] for g in sorted((g for g in DATA["groups"] if g.get("brief") and g["type"] != "state" and g["firstSeen"] != DATA["from"]), key=lambda g: g["firstSeen"], reverse=True)]
+        shown = [n for n in pg.locator("#adv-cards .adv-card__name").all_inner_texts()][:len(dated)]
+        ok(f"{tag} A1: Newest: dates never increase", [BY_NAME[n]["firstSeen"] for n in shown] == dated)
         pg.select_option("#adv-sort", "az")
         names = pg.locator("#adv-cards .adv-card__name").all_inner_texts()
         ok(f"{tag} sort A–Z", names == sorted(names, key=str.lower))

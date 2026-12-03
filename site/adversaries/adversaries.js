@@ -1,7 +1,7 @@
 // adversaries.js: the Adversaries overview (spec 018). Reads only the site's own adversaries.json
 // (built at deploy) and My stack (this browser). No victim names exist in the data.
-import { el, svgEl, formatDate, numberFmt, loadJSON } from "../ui.js";
-import { sortGroups, filterGroups, targetsStack, splitOverview, monthBars, TYPE_LABEL, risingLine, attributionLine } from "../adversaries-logic.js";
+import { el, svgEl, formatDate, formatShortDay, numberFmt, loadJSON } from "../ui.js";
+import { sortGroups, filterGroups, targetsStack, splitOverview, monthBars, TYPE_LABEL, risingLine, attributionLine, firstSeenLine } from "../adversaries-logic.js";
 import { readStack } from "../stack-page.js";
 
 const $ = (id) => document.getElementById(id);
@@ -57,28 +57,39 @@ function gangFacts(group) {
   const href = `group/?g=${encodeURIComponent(group.key)}`;
   return [
     el("div", { className: "adv-card__stats" }, [
-      el("p", { className: "adv-card__total" }, [
-        el("strong", { text: numberFmt.format(group.claims) }),
-        el("span", { className: "muted", text: ` claims since ${formatDate(state.data.from)}` }),
+      el("p", { className: "adv-card__total" }, [  // A1: the number the page is sorted by
+        el("strong", { text: numberFmt.format(group.last30) }),
+        el("span", { className: "muted", text: `claim${group.last30 === 1 ? "" : "s"}, last 30 days` }),
       ]),
       sparkBars(group, state.data.from, state.data.to),
     ]),
     el("p", { className: "adv-card__foot" }, [
-      el("span", { className: "muted", text: `${numberFmt.format(group.last30)} in the last 30 days` }),
+      el("span", { className: "muted", text: `${numberFmt.format(group.claims)} ${totalSince(group)}` }),
       el("a", { text: "Profile →", attrs: { href, "aria-label": `${group.name} profile` } }),
     ]),
   ];
 }
 
+/** A1: a gang's total counts from its first day, so one phrase says both. */
+function totalSince(group) {
+  return firstSeenLine(group, state.data.from) === "since-start"
+    ? `since records began (${formatShortDay(group.firstSeen)})` : `since first seen ${formatShortDay(group.firstSeen)}`;
+}
+
+function firstSeenText(group) {
+  return firstSeenLine(group, state.data.from) === "since-start" ? "since records began" : `first seen ${formatShortDay(group.firstSeen)}`;
+}
+
 function other(group) {
+  const detail = state.sort === "newest" ? firstSeenText(group) : `${numberFmt.format(group.last30)} in the last 30 days`;
   return el("li", {}, [
     el("a", { text: group.name, attrs: { href: `group/?g=${encodeURIComponent(group.key)}` } }),
-    el("span", { className: "muted", text: ` ${numberFmt.format(group.claims)} claim${group.claims === 1 ? "" : "s"}` }),
+    el("span", { className: "muted", text: ` ${detail}` }),
   ]);
 }
 
 function render() {
-  const shown = sortGroups(filterGroups(state.data.groups, state.filter, state.vendors), state.sort);
+  const shown = sortGroups(filterGroups(state.data.groups, state.filter, state.vendors), state.sort, state.data.from);
   const { cards, others } = splitOverview(shown);
   $("adv-cards").replaceChildren(...cards.map(card));
   $("adv-others").replaceChildren(...others.map(other));

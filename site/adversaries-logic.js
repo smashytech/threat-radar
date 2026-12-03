@@ -15,13 +15,23 @@ const statesLast = (sort) => (a, b) => Number(isState(a)) - Number(isState(b)) |
 const SORTS = {
   active: statesLast((a, b) => b.last30 - a.last30 || b.claims - a.claims || byName(a, b)),
   rising: statesLast((a, b) => Number(b.rising) - Number(a.rising) || growth(b) - growth(a) || b.last30 - a.last30 || byName(a, b)),
-  newest: statesLast((a, b) => b.firstSeen.localeCompare(a.firstSeen) || byName(a, b)),
+  newest: statesLast((a, b) => b.firstSeen.localeCompare(a.firstSeen) || b.last30 - a.last30 || byName(a, b)),
   az: byName,
 };
 
-/** A sorted copy: "active" (last 30 days), "rising", "newest" or "az". Unknown modes sort by activity. */
-export function sortGroups(groups, mode) {
-  return [...groups].sort(SORTS[mode] ?? SORTS.active);
+/** A sorted copy: "active" (last 30 days), "rising", "newest" or "az". Unknown modes sort by activity.
+ *  Amendment A1: under "newest", gangs present since records began (`from`) come after the dated ones. */
+export function sortGroups(groups, mode, from) {
+  const sorted = [...groups].sort(SORTS[mode] ?? SORTS.active);
+  if (mode !== "newest" || !from) return sorted;
+  const fromStart = (g) => g.type !== "state" && g.firstSeen === from;
+  return [...sorted.filter((g) => !fromStart(g) && g.type !== "state"), ...sorted.filter(fromStart), ...sorted.filter(isState)];
+}
+
+/** Amendment A1: "dated" (first seen after records began), "since-start", or null (no Breach Wire activity). */
+export function firstSeenLine(group, from) {
+  if (!group.firstSeen) return null;
+  return group.firstSeen === from ? "since-start" : "dated";
 }
 
 /** The group's curated CVEs that match My stack (the catalog's vendor and product, as stored in the data file). */

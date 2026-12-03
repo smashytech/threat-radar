@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  sortGroups, filterGroups, targetsStack, stackCves, splitOverview, monthBars, findGroup, TYPE_LABEL, risingLine, attributionLine,
+  sortGroups, filterGroups, targetsStack, stackCves, splitOverview, monthBars, findGroup, TYPE_LABEL, risingLine, attributionLine, firstSeenLine,
 } from "../site/adversaries-logic.js";
 
 const G = (key, more = {}) => ({ key, name: key.toUpperCase(), type: "ransomware", claims: 10, last30: 5, prev30: 5,
@@ -20,7 +20,7 @@ const groups = [
 test("sort: most active, rising, newest, A–Z", () => {
   assert.deepEqual(sortGroups(groups, "active").map((g) => g.key), ["n0n", "qilin", "akira", "zzz"]);
   assert.deepEqual(sortGroups(groups, "rising").map((g) => g.key), ["n0n", "akira", "zzz", "qilin"]); // rising first, then by growth (Qilin is shrinking)
-  assert.deepEqual(sortGroups(groups, "newest").map((g) => g.key), ["zzz", "n0n", "akira", "qilin"]);
+  assert.deepEqual(sortGroups(groups, "newest").map((g) => g.key), ["zzz", "n0n", "qilin", "akira"]); // A1: same day → busiest first
   assert.deepEqual(sortGroups(groups, "az").map((g) => g.key), ["akira", "n0n", "qilin", "zzz"]);
   assert.deepEqual(sortGroups(groups, "nonsense").map((g) => g.key), ["n0n", "qilin", "akira", "zzz"]); // falls back to active
   assert.equal(groups[0].key, "akira", "does not reorder the input");
@@ -100,4 +100,17 @@ test("step 2: state groups sort after the gangs, by name; A–Z mixes everyone",
 test("step 2: attribution line", () => {
   assert.equal(attributionLine(vt), "Attributed by US to China");
   assert.equal(attributionLine(groups[0]), "");
+});
+
+// Amendment A1: sorting that explains itself.
+test("A1: Newest puts gangs present from day one after the rest, busiest first", () => {
+  const list = [G("old1", { firstSeen: "2026-10-01", last30: 5 }), G("new1", { firstSeen: "2026-11-09" }),
+    G("old2", { firstSeen: "2026-10-01", last30: 50 }), G("new2", { firstSeen: "2026-11-18" }), vt];
+  assert.deepEqual(sortGroups(list, "newest", "2026-10-01").map((g) => g.key), ["new2", "new1", "old2", "old1", "volttyphoon"]);
+});
+
+test("A1: first-seen line", () => {
+  assert.equal(firstSeenLine({ firstSeen: "2026-10-01" }, "2026-10-01"), "since-start");
+  assert.equal(firstSeenLine({ firstSeen: "2026-11-09" }, "2026-10-01"), "dated");
+  assert.equal(firstSeenLine({}, "2026-10-01"), null);
 });
