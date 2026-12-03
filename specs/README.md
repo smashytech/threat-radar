@@ -25,11 +25,11 @@ the table says so.
 | [015 Group briefs](015-group-briefs) | Short written briefs per gang (reviewed by the owner) plus facts computed from the data, in the Trends (i) | |
 | [016 Structured ledger](016-structured-ledger) | Ledger cards built only from data we control (brief, facts, country and sector chips); the newsletter's notes are no longer stored | |
 | [017 CVE links](017-cve-links) | "In the news" on KEV entries (Exploited, Today) linking to the Sitrep; a "Ransomware" tag on the Sitrep's KEV chips | |
-| [019 CVE lookup](019-cve-lookup) | A `/cve/` page that answers any CVE number (in CISA's catalog or not, fix-by date, ransomware, your stack, Sitrep mentions); reached from a box on Today and from Exploited's search | 018 (gang pages) is on hold |
+| [019 CVE lookup](019-cve-lookup) | A `/cve/` page that answers any CVE number (in CISA's catalog or not, fix-by date, ransomware, your stack, Sitrep mentions); reached from the "Exploited ▾" menu, a box on Today and Exploited's search | 018 (gang pages) is on hold |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,
-page headings, phone menu), [003 amendments](003-breach-wire-section/amendments.md) (`/breaches/` address; gang (i) in the ledger, since replaced by 016), [005 amendments](005-feeds-and-alerts/amendments.md) (source credit in feed and alerts), [010 amendments](010-breach-statistics/amendments.md) (Trends tab)
+page headings, phone menu, "Exploited ▾" dropdown with CVE lookup), [003 amendments](003-breach-wire-section/amendments.md) (`/breaches/` address; gang (i) in the ledger, since replaced by 016), [005 amendments](005-feeds-and-alerts/amendments.md) (source credit in feed and alerts), [010 amendments](010-breach-statistics/amendments.md) (Trends tab)
 and [housekeeping](housekeeping.md) for repo-wide changes
 (commit identity, README). How a change is sized (feature, small change, trivial) is
 set out in [`CLAUDE.md`](../CLAUDE.md).

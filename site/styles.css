@@ -738,7 +738,31 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
   border-bottom: 2px solid transparent;
 }
 .site-nav__link:hover { color: var(--text); }
-.site-nav__link[aria-current="page"] { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+.site-nav__link[aria-current="page"], .site-nav__link--section { color: var(--text); font-weight: 600; border-bottom-color: var(--accent); }
+/* 007 A6: "Exploited ▾" — the link plus a small <details> menu. */
+.site-nav__group { display: inline-flex; align-items: center; position: relative; }
+.site-nav__more { position: static; }
+.site-nav__toggle {
+  list-style: none; cursor: pointer; display: grid; place-items: center;
+  width: 24px; min-height: 44px; margin-left: 1px; color: var(--muted); border-radius: 6px;
+}
+.site-nav__toggle::-webkit-details-marker { display: none; }
+.site-nav__toggle:hover, .site-nav__more[open] .site-nav__toggle { color: var(--text); }
+.site-nav__toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.site-nav__chevron { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s; }
+.site-nav__more[open] .site-nav__chevron { transform: rotate(180deg); }
+.site-nav__menu {
+  position: absolute; top: calc(100% - 4px); left: -10px; z-index: 50; min-width: 180px;
+  display: flex; flex-direction: column; padding: 6px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+.site-nav__menu-link {
+  display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 6px;
+  color: var(--text-2); text-decoration: none; font-weight: 500; white-space: nowrap;
+}
+.site-nav__menu-link:hover { background: var(--bg); color: var(--text); }
+.site-nav__menu-link[aria-current="page"] { color: var(--text); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
 .theme-toggle {
   margin-left: auto;
   width: 44px; height: 44px; flex: none;
@@ -870,7 +894,10 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 
 @media (max-width: 560px) {
   .site-header__inner { gap: 0 16px; }
-  .site-nav { order: 3; width: 100%; gap: 0 11px; overflow-x: auto; flex-wrap: nowrap; } /* all five fit at 360 px */
+  /* All five fit on one line at 360 px (007 A5); narrower screens wrap instead of scrolling,
+     so the "Exploited ▾" menu is never clipped (007 A6). */
+  .site-nav { order: 3; width: 100%; gap: 0 9px; flex-wrap: wrap; font-size: 15px; }
+  .site-nav__toggle { width: 22px; margin-left: 0; }
   .site-nav__link { white-space: nowrap; }
   .today { gap: 32px; padding-top: 28px; }
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }

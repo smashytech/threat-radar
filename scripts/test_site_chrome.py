@@ -41,6 +41,20 @@ class SiteChromeTest(unittest.TestCase):
                 target = site_chrome.ROOT / href.lstrip("/") if href.startswith("/") else (site_chrome.ROOT / path).parent / href
                 self.assertTrue((target / "index.html").exists() if href.endswith("/") or href == "./" else target.exists(), f"{path}: {href}")
 
+    def test_exploited_dropdown(self):
+        """007 A6: "Exploited" stays a link; a <details> menu next to it holds All exploited and CVE lookup."""
+        for path, (root, current, _note) in site_chrome.PAGES.items():
+            block = site_chrome.header(root, current)
+            self.assertEqual(block.count('<details class="site-nav__more"'), 1, path)
+            menu = block[block.index('<details'):block.index('</details>')]
+            self.assertIn('>All exploited</a>', menu, path)
+            self.assertIn('>CVE lookup</a>', menu, path)
+            self.assertIn('aria-label="More in Exploited"', menu, path)
+        cve = site_chrome.header("../", "CVE lookup")
+        self.assertIn('class="site-nav__link site-nav__link--section"', cve, "Exploited underlined as the section")
+        self.assertRegex(cve, r'href="\.\./cve/" aria-current="page">CVE lookup<')
+        self.assertEqual(site_chrome.PAGES["cve/index.html"][1], "CVE lookup")
+
     def test_page_not_found(self):
         """Spec 014: GitHub Pages serves site/404.html for any missing address, at any depth,
         so every address in it starts at the site root."""

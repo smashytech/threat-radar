@@ -37,8 +37,8 @@ PAGES = {
     # Spec 014: GitHub Pages serves this for any missing address, at any depth, so its
     # addresses start at the site root and no nav item is "this page".
     "404.html": ("/", None, None),
-    # Spec 019: reached from Today and Exploited, not a menu item.
-    "cve/index.html": ("../", None, None),
+    # Spec 019; in the "Exploited ▾" menu (007 A6).
+    "cve/index.html": ("../", "CVE lookup", None),
 }
 
 # Old addresses that forward to a page's new address (spec 003 amendment A1). Kept
@@ -57,10 +57,36 @@ SUN = ('<svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 
        '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
 
 
+# 007 A6: pages listed in a small menu next to a top-level item, as (name, href).
+SUBNAV = {"Exploited": [("All exploited", "exploited/"), ("CVE lookup", "cve/")]}
+CHEVRON = ('<svg class="site-nav__chevron" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false">'
+           '<path d="M2.5 4.5 6 8l3.5-3.5"/></svg>')
+
+
+def nav_item(root: str, current: str, name: str, href: str) -> str:
+    sub = SUBNAV.get(name)
+    if not sub:
+        return f'        <a class="site-nav__link" href="{nav_href(root, href)}"{AT_PAGE if name == current else ""}>{name}</a>'
+    # The top link is "current" on its own page; on a sub-page it is only underlined as the section.
+    in_section = current != name and any(sub_name == current for sub_name, _ in sub)
+    cls = "site-nav__link site-nav__link--section" if in_section else "site-nav__link"
+    items = "\n".join(
+        f'            <a class="site-nav__menu-link" href="{nav_href(root, sub_href)}"'
+        f'{AT_PAGE if in_section and sub_name == current else ""}>{sub_name}</a>'
+        for sub_name, sub_href in sub)
+    return f"""        <span class="site-nav__group">
+          <a class="{cls}" href="{nav_href(root, href)}"{AT_PAGE if name == current else ""}>{name}</a>
+          <details class="site-nav__more">
+            <summary class="site-nav__toggle" aria-label="More in {name}">{CHEVRON}</summary>
+            <div class="site-nav__menu">
+{items}
+            </div>
+          </details>
+        </span>"""
+
+
 def header(root: str, current: str) -> str:
-    links = "\n".join(
-        f'        <a class="site-nav__link" href="{nav_href(root, href)}"{AT_PAGE if name == current else ""}>{name}</a>'
-        for name, href in NAV)
+    links = "\n".join(nav_item(root, current, name, href) for name, href in NAV)
     home = root or "./"
     return f"""<header class="site-header">
     <div class="site-header__inner">

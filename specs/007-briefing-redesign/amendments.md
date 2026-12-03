@@ -51,3 +51,15 @@ amendment records the final decision.*
 - **Decision:** gaps between menu items on phones 16 px → 11 px.
 - **Check:** all five items visible at 360 px and 390 px.
 - **Verified:** measured 328 / 328 px at 360 px and 358 / 358 px at 390 px.
+
+## A6 · "Exploited ▾" dropdown with CVE lookup (2026-12-03)
+
+- **Request:** "under 'exploited' ribbon it could be a dropdown where we can add cve lookup" (13:07).
+- **Decision** (owner picked option "Split: link + ▾", 13:10):
+  - "Exploited" stays a plain link to the list (one tap, as before). A small ▾ button next to it opens a menu with **All exploited** and **CVE lookup** (spec 019).
+  - Built with a native `<details>` element: works with mouse, keyboard, touch and with JavaScript off; no change to the security policy. `theme.js` (already on every page) adds the extras: Escape or a click elsewhere closes it.
+  - On `/cve/`, "Exploited" is underlined as the current section and "CVE lookup" is marked as the current page inside the menu.
+  - Phones: the menu must still fit on one line at 360 px (A5). Below that it may wrap to a second line instead of scrolling sideways, so the open menu is never clipped.
+- **Check:** the ▾ opens the menu and both links work, on every page; Escape and an outside click close it; all items visible on one line at 360 px and 390 px; no sideways scroll; with JavaScript off the menu still opens.
+- **Phone fit:** the ▾ made the menu 351 px wide on a 360 px phone (room: 328). On phones the menu text is now 15 px (was 16), gaps 9 px (was 11) and the ▾ 22 px wide: 322 / 328 px. Below 360 px "Feeds" wraps to a second line.
+- **Verified 2026-12-03:** [`a6-dropdown-check.py`](./a6-dropdown-check.py), 162 checks, all pass: on all 7 pages at 360 px dark, 390 px light and 1280 px dark: one line, no sideways scroll, ▾ opens a menu that stays on screen and isn't covered, Escape and an outside click close it, both links work, "Exploited" is still one tap; with JavaScript off the menu opens; at 320 px no sideways scroll and the menu stays on screen. Unit test `test_exploited_dropdown`.

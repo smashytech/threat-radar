@@ -65,6 +65,22 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
   else wire();
 
+  // 3. The "Exploited ▾" menu (007 A6) is a native <details>: it opens and closes without this.
+  //    These extras close it with Escape or a click anywhere else.
+  function closeMenus(except) {
+    var open = document.querySelectorAll("details.site-nav__more[open]");
+    for (var i = 0; i < open.length; i++) if (open[i] !== except) open[i].removeAttribute("open");
+  }
+  document.addEventListener("click", function (event) {
+    closeMenus(event.target.closest ? event.target.closest("details.site-nav__more") : null);
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Escape") return;
+    var menu = document.activeElement && document.activeElement.closest && document.activeElement.closest("details.site-nav__more");
+    closeMenus(null);
+    if (menu) menu.querySelector("summary").focus();
+  });
+
   // The device switched light/dark (e.g. at sunset): only the buttons need updating.
   if (media && media.addEventListener) media.addEventListener("change", sync);
 
