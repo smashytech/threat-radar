@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-03",
+  "issue": 102,
+  "window": "2026-12-02",
+  "stats": {
+    "victims": 119,
+    "groups": 18,
+    "countries": 21,
+    "regions": 6
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 41
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 6
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 3
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 2
+        },
+        {
+          "country": "Czechia",
+          "flag": "🇨🇿",
+          "count": 1
+        },
+        {
+          "country": "Denmark",
+          "flag": "🇩🇰",
+          "count": 1
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 1
+        },
+        {
+          "country": "Norway",
+          "flag": "🇳🇴",
+          "count": 1
+        },
+        {
+          "country": "Romania",
+          "flag": "🇷🇴",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Israel",
+          "flag": "🇮🇱",
+          "count": 1
+        },
+        {
+          "country": "Palestine",
+          "flag": "🇵🇸",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "Benin",
+          "flag": "🇧🇯",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Anguilla",
+          "flag": "🇦🇮",
+          "count": 1
+        },
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "China",
+          "flag": "🇨🇳",
+          "count": 1
+        },
+        {
+          "country": "Indonesia",
+          "flag": "🇮🇩",
+          "count": 1
+        },
+        {
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "count": 1
+        },
+        {
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 45
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 22
+    },
+    {
+      "sector": "Professional services",
+      "count": 20
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 15
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 13
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 8
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 6
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 5
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 5
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 4
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 4
+    },
+    {
+      "sector": "Other",
+      "count": 4
+    },
+    {
+      "sector": "Education",
+      "count": 3
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 2
+    },
+    {
+      "sector": "Media & publishing",
+      "count": 2
+    },
+    {
+      "sector": "Non-profit & associations",
+      "count": 2
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 2
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 1
+    },
+    {
+      "sector": "Wholesale & distribution",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "N0n",
+      "hits": 45,
+      "profile": "",
+      "countries": "Benin, Canada, Denmark, France, Germany, Indonesia, Israel, Italy, Norway, United Kingdom, United States",
+      "sectors": "Healthcare, Technology, Financial, Retail, Professional Services, Manufacturing, Energy, Government"
+    },
+    {
+      "name": "The Gentlemen",
+      "hits": 33,
+      "profile": "RaaS since mid-2025 (90% affiliate share; GPO abuse, BYOVD). 33 new names, all RansomLook-only, 05:36–13:12 UTC.",
+      "countries": "not disclosed (postings span 19 countries)",
+      "sectors": "Healthcare, Manufacturing, Professional Services, Construction, Transportation, Food, Education"
+    },
+    {
+      "name": "Qilin",
+      "hits": 11,
+      "profile": "RaaS (aka Agenda) since July 2022; four batches of bare category-tag listings today.",
+      "countries": "Anguilla, Germany, Palestine, Philippines, Romania, United States",
+      "sectors": "Professional Services, Financial, Manufacturing, Transportation, Other"
+    },
+    {
+      "name": "Inception",
+      "hits": 5,
+      "profile": "Batch of five at 23:17–23:53 UTC.",
+      "countries": "Switzerland, United States",
+      "sectors": "Hospitality, Transportation, Healthcare"
+    },
+    {
+      "name": "Netrunner",
+      "hits": 4,
+      "profile": "Posts structured profiles (“Locked, Exfiltrated”); five ingested 07:40 UTC, one a repost from №42.",
+      "countries": "not disclosed (postings: Jordan, US, Japan, Italy)",
+      "sectors": "Healthcare, Manufacturing, Hospitality, Telecoms"
+    },
+    {
+      "name": "Aoqin",
+      "hits": 3,
+      "profile": "No published profile; structured fields (volume, publication date, “not_paid”).",
+      "countries": "Canada, Spain",
+      "sectors": "Education, Retail, Other"
+    },
+    {
+      "name": "Lamashtu",
+      "hits": 3,
+      "profile": "Small brand, one-line domain blurbs; batch of three at 02:16–03:16 UTC.",
+      "countries": "Czechia, Thailand, United States",
+      "sectors": "Manufacturing, Professional Services"
+    },
+    {
+      "name": "Akira",
+      "hits": 2,
+      "profile": "Since March 2023, suspected ex-Conti ties; VPN-without-MFA entry (CISA AA24-109A).",
+      "countries": "Italy, 1 unattributed",
+      "sectors": "Manufacturing, Professional Services"
+    },
+    {
+      "name": "RansomHouse",
+      "hits": 2,
+      "profile": "Data-theft extortion since late 2021.",
+      "countries": "China, 1 unattributed",
+      "sectors": "Healthcare"
+    },
+    {
+      "name": "Vortex",
+      "hits": 2,
+      "profile": "Mostly US healthcare; its 1 Dec batch ran in №101.",
+      "countries": "United States",
+      "sectors": "Healthcare"
+    },
+    {
+      "name": "Whitearmor",
+      "hits": 2,
+      "profile": "",
+      "countries": "Brazil, United States",
+      "sectors": "Healthcare, Retail"
+    },
+    {
+      "name": "BYOD",
+      "hits": 1,
+      "profile": "No published profile; “[PSA]” post claiming patient PII and network access.",
+      "countries": "United States",
+      "sectors": "Healthcare"
+    },
+    {
+      "name": "Cl0p",
+      "hits": 1,
+      "profile": "Mass exploitation of file-transfer software (MOVEit, Cleo); bare-domain waves.",
+      "countries": "not disclosed",
+      "sectors": "Professional Services"
+    },
+    {
+      "name": "Dark Project",
+      "hits": 1,
+      "profile": "No published profile.",
+      "countries": "United States",
+      "sectors": "Healthcare"
+    },
+    {
+      "name": "Falcon",
+      "hits": 1,
+      "profile": "",
+      "countries": "United States",
+      "sectors": "Manufacturing"
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 1,
+      "profile": "",
+      "countries": "United States",
+      "sectors": "Professional Services"
+    },
+    {
+      "name": "PayoutsKing",
+      "hits": 1,
+      "profile": "Active through 2026; one bare RansomLook listing.",
+      "countries": "not disclosed",
+      "sectors": "not disclosed"
+    },
+    {
+      "name": "Redwire",
+      "hits": 1,
+      "profile": "No published profile; dump claimed at 2.1 M patient records.",
+      "countries": "United States",
+      "sectors": "Healthcare"
+    }
+  ],
+  "quality": {
+    "singleSourced": 40,
+    "claimOnly": 60,
+    "sourcesDisagree": 3,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 95
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 133
+      }
+    ],
+    "merged": 135,
+    "masked": 14,
+    "reposts": 1,
+    "nonVictims": 1,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
