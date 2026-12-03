@@ -22,3 +22,4 @@ site/data/breachwire-groups.json
 
 # Spec 017: built on every deploy, never committed.
 site/data/cve-news.json
+site/data/adversaries.json

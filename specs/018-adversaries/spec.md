@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 018-adversaries (was 018-gang-pages) |
-| **Status** | Draft, waiting for the owner's "go" |
+| **Status** | Approved 2026-12-03 ("go", 15:27). Step 1 in progress |
 | **Owner** | smashytech |
 | **Builds on** | [010](../010-breach-statistics/spec.md) (Trends), [015](../015-group-briefs/spec.md) (briefs), [016](../016-structured-ledger/spec.md) (clean per-gang lists), [019](../019-cve-lookup/spec.md) (CVE lookup), [007 A6](../007-briefing-redesign/amendments.md) (dropdown menu) |
 | **Created** | 2026-12-03 · rescoped 2026-12-03 15:10 from the mockup ("this is very very cool, i want this!") |
@@ -51,7 +51,7 @@ The rest are proposals the owner confirms with "go".
 | Curated file | `content/adversaries.json`, keyed by the gang's key: `aliases`, `attack_id` (MITRE ATT&CK group ID), `cves`, `techniques` (ATT&CK IDs with names), `sources` (links). I draft entries **only from a solid public source** (CISA #StopRansomware advisories, MITRE ATT&CK); the owner approves them, as with the briefs. A group without an entry simply has no "How it gets in" section | Owner's choice. Accurate and sourced over complete |
 | Guards on the curated file | At deploy: every CVE must match the CVE format and be in CISA's catalog, every technique must look like `T1234` or `T1234.001`, every link must be `https://`, no field over its length limit. Any failure stops the deploy with a clear message | A typo can't reach the site |
 | Profile: "How it gets in" | Each CVE with its vendor/product from CISA's catalog, "Your stack" if it matches, and "Look up →" to the CVE lookup page (019); then the techniques, each linking to its MITRE ATT&CK page | Connects the profile to the rest of the site |
-| Profile: in the news | Cyber Sitrep issues that mention the group by name or one of its curated aliases, as whole words. Short or common-word names (for example "Play") match only in an item that also says "ransomware" | Avoids false matches |
+| Profile: in the news | Cyber Sitrep issues with an item that mentions the group by name or one of its curated aliases, as whole words with the same capitals, **and** that says ransom(ware), extortion or leak site. *Tightened during T01:* the first rule (only short or common names needed "ransomware") matched vendor and product news on real data ("Barracuda", "Falcon", "Storm") | Avoids false matches |
 | Victim names | Never shown, stored or logged, as everywhere else in Breach Wire | Standing rule |
 | Link previews | The shared Breaches card, not one per group | Per-group cards would need generated pages; possible later |
 | Links in | Gang names in Trends → Top groups and on the Breach Wire cards become links to the profile | Natural ways in |
@@ -66,7 +66,7 @@ The rest are proposals the owner confirms with "go".
 |---|---|
 | **AC-1** | Builder tests: per-gang claims per day and month, days active, last seen, countries and sectors ("listed on N days"), issues, 30-day counts and the Rising rule are right; spelling variants merge (same key as Trends); only names, numbers, dates, fixed-list values and curated fields reach the file; the same input gives the same bytes |
 | **AC-2** | Curated-file tests: a valid file passes; a CVE not in CISA's catalog, a malformed technique, a non-https link or an over-long field each stop the build with a message naming the group and field |
-| **AC-3** | Page-logic tests: sorting, filters, "Targets your stack", Sitrep matching (whole words, aliases, the short-name rule) |
+| **AC-3** | Tests: sorting, filters, "Targets your stack" (page logic); Sitrep matching: whole words, capitals, aliases, the ransomware/extortion rule (builder, so the browser never downloads every Sitrep issue) |
 | **AC-4** | Browser: the overview shows cards and the Other groups list matching the file; sort and filters work; a profile shows brief, facts, chart, countries, sectors, flaws, techniques, news and issue links that match the data; links from Trends, Breach Wire and the menu land on the right page; an unknown key shows the message |
 | **AC-5** | Phone (360 and 390 px) and desktop, both themes: no sideways scroll, the menu on one line at 360 px, CSP unchanged, no requests to other sites, the no-JavaScript note, shared header and footer |
 

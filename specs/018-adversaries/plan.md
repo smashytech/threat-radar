@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec** | [spec.md](./spec.md) |
-| **Status** | Draft, waiting for "go" |
+| **Status** | Approved 2026-12-03 ("go", 15:27). Step 1 in progress |
 
 ```
  stored Breach Wire issues ─┐
