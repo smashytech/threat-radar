@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-03",
+      "tldr": "Three CVEs are under active exploitation right now (WP Rocket, TYPO3, Rejetto HFS) and need patching immediately. Osaic Wealth disclosed a 3.3M-record breach, while Foxconn and Accenture both confirmed ransomware-linked intrusions. Iran-linked hackers escalated systematic ICS attacks on US/UK water and energy utilities, and CISA/FBI issued fresh guidance on AI-agentic attack frameworks following a wave of AI-assisted intrusions this week.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-02",
       "tldr": "AI-assisted attacks dominated the cycle: the UK's DWP, Canada's export-permit system, and an unnamed ISP all reported AI-enabled intrusions, and CISA formally named five \"agentic offensive frameworks\" already weaponized against federal, state/local, and critical-infrastructure targets. Separately, CISA added two actively-exploited flaws (Rejetto HFS, TYPO3) to its KEV catalog, and a critical WordPress WP Rocket bug is under mass exploitation. Sweden's CERT-SE/NCSC is warning domestic organizations to expect similar AI-agent-driven attacks.",
       "items": 10,

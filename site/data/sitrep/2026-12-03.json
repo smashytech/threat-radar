@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-03",
+  "tldr": "Three CVEs are under active exploitation right now (WP Rocket, TYPO3, Rejetto HFS) and need patching immediately. Osaic Wealth disclosed a 3.3M-record breach, while Foxconn and Accenture both confirmed ransomware-linked intrusions. Iran-linked hackers escalated systematic ICS attacks on US/UK water and energy utilities, and CISA/FBI issued fresh guidance on AI-agentic attack frameworks following a wave of AI-assisted intrusions this week.",
+  "emerging": [
+    {
+      "title": "\"Neural Override\" RAT Lets an LLM Plan Its Own Attacks",
+      "description": "Unit 42 found a Windows RAT, controlled via Telegram, that queries an LLM through OpenRouter every 5 minutes for a host-specific attack plan it then executes. Its capability count jumped from 19 to 61 in under 24 hours. An unfinished SCADA-attack module was found but isn't yet functional.",
+      "source": "Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/neural-override-ai-telegram-rat/",
+      "published": "2026-12-02",
+      "cves": []
+    },
+    {
+      "title": "CISA and FBI Warn Agentic AI Attack Frameworks Are Hitting Federal Networks",
+      "description": "CISA and FBI issued guidance after real-world abuse of AI-driven pentest frameworks (Artex, Cairn, CyberStrikeAI, HexStrike AI, PentAGI) against federal, state/local, and critical-infrastructure networks. Microsoft separately detailed a CyberStrikeAI-assisted intrusion that planted shells on three ISP servers in 13 minutes — though Microsoft found no evidence it was fully autonomous.",
+      "source": "SecurityWeek / The Hacker News",
+      "url": "https://www.securityweek.com/federal-agencies-targeted-in-ai-assisted-attacks-as-cisa-fbi-release-guidance/",
+      "published": "2026-12-02",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Mass Exploitation Campaign Hits 400+ Orgs via Critical React2Shell Flaw",
+      "description": "CloudSEK reports attackers exploited the max-severity React2Shell bug (CVE-2025-55182, CVSS 10) in React/Next.js, compromising 19,000+ hosts and stealing credentials and cloud/CI-CD access from 400+ orgs including SoftBank, Harvard, and Fonasa.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/react2keys-campaign-steals-50000-credentials-via-react2shell-exploitation/",
+      "published": "2026-12-01",
+      "cves": [
+        "CVE-2025-55182"
+      ]
+    },
+    {
+      "title": "Osaic Wealth Breach Exposes Data of 3.3 Million Clients",
+      "description": "US brokerage Osaic Wealth disclosed attackers accessed systems Nov 1–9, exposing names, SSNs, and account numbers for 3.34M people per the Texas AG filing. No attribution yet; one of 2026's largest financial-sector breaches.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/osaic-wealth-data-breach-impacts-personal-info-of-33-million-people/",
+      "published": "2026-12-02",
+      "cves": []
+    },
+    {
+      "title": "Iran-Linked Hackers Escalate Methodical Campaign on US/UK Water and Energy Systems",
+      "description": "Unit 42 says the IRGC-linked cluster TGR-STA-1128 (Cyber Av3ngers/GreenJuliett) has shifted from opportunistic OT defacements to systematic multi-vendor ICS intrusions, extracting project files and manipulating HMI/SCADA displays at water and energy utilities.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
+      "published": "2026-12-03",
+      "cves": []
+    },
+    {
+      "title": "Critical WP Rocket WordPress Flaw Under Mass Exploitation",
+      "description": "A critical unauthenticated RCE (CVE-2026-125812, CVSS 9.8) in the WP Rocket plugin, used on 5.6M+ sites, is being actively exploited by multiple attackers via rotating proxies, just days after a patch shipped Nov 19.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/",
+      "published": "2026-12-01",
+      "cves": [
+        "CVE-2026-125812"
+      ]
+    },
+    {
+      "title": "CISA Gives Federal Agencies Until Thursday to Patch Exploited File-Server Flaw",
+      "description": "CISA added CVE-2026-61500, a weak-PRNG flaw in Rejetto HTTP File Server enabling session-cookie forgery and code execution, to its KEV catalog (added Nov 30) and ordered federal agencies to patch by Dec 3 under BOD 26-04.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday/",
+      "published": "2026-12-01",
+      "cves": [
+        "CVE-2026-61500"
+      ]
+    },
+    {
+      "title": "CISA Flags Actively Exploited TYPO3 CMS Vulnerability",
+      "description": "CISA added CVE-2026-125160, an information-disclosure flaw in TYPO3 CMS, to its KEV catalog after confirming in-the-wild exploitation; leaked storage paths can enable follow-on XSS attacks. Federal agencies face a two-week patch deadline.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/typo3-cms-vulnerability-exploited-in-attacks/",
+      "published": "2026-12-01",
+      "cves": [
+        "CVE-2026-125160"
+      ]
+    },
+    {
+      "title": "Foxconn Confirms Breach as WhiteArmor Gang Demands $15 Million",
+      "description": "Foxconn confirmed hackers compromised servers after the new WhiteArmor extortion group claimed theft of 55GB of employee and supplier data, threatening a Dec 19 leak unless paid. Foxconn says no systems were encrypted and operations are unaffected.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/foxconn-confirms-security-breach-after-hackers-demand-15-million/",
+      "published": "2026-12-02",
+      "cves": []
+    },
+    {
+      "title": "Accenture Confirms Breach After INC Ransomware Claims Data Theft",
+      "description": "Accenture confirmed a breach after the INC ransomware gang claimed it stole 35GB of employee and network-infrastructure data. Accenture says the incident is contained to a single environment with no evidence of wider client impact.",
+      "source": "The Record",
+      "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+      "published": "2026-12-02",
+      "cves": []
+    },
+    {
+      "title": "pCloud Confirms Attackers Also Accessed Encrypted Password Vaults",
+      "description": "Updating its Nov 27 disclosure, pCloud confirmed attackers obtained not just email addresses but also encrypted copies of users' Pass password vaults. Vaults remain unreadable without each user's master password, which pCloud says it never stores.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-hackers-accessed-encrypted-password-vaults/",
+      "published": "2026-12-02",
+      "cves": []
+    },
+    {
+      "title": "WhatsApp and Telegram Force Update on Older iPhones Amid Active Exploitation",
+      "description": "Both apps are forcing iOS updates after warning that exploit kits \"Coruna\" and \"DarkSword\" (the latter linked to Russia's Midnight Blizzard) are compromising older iPhones via malicious websites. WhatsApp requires iOS 15.5+ and will log out vulnerable accounts.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/telegram-whatsapp-urge-users-to-immediately-update-older-iphones/",
+      "published": "2026-12-02",
+      "cves": []
+    }
+  ],
+  "action": "Patch WP Rocket (≥3.24.2), TYPO3 (per vendor/CISA advisory), and Rejetto HFS immediately — all three are under active exploitation, and two carry binding federal KEV deadlines. Rotate credentials on any internet-facing Next.js hosts potentially exposed to React2Shell (CVE-2025-55182). If you or your organization use Osaic Wealth, pCloud, Foxconn, or Accenture, watch for breach notifications and consider credential rotation."
+}
