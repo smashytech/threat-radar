@@ -192,3 +192,22 @@ class HostileText(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VendorMerge(unittest.TestCase):
+    """Spec 004 A1: CISA's "VMware Tanzu" is shown as VMware, with "Tanzu" kept in the product name."""
+
+    def entry(self, vendor, product, cve="CVE-2022-22947"):
+        return {"cveID": cve, "vendorProject": vendor, "product": product, "vulnerabilityName": "x", "dateAdded": "2022-05-16",
+                "shortDescription": "x", "requiredAction": "x", "dueDate": "2022-06-06", "knownRansomwareCampaignUse": "Unknown"}
+
+    def test_tanzu_becomes_vmware(self):
+        out = fetch_kev.transform([self.entry("VMware Tanzu", "Spring Cloud")])
+        self.assertEqual((out[0]["vendorProject"], out[0]["product"]), ("VMware", "Tanzu Spring Cloud"))
+
+    def test_no_double_prefix_and_others_untouched(self):
+        out = fetch_kev.transform([self.entry("VMware Tanzu", "Tanzu Application Service", "CVE-2022-0001"),
+                                   self.entry("VMware", "ESXi", "CVE-2022-0002")])
+        by = {e["cveID"]: e for e in out}
+        self.assertEqual(by["CVE-2022-0001"]["product"], "Tanzu Application Service")
+        self.assertEqual((by["CVE-2022-0002"]["vendorProject"], by["CVE-2022-0002"]["product"]), ("VMware", "ESXi"))

@@ -123,3 +123,13 @@ test("cleanVendors normalises: trims, de-duplicates and sorts products", () => {
   assert.equal(cleanVendors(["Cisco"]), null);
   assert.equal(cleanVendors({ Cisco: [], " Cisco": [] }), null); // duplicate after trimming
 });
+
+// Spec 004 A1: stacks saved with CISA's "VMware Tanzu" move to VMware.
+test("A1: a stack with VMware Tanzu moves to VMware", () => {
+  assert.deepEqual(cleanVendors({ "VMware Tanzu": ["Spring Cloud"] }), { VMware: ["Tanzu Spring Cloud"] });
+  assert.deepEqual(cleanVendors({ "VMware Tanzu": [], VMware: ["ESXi"] }),
+    { VMware: ["ESXi", "Tanzu Spring Cloud", "Tanzu Spring Cloud Configuration (Config) Server", "Tanzu Spring Data Commons"] });
+  assert.deepEqual(cleanVendors({ "VMware Tanzu": ["Spring Cloud"], VMware: [] }), { VMware: [] }); // all of VMware already
+  assert.deepEqual(cleanVendors({ VMware: ["ESXi"] }), { VMware: ["ESXi"] });
+  assert.equal(inStack({ vendorProject: "VMware", product: "Tanzu Spring Cloud" }, cleanVendors({ "VMware Tanzu": [] })), true);
+});

@@ -61,6 +61,27 @@ function cleanName(value) {
   return name;
 }
 
+/** Spec 004 A1: sub-brands CISA files separately, shown under the parent vendor (see scripts/fetch_kev.py).
+ *  `products` names the sub-brand's products, so "all of VMware Tanzu" doesn't widen to all of VMware. */
+export const VENDOR_MERGE = {
+  "VMware Tanzu": { parent: "VMware", prefix: "Tanzu",
+    products: ["Spring Cloud", "Spring Cloud Configuration (Config) Server", "Spring Data Commons"] },
+};
+
+/** Move a stack's sub-brand vendors to their parent (saved stacks and share links made before A1). */
+function mergeVendors(out) {
+  for (const [from, rule] of Object.entries(VENDOR_MERGE)) {
+    if (!Object.hasOwn(out, from)) continue;
+    const named = (out[from].length ? out[from] : rule.products)
+      .map((p) => (p.startsWith(`${rule.prefix} `) ? p : `${rule.prefix} ${p}`));
+    delete out[from];
+    const existing = out[rule.parent];
+    if (existing && existing.length === 0) continue; // already "all products" of the parent
+    out[rule.parent] = [...new Set([...(existing ?? []), ...named])].sort(byName);
+  }
+  return out;
+}
+
 /** Validate and normalise a stack. Returns a clean copy, or null if anything is wrong. */
 export function cleanVendors(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
@@ -79,7 +100,7 @@ export function cleanVendors(value) {
     }
     out[vendor] = clean.sort(byName);
   }
-  return out;
+  return mergeVendors(out);
 }
 
 /** Is this KEV entry part of the stack? */

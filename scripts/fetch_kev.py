@@ -116,11 +116,27 @@ def validate(feed: object, previous_count: int | None = None) -> list[dict]:
 
 # ---------- 3. Transform ----------
 
+# Spec 004 A1: vendors CISA files under a sub-brand, shown under the parent vendor.
+# The sub-brand stays visible as a prefix on the product ("Spring Cloud" → "Tanzu Spring Cloud").
+# Keep in step with VENDOR_MERGE in site/stack-logic.js (saved stacks are moved the same way).
+VENDOR_MERGE = {"VMware Tanzu": ("VMware", "Tanzu")}
+
+
+def merge_vendor(item: dict) -> dict:
+    rule = VENDOR_MERGE.get(item["vendorProject"])
+    if rule:
+        parent, prefix = rule
+        item["vendorProject"] = parent
+        if not item["product"].startswith(prefix + " "):
+            item["product"] = f"{prefix} {item['product']}"
+    return item
+
+
 def transform(entries: list[dict]) -> list[dict]:
     """Keep only the fields the site uses, in a fixed order, newest first."""
     trimmed = []
     for entry in entries:
-        item = {field: entry[field] for field in REQUIRED_FIELDS}
+        item = merge_vendor({field: entry[field] for field in REQUIRED_FIELDS})
         for field in OPTIONAL_FIELDS:
             if field in entry and entry[field] not in (None, "", []):
                 item[field] = entry[field]
