@@ -35,3 +35,10 @@ Date: 2026-11-24
 | Two-step login | ✅ owner | Account setting, not visible to the builder |
 | Verify zelin.se | ✅ owner | Not visible through the builder's connection |
 | Wiki off, `fonts` branch deleted | ✅ | API and `git ls-remote` |
+
+## Bug found and fixed (2026-12-03)
+
+- **What:** in GitHub, the old-rules check never checked any data. The workflow runs `deploy_gate.py` with `--repo .`; the gate runs the old gatekeeper from a temporary folder and passed it the data folder as a *relative* path, which from there pointed at nothing, so the old gatekeeper checked an empty folder and always passed. The unit tests passed full paths, so they never saw it.
+- **Found by:** spec 016 changed the stored Breach Wire format and expected the gate to stop its deploy; it didn't. Running the old gatekeeper by hand on the new data refused it, as it should.
+- **Impact:** a gatekeeper change that loosened the rules would not have been stopped by this check (lane rules, the publisher-commit check and the code-change heads-up were not affected). Every gatekeeper change since spec 008 was made in reviewed, tested build sessions; no data was let through that the rules at the time would refuse.
+- **Fix:** `run()` turns the repository path into a full path first. New test `test_old_rules_check_the_real_data_when_run_like_github` runs the gate from inside a repository with `"."`, exactly as GitHub does; it failed before the fix and passes after.

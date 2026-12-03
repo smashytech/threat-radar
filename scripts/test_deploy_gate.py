@@ -150,6 +150,24 @@ class EndToEndTest(unittest.TestCase):
         self.assertTrue(accepted["ok"], accepted)
         self.assertTrue(accepted["accepted_rule_change"])
 
+    def test_old_rules_check_the_real_data_when_run_like_github(self):
+        """Found 2026-12-03 (spec 016): GitHub runs the gate from inside the repo with --repo "."
+        The old gatekeeper runs from a temporary folder, so a relative data path pointed at
+        nothing and the check always passed. It must check the repository's real data."""
+        self.mark_deployed()
+        self.write("scripts/add_sitrep.py", "MAX = 10\n" + FAKE_GATEKEEPER)
+        self.commit("Allow bigger numbers")
+        self.write("site/data/breachwire/2026-11-02.json", json.dumps({"n": 7}))
+        self.commit("breachwire: 2026-11-02")
+        here = os.getcwd()
+        try:
+            os.chdir(self.repo)
+            report = gate.run(Path("."))
+        finally:
+            os.chdir(here)
+        self.assertFalse(report["ok"], "the loosened rules must be caught")
+        self.assertEqual([f["gatekeeper"] for f in report["rule_failures"]], ["breachwire"])
+
     def test_rule_change_the_data_did_not_need_passes_with_a_note(self):
         self.mark_deployed()
         self.write("scripts/add_sitrep.py", "MAX = 10\n" + FAKE_GATEKEEPER)

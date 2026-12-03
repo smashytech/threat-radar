@@ -125,7 +125,9 @@ def _old_rules_pass(repo: Path, base: str, keeper: dict) -> tuple[bool, str]:
 
 
 def run(repo: Path, accept_rule_change: bool = False, approve_publisher_commits: bool = False) -> dict:
-    repo = Path(repo)
+    # A full path: the old gatekeeper runs from a temporary folder, where a relative data path
+    # (GitHub passes ".") would point at nothing and the check would always pass (found 2026-12-03).
+    repo = Path(repo).resolve()
     head = _git(repo, "rev-parse", "HEAD").strip()
     report = {"ok": True, "first_run": False, "base": None, "head": head[:7], "lane_violations": [],
               "rules_changed": [], "rule_failures": [], "accepted_rule_change": False, "approved_publisher_commits": False,
