@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-04",
+      "tldr": "An active news day. NSA/CISA/ONCD urged National Security Systems operators to immediately accelerate post-quantum migration after frontier AI firms disclosed cryptography-relevant findings. Foxconn and Accenture both confirmed breaches tied to ransomware-gang claims, and CISA added an actively-exploited Acronis Backup plugin flaw to its KEV catalog.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-03",
       "tldr": "Three CVEs are under active exploitation right now (WP Rocket, TYPO3, Rejetto HFS) and need patching immediately. Osaic Wealth disclosed a 3.3M-record breach, while Foxconn and Accenture both confirmed ransomware-linked intrusions. Iran-linked hackers escalated systematic ICS attacks on US/UK water and energy utilities, and CISA/FBI issued fresh guidance on AI-agentic attack frameworks following a wave of AI-assisted intrusions this week.",
       "items": 10,

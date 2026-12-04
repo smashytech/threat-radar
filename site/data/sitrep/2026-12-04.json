@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-04",
+  "tldr": "An active news day. NSA/CISA/ONCD urged National Security Systems operators to immediately accelerate post-quantum migration after frontier AI firms disclosed cryptography-relevant findings. Foxconn and Accenture both confirmed breaches tied to ransomware-gang claims, and CISA added an actively-exploited Acronis Backup plugin flaw to its KEV catalog.",
+  "emerging": [
+    {
+      "title": "Autonomous AI Hacking Agent Targeted Perplexity to Steal AI-Model Cloud Credentials",
+      "description": "An LLM-driven agent built on the open-source CAIRN pentest tool hit Perplexity's infrastructure with ~48,000 requests in 13 minutes, attempting SSRF and privilege escalation to steal AWS/Bedrock credentials for frontier AI models. Perplexity says its defenses blocked it. (Dec 2–3, 2026)",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/autonomous-ai-attack-targeted-perplexity-to-steal-cloud-credentials/",
+      "cves": []
+    },
+    {
+      "title": "Malicious MCP Servers on GitHub Deliver New \"Beretta\" Stealer to AI Coding-Agent Users",
+      "description": "Fake MCP servers posing as crypto-exchange tools execute malware the moment a coding agent (Claude, Cursor, Cline) starts them — no prompt injection needed — deploying a previously unreported stealer and a clipboard hijacker, per Apiiro research. (Dec 3, 2026, single-sourced)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Acronis Backup Plugin Flaw Actively Exploited, Added to CISA KEV",
+      "description": "CVE-2026-87887, an incorrect-authorization bug in Acronis Backup for cPanel/WHM and the Plesk extension, is being exploited in limited targeted attacks. CISA added it to KEV on Dec 3 with a Dec 17 federal remediation deadline — patch now. (Dec 3–4, 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html",
+      "cves": [
+        "CVE-2026-87887"
+      ]
+    },
+    {
+      "title": "NSA, CISA, ONCD Urge Immediate Post-Quantum Migration After AI Firms' Crypto Discoveries",
+      "description": "Frontier AI companies privately disclosed \"discoveries that impact the security of some cryptographic systems,\" prompting NSA to tell National Security Systems operators to immediately accelerate quantum-resistant migration. Agencies say there's no immediate widespread threat. (Dec 2–3, 2026)",
+      "source": "The Record",
+      "url": "https://therecord.media/cisa-oncd-nsa-cryptography-warnings-quantum-resistance-guidance",
+      "cves": []
+    },
+    {
+      "title": "Foxconn Confirms Server Breach Amid $15M Extortion Demand",
+      "description": "Ransomware gang WhiteArmor claims 12–55GB of Foxconn data stolen (job, supplier and factory records), demanding $15M in Bitcoin by Dec 19. Foxconn confirmed the breach, says servers are secured, with no material financial impact. (Dec 2–3, 2026)",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/foxconn-confirms-server-hack-amid-15-million-extortion-attempt/",
+      "cves": []
+    },
+    {
+      "title": "Accenture Confirms Breach After INC Ransomware Gang's Data-Theft Claim",
+      "description": "The INC ransomware gang claims it stole 35GB of Accenture employee and network-infrastructure data. Accenture confirmed an investigation, saying impact is limited to a single environment with no evidence of broader client impact. (Dec 2, 2026)",
+      "source": "The Record",
+      "url": "https://therecord.media/accenture-foxconn-ransomware-cyber",
+      "cves": []
+    },
+    {
+      "title": "Iran-Linked ICS Actor Escalates Campaign Against US/UK Water and Energy Systems",
+      "description": "Unit 42 tracks TGR-STA-1128 (IRGC-linked) shifting from opportunistic defacements to a methodical campaign against exposed water/energy ICS, extracting PLC files and manipulating HMI/SCADA displays. (Dec 3, 2026, single-sourced)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html",
+      "cves": []
+    },
+    {
+      "title": "Port of Rotterdam Authority Discloses Employee Data Breach",
+      "description": "Threat actors accessed employee names, job titles, phone numbers and emails. The Port Authority says shipping operations are unaffected and has no indication customers or suppliers were impacted. (Dec 3, 2026)",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/port-of-rotterdam-authority-investigates-data-breach-exposing-employee-info/",
+      "cves": []
+    },
+    {
+      "title": "EU Commission: Meta Likely Violated DSA Over Scam Ads",
+      "description": "A preliminary EU finding says Meta failed to adequately assess and mitigate fraudulent-ad risk on Facebook/Instagram, including AI-deepfake investment scams generating billions of EU impressions. Meta rejects the findings; fines up to 6% of global turnover possible. (Dec 3, 2026, single-sourced)",
+      "source": "The Record",
+      "url": "https://therecord.media/ec-says-meta-likely-broke-law-scam-ads",
+      "cves": []
+    },
+    {
+      "title": "UK Announces Ransomware-Payment Ban for Public Sector and Critical Infrastructure",
+      "description": "The UK Cabinet Office plans to bar public-sector bodies and CNI operators from paying ransoms, plus mandatory attack reporting for medium/large businesses. Full details due via the National Cyber Action Plan later this month; not yet in force. (Dec 3, 2026, single-sourced)",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/uk-will-ban-public-sector-orgs-from-paying-ransomware-gangs/",
+      "cves": []
+    },
+    {
+      "title": "DoorDash Discloses Data Breach From \"AI-Powered\" Cyberattack",
+      "description": "Attackers reportedly used automated AI tools to exploit a vulnerability and access systems between Oct 22–Nov 25, 2026. Exposed data is mostly contact info; passwords, bank and card details were not exposed. (Dec 3, 2026, single-sourced)",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/",
+      "cves": []
+    },
+    {
+      "title": "Device-Code Phishing Campaign Plants Rogue Devices in 305 Entra ID Tenants",
+      "description": "Huntress observed 468 device registrations across 326 identities in 305 organizations in November, via device-code phishing targeting Microsoft 365 access, giving attackers persistent tokens that survive password resets. (Dec 3, 2026, single-sourced)",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/device-code-phishing-campaign-plants-rogue-devices-in-305-entra-tenants/",
+      "cves": []
+    }
+  ],
+  "action": "Patch the actively-exploited Acronis Backup plugin for cPanel/WHM and Plesk (CVE-2026-87887, on CISA KEV, federal deadline Dec 17) immediately. Also address the critical vBulletin RCE flaw (CVE-2026-137330, public exploit available, patches since Nov 19) and the 21-year-old Linux kernel Netfilter/conntrack firewall-bypass flaw (CVE-2026-139281) where applicable."
+}
