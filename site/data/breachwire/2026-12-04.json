@@ -1,0 +1,373 @@
+{
+  "date": "2026-12-04",
+  "issue": 103,
+  "window": "2026-12-03",
+  "stats": {
+    "victims": 44,
+    "groups": 16,
+    "countries": 13,
+    "regions": 4
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 26
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 2
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 2
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Argentina",
+          "flag": "🇦🇷",
+          "count": 1
+        },
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 1
+        },
+        {
+          "country": "Colombia",
+          "flag": "🇨🇴",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 2
+        },
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 1
+        },
+        {
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "count": 1
+        },
+        {
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 9
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 6
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 4
+    },
+    {
+      "sector": "Professional services",
+      "count": 4
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 4
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 3
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 3
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 3
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 3
+    },
+    {
+      "sector": "Education",
+      "count": 2
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 2
+    },
+    {
+      "sector": "Media & publishing",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Booba Project",
+      "hits": 8,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Education",
+        "Construction & real estate"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 7,
+      "countries": [
+        "Argentina",
+        "Germany",
+        "India",
+        "Japan",
+        "Spain",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Financial services & insurance",
+        "Construction & real estate",
+        "Media & publishing",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Akira",
+      "hits": 4,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Healthcare & life sciences",
+        "Other"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 4,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Everest",
+      "hits": 3,
+      "countries": [
+        "Colombia",
+        "Singapore"
+      ],
+      "sectors": [
+        "Other",
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Lamashtu",
+      "hits": 3,
+      "countries": [
+        "Germany",
+        "India",
+        "Thailand"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Other",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Redwire",
+      "hits": 3,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "Pear",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Other"
+      ]
+    },
+    {
+      "name": "Vexy Ransomware",
+      "hits": 2,
+      "countries": [
+        "Brazil",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Other",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Aoqin",
+      "hits": 1,
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "Bravox",
+      "hits": 1,
+      "countries": [
+        "Switzerland"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "Eclipse",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "Interlock",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "Silent Ransom Group",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Takahashi",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 0,
+    "claimOnly": 21,
+    "sourcesDisagree": 6,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 47
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 46
+      }
+    ],
+    "merged": 49,
+    "masked": 2,
+    "reposts": 2,
+    "nonVictims": 1,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
