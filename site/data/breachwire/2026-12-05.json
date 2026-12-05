@@ -1,0 +1,526 @@
+{
+  "date": "2026-12-05",
+  "issue": 104,
+  "window": "2026-12-04",
+  "stats": {
+    "victims": 101,
+    "groups": 20,
+    "countries": 28,
+    "regions": 7
+  },
+  "sweden": 1,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 22
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 6
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 5
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 2
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 2
+        },
+        {
+          "country": "Sweden",
+          "flag": "🇸🇪",
+          "count": 1
+        },
+        {
+          "country": "Austria",
+          "flag": "🇦🇹",
+          "count": 1
+        },
+        {
+          "country": "Belgium",
+          "flag": "🇧🇪",
+          "count": 1
+        },
+        {
+          "country": "Cyprus",
+          "flag": "🇨🇾",
+          "count": 1
+        },
+        {
+          "country": "Greece",
+          "flag": "🇬🇷",
+          "count": 1
+        },
+        {
+          "country": "Ireland",
+          "flag": "🇮🇪",
+          "count": 1
+        },
+        {
+          "country": "Netherlands",
+          "flag": "🇳🇱",
+          "count": 1
+        },
+        {
+          "country": "Portugal",
+          "flag": "🇵🇹",
+          "count": 1
+        },
+        {
+          "country": "Romania",
+          "flag": "🇷🇴",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Türkiye",
+          "flag": "🇹🇷",
+          "count": 2
+        },
+        {
+          "country": "Iran",
+          "flag": "🇮🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "South Africa",
+          "flag": "🇿🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 6
+        },
+        {
+          "country": "Argentina",
+          "flag": "🇦🇷",
+          "count": 1
+        },
+        {
+          "country": "Colombia",
+          "flag": "🇨🇴",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 2
+        },
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 1
+        },
+        {
+          "country": "Pakistan",
+          "flag": "🇵🇰",
+          "count": 1
+        },
+        {
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 2
+        },
+        {
+          "country": "New Zealand",
+          "flag": "🇳🇿",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 16
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Technology & telecom",
+      "count": 18
+    },
+    {
+      "sector": "Other",
+      "count": 13
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 9
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 7
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 7
+    },
+    {
+      "sector": "Professional services",
+      "count": 7
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 7
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 6
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 5
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 4
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 4
+    },
+    {
+      "sector": "Education",
+      "count": 3
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 3
+    },
+    {
+      "sector": "Non-profit & associations",
+      "count": 3
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 2
+    },
+    {
+      "sector": "Media & publishing",
+      "count": 1
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 1
+    },
+    {
+      "sector": "Wholesale & distribution",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "m3rx",
+      "hits": 32,
+      "countries": [
+        "Brazil",
+        "Germany",
+        "United States",
+        "Australia",
+        "Switzerland"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Retail & e-commerce",
+        "Energy, utilities & resources",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Alduin",
+      "hits": 29,
+      "countries": [
+        "France",
+        "Japan"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Non-profit & associations",
+        "Technology & telecom",
+        "Other"
+      ]
+    },
+    {
+      "name": "h4x0r LAaB",
+      "hits": 9,
+      "countries": [
+        "United Kingdom",
+        "Germany",
+        "France",
+        "Italy",
+        "United States"
+      ],
+      "sectors": [
+        "Other",
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "The Gentlemen",
+      "hits": 5,
+      "countries": [
+        "Sweden",
+        "Argentina",
+        "Greece",
+        "Portugal",
+        "Türkiye"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Financial services & insurance",
+        "Professional services",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Inception",
+      "hits": 4,
+      "countries": [
+        "United States",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Everest",
+      "hits": 3,
+      "countries": [
+        "Japan",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "The Cabal",
+      "hits": 3,
+      "countries": [],
+      "sectors": [
+        "Other",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "N0n",
+      "hits": 2,
+      "countries": [
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Pear",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Construction & real estate"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 2,
+      "countries": [
+        "Colombia",
+        "United States"
+      ],
+      "sectors": [
+        "Wholesale & distribution",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Doommageddon",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "Global Secret Group",
+      "hits": 1,
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Handsome Boy Hacking Club",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Interlock",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "Kotik",
+      "hits": 1,
+      "countries": [
+        "Ireland"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "Scarlettgroup",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Securotrop",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "Takahashi",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Wholesale & distribution"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 35,
+    "claimOnly": 52,
+    "sourcesDisagree": 10,
+    "newGroups": 1
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 123
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 141
+      }
+    ],
+    "merged": 151,
+    "masked": 48,
+    "reposts": 1,
+    "nonVictims": 1,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
