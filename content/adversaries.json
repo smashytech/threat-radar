@@ -433,5 +433,32 @@
     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a"
    }
   ]
+ },
+ "qilin": {
+  "aliases": [
+   "Water Galura",
+   "GOLD FEATHER"
+  ],
+  "attackId": "G1050",
+  "techniques": [
+   {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact"
+   },
+   {
+    "id": "T1585.001",
+    "name": "Social Media Accounts"
+   },
+   {
+    "id": "T1657",
+    "name": "Financial Theft"
+   }
+  ],
+  "sources": [
+   {
+    "title": "MITRE ATT&CK: Water Galura, operator of Qilin (G1050)",
+    "url": "https://attack.mitre.org/groups/G1050/"
+   }
+  ]
  }
 }
