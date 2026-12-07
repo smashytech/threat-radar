@@ -1,0 +1,260 @@
+{
+  "date": "2026-12-06",
+  "issue": 105,
+  "window": "2026-12-05",
+  "stats": {
+    "victims": 15,
+    "groups": 12,
+    "countries": 7,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Jordan",
+          "flag": "🇯🇴",
+          "count": 1
+        },
+        {
+          "country": "Türkiye",
+          "flag": "🇹🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Malaysia",
+          "flag": "🇲🇾",
+          "count": 1
+        },
+        {
+          "country": "Pakistan",
+          "flag": "🇵🇰",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Technology & telecom",
+      "count": 3
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 2
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 2
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 2
+    },
+    {
+      "sector": "Professional services",
+      "count": 2
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Qilin",
+      "hits": 3,
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Australia"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Lamashtu",
+      "hits": 2,
+      "countries": [
+        "Malaysia",
+        "Pakistan"
+      ],
+      "sectors": [
+        "Construction & real estate"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Interlock",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "Kotik",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Pear",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Redwire",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Scarlettgroup",
+      "hits": 1,
+      "countries": [
+        "Jordan"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "SoulGroup",
+      "hits": 1,
+      "countries": [
+        "Türkiye"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Spirals",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Takahashi",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Wallstreet",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 1,
+    "claimOnly": 11,
+    "sourcesDisagree": 1,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 17
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 18
+      }
+    ],
+    "merged": 18,
+    "masked": 1,
+    "reposts": 2,
+    "nonVictims": 0,
+    "lowCoverage": true
+  },
+  "lateToPress": 0
+}

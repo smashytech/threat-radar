@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-07",
+  "issue": 106,
+  "window": "2026-12-06",
+  "stats": {
+    "victims": 23,
+    "groups": 7,
+    "countries": 8,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 10
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 5
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Argentina",
+          "flag": "🇦🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 1
+        },
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Professional services",
+      "count": 9
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 3
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 2
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 2
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 1
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 1
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "2027 Dataleaks",
+      "hits": 8,
+      "countries": [
+        "United Kingdom",
+        "Australia",
+        "Canada"
+      ],
+      "sectors": [
+        "Professional services",
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 8,
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Argentina"
+      ],
+      "sectors": [
+        "Professional services",
+        "Hospitality & leisure",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "MedusaLocker",
+      "hits": 2,
+      "countries": [
+        "United States",
+        "India"
+      ],
+      "sectors": [
+        "Education",
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 1,
+      "countries": [
+        "Switzerland"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
+    },
+    {
+      "name": "Redwire",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Spirals",
+      "hits": 1,
+      "countries": [
+        "Japan"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 5,
+    "claimOnly": 4,
+    "sourcesDisagree": 0,
+    "newGroups": 1
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 27
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 29
+      }
+    ],
+    "merged": 27,
+    "masked": 1,
+    "reposts": 1,
+    "nonVictims": 2,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
