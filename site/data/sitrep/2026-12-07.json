@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-07",
+  "tldr": "A new, unpatched Microsoft Exchange zero-day is already under active attack, and CISA's KEV additions for PingIDM and Azure API Management hit their federal patch deadline today. Insurers and healthcare had a rough few days — Principal Financial, Liberty Mutual, and Monash IVF all disclosed incidents — while the FBI's warning on AI-driven autonomous attack tooling keeps escalating.",
+  "emerging": [
+    {
+      "title": "FBI warns autonomous AI tools are now hitting critical infrastructure",
+      "description": "FBI says China-linked groups Storm-0940 and Vapor Panda used the open-source \"ARTEX\" AI pentesting tool in a ConnectWise supply-chain compromise and breaches of 200+ targets, including the European Commission, since October.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+      "published": "2026-12-05",
+      "cves": []
+    },
+    {
+      "title": "Researchers build a honeypot that hacks back AI attack agents",
+      "description": "NebuSec's open-source \"ArtexPot\" exploits design flaws in the same ARTEX framework to gain remote code execution inside the attacker's own environment — 33 of 36 test runs succeeded, one in 27 seconds.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/",
+      "published": "2026-12-06",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Unpatched Microsoft Exchange zero-day under active attack",
+      "description": "CVE-2026-145693 (CVSS 9.3) is an XSS flaw in on-prem Exchange triggered by opening a crafted email. Microsoft confirmed exploitation and reissued a temporary mitigation; Exchange 2016/2019 get no fix at all.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "published": "2026-12-07",
+      "cves": [
+        "CVE-2026-145693"
+      ]
+    },
+    {
+      "title": "CISA KEV deadline hits today for PingIDM and Azure API Management flaws",
+      "description": "CISA added CVE-2026-80325/80326 (PingIDM privilege escalation) and CVE-2026-139934 (Azure API Management, unauthenticated admin actions) on Dec 4, with a Dec 7 federal remediation deadline. The Azure fix requires manual credential rotation, not a downloadable patch.",
+      "source": "CISA KEV Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-04",
+      "cves": [
+        "CVE-2026-80325",
+        "CVE-2026-139934"
+      ]
+    },
+    {
+      "title": "Active exploitation hits Veeam and OpenEMR",
+      "description": "Canada's Cyber Centre flagged in-the-wild exploitation of two Veeam Service Provider Console flaws (CVE-2026-58072/58073); VulnCheck logged 1,000+ honeypot attacks since Nov 9 against eight OpenEMR CVEs, stealing credentials and planting web shells.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "published": "2026-12-05",
+      "cves": [
+        "CVE-2026-58072"
+      ]
+    },
+    {
+      "title": "Principal Financial Group takes systems offline after cyberattack",
+      "description": "The insurer and retirement-services giant detected suspicious activity Dec 2 and pulled its website, portals, mobile app, and call centers offline for days. It says no customer data impact has been found so far.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/",
+      "published": "2026-12-06",
+      "cves": []
+    },
+    {
+      "title": "Liberty Mutual customers emailed directly by extortion gang \"Redwire\"",
+      "description": "A breach at a third-party photo-submission vendor for homeowners claims led Redwire to claim theft of ~47GB covering 165,000 insurance records and 257,000 home photos, posted to its leak site. Liberty Mutual reports no operational impact.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/",
+      "published": "2026-12-06",
+      "cves": []
+    },
+    {
+      "title": "Mixpanel discloses second breach in a year",
+      "description": "Attackers exploited a flaw in third-party open-source software behind Mixpanel's web app, hitting a subset of customers. Mixpanel force-logged-out all users, rotated credentials, and cut API-secret auth — its second incident after a 2025 breach that also hit OpenAI.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/",
+      "published": "2026-12-05",
+      "cves": []
+    },
+    {
+      "title": "Monash IVF breach exposes patients' government IDs and Medicare numbers",
+      "description": "The Australian fertility provider says a website flaw combined with social engineering let attackers steal names, birth dates, government IDs, Medicare numbers, and bank details for some patients between Dec 1–2. No ransomware group has claimed it yet.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/monash-ivf-data-breach-exposes-fertility-patient-data/",
+      "published": "2026-12-06",
+      "cves": []
+    },
+    {
+      "title": "Spyware app hid in Apple's App Store for six months",
+      "description": "Italian vendor Robco SpA's \"UltraMob\" spyware posed as a support app called \"MySupport,\" using an iOS Shortcut and a paid activation code to open a C2 channel for mic, location, contacts, and WhatsApp access before Apple pulled it.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html",
+      "published": "2026-12-05",
+      "cves": []
+    },
+    {
+      "title": "Critical, unpatched Apache Submarine flaw will never get a fix",
+      "description": "CVE-2026-129817 (CVSS 9.8) is an auth-bypass flaw in Apache Submarine, retired to the Apache Attic in 2024. No patch is coming — the ASF says users must restrict access or migrate to Kubeflow, MLflow, Ray, or KServe.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "published": "2026-12-07",
+      "cves": [
+        "CVE-2026-129817"
+      ]
+    },
+    {
+      "title": "OpenAI, Anthropic crypto findings push Chrome to drop P-256 CA keys",
+      "description": "OpenAI and Anthropic said AI-model testing separately surfaced cryptography weaknesses behind a recent US government warning. Google responded by announcing Chrome will stop trusting certificate chains with ECDSA P-256 CA keys starting March 15, 2027.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html",
+      "published": "2026-12-05",
+      "cves": []
+    }
+  ],
+  "action": "Apply Microsoft's reissued mitigation for the Exchange zero-day (CVE-2026-145693) immediately — no permanent patch exists. The CISA KEV deadline for PingIDM (CVE-2026-80325/80326) and Azure API Management (CVE-2026-139934) is today — rotate Azure API Management credentials manually since there's no downloadable fix. Patch/update any exposed Veeam Service Provider Console or OpenEMR instances (OpenEMR 8.5.0) now that both are under active exploitation."
+}

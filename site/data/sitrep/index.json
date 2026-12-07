@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-07",
+      "tldr": "A new, unpatched Microsoft Exchange zero-day is already under active attack, and CISA's KEV additions for PingIDM and Azure API Management hit their federal patch deadline today. Insurers and healthcare had a rough few days — Principal Financial, Liberty Mutual, and Monash IVF all disclosed incidents — while the FBI's warning on AI-driven autonomous attack tooling keeps escalating.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-04",
       "tldr": "An active news day. NSA/CISA/ONCD urged National Security Systems operators to immediately accelerate post-quantum migration after frontier AI firms disclosed cryptography-relevant findings. Foxconn and Accenture both confirmed breaches tied to ransomware-gang claims, and CISA added an actively-exploited Acronis Backup plugin flaw to its KEV catalog.",
       "items": 10,
