@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec** | [spec.md](./spec.md) |
-| **Status** | Built 2026-12-03 ("go", 19:17); first real run Sunday 6 Dec 01:41 |
+| **Status** | Done 2026-12-07 ("go" 2026-12-03 19:17; first real run 6 Dec) |
 
 ```
 Sunday 01:41 ─► curator task (scheduled)
