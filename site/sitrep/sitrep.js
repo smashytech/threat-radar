@@ -13,6 +13,7 @@ import { el, externalLink, formatDate, formatLongDate, formatShortDay, loadJSON 
 import { pickIssueDate, kevSet, ransomSet, markCves, isActionNeeded } from "../sitrep-logic.js";
 import { inStack, mentionedVendors } from "../stack-logic.js";
 import { readStack, renderStackLine } from "../stack-page.js";
+import { renderGroupedArchive, issueCount } from "../archive.js";
 
 const $ = (id) => document.getElementById(id);
 const NVD = "https://nvd.nist.gov/vuln/detail/";
@@ -136,7 +137,7 @@ function applyKev(kevEntries) {
 // ---------- Archive ----------
 
 function renderArchive(issues, selected) {
-  const rows = issues.map((issue) => {
+  const row = (issue) => {
     const link = el("a", { className: "archive__item", attrs: { href: `?d=${encodeURIComponent(issue.date)}` } }, [
       el("span", { className: "archive__date", text: formatShortDay(issue.date) }),
       el("span", { className: "archive__meta", text: `${issue.items} items${issue.actionNeeded ? " · action needed" : ""}` }),
@@ -144,9 +145,13 @@ function renderArchive(issues, selected) {
     ]);
     if (issue.date === selected) link.setAttribute("aria-current", "page");
     return el("li", {}, [link]);
+  };
+  // H8: the newest 7 as a list, older issues in month groups.
+  renderGroupedArchive($("archive"), issues, selected, row, (month) => {
+    const action = month.filter((i) => i.actionNeeded).length;
+    return `${issueCount(month.length)}${action ? ` · ${action} with action needed` : ""}`;
   });
-  $("archive").replaceChildren(...rows);
-  if (!rows.length) $("archive").replaceChildren(el("li", { className: "muted", text: "No issues yet." }));
+  if (!issues.length) $("archive").replaceChildren(el("li", { className: "muted", text: "No issues yet." }));
 }
 
 init();

@@ -15,6 +15,7 @@ import { swedenStatus, regionTotals, ransomwareKev, chartBars, archiveNote } fro
 import { monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, monthName, tabFromHash, TABS, groupIndex, factsLine, groupKey, chipSplit, ledgerFacts } from "../breach-stats-logic.js";
 import { inStack } from "../stack-logic.js";
 import { readStack, renderStackLine } from "../stack-page.js";
+import { renderGroupedArchive, issueCount } from "../archive.js";
 
 const $ = (id) => document.getElementById(id);
 const stack = readStack();
@@ -385,7 +386,7 @@ function renderArchive(issues, selected) {
   });
   $("archive-chart").replaceChildren(chart);
 
-  const rows = issues.map((issue) => {
+  const row = (issue) => {
     const link = el("a", { className: "archive__item", attrs: { href: `?d=${encodeURIComponent(issue.date)}` } }, [
       el("span", { className: "archive__date", text: `${formatShortDay(issue.date)} · №${issue.issue}` }),
       el("span", { className: "archive__meta", text: `${issue.victims} victims · ${issue.groups} groups · ${issue.countries} countries` }),
@@ -393,9 +394,13 @@ function renderArchive(issues, selected) {
     ]);
     if (issue.date === selected) link.setAttribute("aria-current", "page");
     return el("li", {}, [link]);
+  };
+  // H8: the newest 7 as a list, older issues in month groups.
+  renderGroupedArchive($("archive"), issues, selected, row, (month) => {
+    const victims = month.reduce((n, i) => n + i.victims, 0), sweden = month.reduce((n, i) => n + (i.sweden || 0), 0);
+    return `${issueCount(month.length)} · ${numberFmt.format(victims)} victims${sweden ? ` · Sweden: ${sweden}` : ""}`;
   });
-  $("archive").replaceChildren(...rows);
-  if (!rows.length) $("archive").replaceChildren(el("li", { className: "muted", text: "No issues yet." }));
+  if (!issues.length) $("archive").replaceChildren(el("li", { className: "muted", text: "No issues yet." }));
   const note = archiveNote(issues);
   $("archive-note").textContent = note ?? "";
   $("archive-note").hidden = !note;

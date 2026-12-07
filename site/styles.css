@@ -1110,3 +1110,22 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 .adv-card__foot a { white-space: nowrap; }
 .adv-daily__empty { fill: var(--border-strong); }
 .adv-chart { overflow-x: auto; }
+
+/* ---------- Archive month and year groups (housekeeping H8) ---------- */
+.archive__group { list-style: none; }
+.archive__summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: auto 1fr; column-gap: 8px; row-gap: 2px;
+  align-items: baseline; padding: 10px 12px; min-height: 44px; box-sizing: border-box;
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+}
+.archive__summary::-webkit-details-marker { display: none; }
+.archive__summary::before {
+  content: ""; grid-row: 1 / span 2; align-self: center; width: 7px; height: 7px;
+  border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform .15s;
+}
+details[open] > .archive__summary::before { transform: rotate(45deg); }
+.archive__summary:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.archive__summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.archive__month-name { font: 600 14px var(--mono); }
+.archive__summary .archive__meta { grid-column: 2; }
+.archive__list--nested { margin: 6px 0 4px 14px; }

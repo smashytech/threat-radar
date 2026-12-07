@@ -58,3 +58,14 @@ spec's `amendments.md`: request, decision, acceptance check, verification.
 - **Decision:** both workflows (`tests.yml` and `refresh-and-deploy.yml`) run `node --test tests/*.test.mjs`, every file in `tests/`, instead of a list. A new test file can't be left out again. The Swedish-locale run of `ui.test.mjs` stays as it is.
 - **Check:** on a fresh checkout (no files built at deploy) all test files pass; the next GitHub runs report the same count as a local run.
 - **Verified 2026-12-03:** a fresh checkout passes all 203 tests in 15 files; GitHub's deploy run for commit 4c97d57 reported 203 tests, 203 passed (before: 13 of the 15 files), and the Swedish-locale run 5 of 5.
+
+## H8 · Archives grouped by month (2026-12-07)
+
+- **Request:** "the 'archive' on the breaches and sitrep shouldn't be neverending list. We need to have a stop-point at some point … should we group it like to month, year or something else?" (12:07).
+- **Decision** (owner picked the recommended options, 14:22):
+  - Both archives (Breach Wire on Breaches, and the Sitrep) show the **7 newest issues** as today, then every older issue in **month groups**, newest first, all **closed** by default. Months of earlier years are grouped under their **year** (a year group appears only once the archive reaches back past the newest issue's year).
+  - A closed month shows a one-line summary: Breach Wire "N issues · X victims" (plus "Sweden: S" when above 0); Sitrep "N issues · M with action needed".
+  - Opening an older issue (`?d=…`) opens its month (and year) and marks the issue as now. Every issue keeps its own address; no data is moved or deleted.
+  - Built on `<details>` (as the menu dropdowns, 007 A6): works with keyboard, touch and JavaScript off; no change to the security policy. Breach Wire's 30-day chart is unchanged.
+- **Check:** with 61 Breach Wire issues, 7 rows plus month groups (December, November, October) that add up to 61; an issue from October opens October and is marked; the same for the Sitrep.
+- **Verified 2026-12-07:** `tests/archive.test.mjs` (7 flat, months newest first, the rest of the newest month as its own group, a year level only for earlier years, the open issue opens its month and year, few or no issues). Browser ([`h8-archive-check.py`](h8-archive-check.py), 390 px dark and 1280 px light, both pages): 7 flat rows, flat plus grouped equals every issue in the index (61 Breach Wire, 25 Sitrep), one closed group per older month, a month opens by click and closes by keyboard, the oldest issue opens its month and is marked, no sideways scroll, no errors; 35 checks, all pass.
