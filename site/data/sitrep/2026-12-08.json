@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-08",
+  "tldr": "A new, unpatched Exchange Server zero-day is under active attack alongside three critical PingIDM/Azure API Management flaws CISA added to its KEV catalog — patch now. Breach disclosures also hit NRG Energy, UNHCR (660,000 refugees), Mixpanel and DoorDash, while FBI/CISA warn that named \"agentic offensive framework\" AI tools are now driving real intrusions against government and critical infrastructure.",
+  "emerging": [
+    {
+      "title": "FBI, CISA Warn of \"Agentic Offensive Framework\" Attacks",
+      "description": "FBI and CISA warn that AI-driven pentesting tools — named ARTEX, Cairn, PentAGI, HexStrike and Cyber Strike AI — are automating intrusion steps in live attacks on government and critical infrastructure, including a China-linked campaign against 2,250+ cloud tenants and a European Commission breach.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html",
+      "published": "2026-12-05",
+      "cves": []
+    },
+    {
+      "title": "AI-Assisted Attacker Steals 9,000 MFA Secrets From SSO Servers",
+      "description": "CrowdStrike says an LLM-assisted, human-guided attacker breached Apereo CAS single sign-on servers at three firms in October, stealing roughly 9,000 MFA seed codes plus Kerberos and SAML signing material — reverse-engineering an encryption class in under six minutes.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+      "published": "2026-12-07",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Unpatched Exchange Server Zero-Day Under Active Attack",
+      "description": "CVE-2026-145693, an XSS flaw in on-prem Exchange Server's Outlook Web Access, is under active exploitation with no permanent patch. Microsoft re-enabled a prior mitigation; Exchange 2016/2019 get no fix. Added to CISA's KEV catalog Dec 7.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+      "published": "2026-12-07",
+      "cves": [
+        "CVE-2026-145693"
+      ]
+    },
+    {
+      "title": "CISA Adds 3 Critical PingIDM/Azure API Management Flaws to KEV",
+      "description": "CISA confirmed active exploitation and added CVE-2026-80325, CVE-2026-80326 (PingIDM, CVSS 9.3) and CVE-2026-139934 (Azure API Management Classic, CVSS 9.8) to its KEV catalog Dec 4. Federal agencies had until Dec 7 to patch.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+      "published": "2026-12-05",
+      "cves": [
+        "CVE-2026-80325",
+        "CVE-2026-80326",
+        "CVE-2026-139934"
+      ]
+    },
+    {
+      "title": "NRG Energy Discloses Customer Data Theft",
+      "description": "Power giant NRG Energy told the SEC that hackers stole customer and prospective-customer personal data — names, addresses, dates of birth. No financial data was confirmed taken. LockBit listed subsidiary Direct Energy on its leak site days earlier; a link is unconfirmed.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/",
+      "published": "2026-12-07",
+      "cves": []
+    },
+    {
+      "title": "UNHCR Breach Exposes Data on 660,000 Refugees",
+      "description": "The UN refugee agency said attackers breached its Integrated Refugee Health Information System, exposing names, emails and employment details for 660,000 people across 11 countries — including sensitive health records for about 140,000 of them.",
+      "source": "The Record",
+      "url": "https://therecord.media/unhcr-says-660000-impacted-data-breach-refugees",
+      "published": "2026-12-07",
+      "cves": []
+    },
+    {
+      "title": "Mixpanel Resets Credentials After Breach via Third-Party Flaw",
+      "description": "A threat actor exploited a flaw in third-party open-source software to hit a media-upload endpoint from Nov 26 until detection Nov 30 and a fix Dec 1. Mixpanel reset customer and internal credentials and revoked API/OAuth tokens; impact scope undisclosed.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/",
+      "published": "2026-12-07",
+      "cves": []
+    },
+    {
+      "title": "DoorDash Says Hackers Used AI Tools to Steal Customer Data",
+      "description": "DoorDash disclosed that attackers used unspecified AI tools to steal customers' names, phone numbers and addresses, plus employee delivery and bonus data, last month. No bank, card or password data was taken; victim count undisclosed.",
+      "source": "The Record",
+      "url": "https://therecord.media/doordash-data-breach-used-ai-tools",
+      "published": "2026-12-04",
+      "cves": []
+    },
+    {
+      "title": "Cyberattack Disrupts Greece's Tax Portal",
+      "description": "A cyberattack on Greek state IT infrastructure took the myAADE tax portal offline for nearly three hours; officials said the attack was still ongoing days later. No evidence of leaked citizen data yet, but Greeks were told to change Taxisnet passwords.",
+      "source": "The Record",
+      "url": "https://therecord.media/greece-tax-portal-myaade-disruption",
+      "published": "2026-12-07",
+      "cves": []
+    },
+    {
+      "title": "Patchwork APT Targets 123 Organizations With BADNEWS Backdoor",
+      "description": "The India-linked Patchwork group ran espionage campaigns against 123 organizations — over 100 in Pakistan, plus targets in China and Sri Lanka — using its BADNEWS backdoor, in use since 2015, via spear-phishing.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html",
+      "published": "2026-12-07",
+      "cves": []
+    },
+    {
+      "title": "10 Flaws in Veeam and OpenEMR Actively Exploited",
+      "description": "Canada's Cyber Centre confirmed exploitation of two Veeam Service Provider Console flaws (CVSS up to 9.5); VulnCheck logged 1,000+ attacks on OpenEMR's eight flaws since Nov 9, stealing DB credentials and planting web shells and backdoors.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html",
+      "published": "2026-12-05",
+      "cves": []
+    },
+    {
+      "title": "Critical Unpatched Flaw in Retired Apache Submarine",
+      "description": "CVE-2026-129817 (CVSS 9.8) lets attackers bypass API authorization in Apache Submarine, a machine-learning platform retired to the Apache Attic in 2024. No patch is planned — users are urged to migrate to Kubeflow, MLflow, Ray or KServe.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html",
+      "published": "2026-12-07",
+      "cves": [
+        "CVE-2026-129817"
+      ]
+    }
+  ],
+  "action": "Apply Microsoft's Exchange OWA mitigation and patch all three KEV-listed PingIDM/Azure API Management flaws immediately — the federal deadline has already passed. Patch the exploited Veeam and OpenEMR flaws, and migrate off Apache Submarine (no patch coming). If using Mixpanel, rotate any API/OAuth credentials."
+}

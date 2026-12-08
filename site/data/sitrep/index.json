@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-08",
+      "tldr": "A new, unpatched Exchange Server zero-day is under active attack alongside three critical PingIDM/Azure API Management flaws CISA added to its KEV catalog — patch now. Breach disclosures also hit NRG Energy, UNHCR (660,000 refugees), Mixpanel and DoorDash, while FBI/CISA warn that named \"agentic offensive framework\" AI tools are now driving real intrusions against government and critical infrastructure.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-07",
       "tldr": "A new, unpatched Microsoft Exchange zero-day is already under active attack, and CISA's KEV additions for PingIDM and Azure API Management hit their federal patch deadline today. Insurers and healthcare had a rough few days — Principal Financial, Liberty Mutual, and Monash IVF all disclosed incidents — while the FBI's warning on AI-driven autonomous attack tooling keeps escalating.",
       "items": 10,
