@@ -53,7 +53,15 @@ for (const file of htmlFiles) {
   test(`${label(file)} declares a strict Content-Security-Policy (AC-7 / 002 AC-11)`, () => {
     const match = html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/);
     assert.ok(match, "CSP meta tag missing");
-    const csp = match[1];
+    let csp = match[1];
+    // Spec 022: the CVE lookup page alone may read the CVE Program's records on GitHub, and only via connect-src.
+    const CVE_RECORDS = "connect-src 'self' https://raw.githubusercontent.com;";
+    if (label(file) === "site/cve/index.html") {
+      assert.ok(csp.includes(CVE_RECORDS), "the CVE lookup page allows exactly the CVE records address");
+      csp = csp.replace(CVE_RECORDS, "connect-src 'self';");
+    } else {
+      assert.doesNotMatch(csp, /raw\.githubusercontent/, "only the CVE lookup page may reach the CVE records");
+    }
     assert.match(csp, /default-src 'self'/);
     assert.match(csp, /script-src 'self'/);
     assert.match(csp, /object-src 'none'/);

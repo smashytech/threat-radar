@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Same strict Content-Security-Policy as every other page: only files from this site. -->
+  <!-- The same strict Content-Security-Policy as every other page, with one addition (spec 022): this page may
+       read the CVE Program's official records on GitHub, and only when the visitor clicks "Get the description". -->
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>CVE lookup: Threat Radar</title>
   <meta name="description" content="Look up any CVE number: is it known to be exploited, is it overdue, is it used by ransomware gangs, and has the Cyber Sitrep covered it.">
@@ -78,7 +79,8 @@
     </div>
   </div>
 
-  <!-- Spec 019: the lookup runs in this page only, on the site's own data; nothing you type is sent anywhere. -->
+  <!-- Spec 019: the lookup runs in this page only, on the site's own data; nothing you type is sent anywhere,
+       unless the visitor clicks "Get the description from the CVE list" (spec 022), which asks GitHub for that one record. -->
   <main class="page cve-page needs-js">
     <form class="cve-form" id="cve-form" role="search" novalidate>
       <label class="cve-form__label" for="cve-input">CVE number</label>

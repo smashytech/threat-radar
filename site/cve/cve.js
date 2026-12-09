@@ -1,7 +1,7 @@
 // cve.js: the CVE lookup page (spec 019). Reads only the site's own data:
 // kev.json (CISA's catalog), cve-news.json (Sitrep mentions, spec 017) and My stack (this browser).
 import { el, formatDate, formatShortDay, localToday, loadJSON, infoTip, enableInfoTips } from "../ui.js";
-import { normaliseCve, lookUp } from "../cve-logic.js";
+import { normaliseCve, lookUp, recordUrl, parseRecord } from "../cve-logic.js";
 import { newsIndex } from "../sitrep-logic.js";
 import { OVERDUE_HELP } from "../today-logic.js";
 import { readStack } from "../stack-page.js";
@@ -9,6 +9,11 @@ import { readStack } from "../stack-page.js";
 const $ = (id) => document.getElementById(id);
 const NVD = "https://nvd.nist.gov/vuln/detail/";
 const CISA_SEARCH = "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=";
+const CVE_ORG = "https://www.cve.org/CVERecord?id=";
+const CVE_TERMS = "https://www.cve.org/Legal/TermsOfUse";
+const FETCH_TIMEOUT = 10_000;
+const RECORD_MAX_BYTES = 2_000_000;
+let shownId = null; // the CVE on screen, so a slow answer for an earlier lookup is ignored
 
 let data = null;
 function loadData() {
@@ -42,10 +47,64 @@ function row(label, value) {
   return el("div", {}, [el("dt", { text: label }), el("dd", {}, Array.isArray(value) ? value : [document.createTextNode(value)])]);
 }
 
+/** Spec 022: the official record's description, fetched only when the visitor asks. */
+function recordBox(id) {
+  const box = el("section", { className: "cve-record", attrs: { "aria-live": "polite" } });
+  const button = el("button", { className: "button", text: "Get the description from the CVE list", attrs: { type: "button" } });
+  const note = el("p", { className: "cve-record__note muted",
+    text: "Asks GitHub, which hosts the CVE Program's official records. GitHub will see your IP address and this CVE number. Nothing is sent until you click." });
+  button.addEventListener("click", () => fetchRecord(id, box, button));
+  box.replaceChildren(button, note);
+  return box;
+}
+
+function recordMessage(box, text, id) {
+  box.replaceChildren(el("p", { className: "cve-record__message" }, [document.createTextNode(`${text} `),
+    link("Open it on cve.org ↗", CVE_ORG + encodeURIComponent(id), true)]));
+}
+
+async function fetchRecord(id, box, button) {
+  button.disabled = true;
+  button.textContent = "Getting the description…";
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
+  let result;
+  try {
+    const response = await fetch(recordUrl(id), { credentials: "omit", referrerPolicy: "no-referrer", signal: controller.signal });
+    if (response.status === 404) result = { state: "missing" };
+    else if (!response.ok) result = { state: "error" };
+    else {
+      const text = await response.text();
+      let json = null;
+      try { json = text.length <= RECORD_MAX_BYTES ? JSON.parse(text) : null; } catch { json = null; }
+      result = parseRecord(json, id);
+    }
+  } catch {
+    result = { state: "error" };
+  } finally {
+    clearTimeout(timer);
+  }
+  if (shownId !== id) return; // the visitor has moved on to another CVE
+  if (result.state === "missing") return recordMessage(box, "The CVE list has no record for this number yet (it may be reserved).", id);
+  if (result.state === "rejected") return recordMessage(box, "The CVE Program rejected this number: it isn't a valid vulnerability record.", id);
+  if (result.state !== "published") return recordMessage(box, "Couldn't get the description from the CVE list. Try again later, or", id);
+  box.replaceChildren(
+    el("h3", { className: "cve-record__title", text: result.title ?? "Description from the CVE list" }),
+    el("p", { className: "cve-record__text", text: result.description }),
+    el("p", { className: "cve-record__credit muted" }, [
+      ...(result.published ? [document.createTextNode(`Published ${formatDate(result.published)}. `)] : []),
+      ...(result.truncated ? [link("Read the full record ↗", CVE_ORG + encodeURIComponent(id), true), document.createTextNode(". ")] : []),
+      document.createTextNode("Description: CVE Program (CVE.org), © The MITRE Corporation, under the "),
+      link("CVE Terms of Use ↗", CVE_TERMS, true), document.createTextNode("."),
+    ]));
+}
+
 function renderAnswer(a) {
+  shownId = a.id;
   const box = $("cve-answer");
   const links = el("p", { className: "cve-answer__links" }, [
     ...(a.inKev ? [link("Open in Exploited", `../exploited/#${encodeURIComponent(a.id)}`), document.createTextNode(" · ")] : []),
+    link("cve.org ↗", CVE_ORG + encodeURIComponent(a.id), true), document.createTextNode(" · "),
     link("NVD ↗", NVD + encodeURIComponent(a.id), true),
     ...(a.inKev ? [document.createTextNode(" · "), link("CISA catalog ↗", CISA_SEARCH + encodeURIComponent(a.id), true)] : []),
   ]);
@@ -54,7 +113,7 @@ function renderAnswer(a) {
       el("p", { className: "cve-answer__id mono", text: a.id }),
       el("h2", { className: "cve-answer__verdict cve-answer__verdict--clear", text: "Not in CISA's catalog of exploited vulnerabilities" }),
       el("p", { className: "cve-answer__note", text: "That means no confirmed exploitation has been reported to CISA, not that it is safe. Check the vendor's advisory and NVD." }),
-      newsLine(a.news), links);
+      recordBox(a.id), newsLine(a.news), links);
   } else {
     const e = a.entry;
     const dueParts = [document.createTextNode(formatDate(a.due.date))];

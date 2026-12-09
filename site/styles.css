@@ -1129,3 +1129,11 @@ details[open] > .archive__summary::before { transform: rotate(45deg); }
 .archive__month-name { font: 600 14px var(--mono); }
 .archive__summary .archive__meta { grid-column: 2; }
 .archive__list--nested { margin: 6px 0 4px 14px; }
+
+/* CVE description on request (spec 022) */
+.cve-record { margin: 4px 0 14px; padding: 14px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius); }
+.cve-record__note { margin: 8px 0 0; font-size: 13px; }
+.cve-record__title { margin: 0 0 6px; font-size: 16px; }
+.cve-record__text { margin: 0 0 8px; }
+.cve-record__credit { margin: 0; font-size: 13px; }
+.cve-record__message { margin: 0; }
