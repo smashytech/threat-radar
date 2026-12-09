@@ -1,0 +1,379 @@
+{
+  "date": "2026-12-09",
+  "issue": 108,
+  "window": "2026-12-08",
+  "stats": {
+    "victims": 42,
+    "groups": 15,
+    "countries": 14,
+    "regions": 6
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 13
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 4
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 3
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Iran",
+          "flag": "🇮🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 2
+        },
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Bangladesh",
+          "flag": "🇧🇩",
+          "count": 1
+        },
+        {
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "count": 1
+        },
+        {
+          "country": "Vietnam",
+          "flag": "🇻🇳",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 7
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 7
+    },
+    {
+      "sector": "Other",
+      "count": 5
+    },
+    {
+      "sector": "Professional services",
+      "count": 5
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 4
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 4
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 2
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 2
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 1
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Brain Cipher",
+      "hits": 19,
+      "countries": [
+        "Bangladesh",
+        "Canada",
+        "Iran",
+        "Mexico",
+        "Singapore",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Education",
+        "Financial services & insurance",
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Hospitality & leisure",
+        "Other",
+        "Professional services",
+        "Retail & e-commerce",
+        "Not disclosed",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Payload",
+      "hits": 3,
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 3,
+      "countries": [
+        "Switzerland",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Other",
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Vortex",
+      "hits": 3,
+      "countries": [
+        "Germany",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Aurora",
+      "hits": 2,
+      "countries": [
+        "Australia"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Other"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 2,
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Professional services",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "SilentVault",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "AiLock",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Aoqin",
+      "hits": 1,
+      "countries": [
+        "Vietnam"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Azur Group",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 1,
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Kotik",
+      "hits": 1,
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Morpheus",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "WallStreet",
+      "hits": 1,
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "WhiteArmor",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 3,
+    "claimOnly": 0,
+    "sourcesDisagree": 1,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 43
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 43
+      }
+    ],
+    "merged": 44,
+    "masked": 2,
+    "reposts": 0,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
