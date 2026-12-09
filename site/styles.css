@@ -825,6 +825,12 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
   padding-bottom: 10px; border-bottom: 2px solid var(--text);
 }
 .today-col__meta { margin: 0; color: var(--text-2); }
+/* Spec 023: the watch-list box on Today */
+.today-watch { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
+.today-watch[hidden] { display: none; }
+.today-watch__head { display: flex; flex-direction: column; gap: 6px; }
+.today-watch__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px 28px; }
+.today-watch__vendor { color: var(--text-2); font-size: 13px; }
 .today-col__more { font-weight: 600; text-decoration: none; align-self: flex-start; }
 .today-col__more:hover { text-decoration: underline; }
 .today-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
@@ -1137,3 +1143,28 @@ details[open] > .archive__summary::before { transform: rotate(45deg); }
 .cve-record__text { margin: 0 0 8px; }
 .cve-record__credit { margin: 0; font-size: 13px; }
 .cve-record__message { margin: 0; }
+
+/* ---------- Spec 023: the watch list ("Not yet exploited") ---------- */
+.watch-page { padding-top: 28px; padding-bottom: 48px; }
+.watch-page > * { max-width: 760px; }
+.watch-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 12px; }
+.watch-tools .stack-line { margin: 0; }
+.watch-filter { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; cursor: pointer; }
+.watch-filter[hidden] { display: none; }
+.watch-count { margin: 0 0 16px; color: var(--text-2); }
+.watch-list, .watch-moved__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.watch-item { padding: 16px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 80px; }
+.watch-item:first-child { border-top: 1px solid var(--border); }
+.watch-item--target { background: var(--accent-soft); padding-left: 12px; padding-right: 12px; border-radius: var(--radius); }
+.watch-item__top { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 13px var(--mono); }
+.watch-item__cve { color: var(--accent); }
+.watch-item__title { margin: 0 0 6px; font-size: 18px; line-height: 1.35; }
+.watch-item__vendor { margin: 0 0 6px; color: var(--text-2); font-size: 14px; }
+.watch-item__foot { margin: 0; font-size: 13px; line-height: 1.6; }
+.watch-moved { margin-top: 36px; display: flex; flex-direction: column; gap: 12px; }
+.watch-moved[hidden] { display: none; }
+.watch-moved__list { gap: 8px; font-size: 14px; }
+.watch-note { margin-top: 32px; font-size: 13px; line-height: 1.6; }
+/* The CVE lookup and Exploited notes */
+.watch-flag { margin: 0 0 14px; padding: 10px 14px; border-radius: 0 var(--radius) var(--radius) 0; background: var(--hot-soft); border-left: 4px solid var(--hot); font-size: 14px; }
+.watch-flag--moved { background: var(--surface-2); border-left-color: var(--border-strong); }

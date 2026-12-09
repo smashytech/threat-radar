@@ -60,6 +60,7 @@
             <div class="site-nav__menu">
             <a class="site-nav__menu-link" href="exploited/">All exploited</a>
             <a class="site-nav__menu-link" href="cve/">CVE lookup</a>
+            <a class="site-nav__menu-link" href="watch/">Not yet exploited</a>
             </div>
           </details>
         </span>
@@ -133,6 +134,16 @@
         <a class="today-col__more" id="bw-more" href="breaches/">Breach activity →</a>
       </section>
     </div>
+
+    <!-- Spec 023: critical flaws not yet exploited, from the Sitrep. Hidden while the list is empty. -->
+    <section class="panel today-watch needs-js" id="today-watch" aria-labelledby="watch-heading" hidden>
+      <div class="today-watch__head">
+        <h2 class="today-col__title" id="watch-heading">Patch before it's exploited</h2>
+        <p class="today-col__meta">Critical flaws the Cyber Sitrep flagged that aren't known to be exploited yet.</p>
+      </div>
+      <ol class="today-watch__list" id="today-watch-list"></ol>
+      <a class="today-col__more" id="today-watch-more" href="watch/">See the watch list →</a>
+    </section>
 
     <section class="panel today-trend needs-js" aria-labelledby="trend-heading">
       <div class="today-trend__head">

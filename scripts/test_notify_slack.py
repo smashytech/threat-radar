@@ -303,6 +303,59 @@ class FromData(unittest.TestCase):
         self.assertEqual(notes, ["Sitrep: couldn't read sitrep/index.json; skipped this time"])
 
 
+class WatchList(unittest.TestCase):
+    """Spec 023 AC-4: new watch-list entries, worked out from the stored Sitreps and KEV in each folder."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.old, self.new = Path(self.tmp.name) / "old", Path(self.tmp.name) / "new"
+
+    def write(self, root, issues, kev_entries=()):
+        import test_build_watchlist as twl
+        (root / "sitrep").mkdir(parents=True, exist_ok=True)
+        (root / "kev.json").write_text(json.dumps(list(kev_entries)), "utf-8")
+        for day, titles in issues.items():
+            (root / "sitrep" / f"{day}.json").write_text(json.dumps(twl.sitrep(day, titles)), "utf-8")
+
+    def watch(self):
+        return [m for m in notify_slack.messages_for(self.old, self.new, BASE)[0] if m.kind == "Watch list"]
+
+    def test_new_entries_send_one_message(self):
+        self.write(self.old, {"2026-12-10": ["Not yet exploited: Old flaw CVE-2026-1111"]})
+        self.write(self.new, {"2026-12-10": ["Not yet exploited: Old flaw CVE-2026-1111"],
+                              "2026-12-11": ["Not yet exploited: NemesIIS <!channel> CVE-2026-142748"]})
+        [m] = self.watch()
+        self.assertEqual(m.count, 1)
+        text = texts(m.payload)
+        self.assertIn("CVE-2026-142748", text)
+        self.assertNotIn("CVE-2026-1111", text)
+        self.assertIn("&lt;!channel&gt;", text)
+        self.assertIn(f"{BASE}watch/#CVE-2026-142748", text)
+        our_links_only(self, m.payload)
+
+    def test_twelve_new_lists_ten_and_says_how_many_more(self):
+        self.write(self.old, {})
+        titles = [f"Not yet exploited: Flaw CVE-2026-{1000 + n} and CVE-2026-{2000 + n}" for n in range(6)]
+        self.write(self.new, {"2026-12-11": titles})
+        [m] = self.watch()
+        self.assertEqual(m.count, 12)
+        self.assertIn("and 2 more", texts(m.payload))
+
+    def test_nothing_new_or_already_in_kev_sends_nothing(self):
+        self.write(self.old, {"2026-12-10": ["Not yet exploited: CVE-2026-1111"]})
+        self.write(self.new, {"2026-12-10": ["Not yet exploited: CVE-2026-1111"],
+                              "2026-12-11": ["Not yet exploited: CVE-2026-2222"]},
+                   [kev("CVE-2026-2222", "2026-12-11")])
+        self.assertEqual(self.watch(), [])
+
+    def test_no_earlier_sitreps_is_no_baseline_not_a_flood(self):
+        self.write(self.new, {"2026-12-11": ["Not yet exploited: CVE-2026-2222"]})
+        messages, notes = notify_slack.messages_for(self.old, self.new, BASE)
+        self.assertEqual([m.kind for m in messages], [])
+        self.assertIn("Watch list: no earlier data to compare with; skipped this time", notes)
+
+
 class FakeSlack(BaseHTTPRequestHandler):
     """Plays Slack: /ok → 200 ok, /bad → 400 invalid_payload, /gone → 404 no_service, /slow → too slow."""
     requests = []

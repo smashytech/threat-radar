@@ -193,6 +193,12 @@ jobs:
       - name: Build the CVE news links
         run: python3 scripts/build_cve_news.py
 
+      # Spec 023: the watch list of critical flaws not yet exploited, from the Sitrep's
+      # marked items and CISA's catalog. Vendor names come from the official CVE records;
+      # an unreachable record only means "no vendor" and never stops the deploy.
+      - name: Build the watch list
+        run: python3 scripts/build_watchlist.py
+
       # Spec 018: the Adversaries pages. Built from the checked Breach Wire issues, the
       # written briefs, the owner-approved curated facts (checked against CISA's catalog
       # here; a bad entry stops the deploy) and Sitrep mentions. No victim names.

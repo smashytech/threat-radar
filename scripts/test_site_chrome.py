@@ -51,11 +51,15 @@ class SiteChromeTest(unittest.TestCase):
             menu = block[start:block.index('</details>', start)]
             self.assertIn('>All exploited</a>', menu, path)
             self.assertIn('>CVE lookup</a>', menu, path)
+            self.assertIn('>Not yet exploited</a>', menu, path)  # spec 023
             self.assertIn('aria-label="More in Exploited"', menu, path)
         cve = site_chrome.header("../", "CVE lookup")
         self.assertIn('class="site-nav__link site-nav__link--section"', cve, "Exploited underlined as the section")
         self.assertRegex(cve, r'href="\.\./cve/" aria-current="page">CVE lookup<')
         self.assertEqual(site_chrome.PAGES["cve/index.html"][1], "CVE lookup")
+        watch = site_chrome.header("../", "Not yet exploited")  # spec 023
+        self.assertIn('class="site-nav__link site-nav__link--section"', watch)
+        self.assertRegex(watch, r'href="\.\./watch/" aria-current="page">Not yet exploited<')
 
     def test_breaches_dropdown(self):
         """Spec 018: "Breaches ▾" holds Breach Wire, Trends and Adversaries; the Adversaries pages sit in that section."""

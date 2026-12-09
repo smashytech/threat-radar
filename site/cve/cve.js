@@ -5,6 +5,7 @@ import { normaliseCve, lookUp, recordUrl, parseRecord } from "../cve-logic.js";
 import { newsIndex } from "../sitrep-logic.js";
 import { OVERDUE_HELP } from "../today-logic.js";
 import { readStack } from "../stack-page.js";
+import { cleanWatch, lookupNote, matchesStack, headStart } from "../watch-logic.js";
 
 const $ = (id) => document.getElementById(id);
 const NVD = "https://nvd.nist.gov/vuln/detail/";
@@ -20,7 +21,8 @@ function loadData() {
   data ??= Promise.all([
     loadJSON("../data/kev.json"),
     loadJSON("../data/cve-news.json", { optional: true }).catch(() => null),
-  ]).then(([kev, news]) => ({ kev, news: newsIndex(news) }));
+    loadJSON("../data/watchlist.json", { optional: true }).catch(() => null), // spec 023: extra
+  ]).then(([kev, news, watch]) => ({ kev, news: newsIndex(news), watch: cleanWatch(watch) }));
   return data;
 }
 
@@ -99,7 +101,23 @@ async function fetchRecord(id, box, button) {
     ]));
 }
 
-function renderAnswer(a) {
+/** Spec 023: on the watch list now, or before CISA listed it. */
+function watchFlag(note, vendors) {
+  if (!note) return [];
+  if (note.state === "graduated") {
+    return [el("p", { className: "watch-flag watch-flag--moved" }, [
+      document.createTextNode(`Was on the watch list from ${formatDate(note.since)}, ${headStart(note.days)}.`)])];
+  }
+  const e = note.entry;
+  const mine = matchesStack(e, vendors) ? " It matches a vendor in your stack." : "";
+  return [el("p", { className: "watch-flag" }, [
+    el("strong", { text: "On the watch list: " }),
+    document.createTextNode(`critical, not known to be exploited yet. Flagged by the Cyber Sitrep on ${formatDate(e.since)}.${mine} `),
+    link("See the watch list", `../watch/#${encodeURIComponent(e.cve)}`),
+  ])];
+}
+
+function renderAnswer(a, note = null, vendors = {}) {
   shownId = a.id;
   const box = $("cve-answer");
   const links = el("p", { className: "cve-answer__links" }, [
@@ -112,6 +130,7 @@ function renderAnswer(a) {
     box.replaceChildren(
       el("p", { className: "cve-answer__id mono", text: a.id }),
       el("h2", { className: "cve-answer__verdict cve-answer__verdict--clear", text: "Not in CISA's catalog of exploited vulnerabilities" }),
+      ...watchFlag(note, vendors),
       el("p", { className: "cve-answer__note", text: "That means no confirmed exploitation has been reported to CISA, not that it is safe. Check the vendor's advisory and NVD." }),
       recordBox(a.id), newsLine(a.news), links);
   } else {
@@ -128,6 +147,7 @@ function renderAnswer(a) {
       el("p", { className: "cve-answer__id mono", text: a.id }),
       el("h2", { className: "cve-answer__verdict cve-answer__verdict--exploited", text: "Known to be exploited" }),
       el("p", { className: "cve-answer__name", text: e.vulnerabilityName }),
+      ...watchFlag(note, vendors),
       ...(badges.length ? [el("p", { className: "detail__badges" }, badges)] : []),
       el("p", { className: "cve-answer__desc", text: e.shortDescription }),
       el("dl", { className: "detail__facts" }, [
@@ -153,8 +173,9 @@ async function show(raw, { push = false } = {}) {
   $("cve-input").value = id;
   if (push) history.pushState(null, "", `?id=${encodeURIComponent(id)}`);
   try {
-    const { kev, news } = await loadData();
-    renderAnswer(lookUp(id, kev, news, readStack().vendors, localToday()));
+    const { kev, news, watch } = await loadData();
+    const vendors = readStack().vendors;
+    renderAnswer(lookUp(id, kev, news, vendors, localToday()), lookupNote(id, watch), vendors);
   } catch (err) {
     console.error(err);
     showError("Couldn't load the catalog. Please try refreshing the page.");

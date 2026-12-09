@@ -6,6 +6,7 @@ the last alert (OLD) with the data just published (NEW) and sends at most one
 message per kind:
 
   KEV           new exploited vulnerabilities (up to 10 listed, then "and N more")
+  Watch list    new critical flaws not yet exploited (spec 023; up to 10, then "and N more")
   Sitrep        new Cyber Sitrep issue(s)
   Breach Wire   new Breach Wire issue(s): statistics only, never victim names
 
@@ -43,6 +44,8 @@ from pathlib import Path
 from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import add_sitrep  # noqa: E402
+import build_watchlist  # noqa: E402
 from build_feeds import BREACHWIRE_FIELDS, SITREP_FIELDS, clean_text, cve_sort_key, long_day, pick, plural, site_address  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -52,7 +55,7 @@ PAUSE = 1.1         # seconds between messages: Slack accepts about one per seco
 MAX_LISTED = 10     # KEV entries listed in one message
 MAX_ISSUES = 5      # Sitrep / Breach Wire issues listed in one message
 MAX_ALERT_AGE_DAYS = 3  # spec 012: older Breach Wire issues (imports, catch-ups) are published but not announced
-KINDS = ("KEV", "Sitrep", "Breach Wire")
+KINDS = ("KEV", "Watch list", "Sitrep", "Breach Wire")
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
 
 
@@ -127,6 +130,51 @@ def kev_message(entries: list[dict], base: str) -> dict | None:
     blocks.append(context((f"…and {rest} more. " if rest else "") + link(base, "Open Threat Radar")))
     ids = ", ".join(slack_escape(e["cveID"]) for e in shown) + (f" and {rest} more" if rest else "")
     return message(f"{headline}: {ids}", blocks)
+
+
+def watch_message(entries: list[dict], base: str) -> dict | None:
+    """Spec 023: built from the watch list's CVE numbers and the Sitrep titles (already checked text)."""
+    if not entries:
+        return None
+    n = len(entries)
+    shown = entries[:MAX_LISTED]
+    headline = f"{plural(n, 'new flaw', 'new flaws')} on the watch list: critical, not yet exploited"
+    blocks = [section(f":eyes: *{headline}*")]
+    for e in shown:
+        cve = str(e["cve"])
+        title = link(f"{base}watch/#{cve}", cve) if CVE_RE.match(cve) else slack_escape(cve)
+        blocks.append(section(f"*{title}* {slack_escape(e['title'], 300)}\nFirst in the Sitrep of {long_day(e['since'])}"))
+    rest = n - len(shown)
+    blocks.append(context((f"…and {rest} more. " if rest else "") + link(f"{base}watch/", "See the watch list")))
+    ids = ", ".join(slack_escape(e["cve"]) for e in shown) + (f" and {rest} more" if rest else "")
+    return message(f"{headline}: {ids}", blocks)
+
+
+def watch_entries(root: Path) -> tuple[dict[str, dict], set[str]] | None:
+    """(entries still waiting, every CVE ever marked) for one data folder; None without stored Sitreps.
+    Raises Unreadable if the Sitrep issues or the catalog can't be read."""
+    if not (root / "sitrep").is_dir():
+        return None
+    try:
+        marked = build_watchlist.marked(add_sitrep.load_stored(root / "sitrep"))
+        kev = load(root / "kev.json") or []
+    except add_sitrep.IssueError as err:
+        raise Unreadable("sitrep") from err
+    listed = {e.get("cveID") for e in kev if isinstance(e, dict)}
+    return {c: e for c, e in marked.items() if c not in listed}, set(marked)
+
+
+def new_watch(old_dir: Path, new_dir: Path) -> tuple[list[dict], str | None]:
+    try:
+        new, old = watch_entries(new_dir), watch_entries(old_dir)
+    except Unreadable:
+        return [], "Watch list: couldn't read the Sitrep issues; skipped this time"
+    if new is None or not new[0]:
+        return [], None
+    if old is None:
+        return [], "Watch list: no earlier data to compare with; skipped this time"
+    fresh = [e for c, e in new[0].items() if c not in old[1]]
+    return sorted(fresh, key=lambda e: (e["since"], e["cve"]), reverse=True), None
 
 
 def sitrep_message(issues: list[dict], base: str) -> dict | None:
@@ -273,6 +321,13 @@ def messages_for(old_dir: Path, new_dir: Path, base: str, today: date | None = N
         "Breach Wire": ("breachwire/index.json", lambda o, n: new_issues(o, n, BREACHWIRE_FIELDS), breachwire_message),
     }
     for kind in KINDS:
+        if kind == "Watch list":
+            fresh, note = new_watch(old_dir, new_dir)
+            if note:
+                notes.append(note)
+            if fresh:
+                alerts.append(Alert(kind, len(fresh), watch_message(fresh, base)))
+            continue
         name, diff, build = sources[kind]
         try:
             old, new = load(old_dir / name), load(new_dir / name)

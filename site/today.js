@@ -13,6 +13,7 @@ import {
 } from "./today-logic.js";
 import { readStack } from "./stack-page.js";
 import { normaliseCve } from "./cve-logic.js";
+import { cleanWatch, todayPicks, matchesStack } from "./watch-logic.js";
 
 enableInfoTips(); // tap/Escape behaviour for the (i) tips (spec 007 A1)
 
@@ -64,6 +65,7 @@ async function init() {
       markInTheNews(); // spec 017: after the entries are on screen
     }),
     loadJSON("data/meta.json", { optional: true }).then(renderFreshness),
+    loadJSON("data/watchlist.json", { optional: true }).then(renderWatch).catch((err) => console.error(err)), // spec 023: extra
   ];
   const results = await Promise.allSettled(parts);
   const failed = results.filter((r) => r.status === "rejected");
@@ -146,6 +148,31 @@ function renderKev(kev, today) {
     ]);
   });
   $("today-kev").replaceChildren(...items);
+}
+
+/** Spec 023: the newest few flaws on the watch list; the box stays hidden when there are none. */
+function renderWatch(raw) {
+  const watch = cleanWatch(raw);
+  const picks = todayPicks(watch);
+  if (!picks.length) return;
+  const vendors = readStack().vendors;
+  $("today-watch-list").replaceChildren(...picks.map((e) => {
+    const tags = [el("span", { className: "today-item__code", text: e.cve })];
+    if (matchesStack(e, vendors)) tags.push(el("span", { className: "badge badge--mine", text: "Your stack" }));
+    return el("li", {}, [
+      el("a", { className: "today-item", attrs: { href: `watch/#${encodeURIComponent(e.cve)}` } }, [
+        el("span", { className: "today-item__top" }, [
+          el("span", { className: "today-item__left" }, tags),
+          el("span", { className: "today-item__due", text: `Since ${formatShortDay(e.since)}` }),
+        ]),
+        el("span", { className: "today-item__title", text: e.title }),
+        ...(e.vendor ? [el("span", { className: "today-watch__vendor", text: [e.vendor, e.product].filter(Boolean).join(" · ") })] : []),
+      ]),
+    ]);
+  }));
+  const n = watch.entries.length;
+  $("today-watch-more").textContent = n > picks.length ? `See all ${n} on the watch list →` : "See the watch list →";
+  $("today-watch").hidden = false;
 }
 
 /** Spec 017: tag the KEV entries that a Cyber Sitrep mentioned. Extra: the page works without it. */

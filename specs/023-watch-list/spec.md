@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 023-watch-list |
-| **Status** | Draft. Waiting for "go" |
+| **Status** | Approved 2026-12-09 ("go", 11:03). Built; AC-5 waits for the first marked Sitrep |
 | **Owner** | smashytech |
 | **Builds on** | [002](../002-sitrep-section/spec.md) (Sitrep), [004](../004-my-stack/spec.md) (My stack), [005](../005-feeds-and-alerts/spec.md) (Slack alerts), [019](../019-cve-lookup/spec.md) (CVE lookup), [022](../022-cve-description/spec.md) (the CVE list as a source) |
 | **Created** | 2026-12-09, from "why we didn't find todays iis/.net vulnurability" (10:51), the owner's "Yes, go ahead with this" (10:53) and the owner's choices (source: the Sitrep; leaves: when it enters KEV; shown: a Today box, an "Exploited ▾" page, stack match and Slack alert) |
@@ -41,7 +41,7 @@ visible on the site.
 | Today page | A box **"Patch before it's exploited"** next to the newest KEV entries: the 5 newest entries, stack matches marked, and "See all (N)". Hidden when the list is empty | Visible where people start |
 | Its own page | `/watch/`, in the "Exploited ▾" menu as **"Not yet exploited"**: all entries, newest first, with a "Matches my stack" filter | Room for the whole list |
 | CVE lookup | A CVE on the watch list answers "On the watch list since <date>: not known to be exploited yet" with the Sitrep link | One place to ask about any CVE |
-| Slack alert | One message per deploy when entries are new: up to 10 (CVE, title, vendor), then "and N more", with a link to `/watch/`. Silent otherwise; the first run only records the starting point (as 005 FR-13) | Same rules as the KEV alert |
+| Slack alert | One message per deploy when entries are new: up to 10 (CVE, title, first Sitrep date), then "and N more", with a link to `/watch/`. (Built without the vendor: the alert step compares the committed data at the last alert with the new data, and the vendor lives only in the derived file.) Silent otherwise; the first run only records the starting point (as 005 FR-13) | Same rules as the KEV alert |
 | Feed | Not in this spec (could be a later amendment) | Keep it small |
 | Built when | At deploy, like `cve-news.json`: `scripts/build_watchlist.py` reads the stored Sitreps and KEV and writes `site/data/watchlist.json` (gitignored) | Derived data, never hand-edited |
 | Old Sitreps | Not scanned for anything but the marker, so the list starts empty and fills from the first marked Sitrep (NemesIIS could still appear in tomorrow's, as it's inside the 48-hour window) | No guessing at old items |
