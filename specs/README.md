@@ -30,6 +30,7 @@ the table says so.
 | [020 Profiles worth the click](020-profile-depth) | A gang profile leads with its rank and share this month and last (same rule as Trends) and a 60-day daily chart; the monthly chart stays on the card | |
 | [021 The curator](021-curator) | A weekly scheduled task (Sundays 01:41) writes gang briefs and gangs' CVEs/techniques itself (CISA/MITRE only, limits and rules enforced at deploy) and proposes state-backed groups as a pull request | First run 6 Dec: 2 briefs, Qilin's ATT&CK facts |
 | [022 CVE description on request](022-cve-description) | Draft: a button on the CVE lookup that, only when clicked, fetches the official CVE record's description for CVEs not in CISA's catalog | Waiting for "go" |
+| [023 Watch list](023-watch-list) | Draft: critical flaws not yet exploited, marked in the Sitrep, on a Today box and a `/watch/` page, matched to your stack and alerted in Slack; they leave the list when CISA adds them to KEV | Waiting for "go" |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,
