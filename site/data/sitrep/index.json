@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-09",
+      "tldr": "A Microsoft Exchange zero-day (CVE-2026-145693) is being actively exploited and just landed on CISA's KEV catalog, alongside a record 1,329-CVE Patch Tuesday. A wave of breach disclosures hit DoorDash, Munich Re, Australia Post, South Africa's port operator, NRG Energy and Mixpanel, while HashiCorp and Fortra both disclosed incidents touching widely-used developer and security tooling.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-08",
       "tldr": "A new, unpatched Exchange Server zero-day is under active attack alongside three critical PingIDM/Azure API Management flaws CISA added to its KEV catalog — patch now. Breach disclosures also hit NRG Energy, UNHCR (660,000 refugees), Mixpanel and DoorDash, while FBI/CISA warn that named \"agentic offensive framework\" AI tools are now driving real intrusions against government and critical infrastructure.",
       "items": 10,

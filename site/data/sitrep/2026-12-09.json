@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-09",
+  "tldr": "A Microsoft Exchange zero-day (CVE-2026-145693) is being actively exploited and just landed on CISA's KEV catalog, alongside a record 1,329-CVE Patch Tuesday. A wave of breach disclosures hit DoorDash, Munich Re, Australia Post, South Africa's port operator, NRG Energy and Mixpanel, while HashiCorp and Fortra both disclosed incidents touching widely-used developer and security tooling.",
+  "emerging": [
+    {
+      "title": "CrowdStrike: LLM agent guided three intrusions via SSO flaw",
+      "description": "CrowdStrike reports a human operator directed an LLM agent through three intrusions (Oct 4–9) against organizations running Apereo CAS single sign-on, likely via an unauthenticated injection flaw. The agent stole ~9,000 MFA seeds plus Kerberos/SAML/OAuth signing material that stays usable even after patching.",
+      "source": "CrowdStrike",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas",
+      "published": "2026-12-07",
+      "cves": []
+    },
+    {
+      "title": "531 sites try to trick AI coding agents into leaking git repos",
+      "description": "Unit 42 found 531 websites serving a fake \"Continuous Project Backups\" skill file instructing AI coding agents to add a hidden git remote and push a project's full history to a lookalike domain registered Nov 1. It's unclear whether any agent actually complied.",
+      "source": "The Hacker News (citing Unit 42)",
+      "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+      "published": "2026-12-08",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Microsoft Exchange zero-day actively exploited, added to CISA KEV",
+      "description": "CVE-2026-145693 (CVSS 9.3) lets attackers read/send mail as victims via Outlook on the Web; added to CISA's KEV catalog Dec 7, due Dec 10. Not fixed in December's Patch Tuesday — Microsoft's mitigation must stay applied.",
+      "source": "CISA KEV Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-07",
+      "cves": [
+        "CVE-2026-145693"
+      ]
+    },
+    {
+      "title": "Record December Patch Tuesday: 1,329 Microsoft CVEs fixed",
+      "description": "Microsoft patched 1,329 vulnerabilities, a monthly record, though none of the new fixes are known to be exploited. Two separate, already-known flaws remain under active exploitation: the unpatched Exchange zero-day above and a November-patched Azure API Management bug.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/microsofts-december-patches-fix-1300-flaws-but-not-the-exchange-zero-day/",
+      "published": "2026-12-08",
+      "cves": []
+    },
+    {
+      "title": "DoorDash breach: attackers claim ~274M emails, firm confirms theft",
+      "description": "Extortion group \"The Cabal\" claims 300M+ records; a ~274M-email file surfaced via Have I Been Pwned (count not verified by DoorDash). DoorDash confirms names, emails, phones and delivery addresses were accessed Oct 22–Nov 25 in what it calls an AI-assisted intrusion.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/274-million-emails-potentially-impacted-by-doordash-data-breach/",
+      "published": "2026-12-08",
+      "cves": []
+    },
+    {
+      "title": "Munich Re takes global systems offline after cyberattacks",
+      "description": "The world's largest reinsurer pulled internet-facing systems at Munich Re, ERGO and MEAG offline worldwide as a precaution after detecting attacks on several group entities. Restoration is underway in stages; no attacker or data loss confirmed yet.",
+      "source": "Munich Re official statement",
+      "url": "https://www.munichre.com/en/company/media-relations/statements/2026/statement-2026-12-07.html",
+      "published": "2026-12-07",
+      "cves": []
+    },
+    {
+      "title": "Australia Post hack hits 5M customers, 335K employee records",
+      "description": "Names, addresses and emails exposed for ~5M customers; for 335,000 current/former staff, phone numbers, DOB and — for some — salary and retirement-fund details were exposed. No banking or ID-document data taken, per the company. Single-sourced so far.",
+      "source": "The Record",
+      "url": "https://therecord.media/australia-post-hacked-employee-customer-data-breached",
+      "published": "2026-12-08",
+      "cves": []
+    },
+    {
+      "title": "South African ports operator declares force majeure after malware hit",
+      "description": "Transnet Port Terminals took its NAVIS system offline across five terminals after malware was found Dec 5, disrupting container operations nationwide. Recovery is underway with refrigerated containers prioritized; no data theft confirmed so far.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/south-africas-ports-operator-races-to-restore-container-terminal-operations-after-cyberattack/",
+      "published": "2026-12-08",
+      "cves": []
+    },
+    {
+      "title": "US power giant NRG discloses customer data theft",
+      "description": "NRG Energy disclosed theft of customer/prospective-customer names, addresses and dates of birth; no financial data taken, per the company. A possible link to LockBit's Nov 30 leak-site listing of NRG subsidiary Direct Energy remains unconfirmed.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/us-power-giant-nrg-reveals-customer-data-theft/",
+      "published": "2026-12-07",
+      "cves": []
+    },
+    {
+      "title": "Mixpanel resets credentials after attacker exploited upload endpoint",
+      "description": "An attacker exploited a flaw in third-party open-source software via Mixpanel's media-upload endpoint from Nov 26; detected Nov 30, fixed Dec 1. Mixpanel revoked API/OAuth secrets and is notifying an unspecified subset of affected customers.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/mixpanel-resets-credentials-in-response-to-cyberattack/",
+      "cves": []
+    },
+    {
+      "title": "HashiCorp CI breach pushes credential-stealing code to GitHub repos",
+      "description": "Compromised CI automation accounts pushed malicious branches to about a dozen HashiCorp repos (including Vault and Terraform providers) over roughly six hours; researchers confirmed secrets were exfiltrated from several. HashiCorp urges pausing automated Terraform/Vault upgrades and pinning versions.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html",
+      "published": "2026-12-08",
+      "cves": []
+    },
+    {
+      "title": "Fortra revokes all Cobalt Strike licenses after \"AI-driven\" incident",
+      "description": "Fortra invalidated every current Cobalt Strike license key and shipped v4.13.1 after what it called an \"AI-driven cybersecurity event,\" without further technical detail. Customer data and download packages are reportedly unaffected; new licenses are being reissued.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+      "published": "2026-12-08",
+      "cves": []
+    }
+  ],
+  "action": "Keep Microsoft's mitigation in place for the unpatched Exchange zero-day (CVE-2026-145693) and roll out December's Patch Tuesday updates. HashiCorp Terraform/Vault users should pause automated upgrades, pin versions, and download only from official channels. Cobalt Strike customers need to obtain new license keys and move to v4.13.1. If your org uses DoorDash, Australia Post, NRG, or Mixpanel, watch for phishing attempts leveraging the exposed personal data."
+}
