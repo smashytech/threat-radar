@@ -115,11 +115,12 @@
         <div class="crt-radar__scope" id="crt-radar-scope"></div>
         <ul class="crt-radar__legend" id="crt-radar-legend"></ul>
         <p class="crt-radar__note">centre = now · rings = 24h, 3d, 7d</p>
-        <details class="crt-radar__list">
-          <summary>List what's on the radar</summary>
-          <ul id="crt-radar-list"></ul>
-        </details>
       </aside>
+      <!-- The same items as plain links, across the full width under the headline and the radar. -->
+      <details class="crt-radar-list" id="crt-radar-more" hidden>
+        <summary>List what's on the radar</summary>
+        <div class="crt-radar-list__columns" id="crt-radar-list"></div>
+      </details>
     </div>
 
     <section class="needs-js" aria-labelledby="glance-heading">

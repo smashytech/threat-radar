@@ -65,7 +65,7 @@ try:
             kinds = {k: pg.locator(f".crt-radar__blip--{k}").count() for k in ("kev", "watch", "gang")}
             week = sum(1 for e in KEV if (time.mktime(time.strptime(TODAY, "%Y-%m-%d")) - time.mktime(time.strptime(e["dateAdded"], "%Y-%m-%d"))) / 86400 <= 6)  # this week: today and the 6 days before
             ok(f"[{w}] radar: {kinds} (KEV this week: {week})", kinds["kev"] == min(week, 20) and kinds["watch"] == 1 and 1 <= kinds["gang"] <= 6)
-            ok(f"[{w}] radar: legend and list match", f"exploited ({kinds['kev']})" in pg.inner_text("#crt-radar-legend")
+            ok(f"[{w}] radar: legend and list match", pg.locator(".crt-radar__key--kev .crt-radar__count").inner_text() == str(kinds["kev"])
                and pg.locator("#crt-radar-list li").count() == sum(kinds.values()))
             first = pg.locator(".crt-radar__blip--kev").first
             ok(f"[{w}] radar: blips have names and links", (first.get_attribute("aria-label") or "").startswith("CVE-")
@@ -79,7 +79,14 @@ try:
             below = pg.locator(".glance").bounding_box()
             radar = pg.locator("#crt-radar").bounding_box()
             ok(f"[{w}] radar: nothing overlaps it", radar["height"] >= box["height"] and (w >= 760 or below["y"] >= radar["y"] + radar["height"]))
-            pg.locator("#crt-radar").screenshot(path=f"/tmp/radar-{w}.png")
+            pg.click("#crt-radar-more summary")
+            rows = pg.locator(".crt-radar-list__row")
+            ok(f"[{w}] list: one short line per item, full sentence kept as its name", rows.count() == sum(kinds.values())
+               and all(round(rows.nth(n).bounding_box()["height"]) <= 30 for n in range(rows.count()))
+               and (rows.first.get_attribute("aria-label") or "").startswith("CVE-"))
+            ok(f"[{w}] list: spans the full width under the headline", pg.locator("#crt-radar-more").bounding_box()["width"] > (300 if w < 760 else 900))
+            pg.locator("#crt-radar-more").screenshot(path=f"/tmp/radar-list-{w}.png")
+            pg.click("#crt-radar-more summary")
             pg.screenshot(path=f"/tmp/terminal-today-{w}.png")
             href = pg.locator(".crt-radar__blip--gang").first.get_attribute("href")
             pg.locator(".crt-radar__blip--gang").first.click(force=True)  # a real click; dispatch_event does not follow SVG links

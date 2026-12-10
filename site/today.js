@@ -231,14 +231,27 @@ function drawRadar(items) {
   scope.replaceChildren(svg, label);
 
   const counts = radarCounts(items);
-  $("crt-radar-legend").replaceChildren(
-    el("li", { className: "crt-radar__key crt-radar__key--kev", text: `exploited (${counts.kev})` }),
-    el("li", { className: "crt-radar__key crt-radar__key--watch", text: `not yet exploited (${counts.watch})` }),
-    el("li", { className: "crt-radar__key crt-radar__key--gang", text: "gangs, size = claims" }),
-  );
-  $("crt-radar-list").replaceChildren(...(items.length
-    ? items.map((i) => el("li", {}, [el("a", { text: i.label, attrs: { href: i.href } })]))
-    : [el("li", { text: "Nothing on the radar right now." })]));
+  const HEADS = { kev: "exploited", watch: "not yet exploited", gang: "gangs" };
+  $("crt-radar-legend").replaceChildren(...["kev", "watch", "gang"].map((kind) => el("li", { className: `crt-radar__key crt-radar__key--${kind}` }, [
+    el("span", { text: kind === "gang" ? "gangs, size = claims" : HEADS[kind] }),
+    el("span", { className: "crt-radar__count", text: String(counts[kind]) }),
+  ])));
+  // The fold-out: one short line per item, like a terminal listing; the full sentence stays its spoken name.
+  const ages = (a) => (a === 0 ? "today" : a === 1 ? "1d ago" : `${a}d ago`);
+  $("crt-radar-list").replaceChildren(...["kev", "watch", "gang"].map((kind) => {
+    const mine = items.filter((i) => i.kind === kind);
+    return el("section", { className: `crt-radar-list__group crt-radar-list__group--${kind}` }, [
+      el("h3", { className: "crt-radar-list__head", text: `${HEADS[kind]} · ${mine.length}` }),
+      mine.length
+        ? el("ol", { className: "crt-radar-list__rows" }, mine.map((i) => el("li", {}, [
+          el("a", { className: "crt-radar-list__row", attrs: { href: i.href, "aria-label": i.label } }, kind === "gang"
+            ? [el("span", { className: "crt-radar-list__id", text: i.name }), el("span", { className: "crt-radar-list__age", text: `${i.hits} claims` })]
+            : [el("span", { className: "crt-radar-list__id", text: i.id }), el("span", { className: "crt-radar-list__name", text: i.name }), el("span", { className: "crt-radar-list__age", text: ages(i.age) })]),
+        ])))
+        : el("p", { className: "crt-radar-list__none", text: "nothing this week" }),
+    ]);
+  }));
+  $("crt-radar-more").hidden = false;
   $("crt-radar").hidden = false;
 }
 
