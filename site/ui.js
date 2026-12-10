@@ -62,6 +62,25 @@ export function daysBetween(fromIso, toIso) {
 // whatever language the visitor's browser uses (otherwise a Swedish browser shows
 // "söndag 8 november" in the middle of English text). Tested in tests/ui.test.mjs.
 export const SITE_LOCALE = "en-GB";
+
+// ---------- Canonical address (spec 024) ----------
+export const SITE_URL = "https://zelin.se/";
+
+/** The page's real address: the issue or profile asked for (?d= / ?g=), or the bare page. */
+export function canonicalUrl(path, key, value) {
+  return value ? `${SITE_URL}${path}?${key}=${encodeURIComponent(value)}` : `${SITE_URL}${path}`;
+}
+
+/** Set the one canonical link for what's on screen. Only these script-driven pages do this; the HTML has none. */
+export function setCanonical(href) {
+  let link = document.querySelector('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement("link");
+    link.rel = "canonical";
+    document.head.append(link);
+  }
+  link.href = href;
+}
 export const numberFmt = new Intl.NumberFormat(SITE_LOCALE);
 const dateFmt = new Intl.DateTimeFormat(SITE_LOCALE, { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 const longDateFmt = new Intl.DateTimeFormat(SITE_LOCALE, { weekday: "long", year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });

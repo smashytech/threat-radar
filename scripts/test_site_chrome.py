@@ -1,4 +1,5 @@
 """Every page carries the same header and footer (spec 007). Run: python3 -m unittest scripts/test_site_chrome.py"""
+import json
 import re
 import sys
 import unittest
@@ -108,7 +109,39 @@ class SiteChromeTest(unittest.TestCase):
             self.assertIn('target="_blank"', a, path)
             self.assertIn('rel="noopener noreferrer"', a, path)
             self.assertLess(head.index("header-linkedin"), head.index("data-theme-toggle"), path)
-            self.assertNotIn("linkedin.com/", html.replace('href="https://www.linkedin.com/in/rikardzelin/"', ""), f"{path}: no other LinkedIn address (no scripts or badges)")
+            self.assertNotIn("linkedin.com/", html.replace(site_chrome.LINKEDIN_URL, ""), f"{path}: no other LinkedIn address (no scripts or badges)")
+
+    def test_robots_txt(self):
+        """Spec 024 AC-2: allow everything (the data folder too: Google fills pages from it) and name the sitemap."""
+        text = (site_chrome.ROOT / "robots.txt").read_text(encoding="utf-8")
+        self.assertEqual(text, "User-agent: *\nAllow: /\n\nSitemap: https://zelin.se/sitemap.xml\n")
+
+    def test_canonical_addresses(self):
+        """Spec 024 AC-2: one absolute canonical matching the page's path; none where the script sets it, or on the 404."""
+        for path in site_chrome.PAGES:
+            html = (site_chrome.ROOT / path).read_text(encoding="utf-8")
+            found = re.findall(r'<link rel="canonical" href="([^"]+)">', html)
+            if path in site_chrome.CANONICAL_BY_SCRIPT or path == "404.html":
+                self.assertEqual(found, [], path)
+            else:
+                self.assertEqual(found, ["https://zelin.se/" + path.removesuffix("index.html")], path)
+        self.assertEqual(site_chrome.CANONICAL_BY_SCRIPT,
+                         {"sitrep/index.html", "breaches/index.html", "adversaries/group/index.html"})
+
+    def test_structured_data_on_the_home_page_only(self):
+        """Spec 024 AC-2: a JSON-LD data block (never run by browsers) with the site's name, address and author."""
+        for path in site_chrome.PAGES:
+            html = (site_chrome.ROOT / path).read_text(encoding="utf-8")
+            blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+            if path != "index.html":
+                self.assertEqual(blocks, [], path)
+                continue
+            self.assertEqual(len(blocks), 1)
+            data = json.loads(blocks[0])
+            self.assertEqual((data["@type"], data["name"], data["url"]), ("WebSite", "Threat Radar", "https://zelin.se/"))
+            self.assertEqual(data["author"]["name"], "Rikard Zelin")
+            self.assertEqual(data["author"]["sameAs"], [site_chrome.LINKEDIN_URL])
+            self.assertLess(html.index("application/ld+json"), html.index("</head>"))
 
     def test_one_toggle_and_one_banner(self):
         for path in site_chrome.PAGES:

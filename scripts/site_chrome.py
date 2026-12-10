@@ -17,6 +17,8 @@ Usage (from the repo root):
 from __future__ import annotations
 
 import argparse
+import html as html_lib
+import json
 import re
 import sys
 from pathlib import Path
@@ -134,6 +136,21 @@ CARD = SITE + "social-card.png"
 CARD_ALT = "Threat Radar: what attackers are exploiting right now, a daily briefing at zelin.se"
 
 
+# Spec 024: these pages show one issue or profile chosen by ?d= / ?g=, so their script sets the
+# canonical address for what's on screen; a fixed one here would mark every issue as a copy.
+CANONICAL_BY_SCRIPT = {"sitrep/index.html", "breaches/index.html", "adversaries/group/index.html"}
+NO_CANONICAL = CANONICAL_BY_SCRIPT | {"404.html"}
+
+
+def structured_data(description: str) -> str:
+    """Spec 024: a JSON-LD data block for the home page. Browsers never run it (it isn't code)."""
+    data = {"@context": "https://schema.org", "@type": "WebSite", "name": "Threat Radar", "url": SITE,
+            "description": html_lib.unescape(description), "inLanguage": "en",
+            "author": {"@type": "Person", "name": "Rikard Zelin", "sameAs": [LINKEDIN_URL]}}
+    text = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{text}</script>'
+
+
 def social(path: str, html: str) -> str:
     """Link-preview tags (Open Graph and Twitter Card), taken from the page's own
     <title> and description so they can't drift apart. Addresses must be absolute."""
@@ -147,7 +164,12 @@ def social(path: str, html: str) -> str:
             ("property", "og:url", url), ("property", "og:image", CARD),
             ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"),
             ("property", "og:image:alt", CARD_ALT), ("name", "twitter:card", "summary_large_image")]
-    return "\n  ".join(f'<meta {kind}="{name}" content="{value}">' for kind, name, value in tags)
+    lines = [f'<meta {kind}="{name}" content="{value}">' for kind, name, value in tags]
+    if path not in NO_CANONICAL:
+        lines.append(f'<link rel="canonical" href="{url}">')
+    if path == "index.html":
+        lines.append(structured_data(description.group(1)))
+    return "\n  ".join(lines)
 
 
 def nav_href(root: str, href: str) -> str:

@@ -69,10 +69,13 @@ for (const file of htmlFiles) {
   });
 
   test(`${label(file)} loads nothing from other domains and has no inline code (NFR-1)`, () => {
-    const loads = [...html.matchAll(/<(?:script|link|img|iframe)\b[^>]*\b(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
+    // Spec 024: a canonical tag names this page's own address; it loads nothing, but must stay on zelin.se.
+    for (const m of html.matchAll(/<link rel="canonical" href="([^"]+)">/g)) assert.doesNotMatch(m[1], /^(https?:)?\/\/(?!zelin\.se\/)/, "canonical on another domain");
+    const loads = [...html.matchAll(/<(?:script|link|img|iframe)\b(?![^>]*rel="canonical")[^>]*\b(?:src|href)="([^"]+)"/g)].map((m) => m[1]);
     assert.ok(loads.length >= 3, "expected local script, stylesheet and icon");
     for (const url of loads) assert.doesNotMatch(url, /^(https?:)?\/\//, `external resource: ${url}`);
-    assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/, "inline <script> found");
+    // Spec 024: the one exception is the home page's JSON-LD data block, which browsers never run.
+    assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/, "inline <script> found");
     assert.doesNotMatch(html, /\sstyle="/, "inline style attribute found");
     assert.doesNotMatch(html, /\son[a-z]+="/, "inline event handler found");
   });

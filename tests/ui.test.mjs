@@ -49,3 +49,11 @@ test("safeWebUrl: https links pass, everything else is refused", () => {
   assert.equal(safeWebUrl("not a url"), null);
   assert.equal(safeWebUrl(undefined), null);
 });
+
+// Spec 024: the canonical address the issue/profile pages set for what's on screen.
+import { canonicalUrl } from "../site/ui.js";
+test("canonicalUrl: the asked-for issue, or the bare page", () => {
+  assert.equal(canonicalUrl("sitrep/", "d", "2026-12-09"), "https://zelin.se/sitrep/?d=2026-12-09");
+  assert.equal(canonicalUrl("breaches/", "d", null), "https://zelin.se/breaches/");
+  assert.equal(canonicalUrl("adversaries/group/", "g", "a&b"), "https://zelin.se/adversaries/group/?g=a%26b");
+});

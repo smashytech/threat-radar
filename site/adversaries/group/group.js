@@ -1,6 +1,6 @@
 // group.js: one group's profile (spec 018), chosen by ?g=<key>. Reads only the site's own
 // adversaries.json and My stack (this browser). No victim names exist in the data.
-import { el, svgEl, formatDate, formatShortDay, numberFmt, loadJSON, externalLink, debounce, SITE_LOCALE } from "../../ui.js";
+import { el, svgEl, formatDate, formatShortDay, numberFmt, loadJSON, externalLink, debounce, SITE_LOCALE, canonicalUrl, setCanonical } from "../../ui.js";
 import { findGroup, stackCves, targetsStack, TYPE_LABEL, risingLine, attributionLine,
   dailySlots, peakDay, dailySummary, rankLine, monthKeys } from "../../adversaries-logic.js";
 import { readStack } from "../../stack-page.js";
@@ -108,6 +108,8 @@ function dateLinks(dates, href) {
 function render(group, data) {
   const vendors = readStack().vendors;
   document.title = `${group.name}: Adversaries: Threat Radar`;
+  // Spec 024: the address of this profile.
+  setCanonical(canonicalUrl("adversaries/group/", "g", group.key));
   $("g-name").textContent = group.name;
   const tags = [el("span", { className: `badge badge--${group.type}`, text: TYPE_LABEL[group.type] ?? "Ransomware" })];
   if (targetsStack(group, vendors)) tags.push(el("span", { className: "badge badge--mine", text: "Targets your stack" }));

@@ -31,7 +31,7 @@ the table says so.
 | [021 The curator](021-curator) | A weekly scheduled task (Sundays 01:41) writes gang briefs and gangs' CVEs/techniques itself (CISA/MITRE only, limits and rules enforced at deploy) and proposes state-backed groups as a pull request | First run 6 Dec: 2 briefs, Qilin's ATT&CK facts |
 | [022 CVE description on request](022-cve-description) | Draft: a button on the CVE lookup that, only when clicked, fetches the official CVE record's description for CVEs not in CISA's catalog | Waiting for "go" |
 | [023 Watch list](023-watch-list) | Critical flaws not yet exploited, marked in the Sitrep, on a Today box and a `/watch/` page, matched to your stack and alerted in Slack; they leave the list when CISA adds them to KEV | Live; fills from the first marked Sitrep |
-| [024 Search engines](024-search-engines) | Draft: `robots.txt`, a sitemap built at deploy, canonical addresses and structured data, so Google can find and understand the site | Waiting for "go" |
+| [024 Search engines](024-search-engines) | `robots.txt`, a sitemap built at deploy, canonical addresses and structured data, so Google can find and understand the site | Live; Search Console set-up by the owner |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,

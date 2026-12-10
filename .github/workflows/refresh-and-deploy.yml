@@ -205,6 +205,11 @@ jobs:
       - name: Build the Adversaries data
         run: python3 scripts/build_adversaries.py
 
+      # Spec 024: the sitemap for search engines, from the data above (Adversaries first,
+      # for the group profiles). Derived, never committed.
+      - name: Build the sitemap
+        run: python3 scripts/build_sitemap.py
+
       - name: Package the site for GitHub Pages
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

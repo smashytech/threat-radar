@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 024-search-engines |
-| **Status** | Draft. Waiting for "go" |
+| **Status** | Approved 2026-12-10 ("go", 20:48). Built; AC-5 is the owner's Search Console check |
 | **Owner** | smashytech |
 | **Builds on** | [009](../009-social-previews/spec.md) (titles, descriptions, link previews), [014](../014-first-impressions/spec.md) (404 page with `noindex`) |
 | **Created** | 2026-12-10, from "we need a robots.txt and everything else google needs to pick up on my site" (20:43) and the owner's choices (basics only; ownership proved with a DNS TXT record, 20:45) |

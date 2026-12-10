@@ -9,7 +9,7 @@
 // Issue text is untrusted (AI-copied from an email built from leak-site data),
 // so it only reaches the page as text via el() (textContent). See ui.js.
 
-import { el, svgEl, numberFmt, formatDate, formatLongDate, formatShortDay, localToday, loadJSON, infoTip, enableInfoTips } from "../ui.js";
+import { el, svgEl, numberFmt, formatDate, formatLongDate, formatShortDay, localToday, loadJSON, infoTip, enableInfoTips, canonicalUrl, setCanonical } from "../ui.js";
 import { pickIssueDate } from "../sitrep-logic.js";
 import { swedenStatus, regionTotals, ransomwareKev, chartBars, archiveNote } from "../breachwire-logic.js";
 import { monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, monthName, tabFromHash, TABS, groupIndex, factsLine, groupKey, chipSplit, ledgerFacts } from "../breach-stats-logic.js";
@@ -212,6 +212,8 @@ function showNotice(text) {
 
 function renderIssue(issue) {
   document.title = `Breaches, Breach Wire №${issue.issue}: Threat Radar`;
+  // Spec 024: the address of what's on screen: the asked-for issue, else the bare page.
+  setCanonical(canonicalUrl("breaches/", "d", new URLSearchParams(location.search).get("d") === issue.date ? issue.date : null));
   $("issue-line").textContent =
     `Breach Wire №${issue.issue} · ${formatLongDate(issue.date)} · covering ${formatShortDay(issue.window)} (UTC)`;
 

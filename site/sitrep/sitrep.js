@@ -9,7 +9,7 @@
 // only ever placed on the page as text (el() / textContent), and links go
 // through safeWebUrl() via externalLink(). See ui.js.
 
-import { el, externalLink, formatDate, formatLongDate, formatShortDay, loadJSON } from "../ui.js";
+import { el, externalLink, formatDate, formatLongDate, formatShortDay, loadJSON, canonicalUrl, setCanonical } from "../ui.js";
 import { pickIssueDate, kevSet, ransomSet, markCves, isActionNeeded } from "../sitrep-logic.js";
 import { inStack, mentionedVendors } from "../stack-logic.js";
 import { readStack, renderStackLine } from "../stack-page.js";
@@ -60,6 +60,8 @@ function renderIssue(issue) {
   const items = issue.items || [];
   const emerging = issue.emerging || [];
   document.title = `Cyber Sitrep ${formatShortDay(issue.date)}: Threat Radar`;
+  // Spec 024: the address of what's on screen: the asked-for issue, else the bare page.
+  setCanonical(canonicalUrl("sitrep/", "d", new URLSearchParams(location.search).get("d") === issue.date ? issue.date : null));
   $("issue-line").textContent =
     `${formatLongDate(issue.date)} · ${items.length} incidents · ${emerging.length} emerging threats`;
 
