@@ -143,6 +143,19 @@ class SiteChromeTest(unittest.TestCase):
             self.assertEqual(data["author"]["sameAs"], [site_chrome.LINKEDIN_URL])
             self.assertLess(html.index("application/ld+json"), html.index("</head>"))
 
+    def test_terminal_button_in_every_header(self):
+        """Spec 025 AC-2: one >_ button per header, after light/dark, named for screen readers."""
+        for path in site_chrome.PAGES:
+            html = (site_chrome.ROOT / path).read_text(encoding="utf-8")
+            head = html[html.index("<header"):html.index("</header>")]
+            self.assertEqual(head.count("data-look-toggle"), 1, path)
+            button = re.search(r'<button[^>]*data-look-toggle[^>]*>', head).group(0)
+            self.assertIn('type="button"', button)
+            self.assertIn('aria-pressed="false"', button)
+            self.assertIn('aria-label="Terminal look"', button)
+            self.assertIn('title="Terminal look"', button)
+            self.assertLess(head.index("data-theme-toggle"), head.index("data-look-toggle"), path)
+
     def test_one_toggle_and_one_banner(self):
         for path in site_chrome.PAGES:
             html = (site_chrome.ROOT / path).read_text(encoding="utf-8")

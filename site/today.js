@@ -5,7 +5,7 @@
 // (newly exploited, Sitrep highlights, Breach Wire) and the monthly trend.
 // All the deciding is in today-logic.js (tested); this file only draws.
 
-import { el, numberFmt, formatDate, formatLongDate, formatShortDay, monthFmt, monthYearFmt, isoToDate, localToday, timeAgo, loadJSON, infoTip, enableInfoTips } from "./ui.js";
+import { el, numberFmt, formatDate, formatLongDate, formatShortDay, monthFmt, monthYearFmt, isoToDate, localToday, timeAgo, loadJSON, svgEl, infoTip, enableInfoTips } from "./ui.js";
 import { monthlyCounts } from "./stats.js";
 import { teaserLabel, newsIndex } from "./sitrep-logic.js";
 import {
@@ -14,6 +14,9 @@ import {
 import { readStack } from "./stack-page.js";
 import { normaliseCve } from "./cve-logic.js";
 import { cleanWatch, todayPicks, matchesStack } from "./watch-logic.js";
+import { radarItems, layout, radarCounts, radiusFor, RINGS, SECTORS, SCOPE } from "./radar-logic.js";
+
+let radarDrawn = false; // spec 025: declared before init() runs
 
 enableInfoTips(); // tap/Escape behaviour for the (i) tips (spec 007 A1)
 
@@ -67,6 +70,7 @@ async function init() {
     loadJSON("data/meta.json", { optional: true }).then(renderFreshness),
     loadJSON("data/watchlist.json", { optional: true }).then(renderWatch).catch((err) => console.error(err)), // spec 023: extra
   ];
+  setupRadar(today); // spec 025: only draws once the Terminal look is on
   const results = await Promise.allSettled(parts);
   const failed = results.filter((r) => r.status === "rejected");
   if (failed.length) {
@@ -148,6 +152,94 @@ function renderKev(kev, today) {
     ]);
   });
   $("today-kev").replaceChildren(...items);
+}
+
+// ---------- Spec 025: the radar (Terminal look only) ----------
+
+/** Draw the radar when Terminal is on now, or the first time it's switched on. Nothing is loaded before that. */
+function setupRadar(today) {
+  const html = document.documentElement;
+  const draw = () => {
+    if (radarDrawn || html.getAttribute("data-look") !== "terminal") return;
+    radarDrawn = true;
+    loadRadar(today).catch((err) => { radarDrawn = false; console.error(err); });
+  };
+  draw();
+  new MutationObserver(draw).observe(html, { attributes: true, attributeFilter: ["data-look"] });
+}
+
+async function loadRadar(today) {
+  const [kev, watch, index] = await Promise.all([
+    loadJSON("data/kev-recent.json"),
+    loadJSON("data/watchlist.json", { optional: true }).catch(() => null),
+    loadJSON("data/breachwire/index.json", { optional: true }),
+  ]);
+  const latest = index?.issues?.[0]?.date;
+  // Only the group names and counts are read (spec 003 rule: no victim names).
+  const issue = latest ? await loadJSON(`data/breachwire/${encodeURIComponent(latest)}.json`, { optional: true }) : null;
+  const items = layout(radarItems({ kev, watch: cleanWatch(watch), breach: issue && { date: issue.date, groups: issue.groups }, today }));
+  drawRadar(items);
+}
+
+function drawRadar(items) {
+  const pad = 14;
+  const svg = svgEl("svg", { class: "crt-radar__svg", viewBox: `${-SCOPE - pad} ${-SCOPE - pad} ${2 * (SCOPE + pad)} ${2 * (SCOPE + pad)}`,
+    role: "group", "aria-label": `Threat radar: ${items.length} things from this week` });
+  svg.append(svgEl("circle", { class: "crt-radar__glass", r: SCOPE }));
+  for (const ring of RINGS) svg.append(svgEl("circle", { class: "crt-radar__ring", r: radiusFor(ring.age) }));
+  for (const [from] of Object.values(SECTORS)) {
+    const a = (from * Math.PI) / 180;
+    svg.append(svgEl("line", { class: "crt-radar__spoke", x1: 0, y1: 0, x2: SCOPE * Math.cos(a), y2: SCOPE * Math.sin(a) }));
+  }
+  const beamEnd = (-40 * Math.PI) / 180;
+  const sweep = svgEl("g", { class: "crt-radar__sweep", "aria-hidden": "true" });
+  sweep.append(
+    svgEl("path", { class: "crt-radar__beam", d: `M0 0 L${SCOPE} 0 A${SCOPE} ${SCOPE} 0 0 0 ${SCOPE * Math.cos(beamEnd)} ${SCOPE * Math.sin(beamEnd)} Z` }),
+    svgEl("line", { class: "crt-radar__arm", x1: 0, y1: 0, x2: SCOPE, y2: 0 }),
+  );
+  svg.append(sweep, svgEl("circle", { class: "crt-radar__hub", r: 1.6 }));
+
+  const scope = $("crt-radar-scope");
+  const label = el("div", { className: "crt-radar__label", attrs: { "aria-hidden": "true" } });
+  label.hidden = true;
+  const KIND = { kev: "exploited", watch: "not yet exploited", gang: "gang" };
+  for (const item of items) {
+    const blip = svgEl("a", { class: `crt-radar__blip crt-radar__blip--${item.kind}`, href: item.href, "aria-label": item.label });
+    blip.append(svgEl("circle", { class: "crt-radar__hit", cx: item.x, cy: item.y, r: Math.max(6, item.size + 3) }),
+      svgEl("circle", { class: "crt-radar__dot", cx: item.x, cy: item.y, r: item.size }));
+    const show = () => {
+      label.className = `crt-radar__label crt-radar__label--${item.kind}`;
+      label.replaceChildren(el("span", { className: "crt-radar__label-kind", text: item.kind === "gang" ? `gang · ${item.hits} claims` : `${KIND[item.kind]} · ${item.age === 0 ? "today" : `${item.age}d ago`}` }),
+        document.createTextNode(item.kind === "gang" ? item.name : `${item.id}${item.name ? ` · ${item.name}` : ""}`));
+      const box = scope.getBoundingClientRect();
+      const fx = (item.x + SCOPE + pad) / (2 * (SCOPE + pad));
+      const fy = (item.y + SCOPE + pad) / (2 * (SCOPE + pad));
+      label.hidden = false;
+      // Keep the label inside the scope's box: to the left of blips on the right half, below blips in the top half.
+      const left = fx > 0.5 ? fx * box.width - label.offsetWidth - 10 : fx * box.width + 10;
+      const top = fy < 0.5 ? fy * box.height + 10 : fy * box.height - label.offsetHeight - 10;
+      label.style.left = `${Math.max(0, left)}px`;
+      label.style.top = `${Math.max(0, top)}px`;
+    };
+    const hide = () => { label.hidden = true; };
+    blip.addEventListener("mouseenter", show);
+    blip.addEventListener("focus", show);
+    blip.addEventListener("mouseleave", hide);
+    blip.addEventListener("blur", hide);
+    svg.append(blip);
+  }
+  scope.replaceChildren(svg, label);
+
+  const counts = radarCounts(items);
+  $("crt-radar-legend").replaceChildren(
+    el("li", { className: "crt-radar__key crt-radar__key--kev", text: `exploited (${counts.kev})` }),
+    el("li", { className: "crt-radar__key crt-radar__key--watch", text: `not yet exploited (${counts.watch})` }),
+    el("li", { className: "crt-radar__key crt-radar__key--gang", text: "gangs, size = claims" }),
+  );
+  $("crt-radar-list").replaceChildren(...(items.length
+    ? items.map((i) => el("li", {}, [el("a", { text: i.label, attrs: { href: i.href } })]))
+    : [el("li", { text: "Nothing on the radar right now." })]));
+  $("crt-radar").hidden = false;
 }
 
 /** Spec 023: the newest few flaws on the watch list; the box stays hidden when there are none. */

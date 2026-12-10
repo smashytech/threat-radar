@@ -54,7 +54,12 @@ const solid = (c) => parse(c).slice(0, 3);
 const THEMES = {
   light: tokens(":root"),
   dark: tokens(':root[data-theme="dark"]'),
+  terminal: tokens(':root[data-look="terminal"]'), // spec 025 AC-3
 };
+
+test("Terminal sets every colour that light and dark set (spec 025)", () => {
+  for (const key of Object.keys(THEMES.dark)) assert.ok(key in THEMES.terminal, `Terminal is missing --${key}`);
+});
 
 test("the dark theme is defined once for the toggle and once for the device setting, identically", () => {
   assert.deepEqual(tokens(':root:not([data-theme="light"])'), THEMES.dark);

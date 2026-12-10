@@ -106,6 +106,7 @@ def header(root: str, current: str) -> str:
       <div class="site-header__actions">
         <a class="header-linkedin" href="{LINKEDIN_URL}" target="_blank" rel="noopener noreferrer" aria-label="Connect with me on LinkedIn" title="Connect with me on LinkedIn">{LINKEDIN_BUTTON}</a>
         <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Dark mode" title="Switch to dark mode">{MOON}{SUN}</button>
+        <button type="button" class="look-toggle" data-look-toggle aria-pressed="false" aria-label="Terminal look" title="Terminal look">{PROMPT}</button>
       </div>
     </div>
   </header>"""
@@ -126,6 +127,9 @@ def footer(root: str, note: str | None) -> str:
 COFFEE = ('<svg class="coffee-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-.6.8-.6 1.7 0 2.5M12 3c-.6.8-.6 1.7 0 2.5"/></svg>')
 
 LINKEDIN_URL = "https://www.linkedin.com/in/rikardzelin/"
+# Spec 025: the ">_" of the Terminal look's button, drawn so it looks the same in every font.
+PROMPT = ('<svg class="look-toggle__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
+          '<path d="M5 7l5 5-5 5M12 18h7"/></svg>')
 # H9: the same icon as a header button, next to the theme toggle. A plain link: nothing loads from LinkedIn.
 LINKEDIN_BUTTON = ('<svg class="header-linkedin__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">'
                    '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5v6M8 7.5v.01M12 16.5v-6M12 13.5a2.5 2.5 0 0 1 5 0v3"/></svg>')
