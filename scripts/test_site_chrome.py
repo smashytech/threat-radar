@@ -38,6 +38,8 @@ class SiteChromeTest(unittest.TestCase):
             block = site_chrome.header(root, current)
             self.assertEqual(block.count('aria-current="page"'), 0 if current is None else 1, path)
             for href in re.findall(r'href="([^"]+)"', block):
+                if href == site_chrome.LINKEDIN_URL:
+                    continue  # H9: the one outside link in the header
                 href = href.split("#")[0] or "./"  # "breaches/#trends" is the Breaches page (spec 018)
                 target = site_chrome.ROOT / href.lstrip("/") if href.startswith("/") else (site_chrome.ROOT / path).parent / href
                 self.assertTrue((target / "index.html").exists() if href.endswith("/") or href == "./" else target.exists(), f"{path}: {href}")
@@ -91,6 +93,22 @@ class SiteChromeTest(unittest.TestCase):
         for _name, href in site_chrome.NAV:
             self.assertIn(f'href="/{href}"', main, f"404.html links to /{href}")
         self.assertNotIn('type="module"', body, "no page scripts: works without JavaScript")
+
+    def test_linkedin_button_in_every_header(self):
+        """H9: one LinkedIn button in each page's header, before the theme toggle; a plain link."""
+        for path in site_chrome.PAGES:
+            html = (site_chrome.ROOT / path).read_text(encoding="utf-8")
+            head = html[html.index("<header"):html.index("</header>")]
+            buttons = re.findall(r'<a class="header-linkedin"[^>]*>', head)
+            self.assertEqual(len(buttons), 1, path)
+            a = buttons[0]
+            self.assertIn('href="https://www.linkedin.com/in/rikardzelin/"', a, path)
+            self.assertIn('aria-label="Connect with me on LinkedIn"', a, path)
+            self.assertIn('title="Connect with me on LinkedIn"', a, path)
+            self.assertIn('target="_blank"', a, path)
+            self.assertIn('rel="noopener noreferrer"', a, path)
+            self.assertLess(head.index("header-linkedin"), head.index("data-theme-toggle"), path)
+            self.assertNotIn("linkedin.com/", html.replace('href="https://www.linkedin.com/in/rikardzelin/"', ""), f"{path}: no other LinkedIn address (no scripts or badges)")
 
     def test_one_toggle_and_one_banner(self):
         for path in site_chrome.PAGES:

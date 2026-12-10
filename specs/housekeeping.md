@@ -73,9 +73,10 @@ spec's `amendments.md`: request, decision, acceptance check, verification.
 ## H9 · LinkedIn link in the header (2026-12-10)
 
 - **Request:** "Wouldn't it be a good idea to have a connect with me link somewhere a little more visible?" (20:34). The owner picked the header icon (the recommended option), not a byline on Today or a line after each Sitrep.
-- **Decision (proposal, for the owner's OK):**
+- **Decision** (owner's OK with his wording, 20:38: "Not connect with Rikard, Connect with me, sounds better?"):
   - A **LinkedIn icon button** in the header of every page, directly left of the light/dark toggle, in the same style and size (44 × 44 px, a round outline button), on phone and desktop. It uses the footer's existing LinkedIn icon and address.
-  - Its accessible name and tooltip: **"Connect with Rikard on LinkedIn"**. It opens in a new tab with `rel="noopener noreferrer"`, like the footer link.
+  - Its accessible name and tooltip: **"Connect with me on LinkedIn"**, the same words as the footer link. It opens in a new tab with `rel="noopener noreferrer"`, like the footer link.
   - It's a plain link: no LinkedIn script, badge or picture is loaded, so no request goes to LinkedIn until someone clicks, and the security policy doesn't change.
   - The footer link stays as it is.
 - **Check:** every page's header has exactly one such link, with that name, address and `rel`, before the theme toggle; at 360 px the header still fits without sideways scrolling; no request leaves the site on page load.
+- **Verified 2026-12-10:** `scripts/test_site_chrome.py` (`test_linkedin_button_in_every_header`): every page's header has exactly one button with that name, tooltip, address, new tab and `rel`, before the theme toggle, and no other LinkedIn address anywhere on the page. Browser ([`h9-header-check.py`](h9-header-check.py), 8 pages at 320 px light, 360 px dark, 390 px light and 1280 px dark): the button is visible, 44 × 44 px, on the same row left of the toggle, no sideways scroll, and no request leaves the site on load; 100 checks, all pass.

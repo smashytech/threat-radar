@@ -763,8 +763,17 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 }
 .site-nav__menu-link:hover { background: var(--bg); color: var(--text); }
 .site-nav__menu-link[aria-current="page"] { color: var(--text); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+/* H9: the LinkedIn button and the theme toggle, together at the right of the header. */
+.site-header__actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.header-linkedin {
+  width: 44px; height: 44px; flex: none;
+  display: grid; place-items: center;
+  border-radius: 999px; border: 1px solid var(--border-strong);
+  background: var(--surface); color: var(--text);
+}
+.header-linkedin:hover { background: var(--surface-2); color: var(--accent); }
+.header-linkedin__icon { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme-toggle {
-  margin-left: auto;
   width: 44px; height: 44px; flex: none;
   display: grid; place-items: center;
   border-radius: 999px; border: 1px solid var(--border-strong);
