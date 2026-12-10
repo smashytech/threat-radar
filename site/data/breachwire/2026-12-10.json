@@ -1,0 +1,491 @@
+{
+  "date": "2026-12-10",
+  "issue": 109,
+  "window": "2026-12-09",
+  "stats": {
+    "victims": 119,
+    "groups": 17,
+    "countries": 25,
+    "regions": 7
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 23
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 45
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 4
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 4
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 2
+        },
+        {
+          "country": "Czechia",
+          "flag": "🇨🇿",
+          "count": 1
+        },
+        {
+          "country": "Netherlands",
+          "flag": "🇳🇱",
+          "count": 1
+        },
+        {
+          "country": "Norway",
+          "flag": "🇳🇴",
+          "count": 1
+        },
+        {
+          "country": "Romania",
+          "flag": "🇷🇴",
+          "count": 1
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Israel",
+          "flag": "🇮🇱",
+          "count": 1
+        },
+        {
+          "country": "Türkiye",
+          "flag": "🇹🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "South Africa",
+          "flag": "🇿🇦",
+          "count": 2
+        },
+        {
+          "country": "Morocco",
+          "flag": "🇲🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 1
+        },
+        {
+          "country": "Colombia",
+          "flag": "🇨🇴",
+          "count": 1
+        },
+        {
+          "country": "Dominican Republic",
+          "flag": "🇩🇴",
+          "count": 1
+        },
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "count": 2
+        },
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 1
+        },
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 1
+        },
+        {
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "count": 1
+        },
+        {
+          "country": "Vietnam",
+          "flag": "🇻🇳",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 19
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Retail & e-commerce",
+      "count": 37
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 15
+    },
+    {
+      "sector": "Education",
+      "count": 8
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 8
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 8
+    },
+    {
+      "sector": "Other",
+      "count": 8
+    },
+    {
+      "sector": "Professional services",
+      "count": 6
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 5
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 4
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 4
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 3
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 3
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 3
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 3
+    },
+    {
+      "sector": "Wholesale & distribution",
+      "count": 3
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "N0n",
+      "hits": 41,
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Bavacai",
+      "hits": 22,
+      "countries": [
+        "France",
+        "South Africa",
+        "Morocco",
+        "Brazil",
+        "India"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Transportation & logistics",
+        "Construction & real estate",
+        "Wholesale & distribution"
+      ]
+    },
+    {
+      "name": "Booba Project",
+      "hits": 11,
+      "countries": [
+        "United States",
+        "Switzerland",
+        "Netherlands",
+        "Germany"
+      ],
+      "sectors": [
+        "Education",
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Other"
+      ]
+    },
+    {
+      "name": "SafePay",
+      "hits": 9,
+      "countries": [
+        "Germany",
+        "Japan",
+        "Philippines",
+        "Norway",
+        "Thailand",
+        "Israel"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Manufacturing & industrial",
+        "Technology & telecom",
+        "Food & agriculture"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 6,
+      "countries": [
+        "Italy",
+        "Colombia",
+        "Mexico",
+        "Vietnam",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Other",
+        "Financial services & insurance",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "2027 Dataleaks",
+      "hits": 4,
+      "countries": [
+        "United States",
+        "Australia"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Pear",
+      "hits": 4,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Financial services & insurance",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "SilentVault",
+      "hits": 4,
+      "countries": [
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Transportation & logistics",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Aurora",
+      "hits": 3,
+      "countries": [
+        "United States",
+        "Italy"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Professional services",
+        "Construction & real estate"
+      ]
+    },
+    {
+      "name": "LockBit 5",
+      "hits": 3,
+      "countries": [
+        "United States",
+        "Dominican Republic"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 3,
+      "countries": [
+        "Czechia",
+        "Italy"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "BrainCipher",
+      "hits": 2,
+      "countries": [
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 2,
+      "countries": [
+        "Canada",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "The Gentlemen",
+      "hits": 2,
+      "countries": [],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "BlackNevas",
+      "hits": 1,
+      "countries": [
+        "Türkiye"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Insomnia",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 41,
+    "claimOnly": 7,
+    "sourcesDisagree": 0,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 99
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 252
+      }
+    ],
+    "merged": 147,
+    "masked": 6,
+    "reposts": 0,
+    "nonVictims": 22,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
