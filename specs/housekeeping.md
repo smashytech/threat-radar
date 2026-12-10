@@ -69,3 +69,13 @@ spec's `amendments.md`: request, decision, acceptance check, verification.
   - Built on `<details>` (as the menu dropdowns, 007 A6): works with keyboard, touch and JavaScript off; no change to the security policy. Breach Wire's 30-day chart is unchanged.
 - **Check:** with 61 Breach Wire issues, 7 rows plus month groups (December, November, October) that add up to 61; an issue from October opens October and is marked; the same for the Sitrep.
 - **Verified 2026-12-07:** `tests/archive.test.mjs` (7 flat, months newest first, the rest of the newest month as its own group, a year level only for earlier years, the open issue opens its month and year, few or no issues). Browser ([`h8-archive-check.py`](h8-archive-check.py), 390 px dark and 1280 px light, both pages): 7 flat rows, flat plus grouped equals every issue in the index (61 Breach Wire, 25 Sitrep), one closed group per older month, a month opens by click and closes by keyboard, the oldest issue opens its month and is marked, no sideways scroll, no errors; 35 checks, all pass.
+
+## H9 · LinkedIn link in the header (2026-12-10)
+
+- **Request:** "Wouldn't it be a good idea to have a connect with me link somewhere a little more visible?" (20:34). The owner picked the header icon (the recommended option), not a byline on Today or a line after each Sitrep.
+- **Decision (proposal, for the owner's OK):**
+  - A **LinkedIn icon button** in the header of every page, directly left of the light/dark toggle, in the same style and size (44 × 44 px, a round outline button), on phone and desktop. It uses the footer's existing LinkedIn icon and address.
+  - Its accessible name and tooltip: **"Connect with Rikard on LinkedIn"**. It opens in a new tab with `rel="noopener noreferrer"`, like the footer link.
+  - It's a plain link: no LinkedIn script, badge or picture is loaded, so no request goes to LinkedIn until someone clicks, and the security policy doesn't change.
+  - The footer link stays as it is.
+- **Check:** every page's header has exactly one such link, with that name, address and `rel`, before the theme toggle; at 360 px the header still fits without sideways scrolling; no request leaves the site on page load.
