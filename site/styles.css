@@ -158,21 +158,7 @@ main, .masthead__inner, .site-header__inner, .site-footer__inner {
   padding-top: 36px;
   padding-bottom: 8px;
 }
-.radar { width: 148px; height: 148px; display: block; }
-.radar__ring, .radar__axis { fill: none; stroke: var(--accent); stroke-opacity: 0.28; stroke-width: 1; }
-.radar__core { fill: var(--accent); }
-.radar__beam { fill: var(--accent); fill-opacity: 0.12; }
-.radar__arm { stroke: var(--accent); stroke-width: 1.5; stroke-opacity: 0.9; }
-.radar__sweep { transform-origin: 100px 100px; }
-.blip { fill: var(--accent); }
-.blip--hot { fill: var(--hot); }
-.blip--ransom { fill: var(--alert); }
-@media (prefers-reduced-motion: no-preference) {
-  .radar__sweep { animation: sweep 4s linear infinite; }
-  .blip { animation: ping 4s ease-out infinite; }
-}
-@keyframes sweep { to { transform: rotate(360deg); } }
-@keyframes ping { 0%, 100% { opacity: 1; } 60% { opacity: 0.35; } }
+/* The Exploited page's radar is the shared radar since spec 025 A2 (see "Spec 025: the radar" below). */
 
 .eyebrow {
   margin: 0 0 6px; color: var(--accent);
@@ -563,8 +549,6 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 /* ---------- My stack (spec 004): blue always means "yours" ---------- */
 .badge--mine { color: var(--mine); background: var(--mine-soft); }
 .entry--mine { border-left: 3px solid var(--mine); }
-.blip-ring { fill: none; stroke: var(--mine); stroke-width: 1.5; }
-.radar--mine-only .blip:not(.blip--mine) { fill: var(--muted); fill-opacity: 0.35; }
 
 .button--mine { background: var(--mine-soft); color: var(--mine); border-color: var(--mine); }
 .button--mine:hover { background: var(--mine); color: var(--bg); }
@@ -719,7 +703,6 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 }
 @media (max-width: 560px) {
   .masthead__inner { grid-template-columns: 1fr; padding-top: 20px; padding-bottom: 20px; }
-  .radar { width: 108px; height: 108px; }
   .entry { grid-template-columns: 1fr; }
   .controls { flex-direction: column; align-items: stretch; }
   .field--grow { flex: 0 0 auto; } /* in a column, flex-basis would set the height, not the width */
@@ -1249,25 +1232,31 @@ details[open] > .archive__summary::before { transform: rotate(45deg); }
 }
 @keyframes terminal-blink { 50% { opacity: 0; } }
 
-/* ---------- Spec 025: the radar on Today (Terminal only) ---------- */
-.today-top { display: contents; }
-.crt-radar { display: none; }
-:root[data-look="terminal"] .today-top {
-  display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 40px; align-items: start;
-}
-:root[data-look="terminal"] .crt-radar:not([hidden]) { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+/* ---------- Spec 025: the radar (A2: every look; Today and Exploited) ---------- */
+.today-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 40px; align-items: start; }
+.today-top:has(.crt-radar:not([hidden])) { grid-template-columns: minmax(0, 1fr) 320px; }
+.crt-radar { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+.crt-radar[hidden] { display: none; }
 .crt-radar__scope { position: relative; flex: none; width: 320px; height: 320px; }
+.crt-radar__scope--small { width: 200px; height: 200px; }
 .crt-radar__svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.crt-radar__glass { fill: #041605; stroke: var(--accent); stroke-opacity: 0.7; stroke-width: 2; }
-.crt-radar__ring { fill: none; stroke: var(--muted); stroke-opacity: 0.45; }
+.crt-radar__glass { fill: var(--surface); stroke: var(--accent); stroke-opacity: 0.55; stroke-width: 1.5; }
+:root[data-look="terminal"] .crt-radar__glass { fill: #041605; stroke-opacity: 0.7; stroke-width: 2; }
+.crt-radar__ring { fill: none; stroke: var(--muted); stroke-opacity: 0.4; }
 .crt-radar__spoke { stroke: var(--muted); stroke-opacity: 0.35; stroke-dasharray: 2 4; }
 .crt-radar__sweep { transform-origin: 0 0; animation: radar-sweep 6s linear infinite; }
-.crt-radar__beam { fill: var(--accent); fill-opacity: 0.16; }
+.crt-radar__beam { fill: var(--accent); fill-opacity: 0.14; }
 .crt-radar__arm { stroke: var(--accent); stroke-width: 2; }
 .crt-radar__hub { fill: var(--accent); }
 @keyframes radar-sweep { to { transform: rotate(360deg); } }
 .crt-radar__blip { cursor: pointer; outline: none; }
-.crt-radar__dot { stroke: #031103; stroke-width: 1; }
+.crt-radar__dot { stroke: var(--surface); stroke-width: 1; }
+/* Exploited page (A2): tinted by ransomware use and age; the visitor's stack gets a ring. */
+.crt-radar__blip--ransom .crt-radar__dot { fill: var(--alert); }
+.crt-radar__blip--new .crt-radar__dot { fill: var(--hot); }
+.crt-radar__blip--old .crt-radar__dot { fill: var(--accent); }
+.crt-radar__mine { fill: none; stroke: var(--mine); stroke-width: 1.5; }
+.crt-radar--mine-only .crt-radar__blip:not(.crt-radar__blip--mine) .crt-radar__dot { fill: var(--muted); fill-opacity: 0.35; }
 .crt-radar__blip--kev .crt-radar__dot { fill: var(--alert); }
 .crt-radar__blip--watch .crt-radar__dot { fill: var(--hot); }
 .crt-radar__blip--gang .crt-radar__dot { fill: var(--accent); fill-opacity: 0.85; }
@@ -1293,8 +1282,7 @@ details[open] > .archive__summary::before { transform: rotate(45deg); }
 .crt-radar__key--gang::before { color: var(--accent); }
 .crt-radar__note { margin: 0; font: 12px var(--mono); color: var(--muted); text-align: center; }
 /* The fold-out list: under the headline and the radar, full width, three columns. */
-.crt-radar-list { display: none; }
-:root[data-look="terminal"] .crt-radar-list:not([hidden]) { display: block; grid-column: 1 / -1; font: 13px/1.5 var(--mono); border-top: 1px solid var(--border); padding-top: 4px; }
+.crt-radar-list { display: block; grid-column: 1 / -1; font: 13px/1.5 var(--mono); border-top: 1px solid var(--border); padding-top: 4px; }
 .crt-radar-list summary { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--accent); list-style: none; }
 .crt-radar-list summary::-webkit-details-marker { display: none; }
 .crt-radar-list summary::before { content: "[+]"; content: "[+]" / ""; }
@@ -1314,9 +1302,11 @@ details[open] > .archive__summary::before { transform: rotate(45deg); }
 .crt-radar-list__group--gang .crt-radar-list__id { flex: 1; }
 .crt-radar-list__age { flex: none; margin-left: auto; color: var(--muted); }
 .crt-radar-list__none { margin: 0; color: var(--muted); }
+.crt-radar-list[hidden] { display: none; }
 @media (max-width: 760px) {
-  :root[data-look="terminal"] .today-top { grid-template-columns: minmax(0, 1fr); }
+  .today-top, .today-top:has(.crt-radar:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
   .crt-radar__scope { width: 280px; height: 280px; }
+  .crt-radar__scope--small { width: 160px; height: 160px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .crt-radar__sweep, :root[data-look="terminal"] .today-hero__headline::after { animation: none; }

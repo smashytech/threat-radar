@@ -82,3 +82,32 @@ test("layout spreads blips of the same age so they don't sit on top of each othe
     assert.ok(Math.hypot(placed[a].x - placed[b].x, placed[a].y - placed[b].y) >= 5, `${placed[a].id} and ${placed[b].id} overlap`);
   }
 });
+
+// ---------- Spec 025 A2: the Exploited page's radar (exploited only, last 30 days) ----------
+import { exploitedItems, layoutRound, angleFor, EXPLOITED_DAYS } from "../site/radar-logic.js";
+
+const full = (cve, dateAdded, extra = {}) => ({ cveID: cve, dateAdded, vendorProject: "Microsoft", product: "Exchange Server", knownRansomwareCampaignUse: "Unknown", ...extra });
+
+test("exploited radar: the last 30 days, tinted by ransomware use and age, stack marked", () => {
+  const items = exploitedItems([
+    full("CVE-2026-1001", "2026-12-10"),
+    full("CVE-2026-1002", "2026-12-01"),
+    full("CVE-2026-1003", "2026-11-20", { knownRansomwareCampaignUse: "Known" }),
+    full("CVE-2026-1004", "2026-11-10"),
+  ], TODAY, (e) => e.cveID === "CVE-2026-1002");
+  assert.equal(EXPLOITED_DAYS, 30);
+  assert.deepEqual(items.map((i) => [i.id, i.tint, i.mine]),
+    [["CVE-2026-1001", "new", false], ["CVE-2026-1002", "old", true], ["CVE-2026-1003", "ransom", false]], "30 days old is left out");
+  assert.equal(items[0].href, "#CVE-2026-1001");
+  assert.equal(items[1].label, "CVE-2026-1002, Microsoft Exchange Server, added 9 days ago, in your stack");
+  assert.equal(items[2].label, "CVE-2026-1003, Microsoft Exchange Server, added 20 days ago, used in ransomware");
+  assert.ok(items[0].size > items[1].size, "this week's are bigger");
+});
+
+test("exploited radar: each blip keeps its own direction, newer closer to the centre, inside the scope", () => {
+  assert.equal(angleFor("CVE-2026-1001"), angleFor("CVE-2026-1001"));
+  const placed = layoutRound(exploitedItems([full("CVE-2026-1001", "2026-12-10"), full("CVE-2026-1002", "2026-11-12")], TODAY, () => false), EXPLOITED_DAYS);
+  const [near, far] = placed.map((p) => Math.hypot(p.x, p.y));
+  assert.ok(near < far);
+  for (const p of placed) assert.ok(Math.hypot(p.x, p.y) + p.size <= SCOPE);
+});

@@ -43,7 +43,8 @@ try:
             pg.on("response", lambda r: r.status >= 400 and not r.url.endswith(EXPECTED_404) and errs.append(f"{r.status} {r.url}"))
             pg.on("request", lambda r: not r.url.startswith(B) and ext.append(r.url))
             pg.goto(B); pg.wait_for_load_state("load")
-            ok(f"[{w}] Terminal is off by default, no radar", pg.get_attribute("html", "data-look") is None and pg.locator("#crt-radar").is_hidden())
+            ok(f"[{w}] Terminal is off by default; the radar still shows (A2)", pg.get_attribute("html", "data-look") is None
+               and until(lambda: pg.locator("#crt-radar .crt-radar__blip").count() > 0) and pg.locator("#crt-radar").is_visible())
             pg.click("[data-look-toggle]")
             ok(f"[{w}] >_ turns it on and is pressed", pg.get_attribute("html", "data-look") == "terminal"
                and pg.get_attribute("[data-look-toggle]", "aria-pressed") == "true")
@@ -94,10 +95,43 @@ try:
             pg.goto(B); pg.wait_for_load_state("load")
             pg.click("[data-theme-toggle]")
             ok(f"[{w}] light/dark turns Terminal off", pg.get_attribute("html", "data-look") is None)
-            ok(f"[{w}] the Exploited page's own small radar (spec 001) still shows", (pg.goto(B + "exploited/") and pg.locator("svg#radar").is_visible()))
+            pg.goto(B + "exploited/"); pg.wait_for_load_state("load")
+            ok(f"[{w}] Exploited: the shared radar, smaller", until(lambda: pg.locator("#radar .crt-radar__blip").count() > 0)
+               and round(pg.locator("#radar").bounding_box()["width"]) == (160 if w < 760 else 200))
             ok(f"[{w}] no errors", not errs) or print(w, errs[:3])
             ok(f"[{w}] no request leaves the site", not ext) or print(ext[:3])
             ctx.close()
+        # A2: the radar in light, dark and Terminal, on Today and Exploited; Exploited's blips open entries and ring the stack.
+        STACK = json.dumps({"v": 1, "active": "My stack", "lastSeen": None, "presets": [{"name": "My stack", "myStackOnly": False, "vendors": {"Microsoft": []}}]})
+        fills = {}
+        for theme, look in (("light", None), ("dark", None), ("dark", "terminal")):
+            name = look or theme
+            ctx = br.new_context(viewport={"width": 1280, "height": 900}, color_scheme=theme)
+            pg = ctx.new_page()
+            errs = []
+            pg.on("pageerror", lambda e: errs.append(str(e)))
+            pg.goto(B)
+            pg.evaluate(f"localStorage.setItem('threat-radar.presets.v1', {json.dumps(STACK)})")
+            if look: pg.evaluate("localStorage.setItem('threat-radar.look.v1', 'terminal')")
+            pg.goto(B); pg.wait_for_load_state("load")
+            ok(f"[{name}] Today: radar drawn", until(lambda: pg.locator("#crt-radar .crt-radar__blip").count() > 0))
+            fills[name] = pg.evaluate("getComputedStyle(document.querySelector('.crt-radar__glass')).fill")
+            pg.locator("#crt-radar").screenshot(path=f"/tmp/a2-today-{name}.png")
+            pg.goto(B + "exploited/"); pg.wait_for_load_state("load")
+            ok(f"[{name}] Exploited: radar drawn", until(lambda: pg.locator("#radar .crt-radar__blip").count() > 0))
+            ringed = pg.locator("#radar .crt-radar__mine").count()
+            ms = pg.locator("#radar .crt-radar__blip--mine").count()
+            ok(f"[{name}] Exploited: stack blips ringed ({ringed})", ringed == ms)
+            pg.locator(".masthead__inner").screenshot(path=f"/tmp/a2-exploited-{name}.png")
+            blip = pg.locator("#radar .crt-radar__blip").first
+            cve = blip.get_attribute("href")[1:]
+            blip.focus(); pg.keyboard.press("Enter")  # exact: a click at a crowded spot can land on a neighbour
+            ok(f"[{name}] Exploited: a blip opens its entry", until(lambda: pg.locator("#detail[open]").count() == 1)
+               and pg.inner_text("#detail-cve") == cve)
+            ok(f"[{name}] no errors", not errs) or print(name, errs[:3])
+            ctx.close()
+        ok(f"the radar's colours follow the look: {fills}", len(set(fills.values())) == 3)
+
         ctx = br.new_context(viewport={"width": 1280, "height": 900}, reduced_motion="reduce")
         pg = ctx.new_page()
         pg.goto(B); pg.evaluate("localStorage.setItem('threat-radar.look.v1', 'terminal')"); pg.goto(B)

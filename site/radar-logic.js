@@ -68,9 +68,9 @@ export function radarItems({ kev = [], watch = null, breach = null, today }) {
   return out;
 }
 
-/** Distance from the centre for an age in days. */
-export function radiusFor(age) {
-  return INNER + (Math.min(age, MAX_AGE) / MAX_AGE) * (OUTER - INNER);
+/** Distance from the centre for an age in days, on a scope whose edge is `maxAge` days. */
+export function radiusFor(age, maxAge = MAX_AGE) {
+  return INNER + (Math.min(age, maxAge) / maxAge) * (OUTER - INNER);
 }
 
 /** Place every blip: x, y in the scope's units (centre 0,0). Same-age blips spread across their sector. */
@@ -109,4 +109,40 @@ export function layout(items) {
 export function radarCounts(items) {
   return { kev: items.filter((i) => i.kind === "kev").length, watch: items.filter((i) => i.kind === "watch").length,
     gang: items.filter((i) => i.kind === "gang").length };
+}
+
+// ---------- Spec 025 A2: the Exploited page's radar ----------
+// One kind (exploited), the last 30 days. Each CVE keeps its own direction (from its number),
+// distance is age, tint is ransomware use or this week, and the visitor's stack is marked.
+export const EXPLOITED_DAYS = 30;
+export const EXPLOITED_RINGS = [{ age: 7, label: "7d" }, { age: 14, label: "14d" }, { age: 30, label: "30d" }];
+
+/** A stable pseudo-random direction per CVE (degrees), so each blip always sits in the same spot. */
+export function angleFor(text) {
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i++) hash = Math.imul(hash ^ text.charCodeAt(i), 16777619);
+  return ((hash >>> 0) % 3600) / 10;
+}
+
+export function exploitedItems(entries, today, isMine = () => false) {
+  return (Array.isArray(entries) ? entries : []).flatMap((e) => {
+    if (!e || !CVE.test(e.cveID) || typeof e.dateAdded !== "string" || !DAY.test(e.dateAdded)) return [];
+    const age = daysBetween(e.dateAdded, today);
+    if (age < 0 || age >= EXPLOITED_DAYS) return [];
+    const ransom = e.knownRansomwareCampaignUse === "Known";
+    const mine = Boolean(isMine(e));
+    const name = [e.vendorProject, e.product].filter((x) => typeof x === "string" && x).join(" ");
+    return [{ kind: "kev", id: e.cveID, name, age, mine, tint: ransom ? "ransom" : age < 7 ? "new" : "old",
+      size: age < 7 ? 3.4 : 2.6, href: `#${e.cveID}`,
+      label: `${e.cveID}, ${name}, added ${ageText(age)}${ransom ? ", used in ransomware" : ""}${mine ? ", in your stack" : ""}` }];
+  }).sort(newest);
+}
+
+/** Place blips all the way round: each in its own direction, at its age's distance. */
+export function layoutRound(items, maxAge) {
+  return items.map((item) => {
+    const r = Math.min(radiusFor(item.age, maxAge), SCOPE - item.size - 1);
+    const a = (angleFor(item.id) * Math.PI) / 180;
+    return { ...item, angle: angleFor(item.id), x: r * Math.sin(a), y: -r * Math.cos(a) };
+  });
 }
