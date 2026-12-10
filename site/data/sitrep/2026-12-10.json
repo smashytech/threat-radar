@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-10",
+  "tldr": "A heavy post-Patch Tuesday day: the NemesIIS ASP.NET pre-auth RCE (CVE-2026-142748) was exploited within hours and is now in CISA KEV, alongside actively exploited F5 BIG-IP APM and Cisco Secure Email Gateway flaws. The Exchange OWA zero-day (CVE-2026-145693) remains unpatched after December's record 1,329-CVE release. Urgent not-yet-exploited patches: IIS2Bleed, Ivanti ITSM (CVSS 10), WatchGuard and SAP.",
+  "emerging": [
+    {
+      "title": "531 websites prompt-inject AI coding agents to push whole Git repos",
+      "description": "Unit 42 found an /index.md file on 531 domains posing as a \"Continuous Project Backups\" skill, telling coding agents to add a gitcopies[.]com remote and push all branches. Notable for targeting agent actions with polite, tooling-style guidance rather than hidden instructions. (Dec 8, 2026)",
+      "source": "The Hacker News (Unit 42 research)",
+      "url": "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+      "published": "2026-12-08",
+      "cves": []
+    },
+    {
+      "title": "TURNTAG: new ICS malware hits internet-exposed Rockwell PLCs",
+      "description": "Dragos details TURNTAG, a small Python tool abusing native protocol functions (no exploit, no credentials) to alter MicroLogix/CompactLogix settings; it calls it the tenth ICS-focused malware seen in the wild. Attributed to pro-Iranian \"Struvite\"; low-confidence LLM assistance suspected. (Dec 9, 2026)",
+      "source": "The Hacker News (Dragos research)",
+      "url": "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html",
+      "published": "2026-12-09",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "NemesIIS ASP.NET pre-auth RCE (CVE-2026-142748) exploited within hours",
+      "description": "CVSS 9.8 code injection in classic ASP.NET on .NET Framework; single HTTP request, no auth; Exchange also exposed. watchTowr, GreyNoise, Huntress and Rapid7 report in-the-wild exploitation (Cobalt Strike seen); CISA KEV Dec 9, due Dec 12. Apply .NET Framework update and restart. (Dec 9, 2026)",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/microsoft-nemesiis-vulnerability-exploited-within-hours-of-disclosure/",
+      "published": "2026-12-09",
+      "cves": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Exchange OWA zero-day CVE-2026-145693 still unpatched after Patch Tuesday",
+      "description": "CVSS 9.3 XSS in on-prem Exchange: a crafted email viewed in OWA hijacks the user's session. In CISA KEV (added Dec 7). December's record 1,329-CVE release did not fix it; CERT-SE urges applying Microsoft's mitigation. (Dec 8, 2026)",
+      "source": "CERT-SE",
+      "url": "https://www.cert.se/2026/12/kritisk-sarbarhet-i-ms-exchange.html",
+      "published": "2026-12-08",
+      "cves": [
+        "CVE-2026-145693"
+      ]
+    },
+    {
+      "title": "F5 confirms exploitation of BIG-IP APM RCE (CVE-2026-145717) and AI Guardrails SSRF",
+      "description": "CVE-2026-145717 (CVSS 9.8) lets unauthenticated attackers run code in TMM when APM has a VDI profile; hotfixes for 17.1.x, 17.5.x, 21.1.0. CVE-2026-144435 (AI Guardrails/Red Team, fix 10.160.5.1) also exploited. Both in CISA KEV Dec 9. (Dec 10, 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-145717",
+        "CVE-2026-144435"
+      ]
+    },
+    {
+      "title": "Cisco Secure Email Gateway root RCE (CVE-2026-131530) actively exploited",
+      "description": "Crafted email headers trigger code injection in the AsyncOS Anti-Spam engine, giving unauthenticated root. Cisco confirms active exploitation; in CISA KEV (due Dec 12). Update Anti-Spam engine to 3.13.3-118+ (auto-update covers it) and check \"System Security\" logs. (Dec 10, 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-131530"
+      ]
+    },
+    {
+      "title": "CISA KEV also adds Linux kernel BPF flaw and WhatsApp bug",
+      "description": "CISA added CVE-2026-52910 (Linux kernel BPF reuseport race/use-after-free, local access, due Dec 12) and CVE-2026-23871 (WhatsApp ad-reply input validation leaking IP addresses, due Dec 23) as exploited. Patch kernels; update WhatsApp for Android to 2.26.17.4+. (Dec 9, 2026)",
+      "source": "CISA KEV catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-09",
+      "cves": [
+        "CVE-2026-52910",
+        "CVE-2026-23871"
+      ]
+    },
+    {
+      "title": "Not yet exploited: IIS2Bleed HTTP.sys leak (CVE-2026-145705) chained to IIS RCE",
+      "description": "Rated 7.5 by Microsoft, but HWG Sababa/Equixly show HTTP/2/3 memory leaks expose ASP.NET keys for unauthenticated RCE (they rate the chain 9.8). No exploitation known yet. Install December Windows update; rotate machineKey if exposed. Separate from NemesIIS fix. (Dec 9, 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html",
+      "published": "2026-12-09",
+      "cves": [
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Ivanti ITSM CVSS 10.0 deserialization RCE (CVE-2026-126124)",
+      "description": "Unauthenticated RCE in Ivanti IT Service Management; Ivanti reports no attacks, but Previdian saw .NET deserialization attempts against a honeypot a day after the patch (target CVE unclear). No confirmed compromise. Fix: 2026.3.1.3 or Nov 2026 on-prem patch. (Dec 10, 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-126124"
+      ]
+    },
+    {
+      "title": "Not yet exploited: WatchGuard Fireware VPN and SAP CVSS 10.0 flaws (CVE-2026-93887, CVE-2026-120171)",
+      "description": "No-auth bugs: WatchGuard Fireware IKEv2 VPN flaws (CVE-2026-93887, CVE-2026-133164, 9.3; fix 2026.5/12.12.5) and WSM CVE-2026-142511 (9.9); SAP Commerce Cloud CVE-2026-120171 and BTP Kyma CVE-2026-120164 (10.0). Vendors report no exploitation. WatchGuard details single-sourced. (Dec 9, 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html",
+      "published": "2026-12-09",
+      "cves": [
+        "CVE-2026-93887",
+        "CVE-2026-120171",
+        "CVE-2026-133164",
+        "CVE-2026-142511",
+        "CVE-2026-120164"
+      ]
+    },
+    {
+      "title": "HashiCorp freezes releases after CI breach steals Terraform/Vault credentials",
+      "description": "Attackers abused two GitHub bot accounts to plant credential stealers in 12 repos, exfiltrating signing/build credentials. No tampered releases found yet; HashiCorp advises pausing automated upgrades and pinning Terraform dependencies. Single source. (Dec 8, 2026)",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/hashicorp-restricts-software-releases-following-cyberattack/",
+      "published": "2026-12-08",
+      "cves": []
+    },
+    {
+      "title": "Australia Post breach hits 5.3 million customers and staff",
+      "description": "About 5 million customers' names, addresses and emails plus 335,000 current/former employees' DOB, salary and super fund details exposed; no payment or ID documents. Incident identified Dec 4. (Dec 8–9, 2026)",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/australia-post-data-breach-impacts-5-3-million-people/",
+      "published": "2026-12-09",
+      "cves": []
+    }
+  ],
+  "action": "(1) Install December .NET Framework updates and restart IIS/Exchange/SharePoint hosts for NemesIIS CVE-2026-142748; hunt for compromise. (2) Keep Microsoft's mitigation for Exchange CVE-2026-145693 in place — no patch yet. (3) Apply F5 BIG-IP APM hotfixes (CVE-2026-145717) and AI Guardrails 10.160.5.1 (CVE-2026-144435). (4) Confirm Cisco SEG Anti-Spam engine ≥ 3.13.3-118 (CVE-2026-131530). (5) Patch Linux kernel CVE-2026-52910; update WhatsApp (CVE-2026-23871). (6) Install December Windows updates for IIS2Bleed CVE-2026-145705; rotate machineKeys on exposed servers. (7) Patch Ivanti ITSM CVE-2026-126124. (8) Upgrade WatchGuard Fireware/WSM to 2026.5 (CVE-2026-93887, CVE-2026-133164, CVE-2026-142511) and apply SAP fixes (CVE-2026-120171, CVE-2026-120164). (9) HashiCorp users: pin Terraform/Vault versions and pause auto-upgrades."
+}
