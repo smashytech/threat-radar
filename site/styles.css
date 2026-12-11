@@ -901,6 +901,16 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 .info-tip:focus-visible + .info-tip__bubble,
 .info-tip[aria-expanded="true"] + .info-tip__bubble,
 .info-tip__bubble:hover { display: block; }
+/* Spec 026 A1: these tips' bubbles open under their own label, not under the nearest scrolling box
+   (in the details panel that made the panel taller, flipped its scrollbar and hid the bubble). */
+.detail__facts dt, .cve-scores dt, #sort-label, .watch-item__top { position: relative; }
+.detail__facts dt .info-tip__bubble, .cve-scores dt .info-tip__bubble, .watch-item__top .info-tip__bubble {
+  left: 0; right: auto; z-index: 20; max-width: min(300px, 100%);
+}
+.watch-item__top .info-tip__bubble { max-width: min(300px, 84vw); }
+/* The Sort menu sits near the right edge: its bubble lines up with the label's right side. */
+#sort-label .info-tip__bubble { left: auto; right: 0; z-index: 20; }
+.detail__facts dt .info-tip, .cve-scores dt .info-tip, #sort-label .info-tip { vertical-align: middle; margin: -6px 0; }
 
 .today-bars { display: flex; flex-direction: column; gap: 10px; }
 .today-bar { display: grid; grid-template-columns: 84px minmax(0, 1fr) 3ch; align-items: center; gap: 12px; }

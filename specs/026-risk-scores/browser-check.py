@@ -62,6 +62,8 @@ try:
             ok(f"{tag} Exploited: chips on rows", until(lambda: pg.locator("#entries .score").count() > 0))
             # A1: the (i) next to Sort opens on click (phones have no hover) and explains both scores
             pg.click("#sort-label .info-tip")
+            sb, sa = pg.locator("#sort-tip").bounding_box(), pg.locator("#sort-label").bounding_box()
+            ok(f"{tag} A1: Sort bubble under its label, on screen", sb and 0 <= sb["y"] - (sa["y"] + sa["height"]) < 40 and sb["x"] >= 0 and sb["x"] + sb["width"] <= w)
             ok(f"{tag} A1: Sort (i) explains EPSS and CVSS", until(lambda: pg.locator("#sort-tip").is_visible())
                and "chance that attackers will exploit" in pg.inner_text("#sort-tip") and "0 (minor) to 10" in pg.inner_text("#sort-tip"))
             pg.keyboard.press("Escape")
@@ -75,8 +77,19 @@ try:
             ok(f"{tag} Exploited: details show the scores in full", until(lambda: "97% in the next 30 days" in pg.inner_text("#detail-epss"))
                and "higher than 99% of all CVEs" in pg.inner_text("#detail-epss")
                and pg.inner_text("#detail-cvss") == "critical 9.8 · CVSS 3.1, scored by microsoft")
+            # Hover first: opening the tip must not resize or scroll the details panel, and the bubble must be on screen.
+            before = pg.evaluate("(() => { const d = document.getElementById('detail'); return [d.clientWidth, d.scrollHeight]; })()")
+            pg.hover("#detail-epss-label .info-tip")
+            after = pg.evaluate("(() => { const d = document.getElementById('detail'); return [d.clientWidth, d.scrollHeight]; })()")
+            bub = pg.locator("#detail-epss-tip").bounding_box()
+            dlg = pg.locator("#detail").bounding_box()
+            ok(f"{tag} A1: hovering the details (i) doesn't resize the panel ({before} → {after})", before == after)
+            ok(f"{tag} A1: its bubble shows inside the panel, under its label", pg.locator("#detail-epss-tip").is_visible() and bub
+               and bub["x"] >= dlg["x"] and bub["x"] + bub["width"] <= dlg["x"] + dlg["width"]
+               and abs(bub["y"] - pg.locator("#detail-epss-label").bounding_box()["y"]) < 60)
+            pg.mouse.move(0, 0)
             pg.click("#detail-epss-label .info-tip")
-            ok(f"{tag} A1: details (i) for EPSS", until(lambda: pg.locator("#detail-epss-tip").is_visible()))
+            ok(f"{tag} A1: details (i) for EPSS opens on click", until(lambda: pg.locator("#detail-epss-tip").is_visible()))
             pg.keyboard.press("Escape")
             pg.keyboard.press("Escape")
             pg.select_option("#sort", "new")
@@ -98,7 +111,10 @@ try:
             ok(f"{tag} lookup (listed): scores at once", until(lambda: "97% in the next 30 days" in pg.inner_text("#cve-answer")) and len(outside) == n_out)
             pg.click(".cve-scores dt .info-tip >> nth=1")
             ok(f"{tag} A1: lookup (i) for CVSS", until(lambda: pg.locator("#cve-cvss-tip").is_visible()) and "0 (minor) to 10" in pg.inner_text("#cve-cvss-tip"))
-            if w == 1280: pg.locator(".cve-scores").screenshot(path=f"/tmp/scores-tip-{look or theme}.png")
+            if w == 1280: pg.screenshot(path=f"/tmp/scores-tip-{look or theme}.png")
+            tipbox, anchor = pg.locator("#cve-cvss-tip").bounding_box(), pg.locator(".cve-scores dt .info-tip >> nth=1").bounding_box()
+            ok(f"{tag} A1: lookup bubble right under its (i)", 0 <= tipbox["y"] - (anchor["y"] + anchor["height"]) < 30
+               and tipbox["x"] + tipbox["width"] <= w)
             pg.keyboard.press("Escape")
             pg.goto(f"{B}cve/?id=CVE-2099-9001"); pg.wait_for_load_state("load")
             ok(f"{tag} lookup (watch list, not in KEV): scores at once, plain button", until(lambda: "high 8.1" in pg.inner_text("#cve-answer"))
