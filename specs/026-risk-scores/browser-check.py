@@ -60,6 +60,12 @@ try:
             # Exploited: chips, sort, details
             pg.goto(B + "exploited/"); pg.wait_for_load_state("load")
             ok(f"{tag} Exploited: chips on rows", until(lambda: pg.locator("#entries .score").count() > 0))
+            # A1: the (i) next to Sort opens on click (phones have no hover) and explains both scores
+            pg.click("#sort-label .info-tip")
+            ok(f"{tag} A1: Sort (i) explains EPSS and CVSS", until(lambda: pg.locator("#sort-tip").is_visible())
+               and "chance that attackers will exploit" in pg.inner_text("#sort-tip") and "0 (minor) to 10" in pg.inner_text("#sort-tip"))
+            pg.keyboard.press("Escape")
+            ok(f"{tag} A1: chips explain themselves on hover", pg.get_attribute("#entries .score >> nth=0", "title").startswith("EPSS is the chance"))
             pg.select_option("#sort", "epss")
             ok(f"{tag} Exploited: Most likely exploited puts the 97% one first", until(lambda: OLD in pg.inner_text("#entries li:first-child .entry__cve"))
                and "EPSS 97%" in pg.inner_text("#entries li:first-child") and "critical 9.8" in pg.inner_text("#entries li:first-child")
@@ -69,6 +75,9 @@ try:
             ok(f"{tag} Exploited: details show the scores in full", until(lambda: "97% in the next 30 days" in pg.inner_text("#detail-epss"))
                and "higher than 99% of all CVEs" in pg.inner_text("#detail-epss")
                and pg.inner_text("#detail-cvss") == "critical 9.8 · CVSS 3.1, scored by microsoft")
+            pg.click("#detail-epss-label .info-tip")
+            ok(f"{tag} A1: details (i) for EPSS", until(lambda: pg.locator("#detail-epss-tip").is_visible()))
+            pg.keyboard.press("Escape")
             pg.keyboard.press("Escape")
             pg.select_option("#sort", "new")
             ok(f"{tag} Exploited: newest first again", until(lambda: NEW in pg.inner_text("#entries li:first-child .entry__cve")))
@@ -77,6 +86,9 @@ try:
             # Watch list and Today
             pg.goto(B + "watch/"); pg.wait_for_load_state("load")
             ok(f"{tag} watch list: chips", until(lambda: "EPSS 15%" in pg.inner_text("#watch-list") and "high 8.1" in pg.inner_text("#watch-list")))
+            pg.click("#watch-list .info-tip >> nth=0")
+            ok(f"{tag} A1: watch list (i) next to the chips", until(lambda: pg.locator("[id^='score-tip-']").first.is_visible()))
+            pg.keyboard.press("Escape")
             pg.goto(B); pg.wait_for_load_state("load")
             ok(f"{tag} Today box: chips", until(lambda: "EPSS 15%" in pg.inner_text("#today-watch-list")))
 
@@ -84,6 +96,10 @@ try:
             n_out = len(outside)
             pg.goto(f"{B}cve/?id={OLD}"); pg.wait_for_load_state("load")
             ok(f"{tag} lookup (listed): scores at once", until(lambda: "97% in the next 30 days" in pg.inner_text("#cve-answer")) and len(outside) == n_out)
+            pg.click(".cve-scores dt .info-tip >> nth=1")
+            ok(f"{tag} A1: lookup (i) for CVSS", until(lambda: pg.locator("#cve-cvss-tip").is_visible()) and "0 (minor) to 10" in pg.inner_text("#cve-cvss-tip"))
+            if w == 1280: pg.locator(".cve-scores").screenshot(path=f"/tmp/scores-tip-{look or theme}.png")
+            pg.keyboard.press("Escape")
             pg.goto(f"{B}cve/?id=CVE-2099-9001"); pg.wait_for_load_state("load")
             ok(f"{tag} lookup (watch list, not in KEV): scores at once, plain button", until(lambda: "high 8.1" in pg.inner_text("#cve-answer"))
                and pg.inner_text(".cve-record button").lower() == "get the description from the cve list")  # Terminal shows it in lower case

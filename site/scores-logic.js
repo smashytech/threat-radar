@@ -8,6 +8,11 @@ const SEVERITIES = new Set(["low", "medium", "high", "critical"]);
 const VERSIONS = [["cvssV4_0", "4.0"], ["cvssV3_1", "3.1"], ["cvssV3_0", "3.0"]];
 const SCORER = /^[A-Za-z0-9 ._()-]{1,40}$/;
 
+// Spec 026 A1: one plain sentence each, shown by the (i) tips and on hover.
+export const EPSS_HELP = "EPSS is the chance that attackers will exploit this flaw in the next 30 days, recalculated every day by FIRST.org from real attack data.";
+export const CVSS_HELP = "CVSS is how much damage this flaw could do if exploited, from 0 (minor) to 10 (worst case), as rated by the vendor or CISA.";
+export const SORT_HELP = `"Most likely exploited" sorts by EPSS. ${EPSS_HELP} ${CVSS_HELP}`;
+
 export const EPSS_URL = (id) => `https://api.first.org/data/v1/epss?cve=${encodeURIComponent(id)}`;
 
 const unit = (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1 ? v : null);

@@ -8,7 +8,7 @@ import { newsIndex } from "../sitrep-logic.js";
 import { OVERDUE_HELP } from "../today-logic.js";
 import { readStack } from "../stack-page.js";
 import { cleanWatch, lookupNote, matchesStack, headStart } from "../watch-logic.js";
-import { cleanScores, epssText, percentileText, cvssText, parseEpssAnswer, cvssFromRecord, EPSS_URL } from "../scores-logic.js";
+import { cleanScores, epssText, percentileText, cvssText, parseEpssAnswer, cvssFromRecord, EPSS_URL, EPSS_HELP, CVSS_HELP } from "../scores-logic.js";
 import { scoreChips } from "../score-chips.js";
 
 const $ = (id) => document.getElementById(id);
@@ -52,8 +52,9 @@ function newsLine(dates) {
   ]);
 }
 
-function row(label, value) {
-  return el("div", {}, [el("dt", { text: label }), el("dd", {}, Array.isArray(value) ? value : [document.createTextNode(value)])]);
+function row(label, value, tip = null) {
+  return el("div", {}, [el("dt", {}, [document.createTextNode(label), ...(tip ? [document.createTextNode(" "), ...tip] : [])]),
+    el("dd", {}, Array.isArray(value) ? value : [document.createTextNode(value)])]);
 }
 
 /** Spec 026: the risk scores, from scores.json or from the button. */
@@ -61,8 +62,10 @@ function scoresSection(score) {
   return el("section", { className: "cve-scores" }, [
     el("h3", { className: "cve-scores__title" }, [document.createTextNode("Risk scores "), el("span", { className: "scores" }, scoreChips(score))]),
     el("dl", { className: "detail__facts" }, [
-      row("Chance of exploitation (EPSS)", score.epss != null ? `${epssText(score.epss).replace("EPSS ", "")} in the next 30 days · ${percentileText(score.pct)}` : "Not scored"),
-      row("Severity (CVSS)", score.cvss != null ? `${cvssText(score)} · CVSS ${score.v}${score.by ? `, scored by ${score.by}` : ""}` : "Not scored"),
+      row("Chance of exploitation (EPSS)", score.epss != null ? `${epssText(score.epss).replace("EPSS ", "")} in the next 30 days · ${percentileText(score.pct)}` : "Not scored",
+        infoTip("cve-epss-tip", "What is EPSS?", EPSS_HELP)), // spec 026 A1
+      row("Severity (CVSS)", score.cvss != null ? `${cvssText(score)} · CVSS ${score.v}${score.by ? `, scored by ${score.by}` : ""}` : "Not scored",
+        infoTip("cve-cvss-tip", "What is CVSS?", CVSS_HELP)),
     ]),
     el("p", { className: "score-credit" }, [document.createTextNode("EPSS: "), link("FIRST.org ↗", FIRST_EPSS, true),
       document.createTextNode(", the chance of exploitation in the next 30 days. CVSS: from the CVE's official record.")]),

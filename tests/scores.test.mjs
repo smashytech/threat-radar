@@ -73,3 +73,12 @@ test("CVSS from a CVE record, as at deploy: vendor's newest version, else CISA's
   assert.equal(cvssFromRecord(rec([{ cvssV3_1: { baseScore: 12, baseSeverity: "CRITICAL" } }]), "CVE-2026-1001"), null);
   assert.equal(cvssFromRecord(rec([{ cvssV3_1: { baseScore: 9.8, baseSeverity: "CRITICAL" } }]), "CVE-2026-9999"), null);
 });
+
+// Spec 026 A1: one plain sentence each, for managers who don't know the acronyms.
+import { EPSS_HELP, CVSS_HELP, SORT_HELP } from "../site/scores-logic.js";
+test("help sentences: one sentence each, in plain words", () => {
+  assert.equal(EPSS_HELP, "EPSS is the chance that attackers will exploit this flaw in the next 30 days, recalculated every day by FIRST.org from real attack data.");
+  assert.equal(CVSS_HELP, "CVSS is how much damage this flaw could do if exploited, from 0 (minor) to 10 (worst case), as rated by the vendor or CISA.");
+  for (const s of [EPSS_HELP, CVSS_HELP]) assert.equal(s.split(". ").length, 1, "one sentence");
+  assert.match(SORT_HELP, /^"Most likely exploited" sorts by EPSS\./);
+});

@@ -1,10 +1,10 @@
 // watch.js: the "Not yet exploited" page (spec 023). Reads only the site's own data:
 // watchlist.json (built at deploy) and My stack (this browser). All deciding is in watch-logic.js.
-import { el, formatDate, formatShortDay, loadJSON } from "../ui.js";
+import { el, formatDate, formatShortDay, loadJSON, enableInfoTips } from "../ui.js";
 import { cleanWatch, matchesStack, headStart } from "../watch-logic.js";
 import { readStack, renderStackLine } from "../stack-page.js";
 import { cleanScores } from "../scores-logic.js";
-import { scoreChips } from "../score-chips.js";
+import { scoreChips, scoreHelp } from "../score-chips.js";
 
 const $ = (id) => document.getElementById(id);
 const MOVED_SHOWN = 10;
@@ -20,7 +20,8 @@ function item(e) {
   const mine = matchesStack(e, vendors);
   const tags = [el("span", { className: "watch-item__cve mono", text: e.cve })];
   if (mine) tags.push(el("span", { className: "badge badge--mine", text: "Your stack" }));
-  tags.push(...scoreChips(scores.get(e.cve))); // spec 026
+  const chips = scoreChips(scores.get(e.cve)); // spec 026
+  if (chips.length) tags.push(...chips, ...scoreHelp(`score-tip-${e.cve}`)); // A1
   const where = [e.vendor, e.product].filter(Boolean).join(" · ");
   const foot = [document.createTextNode(`On the watch list since ${formatDate(e.since)} · `),
     link(`Cyber Sitrep ${formatShortDay(e.latest)}`, `../sitrep/?d=${encodeURIComponent(e.latest)}`)];
@@ -67,6 +68,7 @@ function scrollToHash() {
 }
 
 async function init() {
+  enableInfoTips();
   const stack = readStack();
   vendors = stack.vendors;
   renderStackLine($("watch-stack"), stack, "../exploited/#mystack");
