@@ -61,9 +61,15 @@ try:
             pg.goto(B + "exploited/"); pg.wait_for_load_state("load")
             ok(f"{tag} Exploited: chips on rows", until(lambda: pg.locator("#entries .score").count() > 0))
             # A1: the (i) next to Sort opens on click (phones have no hover) and explains both scores
+            # Only the (i) opens it: hovering or clicking the menu itself must not.
+            pg.hover("#sort")
+            ok(f"{tag} A1: hovering the Sort menu doesn't open the tip", not pg.locator("#sort-tip").is_visible())
+            ok(f"{tag} A1: the (i) is not inside the menu's label", pg.locator("label:has(#sort-label .info-tip), label:has(.info-tip) >> nth=0").count() == 0
+               or pg.locator("label .info-tip").count() == 0)
             pg.click("#sort-label .info-tip")
-            sb, sa = pg.locator("#sort-tip").bounding_box(), pg.locator("#sort-label").bounding_box()
-            ok(f"{tag} A1: Sort bubble under its label, on screen", sb and 0 <= sb["y"] - (sa["y"] + sa["height"]) < 40 and sb["x"] >= 0 and sb["x"] + sb["width"] <= w)
+            sb, sa, menu = pg.locator("#sort-tip").bounding_box(), pg.locator("#sort-label").bounding_box(), pg.locator("#sort").bounding_box()
+            ok(f"{tag} A1: Sort bubble above its label, on screen, never over the menu", sb and sb["y"] + sb["height"] <= sa["y"]
+               and sb["x"] >= 0 and sb["x"] + sb["width"] <= w and sb["y"] + sb["height"] <= menu["y"])
             ok(f"{tag} A1: Sort (i) explains EPSS and CVSS", until(lambda: pg.locator("#sort-tip").is_visible())
                and "chance that attackers will exploit" in pg.inner_text("#sort-tip") and "0 (minor) to 10" in pg.inner_text("#sort-tip"))
             pg.keyboard.press("Escape")

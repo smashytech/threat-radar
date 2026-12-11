@@ -908,8 +908,9 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
   left: 0; right: auto; z-index: 20; max-width: min(300px, 100%);
 }
 .watch-item__top .info-tip__bubble { max-width: min(300px, 84vw); }
-/* The Sort menu sits near the right edge: its bubble lines up with the label's right side. */
-#sort-label .info-tip__bubble { left: auto; right: 0; z-index: 20; }
+/* The Sort menu sits near the right edge: its bubble lines up with the label's right side, and opens
+   above the label so it never covers the menu. */
+#sort-label .info-tip__bubble { left: auto; right: 0; top: auto; bottom: calc(100% + 6px); z-index: 20; }
 .detail__facts dt .info-tip, .cve-scores dt .info-tip, #sort-label .info-tip { vertical-align: middle; margin: -6px 0; }
 
 .today-bars { display: flex; flex-direction: column; gap: 10px; }
