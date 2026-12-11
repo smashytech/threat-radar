@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 026-risk-scores |
-| **Status** | Draft. Waiting for "go" |
+| **Status** | Approved 2026-12-11 ("go", 07:50). Built; AC-4 is the owner's live check |
 | **Owner** | smashytech |
 | **Builds on** | [001](../001-threat-radar/spec.md) (Exploited), [019](../019-cve-lookup/spec.md) and [022](../022-cve-description/spec.md) (CVE lookup and its button), [023](../023-watch-list/spec.md) (watch list) |
 | **Created** | 2026-12-11, from "option 2 is really smart. Go with that" (07:45) and the owner's choices: the lookup gets scores through the existing button; the Exploited page gets chips on every row and a "Most likely exploited" sort |
@@ -31,7 +31,7 @@ CISA's long list by what's most likely to be exploited next.
 |---|---|---|
 | Which CVEs get scores at deploy | Every CVE in CISA's catalog, on the watch list or mentioned in a stored Sitrep (about 2,000) | Every CVE the site lists; the lookup covers the rest (below) |
 | EPSS: how | `scripts/build_scores.py` asks FIRST's API (`api.first.org/data/v1/epss`) at each deploy in batches of 100 (about 20 requests), and writes `site/data/scores.json` (derived, never committed) | FIRST's API is for "one CVE or a small batch"; this is a small batch, and EPSS changes daily |
-| CVSS: how | From each CVE's official record (the CVE list on GitHub, as in 022/023): the newest CVSS version the vendor (CNA) gives, else the one CISA adds (its "ADP" container). Records rarely change, so CVSS is kept in a cache between deploys (GitHub Actions cache) and only new CVEs are fetched; the first run fetches all of them once | About 2,000 record reads once, then a handful per deploy |
+| CVSS: how | From each CVE's official record (the CVE list on GitHub, as in 022/023): the newest CVSS version the vendor (CNA) gives, else the one CISA adds (its "ADP" container). Records rarely change, so CVSS is reused from the previous deploy's `scores.json`, read from the live site (no extra GitHub action needed), and only new CVEs are fetched; unscored ones are asked again after 3 days, scored ones after 90; the first run fetches all of them once | About 2,000 record reads once, then a handful per deploy |
 | Failure | If FIRST or the CVE list can't be reached, the deploy carries on: the last scores stay, or none are shown. Never a guess | Same rule as the other sources |
 | Untrusted data | Scores must be numbers in range (EPSS 0–1, CVSS 0–10), severities one of the four words, versions known; anything else is dropped | The data is from outside |
 | Exploited page | Every row gets two small chips: **EPSS %** and **severity** (e.g. `EPSS 94%` `critical 9.8`). A new sort option, **"Most likely exploited"** (EPSS, highest first). The details show both scores in full, with percentile, CVSS version and who scored it | The owner's choice (chips + sort) |

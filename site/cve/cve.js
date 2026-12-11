@@ -1,11 +1,15 @@
 // cve.js: the CVE lookup page (spec 019). Reads only the site's own data:
-// kev.json (CISA's catalog), cve-news.json (Sitrep mentions, spec 017) and My stack (this browser).
+// kev.json (CISA's catalog), cve-news.json (Sitrep mentions, spec 017), scores.json (spec 026) and My stack.
+// Only the button (specs 022, 026) reaches outside: the CVE record on GitHub and, for CVEs without a
+// stored score, its EPSS from FIRST.org.
 import { el, formatDate, formatShortDay, localToday, loadJSON, infoTip, enableInfoTips } from "../ui.js";
 import { normaliseCve, lookUp, recordUrl, parseRecord } from "../cve-logic.js";
 import { newsIndex } from "../sitrep-logic.js";
 import { OVERDUE_HELP } from "../today-logic.js";
 import { readStack } from "../stack-page.js";
 import { cleanWatch, lookupNote, matchesStack, headStart } from "../watch-logic.js";
+import { cleanScores, epssText, percentileText, cvssText, parseEpssAnswer, cvssFromRecord, EPSS_URL } from "../scores-logic.js";
+import { scoreChips } from "../score-chips.js";
 
 const $ = (id) => document.getElementById(id);
 const NVD = "https://nvd.nist.gov/vuln/detail/";
@@ -14,6 +18,8 @@ const CVE_ORG = "https://www.cve.org/CVERecord?id=";
 const CVE_TERMS = "https://www.cve.org/Legal/TermsOfUse";
 const FETCH_TIMEOUT = 10_000;
 const RECORD_MAX_BYTES = 2_000_000;
+const EPSS_MAX_BYTES = 100_000;
+const FIRST_EPSS = "https://www.first.org/epss/";
 let shownId = null; // the CVE on screen, so a slow answer for an earlier lookup is ignored
 
 let data = null;
@@ -22,7 +28,8 @@ function loadData() {
     loadJSON("../data/kev.json"),
     loadJSON("../data/cve-news.json", { optional: true }).catch(() => null),
     loadJSON("../data/watchlist.json", { optional: true }).catch(() => null), // spec 023: extra
-  ]).then(([kev, news, watch]) => ({ kev, news: newsIndex(news), watch: cleanWatch(watch) }));
+    loadJSON("../data/scores.json", { optional: true }).catch(() => null), // spec 026: extra
+  ]).then(([kev, news, watch, scores]) => ({ kev, news: newsIndex(news), watch: cleanWatch(watch), scores: cleanScores(scores) }));
   return data;
 }
 
@@ -49,13 +56,29 @@ function row(label, value) {
   return el("div", {}, [el("dt", { text: label }), el("dd", {}, Array.isArray(value) ? value : [document.createTextNode(value)])]);
 }
 
-/** Spec 022: the official record's description, fetched only when the visitor asks. */
-function recordBox(id) {
+/** Spec 026: the risk scores, from scores.json or from the button. */
+function scoresSection(score) {
+  return el("section", { className: "cve-scores" }, [
+    el("h3", { className: "cve-scores__title" }, [document.createTextNode("Risk scores "), el("span", { className: "scores" }, scoreChips(score))]),
+    el("dl", { className: "detail__facts" }, [
+      row("Chance of exploitation (EPSS)", score.epss != null ? `${epssText(score.epss).replace("EPSS ", "")} in the next 30 days · ${percentileText(score.pct)}` : "Not scored"),
+      row("Severity (CVSS)", score.cvss != null ? `${cvssText(score)} · CVSS ${score.v}${score.by ? `, scored by ${score.by}` : ""}` : "Not scored"),
+    ]),
+    el("p", { className: "score-credit" }, [document.createTextNode("EPSS: "), link("FIRST.org ↗", FIRST_EPSS, true),
+      document.createTextNode(", the chance of exploitation in the next 30 days. CVSS: from the CVE's official record.")]),
+  ]);
+}
+
+/** Spec 022: the official record's description, fetched only when the visitor asks. Spec 026: for a CVE
+ *  without a stored score, the same click also asks FIRST.org for its EPSS and reads CVSS from the record. */
+function recordBox(id, needScores = false) {
   const box = el("section", { className: "cve-record", attrs: { "aria-live": "polite" } });
-  const button = el("button", { className: "button", text: "Get the description from the CVE list", attrs: { type: "button" } });
+  const button = el("button", { className: "button", text: needScores ? "Get the description and risk scores" : "Get the description from the CVE list", attrs: { type: "button" } });
   const note = el("p", { className: "cve-record__note muted",
-    text: "Asks GitHub, which hosts the CVE Program's official records. GitHub will see your IP address and this CVE number. Nothing is sent until you click." });
-  button.addEventListener("click", () => fetchRecord(id, box, button));
+    text: needScores
+      ? "Asks GitHub, which hosts the CVE Program's official records, and FIRST.org, which publishes EPSS. They will see your IP address and this CVE number. Nothing is sent until you click."
+      : "Asks GitHub, which hosts the CVE Program's official records. GitHub will see your IP address and this CVE number. Nothing is sent until you click." });
+  button.addEventListener("click", () => fetchRecord(id, box, button, needScores));
   box.replaceChildren(button, note);
   return box;
 }
@@ -65,28 +88,44 @@ function recordMessage(box, text, id) {
     link("Open it on cve.org ↗", CVE_ORG + encodeURIComponent(id), true)]));
 }
 
-async function fetchRecord(id, box, button) {
+async function fetchJson(url, maxBytes, signal) {
+  const response = await fetch(url, { credentials: "omit", referrerPolicy: "no-referrer", signal });
+  if (response.status === 404) return { status: 404 };
+  if (!response.ok) return { status: response.status };
+  const text = await response.text();
+  try { return { status: 200, json: text.length <= maxBytes ? JSON.parse(text) : null }; } catch { return { status: 200, json: null }; }
+}
+
+/** Spec 026: EPSS from FIRST.org for one CVE: { state: "scored", epss, pct } | { state: "none" } | { state: "invalid" | "error" }. */
+async function fetchEpss(id, signal) {
+  try {
+    const answer = await fetchJson(EPSS_URL(id), EPSS_MAX_BYTES, signal);
+    return answer.status === 200 ? parseEpssAnswer(answer.json, id) : { state: "error" };
+  } catch {
+    return { state: "error" };
+  }
+}
+
+async function fetchRecord(id, box, button, needScores = false) {
   button.disabled = true;
-  button.textContent = "Getting the description…";
+  button.textContent = needScores ? "Getting the description and scores…" : "Getting the description…";
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT);
   let result;
+  let recordJson = null;
+  const epssWanted = needScores ? fetchEpss(id, controller.signal) : null;
   try {
-    const response = await fetch(recordUrl(id), { credentials: "omit", referrerPolicy: "no-referrer", signal: controller.signal });
-    if (response.status === 404) result = { state: "missing" };
-    else if (!response.ok) result = { state: "error" };
-    else {
-      const text = await response.text();
-      let json = null;
-      try { json = text.length <= RECORD_MAX_BYTES ? JSON.parse(text) : null; } catch { json = null; }
-      result = parseRecord(json, id);
-    }
+    const answer = await fetchJson(recordUrl(id), RECORD_MAX_BYTES, controller.signal);
+    if (answer.status === 404) result = { state: "missing" };
+    else if (answer.status !== 200) result = { state: "error" };
+    else { recordJson = answer.json; result = parseRecord(recordJson, id); }
   } catch {
     result = { state: "error" };
-  } finally {
-    clearTimeout(timer);
   }
+  const epss = epssWanted ? await epssWanted : null;
+  clearTimeout(timer);
   if (shownId !== id) return; // the visitor has moved on to another CVE
+  if (needScores) showFetchedScores(id, epss, result.state === "published" ? cvssFromRecord(recordJson, id) : null);
   if (result.state === "missing") return recordMessage(box, "The CVE list has no record for this number yet (it may be reserved).", id);
   if (result.state === "rejected") return recordMessage(box, "The CVE Program rejected this number: it isn't a valid vulnerability record.", id);
   if (result.state !== "published") return recordMessage(box, "Couldn't get the description from the CVE list. Try again later, or", id);
@@ -99,6 +138,19 @@ async function fetchRecord(id, box, button) {
       document.createTextNode("Description: CVE Program (CVE.org), © The MITRE Corporation, under the "),
       link("CVE Terms of Use ↗", CVE_TERMS, true), document.createTextNode("."),
     ]));
+}
+
+/** Spec 026: the scores the button fetched, shown above the description. */
+function showFetchedScores(id, epss, cvss) {
+  const slot = $("cve-answer").querySelector(".cve-scores-slot");
+  if (!slot) return;
+  if (epss?.state === "error" && !cvss) {
+    slot.replaceChildren(el("p", { className: "muted", text: "Couldn't get the risk scores right now. Try again later." }));
+    return;
+  }
+  const score = { epss: epss?.state === "scored" ? epss.epss : null, pct: epss?.state === "scored" ? epss.pct : null,
+    cvss: cvss?.cvss ?? null, sev: cvss?.sev ?? null, v: cvss?.v ?? null, by: cvss?.by ?? null };
+  slot.replaceChildren(scoresSection(score));
 }
 
 /** Spec 023: on the watch list now, or before CISA listed it. */
@@ -117,7 +169,7 @@ function watchFlag(note, vendors) {
   ])];
 }
 
-function renderAnswer(a, note = null, vendors = {}) {
+function renderAnswer(a, note = null, vendors = {}, score = null) {
   shownId = a.id;
   const box = $("cve-answer");
   const links = el("p", { className: "cve-answer__links" }, [
@@ -132,7 +184,8 @@ function renderAnswer(a, note = null, vendors = {}) {
       el("h2", { className: "cve-answer__verdict cve-answer__verdict--clear", text: "Not in CISA's catalog of exploited vulnerabilities" }),
       ...watchFlag(note, vendors),
       el("p", { className: "cve-answer__note", text: "That means no confirmed exploitation has been reported to CISA, not that it is safe. Check the vendor's advisory and NVD." }),
-      recordBox(a.id), newsLine(a.news), links);
+      el("div", { className: "cve-scores-slot" }, score ? [scoresSection(score)] : []),
+      recordBox(a.id, !score), newsLine(a.news), links);
   } else {
     const e = a.entry;
     const dueParts = [document.createTextNode(formatDate(a.due.date))];
@@ -156,7 +209,7 @@ function renderAnswer(a, note = null, vendors = {}) {
         row("Ransomware use", a.ransom ? "Known to be used" : "Not known"),
         row("Your stack", a.mine ? "Yes, it matches your stack" : "No"),
       ]),
-      newsLine(a.news), links);
+      scoresSection(score ?? { epss: null, cvss: null }), newsLine(a.news), links);
   }
   box.hidden = false;
   document.title = `${a.id}: CVE lookup: Threat Radar`;
@@ -173,9 +226,9 @@ async function show(raw, { push = false } = {}) {
   $("cve-input").value = id;
   if (push) history.pushState(null, "", `?id=${encodeURIComponent(id)}`);
   try {
-    const { kev, news, watch } = await loadData();
+    const { kev, news, watch, scores } = await loadData();
     const vendors = readStack().vendors;
-    renderAnswer(lookUp(id, kev, news, vendors, localToday()), lookupNote(id, watch), vendors);
+    renderAnswer(lookUp(id, kev, news, vendors, localToday()), lookupNote(id, watch), vendors, scores.get(id) ?? null);
   } catch (err) {
     console.error(err);
     showError("Couldn't load the catalog. Please try refreshing the page.");

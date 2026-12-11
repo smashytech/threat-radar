@@ -25,3 +25,4 @@ site/data/cve-news.json
 site/data/adversaries.json
 site/data/watchlist.json
 site/sitemap.xml
+site/data/scores.json

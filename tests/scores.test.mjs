@@ -1,0 +1,75 @@
+// Spec 026 AC-2: risk scores in the browser. Run: node --test tests/scores.test.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cleanScores, epssText, epssBand, percentileText, cvssText, cvssBand, sortByEpss, parseEpssAnswer, cvssFromRecord, EPSS_URL } from "../site/scores-logic.js";
+
+test("cleanScores keeps good values and drops odd ones", () => {
+  const s = cleanScores({ epssDate: "2026-12-11", scores: {
+    "CVE-2026-1001": { epss: 0.9432, pct: 0.9987, cvss: 9.8, sev: "critical", v: "3.1", by: "microsoft" },
+    "CVE-2026-1002": { epss: 2, pct: 0.5, cvss: 11, sev: "huge" },
+    "CVE-2026-1003": { cvss: null },
+    "nope": { epss: 0.1, pct: 0.1 },
+  } });
+  assert.deepEqual(s.get("CVE-2026-1001"), { epss: 0.9432, pct: 0.9987, cvss: 9.8, sev: "critical", v: "3.1", by: "microsoft" });
+  assert.deepEqual(s.get("CVE-2026-1002"), { epss: null, pct: null, cvss: null, sev: null, v: null, by: null });
+  assert.equal(s.has("nope"), false);
+  assert.equal(s.date, "2026-12-11");
+  for (const bad of [null, "x", [], { scores: "x" }]) assert.equal(cleanScores(bad).size, 0);
+});
+
+test("EPSS words and colour bands", () => {
+  assert.equal(epssText(0.9432), "EPSS 94%");
+  assert.equal(epssText(0.034), "EPSS 3%");
+  assert.equal(epssText(0.0043), "EPSS <1%");
+  assert.equal(epssText(null), null);
+  assert.equal(epssBand(0.1), "high");
+  assert.equal(epssBand(0.0999), "mid");
+  assert.equal(epssBand(0.01), "mid");
+  assert.equal(epssBand(0.0099), "low");
+  assert.equal(percentileText(0.9987), "higher than 99% of all CVEs");
+  assert.equal(percentileText(0.5), "higher than 50% of all CVEs");
+});
+
+test("CVSS words and colour bands", () => {
+  assert.equal(cvssText({ cvss: 9.8, sev: "critical" }), "critical 9.8");
+  assert.equal(cvssText({ cvss: 5, sev: "medium" }), "medium 5.0");
+  assert.equal(cvssText({ cvss: null }), null);
+  assert.equal(cvssBand("critical"), "high");
+  assert.equal(cvssBand("high"), "high");
+  assert.equal(cvssBand("medium"), "mid");
+  assert.equal(cvssBand("low"), "low");
+});
+
+test("Most likely exploited: highest EPSS first, no score last, newest first on ties", () => {
+  const scores = cleanScores({ scores: { "CVE-2026-1001": { epss: 0.2, pct: 0.9 }, "CVE-2026-1002": { epss: 0.9, pct: 0.99 } } });
+  const entries = [
+    { cveID: "CVE-2026-1003", dateAdded: "2026-12-10" },
+    { cveID: "CVE-2026-1001", dateAdded: "2026-12-01" },
+    { cveID: "CVE-2026-1004", dateAdded: "2026-12-11" },
+    { cveID: "CVE-2026-1002", dateAdded: "2026-11-01" },
+  ];
+  assert.deepEqual(sortByEpss(entries, scores).map((e) => e.cveID), ["CVE-2026-1002", "CVE-2026-1001", "CVE-2026-1004", "CVE-2026-1003"]);
+  assert.equal(entries[0].cveID, "CVE-2026-1003", "the input isn't changed");
+});
+
+test("the lookup reads FIRST's answer: scored, not scored, or odd", () => {
+  assert.equal(EPSS_URL("CVE-2026-1001"), "https://api.first.org/data/v1/epss?cve=CVE-2026-1001");
+  assert.deepEqual(parseEpssAnswer({ data: [{ cve: "CVE-2026-1001", epss: "0.943", percentile: "0.998" }] }, "CVE-2026-1001"),
+    { state: "scored", epss: 0.943, pct: 0.998 });
+  assert.deepEqual(parseEpssAnswer({ data: [] }, "CVE-2026-1001"), { state: "none" });
+  for (const bad of [null, { data: "x" }, { data: [{ cve: "CVE-2026-9999", epss: "0.1", percentile: "0.1" }] },
+    { data: [{ cve: "CVE-2026-1001", epss: "7", percentile: "0.1" }] }]) {
+    assert.deepEqual(parseEpssAnswer(bad, "CVE-2026-1001"), bad?.data?.[0]?.cve === "CVE-2026-9999" ? { state: "none" } : { state: "invalid" });
+  }
+});
+
+test("CVSS from a CVE record, as at deploy: vendor's newest version, else CISA's", () => {
+  const rec = (cna, adp = []) => ({ cveMetadata: { cveId: "CVE-2026-1001", state: "PUBLISHED" },
+    containers: { cna: { providerMetadata: { shortName: "microsoft" }, metrics: cna }, adp: [{ providerMetadata: { shortName: "CISA-ADP" }, metrics: adp }] } });
+  assert.deepEqual(cvssFromRecord(rec([{ cvssV3_1: { baseScore: 9.8, baseSeverity: "CRITICAL" } }, { cvssV4_0: { baseScore: 9.3, baseSeverity: "CRITICAL" } }]), "CVE-2026-1001"),
+    { cvss: 9.3, sev: "critical", v: "4.0", by: "microsoft" });
+  assert.deepEqual(cvssFromRecord(rec([], [{ cvssV3_1: { baseScore: 7.5, baseSeverity: "HIGH" } }]), "CVE-2026-1001"),
+    { cvss: 7.5, sev: "high", v: "3.1", by: "CISA-ADP" });
+  assert.equal(cvssFromRecord(rec([{ cvssV3_1: { baseScore: 12, baseSeverity: "CRITICAL" } }]), "CVE-2026-1001"), null);
+  assert.equal(cvssFromRecord(rec([{ cvssV3_1: { baseScore: 9.8, baseSeverity: "CRITICAL" } }]), "CVE-2026-9999"), null);
+});

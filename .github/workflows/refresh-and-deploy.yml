@@ -199,6 +199,12 @@ jobs:
       - name: Build the watch list
         run: python3 scripts/build_watchlist.py
 
+      # Spec 026: EPSS (FIRST.org's API, batches of 100) and CVSS (the official CVE records) for every
+      # CVE the site lists. CVSS is reused from the live site's previous scores.json, so only new CVEs
+      # are read. Anything unreachable only means older or no scores; it never stops the deploy.
+      - name: Build the risk scores
+        run: python3 scripts/build_scores.py
+
       # Spec 018: the Adversaries pages. Built from the checked Breach Wire issues, the
       # written briefs, the owner-approved curated facts (checked against CISA's catalog
       # here; a bad entry stops the deploy) and Sitrep mentions. No victim names.

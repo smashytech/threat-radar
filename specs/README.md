@@ -33,7 +33,7 @@ the table says so.
 | [023 Watch list](023-watch-list) | Critical flaws not yet exploited, marked in the Sitrep, on a Today box and a `/watch/` page, matched to your stack and alerted in Slack; they leave the list when CISA adds them to KEV | Live; fills from the first marked Sitrep |
 | [024 Search engines](024-search-engines) | `robots.txt`, a sitemap built at deploy, canonical addresses and structured data, so Google can find and understand the site | Live; Search Console set-up by the owner |
 | [025 Terminal theme](025-terminal-theme) | A third look (green CRT terminal) behind a `>_` button, with a live radar of the week's threats on Today (A1: a tidy list and legend; A2: the radar in every look, and the same radar, smaller, on Exploited) | Live; owner's check |
-| [026 Risk scores](026-risk-scores) | Draft: EPSS (chance of exploitation) and CVSS (severity) on every CVE: chips and a "Most likely exploited" sort on Exploited, chips on the watch list, scores in the lookup | Waiting for "go" |
+| [026 Risk scores](026-risk-scores) | EPSS (chance of exploitation) and CVSS (severity) on every CVE: chips and a "Most likely exploited" sort on Exploited, chips on the watch list, scores in the lookup | Live; owner's check |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,

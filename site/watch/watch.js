@@ -3,11 +3,14 @@
 import { el, formatDate, formatShortDay, loadJSON } from "../ui.js";
 import { cleanWatch, matchesStack, headStart } from "../watch-logic.js";
 import { readStack, renderStackLine } from "../stack-page.js";
+import { cleanScores } from "../scores-logic.js";
+import { scoreChips } from "../score-chips.js";
 
 const $ = (id) => document.getElementById(id);
 const MOVED_SHOWN = 10;
 let watch = { entries: [], graduated: {} };
 let vendors = {};
+let scores = cleanScores(null); // spec 026
 
 function link(text, href, external = false) {
   return el("a", { text, attrs: external ? { href, target: "_blank", rel: "noopener noreferrer" } : { href } });
@@ -17,6 +20,7 @@ function item(e) {
   const mine = matchesStack(e, vendors);
   const tags = [el("span", { className: "watch-item__cve mono", text: e.cve })];
   if (mine) tags.push(el("span", { className: "badge badge--mine", text: "Your stack" }));
+  tags.push(...scoreChips(scores.get(e.cve))); // spec 026
   const where = [e.vendor, e.product].filter(Boolean).join(" · ");
   const foot = [document.createTextNode(`On the watch list since ${formatDate(e.since)} · `),
     link(`Cyber Sitrep ${formatShortDay(e.latest)}`, `../sitrep/?d=${encodeURIComponent(e.latest)}`)];
@@ -78,6 +82,8 @@ async function init() {
   render();
   renderMoved();
   scrollToHash();
+  // Spec 026: scores after the list is on screen, never delaying it.
+  loadJSON("../data/scores.json", { optional: true }).then((raw) => { scores = cleanScores(raw); render(); scrollToHash(); }).catch((err) => console.error(err));
   window.addEventListener("hashchange", scrollToHash);
 }
 

@@ -16,6 +16,8 @@ import { normaliseCve } from "./cve-logic.js";
 import { cleanWatch, todayPicks, matchesStack } from "./watch-logic.js";
 import { radarItems, layout, radarCounts, radiusFor, RINGS, SECTORS } from "./radar-logic.js";
 import { drawScope } from "./radar-draw.js";
+import { cleanScores } from "./scores-logic.js";
+import { scoreChips } from "./score-chips.js";
 
 let radarDrawn = false; // spec 025: declared before init() runs (draw once)
 
@@ -69,7 +71,8 @@ async function init() {
       markInTheNews(); // spec 017: after the entries are on screen
     }),
     loadJSON("data/meta.json", { optional: true }).then(renderFreshness),
-    loadJSON("data/watchlist.json", { optional: true }).then(renderWatch).catch((err) => console.error(err)), // spec 023: extra
+    Promise.all([loadJSON("data/watchlist.json", { optional: true }), loadJSON("data/scores.json", { optional: true }).catch(() => null)])
+      .then(([watch, scores]) => renderWatch(watch, cleanScores(scores))).catch((err) => console.error(err)), // specs 023, 026: extra
   ];
   setupRadar(today); // spec 025 A2: in every look
   const results = await Promise.allSettled(parts);
@@ -215,7 +218,7 @@ function drawRadar(items) {
 }
 
 /** Spec 023: the newest few flaws on the watch list; the box stays hidden when there are none. */
-function renderWatch(raw) {
+function renderWatch(raw, scores = cleanScores(null)) {
   const watch = cleanWatch(raw);
   const picks = todayPicks(watch);
   if (!picks.length) return;
@@ -223,6 +226,7 @@ function renderWatch(raw) {
   $("today-watch-list").replaceChildren(...picks.map((e) => {
     const tags = [el("span", { className: "today-item__code", text: e.cve })];
     if (matchesStack(e, vendors)) tags.push(el("span", { className: "badge badge--mine", text: "Your stack" }));
+    tags.push(...scoreChips(scores.get(e.cve))); // spec 026
     return el("li", {}, [
       el("a", { className: "today-item", attrs: { href: `watch/#${encodeURIComponent(e.cve)}` } }, [
         el("span", { className: "today-item__top" }, [

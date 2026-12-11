@@ -54,13 +54,14 @@ for (const file of htmlFiles) {
     const match = html.match(/http-equiv="Content-Security-Policy"\s+content="([^"]+)"/);
     assert.ok(match, "CSP meta tag missing");
     let csp = match[1];
-    // Spec 022: the CVE lookup page alone may read the CVE Program's records on GitHub, and only via connect-src.
-    const CVE_RECORDS = "connect-src 'self' https://raw.githubusercontent.com;";
+    // Spec 022: the CVE lookup page alone may read the CVE Program's records on GitHub, and (spec 026) FIRST's
+    // EPSS API, only via connect-src, and only when the visitor clicks its button.
+    const CVE_RECORDS = "connect-src 'self' https://raw.githubusercontent.com https://api.first.org;";
     if (label(file) === "site/cve/index.html") {
-      assert.ok(csp.includes(CVE_RECORDS), "the CVE lookup page allows exactly the CVE records address");
+      assert.ok(csp.includes(CVE_RECORDS), "the CVE lookup page allows exactly the CVE records and EPSS addresses");
       csp = csp.replace(CVE_RECORDS, "connect-src 'self';");
     } else {
-      assert.doesNotMatch(csp, /raw\.githubusercontent/, "only the CVE lookup page may reach the CVE records");
+      assert.doesNotMatch(csp, /raw\.githubusercontent|api\.first\.org/, "only the CVE lookup page may reach the CVE records and EPSS");
     }
     assert.match(csp, /default-src 'self'/);
     assert.match(csp, /script-src 'self'/);
