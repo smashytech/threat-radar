@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-11",
+  "tldr": "A heavy exploitation day: NemesIIS (CVE-2026-142748) has compromised 2,200+ IIS/ASP.NET hosts, and Microsoft shipped an out-of-band IIS fix for a second exploited flaw (CVE-2026-105519). Fortinet FortiManager/FortiAnalyzer, F5 BIG-IP APM, Cisco Secure Email Gateway, PAN-OS and TeamCity are all on CISA KEV. Critical not-yet-exploited bugs in Apache httpd mod_http2 and Fortinet/FortiWeb also need patching. All ten slots are exploitation or critical-patch items, so breaches (Nestlé, Munich Re) didn't make the list.",
+  "emerging": [
+    {
+      "title": "ClickFix campaign hijacks the OpenCode AI coding agent to steal browser data",
+      "description": "Microsoft reports a fake reCAPTCHA that tricks users into running PowerShell. The script installs a malicious \"PDF Viewer\" extension and a task runner that feeds attacker prompts to OpenCode every hour, staging and uploading Chrome/Edge cookie databases. Removing only the extension leaves persistence in place.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html",
+      "published": "2026-12-10",
+      "cves": []
+    },
+    {
+      "title": "Dragos documents \"Turntag,\" the 10th known ICS malware, against Rockwell PLCs",
+      "description": "Python scripts from the actor Dragos tracks as Struvite sent legitimate read/write commands, with no exploit or credentials, to 300+ CompactLogix controllers. They lengthened alarm timers, forced bypasses and silenced alarms. CIP Security blocks the tool, and Dragos makes no attribution.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/10th-known-ics-malware-turntag-hit-hundreds-of-plcs/",
+      "published": "2026-12-10",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "NemesIIS (CVE-2026-142748) mass exploitation passes 2,200 hosts",
+      "description": "This unauthenticated .NET Framework/ASP.NET RCE (CVSS 9.8) is on CISA KEV. Huntress counts at least 2,261 affected hosts across 2,064 organizations. Attackers drop webshells, miners and Cobalt Strike and steal machine keys. Apply the December .NET update and restart, and rotate machine keys if compromised.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/exploitation-of-nemesiis-net-framework-flaw-surges/",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Microsoft emergency out-of-band patch for exploited IIS flaw CVE-2026-105519",
+      "description": "An unauthenticated path-equivalence bug (CVSS 8.1) affects IIS apps that use ASP.NET Forms authentication with config-based access restrictions. Microsoft confirms active exploitation, and CISA added it to KEV. Install the OOB update, restart, and prioritize internet-facing IIS.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+      "published": "2026-12-11",
+      "cves": [
+        "CVE-2026-105519"
+      ]
+    },
+    {
+      "title": "Fortinet FortiManager/FortiAnalyzer auth bypass CVE-2026-147577 exploited",
+      "description": "This critical flaw (CVSS 9.6) lets unauthenticated attackers run code via crafted HTTP(S) requests. Fortinet confirms exploitation, and it is on CISA KEV. Upgrade to 8.0.3 or 7.6.9 or later, restrict admin access by IP, and check for /tmp/a_auth_keys.bak.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-147577"
+      ]
+    },
+    {
+      "title": "F5 BIG-IP APM unauthenticated RCE (CVE-2026-145717) exploited",
+      "description": "This eval-injection flaw (CVSS v3 9.8) affects APM with a VDI profile and lets unauthenticated attackers run code in TMM. A second exploited bug, CVE-2026-144435, is an SSRF in AI Guardrails/Red Team. F5 confirms exploitation of both, and both are on KEV. Apply the branch hotfixes.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-145717",
+        "CVE-2026-144435"
+      ]
+    },
+    {
+      "title": "Cisco Secure Email Gateway root RCE via crafted email (CVE-2026-131530) exploited",
+      "description": "Malicious SMTP headers trigger code injection in the AsyncOS anti-spam engine and give root. Cisco rates it Critical (SIR) and confirms exploitation, and it is on KEV. Update the anti-spam engine to 3.13.3-118 or later, then run Cisco's \"System Security\" log check.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-131530"
+      ]
+    },
+    {
+      "title": "Palo Alto PAN-OS SAML flaw CVE-2026-0342 under exploit attempts",
+      "description": "Improper SAML signature validation (CVSS 8.3) lets unauthenticated attackers reboot firewalls into maintenance mode or make internal requests. It only affects firewalls with an active SAML auth profile. Palo Alto reports exploit attempts, and it is on KEV. Upgrade to the fixed hotfix releases.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-0342"
+      ]
+    },
+    {
+      "title": "CISA KEV adds JetBrains TeamCity (CVE-2026-136858) and Linux kernel BPF flaw (CVE-2026-52910)",
+      "description": "TeamCity On-Premises has an unauthenticated build-agent registration bypass (added 2026-12-10). The Linux BPF reuseport race allows local root (added 2026-12-09). CrowdStrike tied attempts on the kernel flaw to an LLM-assisted campaign. Patch TeamCity and update your kernels.",
+      "source": "CISA KEV catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "cves": [
+        "CVE-2026-136858",
+        "CVE-2026-52910"
+      ]
+    },
+    {
+      "title": "Exploitation attempts hit Ivanti ITSM a day after CVSS 10.0 RCE patch (CVE-2026-126124)",
+      "description": "Previdian honeypots caught a .NET deserialization payload aimed at Ivanti ITSM. It is unclear whether the target was CVE-2026-126124, an unauthenticated RCE, or September's CVE-2026-12744/12745. No compromise is confirmed. Apply Ivanti's latest ITSM patches.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-126124",
+        "CVE-2026-12744"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Apache httpd mod_http2 critical RCE (CVE-2026-137827)",
+      "description": "Apache rates it critical. It affects 2.4.17–2.4.71 with HTTP/2 enabled plus reverse DNS lookups (\"Require host\" or HostnameLookups On), and concurrent HTTP/2 requests can corrupt the heap. No exploitation is known yet. Upgrade to 2.4.72. Reported by Bartlomiej Dmitruk (striga.ai).",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-137827"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Fortinet CVE-2026-149137 and FortiWeb CVE-2026-142383 (CVSS 9.8)",
+      "description": "Fortinet also disclosed CVE-2026-149137, an unauthenticated code execution bug in FortiManager/FortiAnalyzer, and CVE-2026-142383, a FortiWeb GUI path traversal that bypasses authentication. No exploitation is known yet. Check Fortinet PSIRT for fixed versions. Single source so far.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+      "published": "2026-12-10",
+      "cves": [
+        "CVE-2026-149137",
+        "CVE-2026-142383"
+      ]
+    }
+  ],
+  "action": "(1) IIS/ASP.NET: apply the December .NET Framework update (NemesIIS CVE-2026-142748) and Microsoft's out-of-band IIS update (CVE-2026-105519), restart, and rotate machine keys on any suspected compromise. (2) Fortinet: upgrade FortiManager/FortiAnalyzer to 8.0.3 or 7.6.9+ (CVE-2026-147577), check for /tmp/a_auth_keys.bak, and track fixes for CVE-2026-149137 and FortiWeb CVE-2026-142383. (3) F5: hotfix BIG-IP APM (CVE-2026-145717) and update AI Guardrails/Red Team to 10.160.5.1 (CVE-2026-144435). (4) Cisco SEG: anti-spam engine 3.13.3-118+ (CVE-2026-131530), then run the compromise check. (5) PAN-OS: patch CVE-2026-0342 where SAML auth is used. (6) TeamCity: patch CVE-2026-136858. (7) Linux: update kernels for CVE-2026-52910. (8) Ivanti ITSM: apply the latest patches (CVE-2026-126124). (9) Apache httpd: upgrade to 2.4.72 (CVE-2026-137827)."
+}

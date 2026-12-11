@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-11",
+      "tldr": "A heavy exploitation day: NemesIIS (CVE-2026-142748) has compromised 2,200+ IIS/ASP.NET hosts, and Microsoft shipped an out-of-band IIS fix for a second exploited flaw (CVE-2026-105519). Fortinet FortiManager/FortiAnalyzer, F5 BIG-IP APM, Cisco Secure Email Gateway, PAN-OS and TeamCity are all on CISA KEV. Critical not-yet-exploited bugs in Apache httpd mod_http2 and Fortinet/FortiWeb also need patching. All ten slots are exploitation or critical-patch items, so breaches (Nestlé, Munich Re) didn't make the list.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-10",
       "tldr": "A heavy post-Patch Tuesday day: the NemesIIS ASP.NET pre-auth RCE (CVE-2026-142748) was exploited within hours and is now in CISA KEV, alongside actively exploited F5 BIG-IP APM and Cisco Secure Email Gateway flaws. The Exchange OWA zero-day (CVE-2026-145693) remains unpatched after December's record 1,329-CVE release. Urgent not-yet-exploited patches: IIS2Bleed, Ivanti ITSM (CVSS 10), WatchGuard and SAP.",
       "items": 10,
