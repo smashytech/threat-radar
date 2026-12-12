@@ -1,0 +1,426 @@
+{
+  "date": "2026-12-12",
+  "issue": 111,
+  "window": "2026-12-11",
+  "stats": {
+    "victims": 50,
+    "groups": 19,
+    "countries": 16,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 6
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 3
+        },
+        {
+          "country": "Türkiye",
+          "flag": "🇹🇷",
+          "count": 3
+        },
+        {
+          "country": "Ireland",
+          "flag": "🇮🇪",
+          "count": 1
+        },
+        {
+          "country": "Norway",
+          "flag": "🇳🇴",
+          "count": 1
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "South Africa",
+          "flag": "🇿🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 1
+        },
+        {
+          "country": "Ecuador",
+          "flag": "🇪🇨",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "count": 2
+        },
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 1
+        },
+        {
+          "country": "Indonesia",
+          "flag": "🇮🇩",
+          "count": 1
+        },
+        {
+          "country": "Malaysia",
+          "flag": "🇲🇾",
+          "count": 1
+        },
+        {
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "count": 1
+        },
+        {
+          "country": "Taiwan",
+          "flag": "🇹🇼",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 9
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Technology & telecom",
+      "count": 9
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 6
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 5
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 5
+    },
+    {
+      "sector": "Professional services",
+      "count": 5
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 4
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 4
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 3
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 3
+    },
+    {
+      "sector": "Other",
+      "count": 3
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 1
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "The Gentlemen",
+      "hits": 20,
+      "countries": [
+        "Brazil",
+        "Germany",
+        "India",
+        "Malaysia",
+        "Norway",
+        "Philippines",
+        "South Africa",
+        "Taiwan",
+        "Thailand",
+        "Türkiye",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Energy, utilities & resources",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Other",
+        "Professional services",
+        "Retail & e-commerce",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "IAH6477",
+      "hits": 6,
+      "countries": [
+        "Ireland",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Retail & e-commerce",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Dark Project",
+      "hits": 4,
+      "countries": [
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Barracuda",
+      "hits": 2,
+      "countries": [],
+      "sectors": [
+        "Education",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 2,
+      "countries": [
+        "Ecuador",
+        "Germany"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Other"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Anubis",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "BravoX",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "Eclipse",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Everest",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Interlock",
+      "hits": 1,
+      "countries": [
+        "Indonesia"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Kotik",
+      "hits": 1,
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "N0n",
+      "hits": 1,
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Onslaught",
+      "hits": 1,
+      "countries": [
+        "Switzerland"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "TheCabal",
+      "hits": 1,
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Whitearmor",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 5,
+    "claimOnly": 10,
+    "sourcesDisagree": 0,
+    "newGroups": 1
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 57
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 46
+      }
+    ],
+    "merged": 52,
+    "masked": 0,
+    "reposts": 2,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
