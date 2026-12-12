@@ -82,3 +82,13 @@ test("help sentences: one sentence each, in plain words", () => {
   for (const s of [EPSS_HELP, CVSS_HELP]) assert.equal(s.split(". ").length, 1, "one sentence");
   assert.match(SORT_HELP, /^"Most likely exploited" sorts by EPSS\./);
 });
+
+// Spec 026 A2: "Likely exploited (EPSS 10%+)": the same 10% line that turns the chip red; unscored CVEs left out.
+import { likelyExploited, LIKELY_EPSS } from "../site/scores-logic.js";
+test("likely exploited: EPSS 10% or more only, unscored left out", () => {
+  const scores = cleanScores({ scores: { "CVE-2026-1001": { epss: 0.1, pct: 0.9 }, "CVE-2026-1002": { epss: 0.0999, pct: 0.8 }, "CVE-2026-1003": { cvss: 9.8, sev: "critical", v: "3.1" } } });
+  const entries = ["CVE-2026-1001", "CVE-2026-1002", "CVE-2026-1003", "CVE-2026-1004"].map((cveID) => ({ cveID }));
+  assert.equal(LIKELY_EPSS, 0.1);
+  assert.deepEqual(likelyExploited(entries, scores).map((e) => e.cveID), ["CVE-2026-1001"]);
+  assert.equal(epssBand(LIKELY_EPSS), "high", "same line as the red chip");
+});

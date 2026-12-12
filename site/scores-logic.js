@@ -43,9 +43,18 @@ export function epssText(epss) {
   return epss < 0.01 ? "EPSS <1%" : `EPSS ${Math.round(epss * 100)}%`;
 }
 
+/** Spec 026 A2: "likely exploited" starts here, the same line that turns the EPSS chip red. */
+export const LIKELY_EPSS = 0.1;
+export const LIKELY_HELP = `Shows only flaws with an EPSS of 10% or more, which puts them among the riskiest few percent of all CVEs. ${EPSS_HELP}`;
+
 /** Colour band: 10% or more is already in the top few percent of all CVEs. */
 export function epssBand(epss) {
-  return epss >= 0.1 ? "high" : epss >= 0.01 ? "mid" : "low";
+  return epss >= LIKELY_EPSS ? "high" : epss >= 0.01 ? "mid" : "low";
+}
+
+/** Only entries whose EPSS is at least LIKELY_EPSS; those without a score are left out. */
+export function likelyExploited(entries, scores) {
+  return entries.filter((e) => (scores.get(e.cveID)?.epss ?? -1) >= LIKELY_EPSS);
 }
 
 export function percentileText(pct) {
