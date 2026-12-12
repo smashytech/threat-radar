@@ -63,3 +63,10 @@ amendment records the final decision.*
 - **Check:** the ▾ opens the menu and both links work, on every page; Escape and an outside click close it; all items visible on one line at 360 px and 390 px; no sideways scroll; with JavaScript off the menu still opens.
 - **Phone fit:** the ▾ made the menu 351 px wide on a 360 px phone (room: 328). On phones the menu text is now 15 px (was 16), gaps 9 px (was 11) and the ▾ 22 px wide: 322 / 328 px. Below 360 px "Feeds" wraps to a second line.
 - **Verified 2026-12-03:** [`a6-dropdown-check.py`](./a6-dropdown-check.py), 162 checks, all pass: on all 7 pages at 360 px dark, 390 px light and 1280 px dark: one line, no sideways scroll, ▾ opens a menu that stays on screen and isn't covered, Escape and an outside click close it, both links work, "Exploited" is still one tap; with JavaScript off the menu opens; at 320 px no sideways scroll and the menu stays on screen. Unit test `test_exploited_dropdown`.
+
+## A7 · "Check my stack" → "Your stack" (2026-12-12)
+
+- **Request:** the owner, with a screenshot of Today's hero: "that is kinda misleading, 'your stack' would be better wording?" (09:27). "Check my stack" can read as if the site scans your systems; the button only opens the list where you tick the software you run (Exploited, `#mystack`).
+- **Decision:** the button on Today reads **"Your stack"**, as the owner worded it. Same link and look.
+- **Check:** Today's second hero button reads "Your stack" and still opens `exploited/#mystack`.
+- **Verified 2026-12-12:** checked in a browser (light, 1280 px): the button reads "Your stack", and clicking it opens the Exploited page at My stack. All tests pass.
