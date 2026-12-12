@@ -9,7 +9,7 @@ import { el, numberFmt, formatDate, formatLongDate, formatShortDay, monthFmt, mo
 import { monthlyCounts } from "./stats.js";
 import { teaserLabel, newsIndex } from "./sitrep-logic.js";
 import {
-  firstSentence, weekLine, weekEntries, newest, dueStatus, todayNumbers, wireBars, busiestMonth, stackWeekCount, OVERDUE_HELP,
+  firstSentence, weekLine, weekEntries, newest, dueStatus, todayNumbers, wireBars, busiestMonth, stackWeekCount, stackButtonText, OVERDUE_HELP,
 } from "./today-logic.js";
 import { readStack } from "./stack-page.js";
 import { normaliseCve } from "./cve-logic.js";
@@ -99,6 +99,8 @@ function renderHeadline(sitrep, today) {
 function renderWeek(kev, today) {
   $("today-week").textContent = weekLine(kev, today);
   const stack = readStack();
+  // 007 A7: the hero button invites you to tick a stack, or shows this week's matches once you have one.
+  $("today-stack-button").textContent = stackButtonText(stack.has, stack.has ? stackWeekCount(kev, stack.vendors, today) : 0);
   if (stack.has) {
     const mine = stackWeekCount(kev, stack.vendors, today);
     const total = weekEntries(kev, today).length;

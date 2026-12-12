@@ -96,3 +96,12 @@ test("stack line counts only this week's entries that hit the stack (FR-5)", () 
   assert.equal(stackWeekCount(entries, { Microsoft: [] }, TODAY), 1);
   assert.equal(stackWeekCount(entries, {}, TODAY), 0);
 });
+
+// 007 A7: the hero button says what you'll do: tick a stack, or see your matches.
+import { stackButtonText } from "../site/today-logic.js";
+test("stack button: Tick your stack until one is saved, then Your stack with this week's matches", () => {
+  assert.equal(stackButtonText(false, 0), "Tick your stack");
+  assert.equal(stackButtonText(true, 0), "Your stack · no matches this week");
+  assert.equal(stackButtonText(true, 1), "Your stack · 1 match this week");
+  assert.equal(stackButtonText(true, 3), "Your stack · 3 matches this week");
+});

@@ -100,3 +100,10 @@ export function stackWeekCount(entries, vendors, today) {
 /** The (i) text next to "Overdue" (spec 007 A1); shared with the CVE lookup (spec 019). */
 export const OVERDUE_HELP = "CISA's patch deadline for this flaw has passed. The deadline binds US federal agencies; " +
   "for everyone else it shows how urgent CISA thinks it is. This site can't see whether you've patched.";
+
+/** 007 A7: the hero's stack button. No stack yet: an invitation; a saved stack: this week's matches. */
+export function stackButtonText(hasStack, matches) {
+  if (!hasStack) return "Tick your stack";
+  if (matches === 0) return "Your stack · no matches this week";
+  return `Your stack · ${matches} ${matches === 1 ? "match" : "matches"} this week`;
+}

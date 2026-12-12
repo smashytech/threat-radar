@@ -64,9 +64,9 @@ amendment records the final decision.*
 - **Phone fit:** the ▾ made the menu 351 px wide on a 360 px phone (room: 328). On phones the menu text is now 15 px (was 16), gaps 9 px (was 11) and the ▾ 22 px wide: 322 / 328 px. Below 360 px "Feeds" wraps to a second line.
 - **Verified 2026-12-03:** [`a6-dropdown-check.py`](./a6-dropdown-check.py), 162 checks, all pass: on all 7 pages at 360 px dark, 390 px light and 1280 px dark: one line, no sideways scroll, ▾ opens a menu that stays on screen and isn't covered, Escape and an outside click close it, both links work, "Exploited" is still one tap; with JavaScript off the menu opens; at 320 px no sideways scroll and the menu stays on screen. Unit test `test_exploited_dropdown`.
 
-## A7 · "Check my stack" → "Your stack" (2026-12-12)
+## A7 · The stack button says what you'll do (2026-12-12)
 
-- **Request:** the owner, with a screenshot of Today's hero: "that is kinda misleading, 'your stack' would be better wording?" (09:27). "Check my stack" can read as if the site scans your systems; the button only opens the list where you tick the software you run (Exploited, `#mystack`).
-- **Decision:** the button on Today reads **"Your stack"**, as the owner worded it. Same link and look.
-- **Check:** Today's second hero button reads "Your stack" and still opens `exploited/#mystack`.
-- **Verified 2026-12-12:** checked in a browser (light, 1280 px): the button reads "Your stack", and clicking it opens the Exploited page at My stack. All tests pass.
+- **Request:** the owner, with a screenshot of Today's hero: "that is kinda misleading, 'your stack' would be better wording?" (09:27); then "'Tick your stack' maybe is even better, what do you think?" (09:32), and "i like your recommendation" (09:32) for the advice: "Tick your stack" invites first-time visitors but reads like an unfinished setup step once a stack is saved, so let the button follow the visitor. "Check my stack" could read as if the site scans your systems.
+- **Decision:** Today's second hero button reads **"Tick your stack"** when no stack is saved, and **"Your stack · N matches this week"** once one is ("1 match", "no matches this week"), counted the same way as the stack line above it. Same link (`exploited/#mystack`) and look.
+- **Check:** both wordings, the count matching the stack line, and the button fitting on a phone.
+- **Verified 2026-12-12:** `tests/today.test.mjs` (`stackButtonText`: no stack, 0, 1 and 3 matches). Browser at 1280 and 360 px: "Tick your stack" without a stack; with a Microsoft stack "Your stack · 3 matches this week", matching the line "3 of this week's 12 new entries"; no sideways scroll. All tests pass.
