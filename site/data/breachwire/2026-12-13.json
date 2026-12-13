@@ -1,0 +1,430 @@
+{
+  "date": "2026-12-13",
+  "issue": 112,
+  "window": "2026-12-12",
+  "stats": {
+    "victims": 51,
+    "groups": 22,
+    "countries": 11,
+    "regions": 6
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 25
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 3
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 2
+        },
+        {
+          "country": "Finland",
+          "flag": "🇫🇮",
+          "count": 1
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 1
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "United Arab Emirates",
+          "flag": "🇦🇪",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "Kenya",
+          "flag": "🇰🇪",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 9
+    },
+    {
+      "sector": "Professional services",
+      "count": 7
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 7
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 6
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 6
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 4
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 3
+    },
+    {
+      "sector": "Other",
+      "count": 3
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 1
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 1
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Shard",
+      "hits": 10,
+      "countries": [
+        "Canada",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Orova",
+      "hits": 9,
+      "countries": [
+        "India",
+        "Mexico",
+        "United Arab Emirates",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Other",
+        "Professional services",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Inception",
+      "hits": 3,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Hospitality & leisure",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Majinahanashi",
+      "hits": 3,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "ScarlettGroup",
+      "hits": 3,
+      "countries": [
+        "France",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Akira",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "Alduin",
+      "hits": 2,
+      "countries": [
+        "France"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Interlock",
+      "hits": 2,
+      "countries": [
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 2,
+      "countries": [
+        "Germany",
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "RedWire",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Anubis",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Azur",
+      "hits": 1,
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "BlackX",
+      "hits": 1,
+      "countries": [
+        "Kenya"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
+    },
+    {
+      "name": "BravoX",
+      "hits": 1,
+      "countries": [
+        "Switzerland"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Falcon",
+      "hits": 1,
+      "countries": [
+        "Finland"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Kotik",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "LockBit 5.0",
+      "hits": 1,
+      "countries": [
+        "United Arab Emirates"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "SilentRansomGroup",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "SilentVault",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "The Gentlemen",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "WallStreet",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 5,
+    "claimOnly": 3,
+    "sourcesDisagree": 2,
+    "newGroups": 1
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 52
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 51
+      }
+    ],
+    "merged": 52,
+    "masked": 1,
+    "reposts": 0,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
