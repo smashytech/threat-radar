@@ -1,4 +1,8 @@
 {
+ "2027dataleaks": {
+  "name": "2027 Dataleaks",
+  "brief": "Data-extortion group that began posting in December 2026, many listings in Australian healthcare. Threatens to publish stolen files; claims unverified."
+ },
  "akira": {
   "name": "Akira",
   "brief": "Ransomware group active since March 2023, linked by researchers to former Conti members. Often gets in through VPN and edge-device weaknesses."
@@ -6,6 +10,14 @@
  "aoqin": {
   "name": "Aoqin",
   "brief": "Leak site first tracked in November 2026. Posts company size and revenue with payment deadlines. Little public reporting so far."
+ },
+ "aurora": {
+  "name": "Aurora",
+  "brief": "Ransomware group with a leak site since April 2026, using Zig-built Windows and ESXi lockers. Researchers caught it using an AI coding agent in intrusions."
+ },
+ "bavacai": {
+  "name": "Bavacai",
+  "brief": "Rebrand of the MedusaLocker ransomware, active since spring 2026. Steals data before encrypting; often gets in through exposed remote desktop."
  },
  "boobaproject": {
   "name": "Booba Project",
@@ -46,6 +58,10 @@
  "lockbit5": {
   "name": "LockBit5",
   "brief": "LockBit 5.0: the September 2025 relaunch of the long-running LockBit operation after its 2024 takedown. Targets Windows, Linux and ESXi."
+ },
+ "m3rx": {
+  "name": "m3rx",
+  "brief": "Double-extortion ransomware first seen in April 2026. Its encryptor wipes shadow copies; claimed targets include IT service firms and manufacturers."
  },
  "medusalocker": {
   "name": "MedusaLocker",

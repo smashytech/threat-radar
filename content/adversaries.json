@@ -460,5 +460,109 @@
     "url": "https://attack.mitre.org/groups/G1050/"
    }
   ]
+ },
+ "safepay": {
+  "cves": [
+   "CVE-2020-3259",
+   "CVE-2023-20269",
+   "CVE-2023-27532",
+   "CVE-2024-40711",
+   "CVE-2024-40766"
+  ],
+  "techniques": [
+   {
+    "id": "T1133",
+    "name": "External Remote Services"
+   },
+   {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application"
+   },
+   {
+    "id": "T1110",
+    "name": "Brute Force"
+   },
+   {
+    "id": "T1059.001",
+    "name": "PowerShell"
+   },
+   {
+    "id": "T1548.002",
+    "name": "Bypass User Account Control"
+   },
+   {
+    "id": "T1021.001",
+    "name": "Remote Desktop Protocol"
+   },
+   {
+    "id": "T1560.001",
+    "name": "Archive via Utility"
+   },
+   {
+    "id": "T1048",
+    "name": "Exfiltration Over Alternative Protocol"
+   },
+   {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact"
+   },
+   {
+    "id": "T1490",
+    "name": "Inhibit System Recovery"
+   }
+  ],
+  "sources": [
+   {
+    "title": "CISA #StopRansomware: SafePay Ransomware (AA26-293A, Oct 2026)",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a"
+   }
+  ]
+ },
+ "thegentlemen": {
+  "aliases": [
+   "Storm-2697",
+   "GOLD SHERWOOD"
+  ],
+  "attackId": "G1058",
+  "techniques": [
+   {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application"
+   },
+   {
+    "id": "T1078",
+    "name": "Valid Accounts"
+   },
+   {
+    "id": "T1068",
+    "name": "Exploitation for Privilege Escalation"
+   },
+   {
+    "id": "T1219.002",
+    "name": "Remote Desktop Software"
+   },
+   {
+    "id": "T1018",
+    "name": "Remote System Discovery"
+   },
+   {
+    "id": "T1027.002",
+    "name": "Software Packing"
+   },
+   {
+    "id": "T1036.005",
+    "name": "Match Legitimate Resource Name or Location"
+   },
+   {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact"
+   }
+  ],
+  "sources": [
+   {
+    "title": "MITRE ATT&CK: The Gentlemen (G1058)",
+    "url": "https://attack.mitre.org/groups/G1058/"
+   }
+  ]
  }
 }
