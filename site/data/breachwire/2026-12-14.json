@@ -1,0 +1,329 @@
+{
+  "date": "2026-12-14",
+  "issue": 113,
+  "window": "2026-12-13",
+  "stats": {
+    "victims": 35,
+    "groups": 13,
+    "countries": 11,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 13
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "count": 7
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 4
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 2
+        },
+        {
+          "country": "Luxembourg",
+          "flag": "🇱🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "United Arab Emirates",
+          "flag": "🇦🇪",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "South Africa",
+          "flag": "🇿🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "China",
+          "flag": "🇨🇳",
+          "count": 2
+        },
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 1
+        },
+        {
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 7
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 6
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 6
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 3
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 2
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 2
+    },
+    {
+      "sector": "Professional services",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 1
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 1
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    },
+    {
+      "sector": "Non-profit & associations",
+      "count": 1
+    },
+    {
+      "sector": "Other",
+      "count": 1
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Gorgona",
+      "hits": 7,
+      "countries": [
+        "Russia"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Not disclosed",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 5,
+      "countries": [
+        "Canada",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "PEAR",
+      "hits": 4,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Other",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "ven0m",
+      "hits": 4,
+      "countries": [
+        "Switzerland"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Technology & telecom",
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 3,
+      "countries": [
+        "Canada",
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "ScarlettGroup",
+      "hits": 3,
+      "countries": [
+        "China",
+        "South Africa",
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Shard",
+      "hits": 3,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Hospitality & leisure",
+        "Non-profit & associations"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "M3rx",
+      "hits": 1,
+      "countries": [
+        "Luxembourg"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Orova",
+      "hits": 1,
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "SoulGroup",
+      "hits": 1,
+      "countries": [
+        "Philippines"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Syntax",
+      "hits": 1,
+      "countries": [
+        "United Arab Emirates"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "WhiteArmor",
+      "hits": 1,
+      "countries": [
+        "China"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 11,
+    "claimOnly": 6,
+    "sourcesDisagree": 0,
+    "newGroups": 2
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 37
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 27
+      }
+    ],
+    "merged": 39,
+    "masked": 1,
+    "reposts": 2,
+    "nonVictims": 1,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
