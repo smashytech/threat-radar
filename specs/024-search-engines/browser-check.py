@@ -1,5 +1,5 @@
 """Spec 024 browser check (AC-3, and the files of AC-2 as served). Run: python3 specs/024-search-engines/browser-check.py
-status.json, watchlist.json and feeds/vendors.json are built at deploy, so a local 404 for them is expected."""
+status.json, watchlist.json, scores.json and feeds/vendors.json are built at deploy, so a local 404 for them is expected."""
 import json, pathlib, subprocess, sys, time
 import xml.etree.ElementTree as ET
 from playwright.sync_api import sync_playwright
@@ -34,7 +34,7 @@ try:
         pg = br.new_page()
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.on("response", lambda r: r.status >= 400 and not r.url.endswith(("/data/status.json", "/data/watchlist.json", "/feeds/vendors.json")) and errs.append(f"{r.status} {r.url}"))
+        pg.on("response", lambda r: r.status >= 400 and not r.url.endswith(("/data/status.json", "/data/watchlist.json", "/feeds/vendors.json", "/data/scores.json")) and errs.append(f"{r.status} {r.url}"))
 
         ok("robots.txt served", pg.goto(B + "robots.txt").status == 200 and "Sitemap: https://zelin.se/sitemap.xml" in pg.inner_text("body"))
         r = pg.request.get(B + "sitemap.xml")

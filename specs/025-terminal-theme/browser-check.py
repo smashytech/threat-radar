@@ -1,5 +1,5 @@
 """Spec 025 browser check (AC-4). Run: python3 specs/025-terminal-theme/browser-check.py
-status.json, watchlist.json and feeds/vendors.json are built at deploy; a local 404 for them is expected,
+status.json, watchlist.json, scores.json and feeds/vendors.json are built at deploy; a local 404 for them is expected,
 so a fixture watch list is written here (gitignored) and removed afterwards."""
 import json, pathlib, subprocess, sys, time
 from playwright.sync_api import sync_playwright
@@ -19,7 +19,7 @@ srv = subprocess.Popen([sys.executable, "-m", "http.server", str(PORT), "-d", st
 time.sleep(1)
 res = []
 ok = lambda n, c: res.append(("PASS " if c else "FAIL ") + n)
-EXPECTED_404 = ("/data/status.json", "/feeds/vendors.json")
+EXPECTED_404 = ("/data/status.json", "/feeds/vendors.json", "/data/scores.json")
 
 
 def until(fn, seconds=8):

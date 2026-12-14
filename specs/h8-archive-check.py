@@ -14,7 +14,9 @@ with sync_playwright() as p:
         for path, folder in PAGES.items():
             idx = json.loads((SITE / "data" / folder / "index.json").read_text())["issues"]
             tag = f"[{w} {theme} {folder}]"
-            pg.goto(B + path, wait_until="commit"); pg.wait_for_load_state("load"); pg.wait_for_selector("#archive li")
+            pg.goto(B + path, wait_until="commit"); pg.wait_for_load_state("load"); pg.wait_for_selector("#archive li", state="attached")
+            # Spec 027: the Sitrep's archive sits folded below the issue; open it as "Archive →" does.
+            if pg.locator("#archive-box").count(): pg.evaluate("document.getElementById('archive-box').open = true")
             flat = pg.locator("#archive > li:not(.archive__group)").count()
             nested = pg.locator("#archive .archive__list--nested .archive__item").count()
             ok(f"{tag} 7 flat rows", flat == min(7, len(idx)))
@@ -29,7 +31,7 @@ with sync_playwright() as p:
             pg.locator("#archive .archive__summary").first.focus(); pg.keyboard.press("Enter")
             ok(f"{tag} and closes by keyboard", pg.locator("#archive details[open]").count() == 0)
             old = idx[-1]["date"]
-            pg.goto(B + path + f"?d={old}", wait_until="commit"); pg.wait_for_load_state("load"); pg.wait_for_selector("#archive li")
+            pg.goto(B + path + f"?d={old}", wait_until="commit"); pg.wait_for_load_state("load"); pg.wait_for_selector("#archive li", state="attached")
             cur = pg.locator("#archive [aria-current=page]")
             ok(f"{tag} an old issue ({old}) opens its month and is marked", cur.count() == 1 and cur.is_visible()
                and pg.locator("#archive details[open]").count() == 1)

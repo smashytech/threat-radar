@@ -9,7 +9,7 @@ the table says so.
 | Spec | What it added | Later changed by |
 |---|---|---|
 | [001 Threat Radar](001-threat-radar) | The KEV catalog page: live radar, trends, search and filters, twice-daily refresh | 006 (vendor chart period), 007 (moved to `/exploited/`, new look) |
-| [002 Cyber Sitrep](002-sitrep-section) | The daily Sitrep with an archive; CVEs checked against KEV; the `add_sitrep.py` gatekeeper | 007 (new look) |
+| [002 Cyber Sitrep](002-sitrep-section) | The daily Sitrep with an archive; CVEs checked against KEV; the `add_sitrep.py` gatekeeper | 007 (new look); 027 (front-page layout, archive folded below) |
 | [003 Breach Wire](003-breach-wire-section) | Ransomware leak-site statistics and group profiles; the `add_breachwire.py` gatekeeper with its victim-name guard | 007 (new look; page heading "Breaches"); 010 (fixed sector list, group names); amendment A1 (address `/breaches/`) |
 | [004 My stack](004-my-stack) | Tick the software you run; named presets; stays in the browser | 007 (picker lives on `/exploited/`) |
 | [005 Feeds and Slack alerts](005-feeds-and-alerts) | Atom feeds (KEV, Sitrep, Breach Wire, one per vendor), the Feeds page, OPML export, Slack alerts | 007 (feed links point to `/exploited/`) |
@@ -34,6 +34,7 @@ the table says so.
 | [024 Search engines](024-search-engines) | `robots.txt`, a sitemap built at deploy, canonical addresses and structured data, so Google can find and understand the site | Live; Search Console set-up by the owner |
 | [025 Terminal theme](025-terminal-theme) | A third look (green CRT terminal) behind a `>_` button, with a live radar of the week's threats on Today (A1: a tidy list and legend; A2: the radar in every look, and the same radar, smaller, on Exploited) | Live; owner's check |
 | [026 Risk scores](026-risk-scores) | EPSS (chance of exploitation) and CVSS (severity) on every CVE: chips and a "Most likely exploited" sort on Exploited, chips on the watch list, scores in the lookup ([A1](026-risk-scores/amendments.md): (i) tips that explain them; A2: a "Likely exploited (EPSS 10%+)" filter) | Live; owner's check |
+| [027 Sitrep as a front page](027-sitrep-front-page) | The Sitrep page laid out as a front page: week day tabs, the TL;DR beside a numbered "Action needed today" box, emerging threats with descriptions, a two-column card grid with "Not yet exploited", severity and 🇸🇪-style Nordic chips; the archive folds below | Live; owner's check |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,
