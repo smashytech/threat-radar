@@ -10,6 +10,11 @@ for script in ("build_recent.py", "build_breach_stats.py", "build_cve_news.py", 
 DATA = json.loads((SITE / "data" / "adversaries.json").read_text())
 BY = {g["key"]: g for g in DATA["groups"]}
 BY_NAME = {g["name"]: g for g in DATA["groups"]}
+# Read expectations from the data: the weekly curator keeps adding facts (Qilin on 6 Dec, SafePay on 13 Dec 2026),
+# so hard-coded names go stale.
+SONICWALL = sorted(g["name"] for g in DATA["groups"] if any(c.get("vendor") == "SonicWall" for c in g.get("cves", [])))
+BARE = next(g for g in DATA["groups"] if not g.get("cves") and not g.get("techniques") and g.get("type") != "state")
+DEPLOY_ONLY = ("/data/scores.json", "/data/status.json", "/data/watchlist.json", "/feeds/vendors.json")
 (fy, fm), (ty, tm) = (map(int, DATA[k][:7].split("-")) for k in ("from", "to"))
 N_MONTHS = (ty - fy) * 12 + tm - fm + 1
 STACK = json.dumps({"v": 1, "active": "My stack", "lastSeen": None,
@@ -39,7 +44,8 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         errs, ext = [], []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.on("console", lambda m: m.type == "error" and errs.append(m.text))
+        pg.on("console", lambda m: m.type == "error" and not m.text.startswith("Failed to load resource") and errs.append(m.text))
+        pg.on("response", lambda r: r.status >= 400 and not r.url.endswith(DEPLOY_ONLY) and errs.append(f"{r.status} {r.url}"))
         pg.on("request", lambda r: not r.url.startswith(B) and not r.url.startswith("data:") and ext.append(r.url))
 
         # Overview
@@ -70,8 +76,8 @@ with sync_playwright() as p:
         pg.evaluate(f"localStorage.setItem('threat-radar.presets.v1', {json.dumps(STACK)})")
         settle(pg, B + "adversaries/", "#adv-cards li")
         pg.click(".adv-filter[data-filter=mine]")
-        ok(f"{tag} 'Targets your stack' (SonicWall) shows only Akira",
-           pg.locator("#adv-cards .adv-card__name").all_inner_texts() == ["Akira"])
+        ok(f"{tag} 'Targets your stack' (SonicWall) shows exactly the gangs with a SonicWall flaw ({', '.join(SONICWALL)})",
+           sorted(pg.locator("#adv-cards .adv-card__name").all_inner_texts()) == SONICWALL and "Akira" in SONICWALL)
         ok(f"{tag} filter button state", pg.get_attribute(".adv-filter[data-filter=mine]", "aria-pressed") == "true")
         if w == 1280 and theme == "dark":
             pg.click(".adv-filter[data-filter=all]")
@@ -114,8 +120,8 @@ with sync_playwright() as p:
         ok(f"{tag} 'Look up' opens the CVE lookup", "Known to be exploited" in pg.inner_text("#cve-answer"))
 
         # A gang without curated facts, a key in other capitals, and an unknown key
-        settle(pg, B + "adversaries/group/?g=QILIN", "#g-profile:not([hidden])")
-        ok(f"{tag} profile without curated facts hides 'How it gets in'", pg.is_hidden("#g-howin") and pg.inner_text("#g-name") == BY["qilin"]["name"])
+        settle(pg, B + f"adversaries/group/?g={BARE['key'].upper()}", "#g-profile:not([hidden])")
+        ok(f"{tag} profile without curated facts ({BARE['name']}) hides 'How it gets in'", pg.is_hidden("#g-howin") and pg.inner_text("#g-name") == BARE["name"])
         settle(pg, B + "adversaries/group/?g=nobody-here", "#g-missing:not([hidden])")
         ok(f"{tag} unknown key: message and link", pg.is_visible("#g-missing a[href='../']") and pg.is_hidden("#g-profile"))
 
