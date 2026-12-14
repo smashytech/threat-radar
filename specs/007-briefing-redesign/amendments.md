@@ -70,3 +70,10 @@ amendment records the final decision.*
 - **Decision:** Today's second hero button reads **"Tick your stack"** when no stack is saved, and **"Your stack · N matches this week"** once one is ("1 match", "no matches this week"), counted the same way as the stack line above it. Same link (`exploited/#mystack`) and look.
 - **Check:** both wordings, the count matching the stack line, and the button fitting on a phone.
 - **Verified 2026-12-12:** `tests/today.test.mjs` (`stackButtonText`: no stack, 0, 1 and 3 matches). Browser at 1280 and 360 px: "Tick your stack" without a stack; with a Microsoft stack "Your stack · 3 matches this week", matching the line "3 of this week's 12 new entries"; no sideways scroll. All tests pass.
+
+## A8 · The headline skips an edition label (2026-12-14)
+
+- **Request:** the owner, with a screenshot of Today showing the headline "Monday edition.": "feels like this dashboard now broke when we changed sitrep?" (09:29). Cause: the bulletin's new Monday 72-hour rule (13 Dec) made it open the TL;DR with "Monday edition (72-hour window).", and the headline is the TL;DR's first sentence. The owner OK'd this fix plus a prompt line ("yes do that", 09:30).
+- **Decision:** when the TL;DR's first sentence is only an edition label (a weekday, "weekend", "daily" or "morning" followed by "edition", with or without a time window in brackets), the headline uses the next sentence instead. The bulletin prompt also gets a line: never open the TL;DR with the edition or window.
+- **Check:** this morning's real TL;DR gives "NemesIIS exploitation of IIS/ASP.NET servers has escalated to ransomware, and Vite and PAN-OS SAML flaws are now in CISA KEV." as the headline; ordinary TL;DRs, and ones that merely mention an edition later on, are unchanged.
+- **Verified 2026-12-14:** `tests/today.test.mjs` (A8 test: this morning's TL;DR, five label forms, a later mention, a TL;DR that is only a label, and a look-alike). All 271 JS tests pass; this morning's real TL;DR now gives the NemesIIS sentence.

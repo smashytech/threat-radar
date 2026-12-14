@@ -9,8 +9,13 @@ const HEADLINE_MAX = 160;
 /** The first sentence of a text, at most 160 characters (cut at a word, with "…").
  *  A sentence ends at . ! or ? followed by a space and a capital letter, quote or bracket,
  *  so "~150,000" or "v2.1" don't end it. */
+// Spec 007 A8: "Monday edition (72-hour window)." says nothing; the headline uses the next sentence.
+const EDITION_RE = /^\s*(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|weekend|daily|morning)\s+edition\b(?:\s*\([^()]*\))?\s*[.:—–-]+\s*/i;
+
 export function firstSentence(text) {
   let clean = String(text ?? "").replace(/\s+/g, " ");
+  const rest = clean.replace(EDITION_RE, "");
+  if (rest !== clean && rest.trim()) clean = rest;
   // Asides in brackets ("(ConnectWise ScreenConnect/SCKit, N-able N-central)") make a
   // headline long without adding much; the full text is one click away.
   let before;

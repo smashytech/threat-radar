@@ -105,3 +105,14 @@ test("stack button: Tick your stack until one is saved, then Your stack with thi
   assert.equal(stackButtonText(true, 1), "Your stack · 1 match this week");
   assert.equal(stackButtonText(true, 3), "Your stack · 3 matches this week");
 });
+
+test("007 A8: a leading edition label is skipped", () => {
+  const tldr = "Monday edition (72-hour window). NemesIIS (CVE-2026-142748) exploitation of IIS/ASP.NET servers has escalated to ransomware, and Vite (CVE-2026-140097) and PAN-OS SAML (CVE-2026-0342) flaws are now in CISA KEV. Citrix NetScaler flaws need patching.";
+  assert.equal(firstSentence(tldr), "NemesIIS exploitation of IIS/ASP.NET servers has escalated to ransomware, and Vite and PAN-OS SAML flaws are now in CISA KEV.");
+  for (const label of ["Weekend edition.", "Daily edition.", "Morning edition:", "Friday Edition (48 hours).", "Tuesday edition —"]) {
+    assert.equal(firstSentence(`${label} Exchange is under attack. More follows.`), "Exchange is under attack.");
+  }
+  assert.equal(firstSentence("Two live campaigns hit MSP tooling. Monday edition notes follow."), "Two live campaigns hit MSP tooling.");
+  assert.equal(firstSentence("Monday edition."), "Monday edition."); // nothing else to show
+  assert.equal(firstSentence("Editions of malware hit Monday. More."), "Editions of malware hit Monday.");
+});
