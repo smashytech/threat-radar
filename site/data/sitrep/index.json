@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-14",
+      "tldr": "Monday edition (72-hour window). NemesIIS (CVE-2026-142748) exploitation of IIS/ASP.NET servers has escalated to ransomware, and Vite (CVE-2026-140097) and PAN-OS SAML (CVE-2026-0342) flaws are now in CISA KEV. Citrix NetScaler (CVE-2026-141110 and siblings) and IIS2Bleed (CVE-2026-145705) are not yet known to be exploited but need urgent patching. In Sweden, Atlas Copco has an ongoing cyber incident and Bokusgruppen disclosed a breach touching about 2.1 million Bokus email addresses.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-11",
       "tldr": "A heavy exploitation day: NemesIIS (CVE-2026-142748) has compromised 2,200+ IIS/ASP.NET hosts, and Microsoft shipped an out-of-band IIS fix for a second exploited flaw (CVE-2026-105519). Fortinet FortiManager/FortiAnalyzer, F5 BIG-IP APM, Cisco Secure Email Gateway, PAN-OS and TeamCity are all on CISA KEV. Critical not-yet-exploited bugs in Apache httpd mod_http2 and Fortinet/FortiWeb also need patching. All ten slots are exploitation or critical-patch items, so breaches (Nestlé, Munich Re) didn't make the list.",
       "items": 10,

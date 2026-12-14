@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-14",
+  "tldr": "Monday edition (72-hour window). NemesIIS (CVE-2026-142748) exploitation of IIS/ASP.NET servers has escalated to ransomware, and Vite (CVE-2026-140097) and PAN-OS SAML (CVE-2026-0342) flaws are now in CISA KEV. Citrix NetScaler (CVE-2026-141110 and siblings) and IIS2Bleed (CVE-2026-145705) are not yet known to be exploited but need urgent patching. In Sweden, Atlas Copco has an ongoing cyber incident and Bokusgruppen disclosed a breach touching about 2.1 million Bokus email addresses.",
+  "emerging": [
+    {
+      "title": "AI agent framework ARTEX used in NemesIIS mass exploitation",
+      "description": "Microsoft, Sophos and Bitdefender observed the ARTEX AI-driven offensive framework hunting for machine keys, database credentials and Vault tokens after NemesIIS break-ins. Bitdefender rated 100 of 655 organisations as suspected agentic activity. No attribution yet.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html",
+      "published": "2026-12-12",
+      "cves": []
+    },
+    {
+      "title": "FLASHHILL: NetScaler bootkit that survives firmware upgrades",
+      "description": "Google/Mandiant say China-nexus Plume Castle (UNC6851) planted a bootkit on Citrix NetScaler that hooks the FreeBSD boot sequence and uses a trojanized tar (SMOKEHILL) to persist through upgrades. Citrix updated its IoC scanner to detect it.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html",
+      "published": "2026-12-11",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "NemesIIS (CVE-2026-142748) and IIS CVE-2026-105519 exploitation turns to ransomware",
+      "description": "Both flaws are in CISA KEV. Unit 42 saw Sorry ransomware deployed via NemesIIS on an unpatched Exchange server on Dec 12–13; Huntress counts 3,374 compromised servers. Install both updates, reboot, and rotate ASP.NET machine keys.",
+      "source": "Unit 42",
+      "url": "https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/",
+      "published": "2026-12-11",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-105519"
+      ]
+    },
+    {
+      "title": "Vite dev-server flaw CVE-2026-140097 exploited to drop Havoc",
+      "description": "CVSS 9.1 file-read/RCE in network-exposed Vite dev servers. Unit 42 saw a Rust loader hiding shellcode in a fake battery-chemistry TSV. Added to CISA KEV Dec 11. Fixed in vite 8.3.7, 8.2.5, 8.1.7, 7.3.8, 6.4.6.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
+      "published": "2026-12-11",
+      "cves": [
+        "CVE-2026-140097"
+      ]
+    },
+    {
+      "title": "PAN-OS SAML flaw CVE-2026-0342 targeted in the wild",
+      "description": "Unauthenticated crafted SAML responses can cause DoS or requests to internal services on PA/VM-Series and Panorama with SAML profiles. Palo Alto sees exploit attempts; in CISA KEV. Patches out since Dec 9, more hotfixes due Dec 16.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/palo-alto-firewalls-targeted-via-newly-patched-saml-vulnerability/",
+      "published": "2026-12-11",
+      "cves": [
+        "CVE-2026-0342"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Six critical Citrix NetScaler flaws incl. CVE-2026-141110 auth bypass",
+      "description": "No exploitation known yet. CVE-2026-141110 (CVSS 9.4) is an unauthenticated auth bypass on SVM; CVE-2026-141111/-141112/-141113 (9.3) are memory bugs with potential RCE. Fix: ADC/Gateway 14.1-73.64 or 13.1-64.43; Console 14.1-74.36.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
+      "published": "2026-12-11",
+      "cves": [
+        "CVE-2026-141110",
+        "CVE-2026-141111"
+      ]
+    },
+    {
+      "title": "Not yet exploited: IIS2Bleed (CVE-2026-145705) HTTP.sys leak can expose machineKey",
+      "description": "No successful exploitation confirmed yet, but Previdian logged probing from seven IPs. Unauthenticated out-of-bounds read (CVSS 7.5) can leak web.config machineKey, enabling code execution, on IIS with HTTP/2 or HTTP/3. Fixed in December Patch Tuesday.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+      "published": "2026-12-11",
+      "cves": [
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "title": "🇸🇪 Atlas Copco hit by ongoing cybersecurity incident",
+      "description": "Atlas Copco announced today (Dec 14, 07:00 CET) an ongoing incident; internet-based applications were taken offline as a precaution and authorities informed. Start date, affected data and attacker not disclosed. Single source: company statement only.",
+      "source": "Atlas Copco press release (Cision, Swedish)",
+      "url": "https://news.cision.com/se/atlas-copco/r/atgarder-for-hantering-av-cybersakerhetsincident-har-aktiverats,c4436324",
+      "published": "2026-12-14",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Bokusgruppen: breach at Bokus and Akademibokhandeln",
+      "description": "Bokusgruppen said intruders accessed systems Dec 8 (stopped Dec 9): ~2.1M Bokus emails, ~960,000 Akademibokhandeln membership numbers, ~390 personal ID numbers in total. No card data. Reported to IMY and police.",
+      "source": "Bokusgruppen via MFN (Swedish)",
+      "url": "https://mfn.se/a/bokusgruppen/tva-av-bokusgruppens-dotterbolag-utsatta-for-dataintrang",
+      "published": "2026-12-12",
+      "cves": []
+    },
+    {
+      "title": "HashiCorp confirms HCP Terraform breach hit customers",
+      "description": "IBM-owned HashiCorp says a \"small subset\" of HCP Terraform customers were affected; the service remains offline with no return date. The service can hold state files, provider credentials and tokens. Self-managed products unaffected. Single source.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "published": "2026-12-12",
+      "cves": []
+    },
+    {
+      "title": "Ryanair: 500,000 passengers exposed via payment provider APEXX",
+      "description": "A breach at third-party payment provider APEXX exposed names, contact details and booking references of about 500,000 Ryanair passengers. Ryanair says no payment data was taken and its own systems were unaffected. Expect phishing. Single source.",
+      "source": "The Irish Times",
+      "url": "https://www.irishtimes.com/business/2026/12/11/personal-details-of-half-a-million-ryanair-passengers-compromised-in-data-breach/",
+      "published": "2026-12-11",
+      "cves": []
+    },
+    {
+      "title": "Avant breach affects nearly 11 million people",
+      "description": "US lender Avant disclosed 10,986,148 affected, with SSNs, government IDs and bank details exposed via a vendor's credentials; access began April 8. The N0n extortion group claims it. Single source.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/avant-data-breach-impacts-close-to-11-million-people/",
+      "published": "2026-12-11",
+      "cves": []
+    }
+  ],
+  "action": "(1) IIS/ASP.NET: install the .NET Framework fix for NemesIIS CVE-2026-142748 and the out-of-band update for CVE-2026-105519, reboot, rotate machine keys and hunt for w3wp.exe spawning MSBuild/cmd/PowerShell. (2) Upgrade Vite to a fixed release and never expose dev servers (CVE-2026-140097). (3) Patch PAN-OS/Panorama for CVE-2026-0342 or remove SAML auth profiles until hotfixes land Dec 16. (4) Upgrade NetScaler ADC/Gateway/SVM and Console (CVE-2026-141110–141113, -141122, -141123) and run Citrix's updated IoC scanner for FLASHHILL. (5) Apply December Patch Tuesday for IIS2Bleed (CVE-2026-145705). (6) HCP Terraform customers: rotate tokens and credentials stored in the service."
+}
