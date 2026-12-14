@@ -493,11 +493,14 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 0.8; }
 /* ---------- Sitrep as a front page (spec 027) ---------- */
 .sitrep-front { padding-top: 28px; padding-bottom: 40px; }
 .sitrep-front:focus { outline: none; }
-.sf-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 28px; margin-bottom: 22px; }
-.sf-head__title { min-width: 0; }
+.sf-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 28px; margin-bottom: 22px; }
+.sf-head__title { display: contents; } /* its lines sit in the grid, so the tabs line up with the date alone */
+.sf-head__title > * { grid-column: 1; min-width: 0; }
+.sf-head .stack-line { grid-column: 1 / -1; margin: 0; }
+.sf-head .eyebrow { margin: 0; }
 .sf-head__date { margin: 0; font: 700 clamp(30px, 5vw, 44px)/1.1 var(--display); letter-spacing: -0.02em; }
 .sf-head .freshness { margin: 6px 0 0; }
-.sf-days { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.sf-days { grid-column: 2; grid-row: 1 / span 3; align-self: end; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px 10px; max-width: 640px; }
 .sf-days__list { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; overflow-x: auto; }
 .sf-day {
   display: grid; justify-items: center; gap: 1px; min-width: 52px; padding: 7px 8px; border-radius: 10px;
@@ -561,6 +564,8 @@ a.sf-day:hover { border-color: var(--accent); }
 .sf-archive .schedule-note { margin-top: 18px; }
 
 @media (max-width: 860px) {
+  .sf-head { grid-template-columns: minmax(0, 1fr); }
+  .sf-days { grid-column: 1; grid-row: auto; justify-content: flex-start; max-width: none; margin-top: 10px; }
   .sf-lead { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .sf-cards { grid-template-columns: minmax(0, 1fr); }
 }

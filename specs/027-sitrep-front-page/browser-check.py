@@ -36,6 +36,12 @@ def load(pg, url):
         time.sleep(0.1)
 
 
+def rect(pg, el_id):
+    """Position on the page (not the viewport), so scrolling doesn't matter."""
+    return pg.evaluate("""id => { const r = document.getElementById(id).getBoundingClientRect();
+      return { x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height }; }""", el_id)
+
+
 try:
     with sync_playwright() as p:
         br = p.chromium.launch()
@@ -77,6 +83,7 @@ try:
                 pg.locator("#archive-link").click(); time.sleep(0.2)
                 ok(f"{tag} 'Archive →' opens it", pg.locator("#archive-box").evaluate("e => e.open") and pg.locator("#archive .archive__item").first.is_visible())
                 ok(f"{tag} no sideways scroll", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                box_new, head_new, lead_y = rect(pg, "sf-days"), rect(pg, "issue-heading"), rect(pg, "tldr-box")["y"]
                 if not look and scheme == "dark":
                     pg.evaluate("document.getElementById('archive-box').open = false"); pg.evaluate("scrollTo(0,0)")
                     pg.screenshot(path=f"/tmp/027-{width}-dark.png", full_page=True)
@@ -90,6 +97,15 @@ try:
                 ok(f"{tag} older issue: archive open and marked", pg.locator("#archive-box").evaluate("e => e.open")
                    and pg.locator("#archive [aria-current=page]").is_visible())
                 ok(f"{tag} next-week link shown for an old issue", pg.locator("#next-week").is_visible())
+                # Owner, 14 Dec: the header mustn't change layout when you go back a week.
+                box_old, head_old = rect(pg, "sf-days"), rect(pg, "issue-heading")
+                if width >= 1280:
+                    ok(f"{tag} day tabs stay put on an old issue (same height, same right edge, beside the date)",
+                       abs(box_old["y"] - box_new["y"]) < 2 and box_old["x"] > head_old["x"] + head_old["width"]
+                       and abs((box_old["x"] + box_old["width"]) - (box_new["x"] + box_new["width"])) < 2)
+                lead_new_y = lead_y
+                ok(f"{tag} the lead starts at the same height", abs(rect(pg, "tldr-box")["y"] - lead_new_y) < 2)
+                ok(f"{tag} date headline starts at the same place", abs(head_old["y"] - head_new["y"]) < 2)
                 ok(f"{tag} no page errors", not errs)
                 if errs: print(tag, errs[:3])
                 ctx.close()
