@@ -1,0 +1,114 @@
+{
+  "date": "2026-12-15",
+  "tldr": "Mass exploitation of the NemesIIS ASP.NET flaw (CVE-2026-142748) has now hit dozens of US government bodies and Etherscan, and attackers are planting backdoors through a critical Vite bug to steal Claude Code and Codex credentials. A FortiWeb authentication bypass (CVE-2026-142383, CVSS 9.8) has public exploit code but no known exploitation yet. In Sweden, Atlas Copco took its internet-facing apps offline after a cyberattack, and Sundsvall municipality's email was knocked out by an intrusion.",
+  "emerging": [
+    {
+      "title": "Agentic AI framework drove parallel intrusions into US government servers",
+      "description": "Infrawatch says a likely Chinese-speaking actor probably used Artex, an agentic AI pentest framework, to run at least 928 tasks over 13 hours against NemesIIS-vulnerable servers. It built its harness from public PoC code, using 23 variants to evade firewalls and load balancers. (Dec 14, 2026; single source)",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+      "published": "2026-12-14",
+      "cves": []
+    },
+    {
+      "title": "\"SoftSeal\": Microsoft 365 abused to send fully authenticated spoofed mail for 100+ brands",
+      "description": "Guardio Labs found attackers using free M365 tenants, inbound connectors and Enhanced Filtering to make Microsoft sign spoofed mail as SPF/DMARC/ARC-pass, impersonating GitHub, Cisco, UBS and others since October. Microsoft shipped a fix and a global containment rule. (Dec 14, 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html",
+      "published": "2026-12-14",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "NemesIIS (CVE-2026-142748) mass exploitation hits US government and Etherscan",
+      "description": "Infrawatch reports webshells on ~80 sites of 65 US government entities; Huntress counts 3,395 impacted servers. Etherscan confirmed servers breached via NemesIIS plus IIS2Bleed (CVE-2026-145705). In CISA KEV, flagged for ransomware use. Patch (Dec 8) and hunt for compromise.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/us-government-servers-hacked-via-nemesiis-flaw-in-ai-driven-attacks/",
+      "published": "2026-12-14",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "title": "Exploited Vite bug (CVE-2026-140097) used to backdoor dev servers and steal AI coding-agent credentials",
+      "description": "Lupovis found a \"/_sw_rpc\" implant on network-exposed Vite dev servers (48 IPs, 20 countries) that steals Claude Code, Codex, Gemini CLI and cloud secrets. CVSS 9.1; in CISA KEV since Dec 11. Update Vite and never expose dev servers with --host.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html",
+      "published": "2026-12-14",
+      "cves": [
+        "CVE-2026-140097"
+      ]
+    },
+    {
+      "title": "More threat actors hitting Mitel MiCollab; patches still pending",
+      "description": "Lupovis reports additional actors exploiting MiCollab AWV flaws (KEV-listed CVE-2026-133275 and four others) to harvest domain credentials. Mitel has no patch date for newer issues; apply its revised hardening script and block AWV ports 80/443 from the internet. (Single source)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html",
+      "published": "2026-12-14",
+      "cves": [
+        "CVE-2026-133275"
+      ]
+    },
+    {
+      "title": "Not yet exploited: FortiWeb authentication bypass CVE-2026-142383 (CVSS 9.8), public PoC out",
+      "description": "A GUI path-confusion flaw lets unauthenticated attackers act as admin on FortiWeb 8.0.2–8.0.5, 7.6.5–7.6.9, 7.4.10–7.4.13 and 7.2.12. Fortinet says no exploitation known yet, but PoC code appeared Dec 13–14. Upgrade to 8.0.6/7.6.10/7.4.14/7.2.13.",
+      "source": "Fortinet PSIRT FG-IR-26-280",
+      "url": "https://www.fortiguard.com/psirt/FG-IR-26-280",
+      "published": "2026-12-14",
+      "cves": [
+        "CVE-2026-142383"
+      ]
+    },
+    {
+      "title": "🇸🇪 Atlas Copco hit by ongoing cyberattack, internet-facing apps disconnected",
+      "description": "Atlas Copco announced on Dec 14 (07:00 CET) an ongoing incident across the group and is temporarily disconnecting internet-facing applications. It has not said what was attacked, by whom, or whether data was taken; authorities have been informed.",
+      "source": "Atlas Copco press release",
+      "url": "https://news.cision.com/atlas-copco/r/cyber-security-incident-remediation-actions-have-been-activated,c4436325",
+      "published": "2026-12-14",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Digital intrusion takes down Sundsvall municipality's email",
+      "description": "SVT reported on Dec 14 that an intrusion targeting Sundsvall's email servers forced them offline Monday; email was restored by the next morning. The IT director sees no sign of data leakage; IMY, the county board and police are being notified.",
+      "source": "SVT Nyheter Västernorrland (Swedish)",
+      "url": "https://www.svt.se/nyheter/lokalt/vasternorrland/sundsvalls-kommun-utsatt-for-digitalt-intrang",
+      "published": "2026-12-14",
+      "cves": []
+    },
+    {
+      "title": "Attacks on US state unemployment systems; Social Security cuts state connections",
+      "description": "More than a dozen states report affected portals since Dec 4; Kansas, Maryland, Missouri and Texas were still offline. SSA suspended links to state unemployment systems, Maryland declared an emergency, and a federal criminal probe is open.",
+      "source": "SecurityWeek (AP)",
+      "url": "https://www.securityweek.com/social-security-administration-cuts-off-some-computer-connections-from-states-amid-cyberattacks/",
+      "published": "2026-12-14",
+      "cves": []
+    },
+    {
+      "title": "Five European airlines disclose customer data breaches",
+      "description": "A breach at payment firm APEXX Global exposed ~500,000 Ryanair passengers, ~75,000 Jet2 customers and ~100 at Virgin Atlantic. Wizz Air (password hashes) and LOT Polish Airlines (via a claims-handling provider) reported separate intrusions. No Nordic carriers named.",
+      "source": "SecurityWeek",
+      "url": "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/",
+      "published": "2026-12-14",
+      "cves": []
+    },
+    {
+      "title": "UK blames Russia's FSB Center 16 for June energy-sector attack, sanctions the unit",
+      "description": "The UK said on Dec 14 that FSB Center 16 was \"almost certainly\" behind a June 2026 cyberattack on a British energy organisation, with limited impact. Center 16 was sanctioned with an asset freeze.",
+      "source": "The Record",
+      "url": "https://therecord.media/uk-blames-fsb-for-energy-cyberattack",
+      "published": "2026-12-14",
+      "cves": []
+    },
+    {
+      "title": "EU sanctions IRGC cyber unit Shahid Kaveh over French refrigeration sabotage",
+      "description": "On Dec 14 the EU sanctioned Shahid Kaveh and three individuals over November attacks that disrupted refrigeration at ~700 French supermarkets and hit small hydro plants, causing stock losses and at least 15 fires. Measures: asset freezes and travel bans.",
+      "source": "The Record",
+      "url": "https://therecord.media/iran-cyberattacks-france-eu",
+      "published": "2026-12-14",
+      "cves": []
+    }
+  ],
+  "action": "(1) Patch internet-facing IIS/ASP.NET for NemesIIS CVE-2026-142748 and IIS2Bleed CVE-2026-145705, restart, rotate machineKeys and hunt for webshells. (2) Update Vite (CVE-2026-140097), stop exposing dev servers, and rotate AI-agent, cloud and SSH credentials on exposed hosts. (3) Mitel MiCollab: apply the revised hardening script, block AWV from the internet, hunt for IOCs and reset matching domain passwords. (4) FortiWeb CVE-2026-142383: upgrade to 8.0.6 / 7.6.10 / 7.4.14 / 7.2.13 and restrict the management GUI; public PoC is out."
+}

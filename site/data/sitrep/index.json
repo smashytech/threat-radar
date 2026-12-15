@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-15",
+      "tldr": "Mass exploitation of the NemesIIS ASP.NET flaw (CVE-2026-142748) has now hit dozens of US government bodies and Etherscan, and attackers are planting backdoors through a critical Vite bug to steal Claude Code and Codex credentials. A FortiWeb authentication bypass (CVE-2026-142383, CVSS 9.8) has public exploit code but no known exploitation yet. In Sweden, Atlas Copco took its internet-facing apps offline after a cyberattack, and Sundsvall municipality's email was knocked out by an intrusion.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-14",
       "tldr": "Monday edition (72-hour window). NemesIIS (CVE-2026-142748) exploitation of IIS/ASP.NET servers has escalated to ransomware, and Vite (CVE-2026-140097) and PAN-OS SAML (CVE-2026-0342) flaws are now in CISA KEV. Citrix NetScaler (CVE-2026-141110 and siblings) and IIS2Bleed (CVE-2026-145705) are not yet known to be exploited but need urgent patching. In Sweden, Atlas Copco has an ongoing cyber incident and Bokusgruppen disclosed a breach touching about 2.1 million Bokus email addresses.",
       "items": 10,
