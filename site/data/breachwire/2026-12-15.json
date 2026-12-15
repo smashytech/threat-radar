@@ -1,0 +1,435 @@
+{
+  "date": "2026-12-15",
+  "issue": 114,
+  "window": "2026-12-14",
+  "stats": {
+    "victims": 52,
+    "groups": 19,
+    "countries": 16,
+    "regions": 7
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 3
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 2
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 2
+        },
+        {
+          "country": "Portugal",
+          "flag": "🇵🇹",
+          "count": 1
+        },
+        {
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "United Arab Emirates",
+          "flag": "🇦🇪",
+          "count": 2
+        },
+        {
+          "country": "Israel",
+          "flag": "🇮🇱",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "Rwanda",
+          "flag": "🇷🇼",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Cuba",
+          "flag": "🇨🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "South Korea",
+          "flag": "🇰🇷",
+          "count": 6
+        },
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 1
+        },
+        {
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 11
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Professional services",
+      "count": 13
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 8
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 6
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 6
+    },
+    {
+      "sector": "Other",
+      "count": 6
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 3
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 3
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 3
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 2
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 1
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "2027 Dataleaks",
+      "hits": 15,
+      "countries": [
+        "Australia",
+        "Cuba",
+        "Germany",
+        "Israel",
+        "Japan",
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Not disclosed",
+        "Other",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Akira",
+      "hits": 6,
+      "countries": [
+        "Italy",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Manufacturing & industrial",
+        "Not disclosed",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "MetaEncryptor",
+      "hits": 6,
+      "countries": [
+        "South Korea",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "NightSpire",
+      "hits": 3,
+      "countries": [
+        "Italy",
+        "South Korea",
+        "Spain"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Other",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Osiris",
+      "hits": 3,
+      "countries": [
+        "Rwanda",
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Other",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 3,
+      "countries": [
+        "France",
+        "Portugal"
+      ],
+      "sectors": [
+        "Other",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Booba Project",
+      "hits": 2,
+      "countries": [
+        "France",
+        "United States"
+      ],
+      "sectors": [
+        "Not disclosed",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "BYOD",
+      "hits": 2,
+      "countries": [
+        "Philippines",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "iah6477 (Cinder)",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Not disclosed",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Alduin",
+      "hits": 1,
+      "countries": [
+        "France"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Azur Group",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Gorgona",
+      "hits": 1,
+      "countries": [
+        "Russia"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "HYFLOCK",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "LockBit5",
+      "hits": 1,
+      "countries": [
+        "United Arab Emirates"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "SafePay",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Shiba",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
+    },
+    {
+      "name": "Space Bears",
+      "hits": 1,
+      "countries": [
+        "United Arab Emirates"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "SubRosa",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Syntax",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 7,
+    "claimOnly": 5,
+    "sourcesDisagree": 0,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 60
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 53
+      }
+    ],
+    "merged": 60,
+    "masked": 8,
+    "reposts": 0,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
