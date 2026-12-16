@@ -1,0 +1,423 @@
+{
+  "date": "2026-12-16",
+  "issue": 115,
+  "window": "2026-12-15",
+  "stats": {
+    "victims": 60,
+    "groups": 19,
+    "countries": 15,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 31
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 4
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 3
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 2
+        },
+        {
+          "country": "Netherlands",
+          "flag": "🇳🇱",
+          "count": 1
+        },
+        {
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Jordan",
+          "flag": "🇯🇴",
+          "count": 2
+        },
+        {
+          "country": "Bahrain",
+          "flag": "🇧🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 4
+        },
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 2
+        },
+        {
+          "country": "Chile",
+          "flag": "🇨🇱",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 1
+        },
+        {
+          "country": "Indonesia",
+          "flag": "🇮🇩",
+          "count": 1
+        },
+        {
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Retail & e-commerce",
+      "count": 12
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 8
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 7
+    },
+    {
+      "sector": "Professional services",
+      "count": 7
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 6
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 5
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 4
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 2
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 2
+    },
+    {
+      "sector": "Other",
+      "count": 2
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 1
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "BrainCipher",
+      "hits": 22,
+      "countries": [
+        "United States",
+        "Canada",
+        "Mexico",
+        "Brazil"
+      ],
+      "sectors": [
+        "Professional services",
+        "Healthcare & life sciences",
+        "Retail & e-commerce",
+        "Transportation & logistics",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 5,
+      "countries": [
+        "Italy",
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 4,
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Chile"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Energy, utilities & resources",
+        "Other"
+      ]
+    },
+    {
+      "name": "Sanguis",
+      "hits": 4,
+      "countries": [
+        "Indonesia"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Genesis",
+      "hits": 3,
+      "countries": [
+        "United States",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Manufacturing & industrial",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Handsome Boy Hacking Club",
+      "hits": 3,
+      "countries": [
+        "United States",
+        "Brazil"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Technology & telecom",
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 3,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "EndZone",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Gorgona",
+      "hits": 2,
+      "countries": [
+        "Russia",
+        "Mexico"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 2,
+      "countries": [
+        "Thailand",
+        "United States"
+      ],
+      "sectors": [
+        "Other",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Takahashi",
+      "hits": 2,
+      "countries": [
+        "United States",
+        "France"
+      ],
+      "sectors": [
+        "Professional services",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Bavacai",
+      "hits": 1,
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "LockBit 5.0",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "MedusaLocker",
+      "hits": 1,
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Payload",
+      "hits": 1,
+      "countries": [
+        "Netherlands"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 1,
+      "countries": [
+        "France"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "ScarlettGroup",
+      "hits": 1,
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Spirals",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Syntax",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Professional services"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 6,
+    "claimOnly": 1,
+    "sourcesDisagree": 3,
+    "newGroups": 1
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 60
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 81
+      }
+    ],
+    "merged": 66,
+    "masked": 1,
+    "reposts": 5,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
