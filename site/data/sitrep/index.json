@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-16",
+      "tldr": "CISA added actively exploited VMware vCenter (CVE-2026-123903) and ONLYOFFICE (CVE-2026-142119) auth-bypass/RCE flaws to KEV with a 18 Dec deadline, while a self-spreading worm now mass-exploits NemesIIS (CVE-2026-142748) on IIS servers and a suspected AI agent hit Citrix NetScaler SVM. Oracle Database’s pre-auth \"Oracle24Shell\" (CVE-2026-127507, CVSS 9.8) is not yet exploited but needs urgent patching. In the Nordics, Atlas Copco is handling an ongoing cyber incident, Norway’s Research Council lost data on ~28,000 people via a supplier, and Ekot reports a Volvo Cars data leak.",
+      "items": 10,
+      "emerging": 1,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-15",
       "tldr": "Mass exploitation of the NemesIIS ASP.NET flaw (CVE-2026-142748) has now hit dozens of US government bodies and Etherscan, and attackers are planting backdoors through a critical Vite bug to steal Claude Code and Codex credentials. A FortiWeb authentication bypass (CVE-2026-142383, CVSS 9.8) has public exploit code but no known exploitation yet. In Sweden, Atlas Copco took its internet-facing apps offline after a cyberattack, and Sundsvall municipality's email was knocked out by an intrusion.",
       "items": 10,

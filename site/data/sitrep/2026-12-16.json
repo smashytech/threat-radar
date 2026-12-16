@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-16",
+  "tldr": "CISA added actively exploited VMware vCenter (CVE-2026-123903) and ONLYOFFICE (CVE-2026-142119) auth-bypass/RCE flaws to KEV with a 18 Dec deadline, while a self-spreading worm now mass-exploits NemesIIS (CVE-2026-142748) on IIS servers and a suspected AI agent hit Citrix NetScaler SVM. Oracle Database’s pre-auth \"Oracle24Shell\" (CVE-2026-127507, CVSS 9.8) is not yet exploited but needs urgent patching. In the Nordics, Atlas Copco is handling an ongoing cyber incident, Norway’s Research Council lost data on ~28,000 people via a supplier, and Ekot reports a Volvo Cars data leak.",
+  "emerging": [
+    {
+      "title": "Bex supply-chain attack leaks secrets through public GitHub Actions logs",
+      "description": "On 15 Dec, unsigned commits pushed straight to bex-co/bex’s main branch added hooks that print encoded cloud, Kubernetes, SSH and Terraform credentials into public CI logs, and patched the log redactor, so no outbound connection was needed. Socket says to treat every listed secret as disclosed; treat build logs as an egress channel. (Socket, 15 Dec 2026; also The Hacker News.)",
+      "source": "Socket Research",
+      "url": "https://socket.dev/blog/bex-compromise",
+      "published": "2026-12-15",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "CISA KEV: exploited VMware vCenter and ONLYOFFICE flaws (CVE-2026-123903, CVE-2026-142119)",
+      "description": "Added to KEV 15 Dec (confirmed in catalog); federal deadline 18 Dec. vCenter vmdir auth bypass (CVSS 9.8) let an AI-assisted actor create admin accounts and steal the STS SAML signing key, per Hive Pro. ONLYOFFICE Community Server <12.9.0 on Mono allows unauthenticated RCE via ViewState; upgrade to 12.9.0.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-123903",
+        "CVE-2026-142119"
+      ]
+    },
+    {
+      "title": "\"NemesIIS Autohunt\" worm self-spreads via ASP.NET flaw CVE-2026-142748",
+      "description": "ESET details a worm that scans random /16 ranges and exploits the CVSS 9.8 unauthenticated ASP.NET/IIS RCE, dropping miners, Cobalt Strike and ransomware (Mallox, Weaxor). Huntress counts 3,395+ compromised servers in ~3,066 organisations. Apply December updates and reboot.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html",
+      "published": "2026-12-15",
+      "cves": [
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Suspected AI agent exploits Citrix NetScaler SVM flaw CVE-2026-141110",
+      "description": "Defused Cyber says \"a single AI pentest agent\" rotating across three IPs ran the public PoC for the CVSS 9.4 auth bypass, then spent six hours on recon and config theft. Patch to 14.1-73.64 / 13.1-64.43 and restrict SVM management access. Single source; not in KEV yet.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+      "published": "2026-12-15",
+      "cves": [
+        "CVE-2026-141110"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Oracle24Shell pre-auth RCE in Oracle Database (CVE-2026-127507)",
+      "description": "No exploitation known yet. A CVSS 9.8 memory-corruption bug in XML DB Authorization-header parsing lets unauthenticated attackers run OS commands. Affects 19.3–19.32, 21.3–21.24, 23.4.0–23.26.3. Fix: 19.33+, December update for 21c, 23.26.4+. Found by Theori/Xint (ZDI-26-1268).",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-127507"
+      ]
+    },
+    {
+      "title": "🇸🇪 Atlas Copco hit by ongoing cyber security incident",
+      "description": "Atlas Copco announced on 14 Dec (07:00 CET) that it had detected an ongoing incident, disconnected all internet-facing applications as a precaution and notified authorities. Cause, attacker and any data theft are undisclosed; applications will be restored gradually.",
+      "source": "Atlas Copco press release (Cision)",
+      "url": "https://news.cision.com/atlas-copco/r/cyber-security-incident-remediation-actions-have-been-activated,c4436325",
+      "published": "2026-12-14",
+      "cves": []
+    },
+    {
+      "title": "🇳🇴 Research Council of Norway: application data on ~28,000 people stolen via supplier",
+      "description": "Forskningsrådet said 15 Dec that backup files at former cloud supplier OutSystems, which should have been deleted in September, were stolen; notified 13 Dec, confirmed 14 Dec. Project information and personal data (names, phones, emails) of about 28,000 people affected; own systems not breached.",
+      "source": "Forskningsrådet",
+      "url": "https://www.forskningsradet.no/nyheter/2026/datainnbrudd-hos-leverandor/",
+      "published": "2026-12-15",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Volvo Cars customer and employee ID numbers stolen via IT supplier",
+      "description": "Sveriges Radio Ekot reported 16 Dec, with Volvo Cars confirming, that personal ID numbers and emails of Swedish customers and staff were taken after a 12 Nov breach at an external IT supplier. No count given. Ekot original not directly verified; reported via Carup and NU.se.",
+      "source": "Carup (citing Ekot)",
+      "url": "https://carup.se/volvo-agares-uppgifter-stulna-nytt-dataintrang",
+      "published": "2026-12-16",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Sundsvall Municipality email system hit by digital intrusion",
+      "description": "SVT reported on 14 Dec that an intrusion on Monday forced the municipality to shut down its email servers, cutting off email contact; school email was unaffected. IT director says no sign of data leakage; restored by next morning and reported to IMY and police.",
+      "source": "SVT Nyheter Västernorrland",
+      "url": "https://www.svt.se/nyheter/lokalt/vasternorrland/sundsvalls-kommun-utsatt-for-digitalt-intrang",
+      "published": "2026-12-14",
+      "cves": []
+    },
+    {
+      "title": "RadNet discloses three intrusions exposing patient data",
+      "description": "The US radiology giant told the SEC of attacks in October (eRAD software flaw), November (integration server) and December (DeepHealth cloud). Patient data was exposed in the first two; RadNet cites a \"recent increase in AI-driven attempted cybersecurity intrusions.\" No victim count given.",
+      "source": "The Record",
+      "url": "https://therecord.media/radnet-radiology-company-reports-cyberattacks",
+      "published": "2026-12-15",
+      "cves": []
+    },
+    {
+      "title": "Operation Dystopia disrupts Akira ransomware infrastructure",
+      "description": "Europol/Eurojust-coordinated action with 13 countries, including Sweden and Finland, seized 300+ servers and domains and €3M; a Ukrainian bulletproof-hosting suspect was arrested in Romania. Akira’s leak site remains online.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html",
+      "published": "2026-12-14",
+      "cves": []
+    }
+  ],
+  "action": "(1) Patch VMware vCenter for CVE-2026-123903 and hunt for rogue admin accounts/SAML key theft; upgrade ONLYOFFICE Community Server to 12.9.0+ (CVE-2026-142119). (2) Ensure December .NET/IIS updates for NemesIIS (CVE-2026-142748) are installed and servers rebooted; audit IIS for web shells. (3) Update Citrix NetScaler ADC/Gateway/SVM to 14.1-73.64 or 13.1-64.43 (CVE-2026-141110) and lock down SVM management. (4) Patch Oracle Database for Oracle24Shell (CVE-2026-127507) — not yet exploited, but pre-auth RCE. (5) If you use bex-co repositories or CI, rotate exposed credentials."
+}
