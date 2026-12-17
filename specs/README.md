@@ -36,6 +36,7 @@ the table says so.
 | [026 Risk scores](026-risk-scores) | EPSS (chance of exploitation) and CVSS (severity) on every CVE: chips and a "Most likely exploited" sort on Exploited, chips on the watch list, scores in the lookup ([A1](026-risk-scores/amendments.md): (i) tips that explain them; A2: a "Likely exploited (EPSS 10%+)" filter) | Live; owner's check |
 | [027 Sitrep as a front page](027-sitrep-front-page) | The Sitrep page laid out as a front page: week day tabs, the TL;DR beside a numbered "Action needed today" box, emerging threats with descriptions, a two-column card grid with "Not yet exploited", severity and 🇸🇪-style Nordic chips; the archive folds below | Live; owner's check |
 | [028 Share](028-share) | A Share button in the Exploited CVE dialog, on the CVE lookup, on each Sitrep card and for the whole issue: a ready-to-paste summary plus link, via the phone's share sheet or copied on a computer; no third-party share buttons | Live; owner's check |
+| [029 Breach Wire without the email hop](029-breachwire-collector) | Draft: a script in the site's workflow counts the previous day's leak-site postings from Ransomware.live and RansomLook and publishes the statistics directly; the private email stays, but is no longer the site's source. First step of the data-first remodel (030 Sitrep, 031 Nordic press releases) | Waiting for "go" |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,
