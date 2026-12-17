@@ -1,0 +1,499 @@
+{
+  "date": "2026-12-17",
+  "issue": 116,
+  "window": "2026-12-16",
+  "stats": {
+    "victims": 137,
+    "groups": 18,
+    "countries": 27,
+    "regions": 6
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 55
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 17
+        },
+        {
+          "country": "Denmark",
+          "flag": "🇩🇰",
+          "count": 3
+        },
+        {
+          "country": "Finland",
+          "flag": "🇫🇮",
+          "count": 3
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 2
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 2
+        },
+        {
+          "country": "Greece",
+          "flag": "🇬🇷",
+          "count": 2
+        },
+        {
+          "country": "Netherlands",
+          "flag": "🇳🇱",
+          "count": 2
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 2
+        },
+        {
+          "country": "Andorra",
+          "flag": "🇦🇩",
+          "count": 1
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "United Arab Emirates",
+          "flag": "🇦🇪",
+          "count": 4
+        },
+        {
+          "country": "Israel",
+          "flag": "🇮🇱",
+          "count": 1
+        },
+        {
+          "country": "Kuwait",
+          "flag": "🇰🇼",
+          "count": 1
+        },
+        {
+          "country": "Saudi Arabia",
+          "flag": "🇸🇦",
+          "count": 1
+        },
+        {
+          "country": "Turkey",
+          "flag": "🇹🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 5
+        },
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 2
+        },
+        {
+          "country": "Colombia",
+          "flag": "🇨🇴",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 2
+        },
+        {
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "count": 1
+        },
+        {
+          "country": "South Korea",
+          "flag": "🇰🇷",
+          "count": 1
+        },
+        {
+          "country": "Taiwan",
+          "flag": "🇹🇼",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 7
+        },
+        {
+          "country": "New Zealand",
+          "flag": "🇳🇿",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 16
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Professional services",
+      "count": 34
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 29
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 17
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 17
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 11
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 9
+    },
+    {
+      "sector": "Other",
+      "count": 8
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 4
+    },
+    {
+      "sector": "Education",
+      "count": 3
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 3
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "2027 Dataleaks",
+      "hits": 69,
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "Australia",
+        "Finland",
+        "Brazil",
+        "Germany",
+        "Denmark",
+        "Mexico",
+        "United Arab Emirates",
+        "Switzerland",
+        "Greece",
+        "Israel",
+        "New Zealand",
+        "Turkey"
+      ],
+      "sectors": [
+        "Professional services",
+        "Healthcare & life sciences",
+        "Technology & telecom",
+        "Retail & e-commerce",
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Memory Hole",
+      "hits": 20,
+      "countries": [
+        "United States",
+        "Australia",
+        "Brazil",
+        "Canada",
+        "Switzerland",
+        "Colombia",
+        "France",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom",
+        "Retail & e-commerce",
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Tempest",
+      "hits": 11,
+      "countries": [
+        "United States",
+        "United Kingdom",
+        "India",
+        "Netherlands",
+        "Denmark",
+        "Greece",
+        "South Korea"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Retail & e-commerce",
+        "Technology & telecom",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Genesis",
+      "hits": 6,
+      "countries": [
+        "United States",
+        "Singapore",
+        "Taiwan"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Financial services & insurance",
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "Sanguis",
+      "hits": 6,
+      "countries": [
+        "United Arab Emirates",
+        "Kuwait",
+        "Saudi Arabia"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Other"
+      ]
+    },
+    {
+      "name": "Vortex",
+      "hits": 5,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Anubis",
+      "hits": 3,
+      "countries": [
+        "Italy",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Aurora",
+      "hits": 3,
+      "countries": [
+        "United States",
+        "Andorra"
+      ],
+      "sectors": [
+        "Professional services",
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 3,
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Technology & telecom",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Other"
+      ]
+    },
+    {
+      "name": "Aoqin",
+      "hits": 1,
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "PayoutsKing",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Pear",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "RunSomeWares",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "WallStreet",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "WhiteArmor",
+      "hits": 1,
+      "countries": [
+        "France"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 8,
+    "claimOnly": 18,
+    "sourcesDisagree": 1,
+    "newGroups": 2
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 157
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 164
+      }
+    ],
+    "merged": 164,
+    "masked": 27,
+    "reposts": 0,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
