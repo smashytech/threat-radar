@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-17",
+      "tldr": "Cisco disclosed an actively exploited CVSS 10.0 unauthenticated RCE in the ASA/FTD VPN web server (CVE-2026-131524), and CISA added it to KEV alongside exploited FortiWeb, SAP NetWeaver and IIS2Bleed (HTTP.sys) flaws. Microsoft confirmed a self-spreading worm now exploiting NemesIIS, and Oracle patched the pre-auth Oracle24Shell database RCE (CVE-2026-127507; no exploitation known yet). In Sweden, Sjöbo kommun reported a data intrusion in its IT environment.",
+      "items": 10,
+      "emerging": 1,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-16",
       "tldr": "CISA added actively exploited VMware vCenter (CVE-2026-123903) and ONLYOFFICE (CVE-2026-142119) auth-bypass/RCE flaws to KEV with a 18 Dec deadline, while a self-spreading worm now mass-exploits NemesIIS (CVE-2026-142748) on IIS servers and a suspected AI agent hit Citrix NetScaler SVM. Oracle Database’s pre-auth \"Oracle24Shell\" (CVE-2026-127507, CVSS 9.8) is not yet exploited but needs urgent patching. In the Nordics, Atlas Copco is handling an ongoing cyber incident, Norway’s Research Council lost data on ~28,000 people via a supplier, and Ekot reports a Volvo Cars data leak.",
       "items": 10,

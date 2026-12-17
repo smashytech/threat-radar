@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-17",
+  "tldr": "Cisco disclosed an actively exploited CVSS 10.0 unauthenticated RCE in the ASA/FTD VPN web server (CVE-2026-131524), and CISA added it to KEV alongside exploited FortiWeb, SAP NetWeaver and IIS2Bleed (HTTP.sys) flaws. Microsoft confirmed a self-spreading worm now exploiting NemesIIS, and Oracle patched the pre-auth Oracle24Shell database RCE (CVE-2026-127507; no exploitation known yet). In Sweden, Sjöbo kommun reported a data intrusion in its IT environment.",
+  "emerging": [
+    {
+      "title": "Pendlock Rust backdoor delivers its implant only to operator-approved machines",
+      "description": "Bitdefender found Pendlock in UK and Italian intrusions: the stager waits as \"pending\" until the operator approves the host, then receives an implant re-encrypted and locked to that computer name, defeating sandbox analysis. Kaspersky links it to the AuditTeam extortion group; possible entry via AhsayCBS flaws. (Dec 16, 2026; single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html",
+      "published": "2026-12-16",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Cisco ASA/FTD VPN flaw CVE-2026-131524 (CVSS 10.0) exploited in the wild",
+      "description": "Disclosed Dec 15: unauthenticated root RCE in the VPN web server when SSL VPN or IKEv2 remote-access VPN is enabled. Cisco PSIRT confirms active exploitation; no workaround. CISA added it to KEV on Dec 16. Upgrade to fixed ASA/FTD releases or hotfixes.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisco-discloses-actively-exploited-cvss.html",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-131524"
+      ]
+    },
+    {
+      "title": "FortiWeb CVE-2026-142383 exploited to plant backdoor admin accounts",
+      "description": "Unauthenticated path-traversal auth bypass (CVSS 9.8) exploited since Dec 15 per Lava Security; attackers stole configs and passwords and pivoted behind the WAF. KEV-listed Dec 16. Patch to 8.0.6/7.6.10/7.4.14/7.2.13 and hunt for planted admins — patching doesn't remove them.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-fortiweb-flaw.html",
+      "published": "2026-12-17",
+      "cves": [
+        "CVE-2026-142383"
+      ]
+    },
+    {
+      "title": "SAP NetWeaver CVE-2026-120017 (CVSS 10.0) auth bypass under attack",
+      "description": "Onapsis reports automated attacks abusing the SAML 2.0 Service Provider flaw in NetWeaver AS ABAP to impersonate arbitrary, privileged users without credentials. Only SAML-enabled systems are exposed. Patched in November; CISA added it to KEV Dec 16.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-120017"
+      ]
+    },
+    {
+      "title": "NemesIIS worm confirmed; IIS2Bleed now in KEV; Trend Micro breached",
+      "description": "Microsoft confirmed ESET's \"NemesIIS Autohunt\" worm spreads via CVE-2026-142748; patching doesn't remove infections. CISA added IIS2Bleed (CVE-2026-145705, HTTP.sys) to KEV Dec 16. Trend Micro said a partner-portal server was breached via NemesIIS. CERT-SE urges rotating machine keys.",
+      "source": "The Record",
+      "url": "https://therecord.media/nemesiis-autohunt",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705"
+      ]
+    },
+    {
+      "title": "VMware vCenter and ONLYOFFICE flaws added to KEV",
+      "description": "CISA listed vCenter CVE-2026-123903 (vmdir auth bypass, CVSS 9.8) and ONLYOFFICE Workspace CVE-2026-142119 (unauthenticated command execution, CVSS 9.8) on Dec 15. Hive Pro saw a vCenter attacker steal the SAML signing key. Both patched in November; ONLYOFFICE fix is 12.9.0.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-123903",
+        "CVE-2026-142119"
+      ]
+    },
+    {
+      "title": "CISA KEV batch: Veeam Service Provider Console, F5 BIG-IP and more",
+      "description": "Among 20 KEV additions on Dec 16: Veeam SPC auth bypass and path traversal (CVE-2026-58073/58072), F5 BIG-IP iControl REST (CVE-2026-41225), Claris FileMaker Server (CVE-2026-86934), plus older Zyxel, Next.js, Argo CD and Tomcat bugs. Confirmed in the KEV catalog; check your estate against the list.",
+      "source": "CISA KEV Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-58073",
+        "CVE-2026-41225",
+        "CVE-2026-86934"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Oracle24Shell pre-auth RCE in Oracle Database (CVE-2026-127507)",
+      "description": "CVSS 9.8 XML DB flaw lets unauthenticated attackers with network access (incl. TCP 1521) run OS commands; affects 19c, 21c and 23ai. No exploitation known yet. Fixed in Oracle's Dec 15 CSPU (19.33, 23.26.4); restrict port 1521 meanwhile.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-127507"
+      ]
+    },
+    {
+      "title": "🇸🇪 Sjöbo kommun reports data intrusion in its IT environment",
+      "description": "The municipality itself announced on Dec 16 a \"dataintrång\"; it hasn't said when it occurred. So far no access to personal data is confirmed; only employees may be affected, not residents. Investigation ongoing; no numbers given. (Single source: the municipality's own statement.)",
+      "source": "Sjöbo kommun via Mynewsdesk (Swedish)",
+      "url": "https://www.mynewsdesk.com/se/sjobo/pressreleases/utredning-av-saekerhetsincident-i-it-miljoen-3488708",
+      "published": "2026-12-16",
+      "cves": []
+    },
+    {
+      "title": "Redis engineers' GitHub tokens used to target Linux package-signing key",
+      "description": "Redis confirmed (Dec 16) an attacker pushed secret-dumping workflows to nine repos and reached the job holding the packages.redis.io APT signing key; key rotation underway, no confirmed tampering yet. 8.4 MB of backup data from 26 entry-level databases taken.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
+      "published": "2026-12-16",
+      "cves": []
+    },
+    {
+      "title": "Cyberattack shuts Omaha and Douglas County government offices",
+      "description": "An ongoing attack since Sunday knocked out phones and computers; health, assistance and veterans offices closed, jurors told to stay home, police booking by hand. Officials call it an active criminal investigation; restoration may take days or weeks.",
+      "source": "The Record",
+      "url": "https://therecord.media/omaha-and-county-offices-closed-cyberattack",
+      "published": "2026-12-16",
+      "cves": []
+    }
+  ],
+  "action": "(1) Cisco ASA/FTD with remote-access VPN: upgrade now for CVE-2026-131524 (no workaround). (2) FortiWeb: patch CVE-2026-142383, pull the management UI off the internet, audit for rogue admin accounts. (3) SAP NetWeaver AS ABAP with SAML: apply the November fix for CVE-2026-120017. (4) IIS/.NET: confirm NemesIIS (CVE-2026-142748), IIS2Bleed (CVE-2026-145705) and CVE-2026-105519 fixes, rotate ASP.NET machine keys, rebuild compromised hosts. (5) Patch vCenter CVE-2026-123903 and ONLYOFFICE CVE-2026-142119 (12.9.0). (6) Review the Dec 16 KEV additions, especially Veeam SPC CVE-2026-58073/58072 and F5 BIG-IP CVE-2026-41225. (7) Oracle Database: apply the December CSPU for CVE-2026-127507 and restrict TCP 1521."
+}
