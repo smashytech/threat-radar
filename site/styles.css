@@ -1386,7 +1386,8 @@ details[open] > .archive__summary::before { transform: rotate(45deg); }
 .crt-radar__mine { fill: none; stroke: var(--mine); stroke-width: 1.5; }
 .crt-radar--mine-only .crt-radar__blip:not(.crt-radar__blip--mine) .crt-radar__dot { fill: var(--muted); fill-opacity: 0.35; }
 .crt-radar__blip--kev .crt-radar__dot { fill: var(--alert); }
-.crt-radar__blip--watch .crt-radar__dot { fill: var(--hot); }
+/* Spec 025 A3: "not yet exploited" is a hollow ring, so shape (not only colour) tells it from exploited. */
+.crt-radar__blip--watch .crt-radar__dot { fill: var(--surface); stroke: var(--hot); stroke-width: 1.8; }
 .crt-radar__blip--gang .crt-radar__dot { fill: var(--accent); fill-opacity: 0.85; }
 .crt-radar__blip:hover .crt-radar__dot, .crt-radar__blip:focus-visible .crt-radar__dot { stroke: var(--text); stroke-width: 2; }
 .crt-radar__hit { fill: transparent; }
@@ -1406,7 +1407,7 @@ details[open] > .archive__summary::before { transform: rotate(45deg); }
 .crt-radar__key > span:first-child { flex: 1; }
 .crt-radar__count { color: var(--text); font-variant-numeric: tabular-nums; }
 .crt-radar__key--kev::before { color: var(--alert); }
-.crt-radar__key--watch::before { color: var(--hot); }
+.crt-radar__key--watch::before { color: var(--hot); content: "\25CB"; content: "\25CB" / ""; }
 .crt-radar__key--gang::before { color: var(--accent); }
 .crt-radar__note { margin: 0; font: 12px var(--mono); color: var(--muted); text-align: center; }
 /* The fold-out list: under the headline and the radar, full width, three columns. */

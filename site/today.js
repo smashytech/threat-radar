@@ -14,7 +14,7 @@ import {
 import { readStack } from "./stack-page.js";
 import { normaliseCve } from "./cve-logic.js";
 import { cleanWatch, todayPicks, matchesStack } from "./watch-logic.js";
-import { radarItems, layout, radarCounts, radiusFor, RINGS, SECTORS } from "./radar-logic.js";
+import { radarItems, layout, radarCounts, todayRadius, RINGS } from "./radar-logic.js";
 import { drawScope } from "./radar-draw.js";
 import { cleanScores } from "./scores-logic.js";
 import { scoreChips } from "./score-chips.js";
@@ -185,8 +185,7 @@ async function loadRadar(today) {
 function drawRadar(items) {
   const KIND = { kev: "exploited", watch: "not yet exploited", gang: "gang" };
   drawScope($("crt-radar-scope"), items, {
-    rings: RINGS.map((r) => radiusFor(r.age)),
-    spokes: Object.values(SECTORS).map(([from]) => from),
+    rings: RINGS.map((r) => todayRadius(r.age)),
     ariaLabel: `Threat radar: ${items.length} things from this week`,
     blipClass: (i) => `crt-radar__blip--${i.kind}`,
     labelClass: (i) => `crt-radar__label--${i.kind}`,

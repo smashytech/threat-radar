@@ -1,7 +1,7 @@
 // Spec 025 AC-1: the radar's pure logic. Run: node --test tests/radar.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { radarItems, layout, ageText, SECTORS, MAX_PER_SECTOR, SCOPE } from "../site/radar-logic.js";
+import { radarItems, layout, ageText, todayRadius, MAX_PER_SECTOR, SCOPE } from "../site/radar-logic.js";
 
 const TODAY = "2026-12-10";
 const kev = (cve, dateAdded, vendor = "Microsoft", product = "Exchange Server") => ({ cveID: cve, dateAdded, vendorProject: vendor, product });
@@ -56,31 +56,44 @@ test("odd data is ignored, nothing at all gives no blips", () => {
   assert.deepEqual(radarItems({ kev: [null, { cveID: "x" }, kev("bad", "2026-12-10")], watch: "x", breach: { groups: [{ name: 5 }] }, today: TODAY }), []);
 });
 
-test("layout: each kind in its own sector, closer to the centre is newer, inside the scope", () => {
+test("025 A3: distance is age, with room for the recent days", () => {
+  assert.ok(todayRadius(0) < todayRadius(1) && todayRadius(1) < todayRadius(3) && todayRadius(3) < todayRadius(7));
+  assert.ok(todayRadius(1) - todayRadius(0) > todayRadius(7) - todayRadius(6), "a day near the centre gets more room than one at the edge");
+  assert.ok(todayRadius(7) < SCOPE && todayRadius(99) === todayRadius(7));
+});
+
+test("025 A3: a heavy day (19 of one day + 1 older: the cap of 20) spreads around the whole circle, no overlaps, inside the scope, newer closer", () => {
   const items = radarItems({
-    kev: [kev("CVE-2026-1001", "2026-12-10"), kev("CVE-2026-1002", "2026-12-04")],
-    watch: { entries: [watch("CVE-2026-1009", "2026-12-10")] },
-    breach: { date: "2026-12-10", groups: [{ name: "N0n", hits: 41 }] },
+    kev: [...Array.from({ length: 19 }, (_, n) => kev(`CVE-2026-${2000 + n * 37}`, "2026-12-09")), kev("CVE-2026-1002", "2026-12-04")], // 20: the cap
+    watch: { entries: ["2026-12-10", "2026-12-08", "2026-12-07", "2026-12-05"].map((d, n) => watch(`CVE-2026-90${n}`, d)) },
+    breach: { date: "2026-12-09", groups: ["N0n", "Qilin", "Akira", "SafePay", "Play", "Lynx"].map((name, n) => ({ name, hits: 40 - n * 6 })) },
     today: TODAY,
   });
   const placed = layout(items);
-  for (const p of placed) {
-    const [from, to] = SECTORS[p.kind];
-    let angle = (Math.atan2(p.y, p.x) * 180) / Math.PI;
-    while (angle < from) angle += 360;
-    assert.ok(angle >= from && angle <= to, `${p.id} at ${angle.toFixed(0)}° outside ${from}..${to}`);
+  assert.equal(placed.length, items.length);
+  for (let a = 0; a < placed.length; a++) {
+    const p = placed[a];
     assert.ok(Math.hypot(p.x, p.y) + p.size <= SCOPE, `${p.id} inside the scope`);
+    for (let b = a + 1; b < placed.length; b++) {
+      const q = placed[b];
+      assert.ok(Math.hypot(p.x - q.x, p.y - q.y) >= p.size + q.size, `${p.id} and ${q.id} overlap`);
+    }
   }
-  const [newer, older] = placed.filter((p) => p.kind === "kev");
-  assert.ok(Math.hypot(newer.x, newer.y) < Math.hypot(older.x, older.y));
+  // the 20 of one day use the whole circle, not one third of it
+  const quadrants = new Set(placed.filter((p) => p.kind === "kev" && p.age === 1).map((p) => `${p.x > 0}${p.y > 0}`));
+  assert.equal(quadrants.size, 4);
+  const dist = (p) => Math.hypot(p.x, p.y);
+  const yesterday = placed.filter((p) => p.kind === "kev" && p.age === 1);
+  const old = placed.find((p) => p.id === "CVE-2026-1002");
+  assert.ok(yesterday.every((p) => dist(p) < dist(old)), "yesterday's are all closer than the 6-day-old one");
+  assert.deepEqual(layout(items), placed, "same input, same picture");
 });
 
-test("layout spreads blips of the same age so they don't sit on top of each other", () => {
-  const items = radarItems({ kev: Array.from({ length: 8 }, (_, n) => kev(`CVE-2026-${1001 + n}`, "2026-12-10")), today: TODAY });
-  const placed = layout(items);
-  for (let a = 0; a < placed.length; a++) for (let b = a + 1; b < placed.length; b++) {
-    assert.ok(Math.hypot(placed[a].x - placed[b].x, placed[a].y - placed[b].y) >= 5, `${placed[a].id} and ${placed[b].id} overlap`);
-  }
+test("025 A3: a blip keeps its spot when nothing crowds it", () => {
+  const one = layout(radarItems({ kev: [kev("CVE-2026-1001", "2026-12-10")], today: TODAY }))[0];
+  const again = layout(radarItems({ kev: [kev("CVE-2026-1001", "2026-12-10"), kev("CVE-2026-1002", "2026-12-04")], today: TODAY }))
+    .find((p) => p.id === "CVE-2026-1001");
+  assert.ok(Math.hypot(one.x - again.x, one.y - again.y) < 0.01);
 });
 
 // ---------- Spec 025 A2: the Exploited page's radar (exploited only, last 30 days) ----------

@@ -1,10 +1,12 @@
 // radar-logic.js: the Terminal look's radar on Today (spec 025). Pure logic, no DOM, so Node can test it.
 //
-// Three sectors of a round scope, each a kind of threat:
+// Three kinds of blip on a round scope:
 //   exploited (kev):          vulnerabilities CISA added this week (today and the 6 days before)
 //   not yet exploited (watch): watch-list entries of the last 7 days (spec 023)
 //   gangs (gang):             the 6 most active gangs in the newest Breach Wire
 // Distance from the centre is age (centre = now, edge = 7 days), so newer threats sit closer.
+// Spec 025 A3: direction means nothing; each blip has its own spot anywhere on the circle, and
+// colour and shape (a hollow ring for "not yet exploited") tell the kinds apart.
 import { daysBetween } from "./ui.js";
 import { groupKey } from "./breach-stats-logic.js";
 
@@ -14,9 +16,6 @@ export const GANGS = 6;
 export const SCOPE = 100; // the scope's radius, in the SVG's own units
 const INNER = 12;         // "now" ring
 const OUTER = 92;         // "7 days" ring
-// Sector edges in degrees, 0 = right, clockwise (SVG's y points down): exploited top-right,
-// not yet exploited at the bottom, gangs top-left.
-export const SECTORS = { kev: [-90, 30], watch: [30, 150], gang: [150, 270] };
 export const RINGS = [{ age: 1, label: "24h" }, { age: 3, label: "3d" }, { age: 7, label: "7d" }];
 const CVE = /^CVE-\d{4}-\d{4,}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -73,36 +72,58 @@ export function radiusFor(age, maxAge = MAX_AGE) {
   return INNER + (Math.min(age, maxAge) / maxAge) * (OUTER - INNER);
 }
 
-/** Place every blip: x, y in the scope's units (centre 0,0). Same-age blips spread across their sector. */
-export function layout(items) {
-  const placed = [];
-  for (const kind of Object.keys(SECTORS)) {
-    const [from, to] = SECTORS[kind];
-    const mine = items.filter((i) => i.kind === kind);
-    if (kind === "gang") {
-      // Gangs share one age: spread them along the sector, biggest nearest the centre.
-      mine.forEach((g, n) => {
-        const angle = from + ((to - from) * (n + 0.5)) / mine.length;
-        place(g, angle, radiusFor(g.age) + 8 + n * 6);
-      });
-      continue;
-    }
-    const byAge = new Map();
-    for (const i of mine) byAge.set(i.age, [...(byAge.get(i.age) ?? []), i]);
-    for (const [age, group] of byAge) {
-      group.forEach((item, n) => {
-        const angle = from + 6 + ((to - from - 12) * (n + 0.5)) / group.length;
-        place(item, angle, radiusFor(age) + (n % 2) * 6);
-      });
-    }
-  }
-  return placed;
+/** Spec 025 A3: Today's distance for an age. It grows with the square root of age, so the recent
+ *  days (where most blips are) get room; the centre is still now and the edge 7 days. */
+export function todayRadius(age) {
+  return INNER + Math.sqrt(Math.min(Math.max(age, 0), MAX_AGE) / MAX_AGE) * (OUTER - INNER);
+}
 
-  function place(item, angle, radius) {
-    const r = Math.min(radius, SCOPE - item.size - 1);
-    const a = (angle * Math.PI) / 180;
-    placed.push({ ...item, angle, x: r * Math.cos(a), y: r * Math.sin(a) });
+/** A stable number in [0, 1) from a text (FNV-1a), so a blip always starts from the same spot. */
+function unitHash(text) {
+  let h = 2166136261;
+  for (const ch of String(text)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+  return (h >>> 0) / 4294967296;
+}
+
+const GAP = 1.2; // space kept between two blips' edges
+const PASSES = 150;
+
+/** Place every blip: x, y in the scope's units (centre 0,0). Each starts at its own spot inside its
+ *  day's band, anywhere on the circle; overlapping blips then push each other apart (spec 025 A3). */
+export function layout(items) {
+  const pts = items.map((item) => {
+    const lo = todayRadius(item.age) + item.size;
+    const hi = Math.max(lo, Math.min(todayRadius(item.age + 1), SCOPE) - item.size);
+    const a = unitHash(`${item.kind}:${item.id}`) * 2 * Math.PI;
+    const r = lo + unitHash(`${item.kind}:${item.id}:r`) * (hi - lo);
+    // A crowded day may spill a little past its band, but never past the scope's edge.
+    return { item, lo, hi: Math.min(hi + 6, SCOPE - item.size - 1), x: r * Math.cos(a), y: r * Math.sin(a) };
+  });
+  const clamp = (p) => {
+    const r = Math.hypot(p.x, p.y) || 0.01;
+    const k = Math.min(p.hi, Math.max(p.lo, r)) / r;
+    p.x *= k; p.y *= k;
+  };
+  for (let pass = 0; pass < PASSES; pass += 1) {
+    let moved = false;
+    for (let i = 0; i < pts.length; i += 1) {
+      for (let j = i + 1; j < pts.length; j += 1) {
+        const p = pts[i]; const q = pts[j];
+        const need = p.item.size + q.item.size + GAP;
+        let dx = q.x - p.x; let dy = q.y - p.y;
+        let d = Math.hypot(dx, dy);
+        if (d >= need) continue;
+        if (d < 1e-6) { dx = Math.cos(i + j); dy = Math.sin(i + j); d = 1; } // exactly on top: pick a way out
+        const push = (need - d) / 2 + 0.01;
+        p.x -= (dx / d) * push; p.y -= (dy / d) * push;
+        q.x += (dx / d) * push; q.y += (dy / d) * push;
+        clamp(p); clamp(q);
+        moved = true;
+      }
+    }
+    if (!moved) break;
   }
+  return pts.map(({ item, x, y }) => ({ ...item, angle: (Math.atan2(y, x) * 180) / Math.PI, x, y }));
 }
 
 /** Counts for the legend. */
