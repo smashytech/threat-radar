@@ -92,3 +92,19 @@ test("likely exploited: EPSS 10% or more only, unscored left out", () => {
   assert.deepEqual(likelyExploited(entries, scores).map((e) => e.cveID), ["CVE-2026-1001"]);
   assert.equal(epssBand(LIKELY_EPSS), "high", "same line as the red chip");
 });
+
+// ---------- Spec 026 A3: "Not scored" says why ----------
+import { notScoredText } from "../site/scores-logic.js";
+
+test("026 A3: why a score is missing", () => {
+  const today = "2026-12-17";
+  assert.equal(notScoredText("epss", { published: "2026-12-16", today }), "Not scored yet: FIRST scores new CVEs within a day or two");
+  assert.equal(notScoredText("epss", { published: "2026-12-10", today }), "Not scored yet: FIRST scores new CVEs within a day or two"); // 7 days
+  assert.equal(notScoredText("epss", { published: "2026-12-09", today }), "Not scored");
+  assert.equal(notScoredText("epss", { published: "2026-12-16T15:12:16.406Z", today }), "Not scored yet: FIRST scores new CVEs within a day or two");
+  assert.equal(notScoredText("epss", {}), "Not scored");
+  assert.equal(notScoredText("cvss", { assigner: "Linux" }), "Not scored: the publisher (Linux) gave no CVSS score");
+  assert.equal(notScoredText("cvss", { assigner: "  " }), "Not scored");
+  assert.equal(notScoredText("cvss", {}), "Not scored");
+  assert.equal(notScoredText("cvss", { assigner: "x".repeat(80) }), "Not scored"); // not a short name
+});

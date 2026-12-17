@@ -10,7 +10,7 @@ import { newsIndex } from "../sitrep-logic.js";
 import { OVERDUE_HELP } from "../today-logic.js";
 import { readStack } from "../stack-page.js";
 import { cleanWatch, lookupNote, matchesStack, headStart } from "../watch-logic.js";
-import { cleanScores, epssText, percentileText, cvssText, parseEpssAnswer, cvssFromRecord, EPSS_URL, EPSS_HELP, CVSS_HELP } from "../scores-logic.js";
+import { cleanScores, epssText, percentileText, cvssText, parseEpssAnswer, cvssFromRecord, notScoredText, EPSS_URL, EPSS_HELP, CVSS_HELP } from "../scores-logic.js";
 import { scoreChips } from "../score-chips.js";
 
 const $ = (id) => document.getElementById(id);
@@ -60,13 +60,13 @@ function row(label, value, tip = null) {
 }
 
 /** Spec 026: the risk scores, from scores.json or from the button. */
-function scoresSection(score) {
+function scoresSection(score, why = {}) {
   return el("section", { className: "cve-scores" }, [
     el("h3", { className: "cve-scores__title" }, [document.createTextNode("Risk scores "), el("span", { className: "scores" }, scoreChips(score))]),
     el("dl", { className: "detail__facts" }, [
-      row("Chance of exploitation (EPSS)", score.epss != null ? `${epssText(score.epss).replace("EPSS ", "")} in the next 30 days · ${percentileText(score.pct)}` : "Not scored",
+      row("Chance of exploitation (EPSS)", score.epss != null ? `${epssText(score.epss).replace("EPSS ", "")} in the next 30 days · ${percentileText(score.pct)}` : notScoredText("epss", why),
         infoTip("cve-epss-tip", "What is EPSS?", EPSS_HELP)), // spec 026 A1
-      row("Severity (CVSS)", score.cvss != null ? `${cvssText(score)} · CVSS ${score.v}${score.by ? `, scored by ${score.by}` : ""}` : "Not scored",
+      row("Severity (CVSS)", score.cvss != null ? `${cvssText(score)} · CVSS ${score.v}${score.by ? `, scored by ${score.by}` : ""}` : notScoredText("cvss", why),
         infoTip("cve-cvss-tip", "What is CVSS?", CVSS_HELP)),
     ]),
     el("p", { className: "score-credit" }, [document.createTextNode("EPSS: "), link("FIRST.org ↗", FIRST_EPSS, true),
@@ -130,7 +130,12 @@ async function fetchRecord(id, box, button, needScores = false) {
   const epss = epssWanted ? await epssWanted : null;
   clearTimeout(timer);
   if (shownId !== id) return; // the visitor has moved on to another CVE
-  if (needScores) showFetchedScores(id, epss, result.state === "published" ? cvssFromRecord(recordJson, id) : null);
+  if (needScores) {
+    const published = result.state === "published";
+    // Spec 026 A3: what the record says about why a score may be missing.
+    const why = published ? { published: recordJson.cveMetadata?.datePublished ?? null, assigner: recordJson.cveMetadata?.assignerShortName ?? null } : {};
+    showFetchedScores(id, epss, published ? cvssFromRecord(recordJson, id) : null, why);
+  }
   if (result.state === "missing") return recordMessage(box, "The CVE list has no record for this number yet (it may be reserved).", id);
   if (result.state === "rejected") return recordMessage(box, "The CVE Program rejected this number: it isn't a valid vulnerability record.", id);
   if (result.state !== "published") return recordMessage(box, "Couldn't get the description from the CVE list. Try again later, or", id);
@@ -146,7 +151,7 @@ async function fetchRecord(id, box, button, needScores = false) {
 }
 
 /** Spec 026: the scores the button fetched, shown above the description. */
-function showFetchedScores(id, epss, cvss) {
+function showFetchedScores(id, epss, cvss, why = {}) {
   const slot = $("cve-answer").querySelector(".cve-scores-slot");
   if (!slot) return;
   if (epss?.state === "error" && !cvss) {
@@ -156,7 +161,8 @@ function showFetchedScores(id, epss, cvss) {
   const score = { epss: epss?.state === "scored" ? epss.epss : null, pct: epss?.state === "scored" ? epss.pct : null,
     cvss: cvss?.cvss ?? null, sev: cvss?.sev ?? null, v: cvss?.v ?? null, by: cvss?.by ?? null };
   if (id === shownId) shownScore = score;
-  slot.replaceChildren(scoresSection(score));
+  // Only blame "too new" when FIRST answered without a score, not when asking it failed.
+  slot.replaceChildren(scoresSection(score, epss?.state === "none" ? why : { ...why, published: null }));
 }
 
 /** Spec 023: on the watch list now, or before CISA listed it. */

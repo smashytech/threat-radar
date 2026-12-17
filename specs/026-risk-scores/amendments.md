@@ -23,3 +23,13 @@
   - Its (i) sits outside the checkbox's label (see A1's fix), so only the (i) opens it.
 - **Check:** only 10%+ entries stay; the combinations; Clear filters; the tip opens only from its (i) and stays on screen.
 - **Verified 2026-12-12:** `tests/scores.test.mjs` (`likelyExploited`: 10% in, 9.99% out, unscored out; the same line as the red chip). [`browser-check.py`](browser-check.py): hovering the checkbox doesn't open the tip; ticking it leaves only the fixture's 10%+ entry; its (i) explains the 10% line and stays on screen at 360 px; "Clear filters" unticks it and restores the count; 87 checks in light, dark and Terminal, all pass.
+
+## A3 · "Not scored" says why, on the CVE lookup (2026-12-17)
+
+- **Request:** the owner looked up CVE-2026-145930 (a Linux kernel bug published the day before) and asked "it didn't show in the cve lookup. Why? am i missing some source?" (09:20). The lookup worked, but both scores read "Not scored", which looked broken. Advice: say why. The owner: "yeah go ahead" (09:26) to the two wordings below.
+- **Decision** (on the CVE lookup, after the visitor fetches the record; elsewhere "Not scored" stays):
+  - EPSS missing and the CVE published within the last 7 days: **"Not scored yet: FIRST scores new CVEs within a day or two"**.
+  - CVSS missing from the record (neither the publisher nor CISA gave one): **"Not scored: the publisher (<assigner>) gave no CVSS score"**, with the record's own short name for the publisher (e.g. "Linux").
+  - Otherwise, or when the publish date or publisher isn't known: "Not scored", as before.
+- **Check:** a test for each wording and for the plain fallback; the browser shows the new wordings for a record like CVE-2026-145930.
+- **Verified 2026-12-17:** `tests/scores.test.mjs` (`notScoredText`: published yesterday, 7 days, 8 days, a full timestamp, unknown date; publisher named, blank, missing, implausibly long). [`a3-check.py`](a3-check.py) serves the real CVE-2026-145930 record and FIRST's answers to the page: a fresh CVE shows both new wordings ("…(Linux) gave no CVSS score"); an old one shows "Not scored"; when FIRST fails, EPSS isn't blamed on age, and with no CVSS either the existing "Couldn't get the risk scores right now" stays; 1280 and 360 px; 12 checks, all pass. 026 (87) and 028 (108) checks pass; all 280 JS tests pass.

@@ -115,3 +115,16 @@ export function cvssFromRecord(rec, id) {
   }
   return null;
 }
+
+/** Spec 026 A3: why a score is missing, when the lookup knows. kind "epss" or "cvss";
+ *  published (ISO date or timestamp) and assigner (the record's short name) come from the fetched record. */
+export function notScoredText(kind, { published = null, assigner = null, today = new Date().toISOString().slice(0, 10) } = {}) {
+  if (kind === "epss" && typeof published === "string" && /^\d{4}-\d{2}-\d{2}/.test(published)) {
+    const days = (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${published.slice(0, 10)}T00:00:00Z`)) / 86400000;
+    if (days >= 0 && days <= 7) return "Not scored yet: FIRST scores new CVEs within a day or two";
+  }
+  if (kind === "cvss" && typeof assigner === "string" && assigner.trim() && assigner.trim().length <= 40) {
+    return `Not scored: the publisher (${assigner.trim()}) gave no CVSS score`;
+  }
+  return "Not scored";
+}
