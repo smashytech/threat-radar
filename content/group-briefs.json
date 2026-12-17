@@ -99,6 +99,10 @@
   "name": "SafePay",
   "brief": "Ransomware group active since late 2024 that runs attacks in-house, without affiliates. Often enters via Cisco firewalls and stolen VPN logins."
  },
+ "silentransomgroup": {
+  "name": "SilentRansomGroup",
+  "brief": "Data-theft extortion group active since 2022, also called Luna Moth. Poses as IT support by phone to get remote access, then steals files without encrypting."
+ },
  "soul": {
   "name": "Soul",
   "brief": "Site first seen in November 2026, posting company profiles without proof of stolen data. Its claims are unverified."

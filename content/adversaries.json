@@ -564,5 +564,110 @@
     "url": "https://attack.mitre.org/groups/G1058/"
    }
   ]
+ },
+ "silentransomgroup": {
+  "aliases": [
+   "Luna Moth",
+   "Chatty Spider",
+   "UNC3753"
+  ],
+  "techniques": [
+   {
+    "id": "T1566",
+    "name": "Phishing"
+   },
+   {
+    "id": "T1598.004",
+    "name": "Spearphishing Voice"
+   },
+   {
+    "id": "T1219",
+    "name": "Remote Access Tools"
+   },
+   {
+    "id": "T1078",
+    "name": "Valid Accounts"
+   },
+   {
+    "id": "T1560",
+    "name": "Archive Collected Data"
+   },
+   {
+    "id": "T1530",
+    "name": "Data from Cloud Storage"
+   },
+   {
+    "id": "T1567",
+    "name": "Exfiltration Over Web Service"
+   },
+   {
+    "id": "T1052.001",
+    "name": "Exfiltration over USB"
+   },
+   {
+    "id": "T1657",
+    "name": "Financial Theft"
+   }
+  ],
+  "sources": [
+   {
+    "title": "FBI FLASH: Silent Ransom Group impersonating IT personnel (May 2026)",
+    "url": "https://www.ic3.gov/CSA/2026/260526.pdf"
+   },
+   {
+    "title": "FBI PIN: Silent Ransom Group targeting law firms (May 2025)",
+    "url": "https://www.ic3.gov/CSA/2025/250523.pdf"
+   }
+  ]
+ },
+ "interlock": {
+  "techniques": [
+   {
+    "id": "T1189",
+    "name": "Drive-by Compromise"
+   },
+   {
+    "id": "T1204.004",
+    "name": "Malicious Copy and Paste"
+   },
+   {
+    "id": "T1059.001",
+    "name": "PowerShell"
+   },
+   {
+    "id": "T1555.003",
+    "name": "Credentials from Web Browsers"
+   },
+   {
+    "id": "T1558.003",
+    "name": "Kerberoasting"
+   },
+   {
+    "id": "T1021.001",
+    "name": "Remote Desktop Protocol"
+   },
+   {
+    "id": "T1219",
+    "name": "Remote Access Tools"
+   },
+   {
+    "id": "T1567.002",
+    "name": "Exfiltration to Cloud Storage"
+   },
+   {
+    "id": "T1486",
+    "name": "Data Encrypted for Impact"
+   },
+   {
+    "id": "T1657",
+    "name": "Financial Theft"
+   }
+  ],
+  "sources": [
+   {
+    "title": "CISA #StopRansomware: Interlock Ransomware (AA25-203A)",
+    "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a"
+   }
+  ]
  }
 }
