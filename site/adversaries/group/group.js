@@ -25,23 +25,23 @@ function dailyChart(group, to) {
   const step = Math.max(5, Math.min(10, Math.floor((($("g-chart").clientWidth || 598) + 2) / slots.length)));
   const gap = step >= 8 ? 2 : 1, w = step - gap, h = 96, top = 18, bottom = 22;
   const width = slots.length * (w + gap) - gap;
-  const svg = svgEl("svg", { class: "adv-chart__svg", viewBox: `0 0 ${width} ${top + h + bottom}`, width, height: top + h + bottom,
+  const svg = svgEl("svg", { class: "actor-chart__svg", viewBox: `0 0 ${width} ${top + h + bottom}`, width, height: top + h + bottom,
     role: "img", "aria-label": dailySummary(slots, formatShortDay) });
   const max = Math.max(1, peak?.claims ?? 0);
   slots.forEach((s, i) => {
     const x = i * (w + gap);
     if (!s.claims) {
-      svg.append(svgEl("rect", { class: "adv-daily__empty", x, y: top + h - 1, width: w, height: 1 }));
+      svg.append(svgEl("rect", { class: "actor-daily__empty", x, y: top + h - 1, width: w, height: 1 }));
       return;
     }
     const bh = Math.max(2, Math.round((s.claims / max) * h));
-    svg.append(svgEl("rect", { class: "adv-bar", x, y: top + h - bh, width: w, height: bh, rx: 1.5 }, ));
-    if (s === peak) svg.append(svgEl("text", { class: "adv-chart__value", x: x + w / 2, y: top + h - bh - 5, "text-anchor": "middle" }, String(s.claims)));
+    svg.append(svgEl("rect", { class: "actor-bar", x, y: top + h - bh, width: w, height: bh, rx: 1.5 }, ));
+    if (s === peak) svg.append(svgEl("text", { class: "actor-chart__value", x: x + w / 2, y: top + h - bh - 5, "text-anchor": "middle" }, String(s.claims)));
   });
   for (const i of [0, Math.floor((slots.length - 1) / 2), slots.length - 1]) {
     const anchor = i === 0 ? "start" : i === slots.length - 1 ? "end" : "middle";
     const x = i === 0 ? 0 : i === slots.length - 1 ? width : i * (w + gap) + w / 2;
-    svg.append(svgEl("text", { class: "adv-chart__label", x, y: top + h + 17, "text-anchor": anchor }, formatShortDay(slots[i].date)));
+    svg.append(svgEl("text", { class: "actor-chart__label", x, y: top + h + 17, "text-anchor": anchor }, formatShortDay(slots[i].date)));
   }
   return svg;
 }
@@ -49,31 +49,31 @@ function dailyChart(group, to) {
 function rows(list) {
   if (!list.length) return [el("li", { className: "muted", text: "Not recorded." })];
   const max = Math.max(...list.map((r) => r.days));
-  return list.map((r) => el("li", { className: "adv-row" }, [
-    el("span", { className: "adv-row__name", text: r.name }),
+  return list.map((r) => el("li", { className: "actor-row" }, [
+    el("span", { className: "actor-row__name", text: r.name }),
     (() => {
-      const svg = svgEl("svg", { class: "adv-row__bar", viewBox: "0 0 100 8", preserveAspectRatio: "none", "aria-hidden": "true" });
-      svg.append(svgEl("rect", { class: "adv-row__track", x: 0, y: 0, width: 100, height: 8, rx: 4 }));
-      svg.append(svgEl("rect", { class: "adv-bar", x: 0, y: 0, width: Math.max(4, (100 * r.days) / max), height: 8, rx: 4 }));
+      const svg = svgEl("svg", { class: "actor-row__bar", viewBox: "0 0 100 8", preserveAspectRatio: "none", "aria-hidden": "true" });
+      svg.append(svgEl("rect", { class: "actor-row__track", x: 0, y: 0, width: 100, height: 8, rx: 4 }));
+      svg.append(svgEl("rect", { class: "actor-bar", x: 0, y: 0, width: Math.max(4, (100 * r.days) / max), height: 8, rx: 4 }));
       return svg;
     })(),
-    el("span", { className: "adv-row__n", text: `${r.days} day${r.days === 1 ? "" : "s"}` }),
+    el("span", { className: "actor-row__n", text: `${r.days} day${r.days === 1 ? "" : "s"}` }),
   ]));
 }
 
 function renderHowIn(group, vendors) {
   const mine = stackCves(group, vendors);
   if (group.cves?.length) {
-    $("g-cves").replaceChildren(...group.cves.map((c) => el("li", { className: "adv-cve" }, [
-      el("span", { className: "adv-cve__id mono", text: c.id }),
-      el("span", { className: "adv-cve__what", text: `${c.vendor} ${c.product}` }),
+    $("g-cves").replaceChildren(...group.cves.map((c) => el("li", { className: "actor-cve" }, [
+      el("span", { className: "actor-cve__id mono", text: c.id }),
+      el("span", { className: "actor-cve__what", text: `${c.vendor} ${c.product}` }),
       ...(mine.has(c.id) ? [el("span", { className: "badge badge--mine", text: "Your stack" })] : []),
-      el("a", { className: "adv-cve__link", text: "Look up →", attrs: { href: `../../cve/?id=${encodeURIComponent(c.id)}`, "aria-label": `Look up ${c.id}` } }),
+      el("a", { className: "actor-cve__link", text: "Look up →", attrs: { href: `../../cve/?id=${encodeURIComponent(c.id)}`, "aria-label": `Look up ${c.id}` } }),
     ])));
     $("g-cves-wrap").hidden = false;
   }
   if (group.techniques?.length) {
-    $("g-tech").replaceChildren(...group.techniques.map((t) => el("li", { className: "chip adv-tech__chip" }, [
+    $("g-tech").replaceChildren(...group.techniques.map((t) => el("li", { className: "chip actor-tech__chip" }, [
       externalLink(`${t.id} ${t.name}`, attackUrl(t.id)),
     ])));
     $("g-tech-wrap").hidden = false;

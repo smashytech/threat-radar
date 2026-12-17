@@ -49,39 +49,39 @@ with sync_playwright() as p:
         pg.on("request", lambda r: not r.url.startswith(B) and not r.url.startswith("data:") and ext.append(r.url))
 
         # Overview
-        settle(pg, B + "adversaries/", "#adv-cards li")
+        settle(pg, B + "adversaries/", "#actor-cards li")
         with_brief = [g for g in DATA["groups"] if g.get("brief")]
-        ok(f"{tag} overview: a card per gang with a brief", pg.locator("#adv-cards > li").count() == len(with_brief))
-        ok(f"{tag} overview: every other gang listed", pg.locator("#adv-others li").count() == len(DATA["groups"]) - len(with_brief))
+        ok(f"{tag} overview: a card per gang with a brief", pg.locator("#actor-cards > li").count() == len(with_brief))
+        ok(f"{tag} overview: every other gang listed", pg.locator("#actor-others li").count() == len(DATA["groups"]) - len(with_brief))
         first = max((g for g in with_brief if g["type"] != "state"), key=lambda g: (g["last30"], g["claims"]))
         ok(f"{tag} overview: busiest first, numbers match the file",
-           pg.inner_text("#adv-cards > li:first-child .adv-card__name") == first["name"]
-           and pg.inner_text("#adv-cards > li:first-child .adv-card__total strong").replace(" ", "").replace("\xa0", "").replace(",", "").replace(" ", "") == str(first["last30"]))
+           pg.inner_text("#actor-cards > li:first-child .actor-card__name") == first["name"]
+           and pg.inner_text("#actor-cards > li:first-child .actor-card__total strong").replace(" ", "").replace("\xa0", "").replace(",", "").replace(" ", "") == str(first["last30"]))
         # Amendment A1: the big number is the sort key, so it never increases down the page
-        nums = [int("".join(ch for ch in t if ch.isdigit())) for t in pg.locator("#adv-cards .adv-card__total strong").all_inner_texts()]
+        nums = [int("".join(ch for ch in t if ch.isdigit())) for t in pg.locator("#actor-cards .actor-card__total strong").all_inner_texts()]
         ok(f"{tag} A1: Most active numbers never increase", nums == sorted(nums, reverse=True) and len(nums) > 5)
-        pg.select_option("#adv-sort", "newest")
-        gangs = [x for x in pg.locator("#adv-cards .adv-card__foot span").all_inner_texts() if "since" in x]
+        pg.select_option("#actor-sort", "newest")
+        gangs = [x for x in pg.locator("#actor-cards .actor-card__foot span").all_inner_texts() if "since" in x]
         starts = [("since records began" in x) for x in gangs]
         ok(f"{tag} A1: Newest: day-one gangs after the dated ones", starts == sorted(starts) and any(starts) and not all(starts))
         dated = [g["firstSeen"] for g in sorted((g for g in DATA["groups"] if g.get("brief") and g["type"] != "state" and g["firstSeen"] != DATA["from"]), key=lambda g: g["firstSeen"], reverse=True)]
-        shown = [n for n in pg.locator("#adv-cards .adv-card__name").all_inner_texts()][:len(dated)]
+        shown = [n for n in pg.locator("#actor-cards .actor-card__name").all_inner_texts()][:len(dated)]
         ok(f"{tag} A1: Newest: dates never increase", [BY_NAME[n]["firstSeen"] for n in shown] == dated)
-        pg.select_option("#adv-sort", "az")
-        names = pg.locator("#adv-cards .adv-card__name").all_inner_texts()
+        pg.select_option("#actor-sort", "az")
+        names = pg.locator("#actor-cards .actor-card__name").all_inner_texts()
         ok(f"{tag} sort A–Z", names == sorted(names, key=str.lower))
-        pg.select_option("#adv-sort", "active")
-        pg.click(".adv-filter[data-filter=mine]")
-        ok(f"{tag} 'Targets your stack' with no stack: link to My stack", pg.is_visible("#adv-empty a[href='../exploited/#mystack']"))
+        pg.select_option("#actor-sort", "active")
+        pg.click(".actor-filter[data-filter=mine]")
+        ok(f"{tag} 'Targets your stack' with no stack: link to My stack", pg.is_visible("#actor-empty a[href='../exploited/#mystack']"))
         pg.evaluate(f"localStorage.setItem('threat-radar.presets.v1', {json.dumps(STACK)})")
-        settle(pg, B + "adversaries/", "#adv-cards li")
-        pg.click(".adv-filter[data-filter=mine]")
+        settle(pg, B + "adversaries/", "#actor-cards li")
+        pg.click(".actor-filter[data-filter=mine]")
         ok(f"{tag} 'Targets your stack' (SonicWall) shows exactly the gangs with a SonicWall flaw ({', '.join(SONICWALL)})",
-           sorted(pg.locator("#adv-cards .adv-card__name").all_inner_texts()) == SONICWALL and "Akira" in SONICWALL)
-        ok(f"{tag} filter button state", pg.get_attribute(".adv-filter[data-filter=mine]", "aria-pressed") == "true")
+           sorted(pg.locator("#actor-cards .actor-card__name").all_inner_texts()) == SONICWALL and "Akira" in SONICWALL)
+        ok(f"{tag} filter button state", pg.get_attribute(".actor-filter[data-filter=mine]", "aria-pressed") == "true")
         if w == 1280 and theme == "dark":
-            pg.click(".adv-filter[data-filter=all]")
-            pg.screenshot(path="/tmp/adv-overview-1280.png", full_page=False)
+            pg.click(".actor-filter[data-filter=all]")
+            pg.screenshot(path="/tmp/actor-overview-1280.png", full_page=False)
         ok(f"{tag} overview: no sideways scroll", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         tops = pg.eval_on_selector_all(".site-nav > *", "els => els.map(e => Math.round(e.getBoundingClientRect().top))")
         ok(f"{tag} menu on one line", len(set(tops)) == 1)
@@ -92,9 +92,9 @@ with sync_playwright() as p:
         ok(f"{tag} profile: name, brief, ATT&CK", pg.inner_text("#g-name") == "Akira" and pg.inner_text("#g-brief") == a["brief"]
            and "G1024" in pg.inner_text("#g-aka"))
         # Spec 020: daily chart (60 slots, peak matches the file) and rank lines instead of the monthly chart
-        slots = pg.locator("#g-chart rect.adv-bar").count() + pg.locator("#g-chart rect.adv-daily__empty").count()
+        slots = pg.locator("#g-chart rect.actor-bar").count() + pg.locator("#g-chart rect.actor-daily__empty").count()
         ok(f"{tag} 020: daily chart has 60 day slots", slots == 60)
-        ok(f"{tag} 020: peak label matches the file", pg.text_content("#g-chart text.adv-chart__value") == str(max(a["daily"].values())))
+        ok(f"{tag} 020: peak label matches the file", pg.text_content("#g-chart text.actor-chart__value") == str(max(a["daily"].values())))
         ok(f"{tag} 020: chart has a summary for screen readers", pg.get_attribute("#g-chart svg", "aria-label").startswith("Last 60 days:"))
         now = DATA["to"][:7]
         ok(f"{tag} 020: rank this month matches the file", f"#{a['ranks'][now]['rank']} of {a['ranks'][now]['of']}" in pg.inner_text("#g-facts"))
@@ -105,14 +105,14 @@ with sync_playwright() as p:
         ok(f"{tag} profile: techniques link to MITRE", pg.locator("#g-tech a[href^='https://attack.mitre.org/techniques/']").count() == len(a["techniques"]))
         ok(f"{tag} profile: sources are https links", pg.locator("#g-sources a").count() == len(a["sources"])
            and all(h.startswith("https://") for h in pg.eval_on_selector_all("#g-sources a", "els => els.map(e => e.href)")))
-        ok(f"{tag} profile: sectors and countries as days", pg.locator("#g-sectors .adv-row").count() == len(a["sectors"])
-           and pg.locator("#g-countries .adv-row").count() == len(a["countries"]) and "day" in pg.inner_text("#g-sectors"))
+        ok(f"{tag} profile: sectors and countries as days", pg.locator("#g-sectors .actor-row").count() == len(a["sectors"])
+           and pg.locator("#g-countries .actor-row").count() == len(a["countries"]) and "day" in pg.inner_text("#g-sectors"))
         ok(f"{tag} profile: issue links", pg.locator("#g-issues a").count() == min(12, len(a["issues"])))
         ok(f"{tag} profile: Rising badge matches the file", (pg.locator("#g-tags .badge--new").count() == 1) == a["rising"])
         if w == 1280 and theme == "dark":
-            pg.screenshot(path="/tmp/adv-profile-1280.png", full_page=True)
+            pg.screenshot(path="/tmp/actor-profile-1280.png", full_page=True)
         if w == 390:
-            pg.screenshot(path="/tmp/adv-profile-390.png", full_page=True)
+            pg.screenshot(path="/tmp/actor-profile-390.png", full_page=True)
         ok(f"{tag} profile: no sideways scroll", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         pg.click("#g-cves li:has-text('CVE-2024-40766') a")
         pg.wait_for_url("**/cve/?id=CVE-2024-40766")
@@ -151,7 +151,7 @@ with sync_playwright() as p:
         settle(pg, B + "sitrep/", ".site-nav__toggle")
         pg.locator(".site-nav__toggle").nth(1).click()
         pg.click(".site-nav__menu-link:has-text('Adversaries')")
-        pg.wait_for_selector("#adv-cards li")
+        pg.wait_for_selector("#actor-cards li")
         ok(f"{tag} menu: Breaches ▾ → Adversaries; Breaches marked as the section",
            pg.locator(".site-nav__link--section").inner_text().startswith("Breaches"))
 
@@ -170,16 +170,16 @@ with sync_playwright() as p:
         pg = ctx.new_page()
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
-        settle(pg, B + "adversaries/", "#adv-cards li")
-        pg.click(".adv-filter[data-filter=state]")
-        names = pg.locator("#adv-cards .adv-card__name").all_inner_texts()
+        settle(pg, B + "adversaries/", "#actor-cards li")
+        pg.click(".actor-filter[data-filter=state]")
+        names = pg.locator("#actor-cards .actor-card__name").all_inner_texts()
         ok(f"[{w}] State-backed filter shows exactly the state groups", sorted(names) == sorted(g["name"] for g in states))
-        ok(f"[{w}] state cards say who attributed them", pg.locator("#adv-cards .adv-card__attr").count() == len(states)
-           and "Attributed by" in pg.inner_text("#adv-cards .adv-card__attr >> nth=0"))
-        pg.click(".adv-filter[data-filter=ransom]")
-        ok(f"[{w}] gang filter leaves state groups out", not set(pg.locator("#adv-cards .adv-card__name").all_inner_texts()) & {g["name"] for g in states})
-        pg.click(".adv-filter[data-filter=all]")
-        cards = pg.locator("#adv-cards .adv-card__name").all_inner_texts()
+        ok(f"[{w}] state cards say who attributed them", pg.locator("#actor-cards .actor-card__attr").count() == len(states)
+           and "Attributed by" in pg.inner_text("#actor-cards .actor-card__attr >> nth=0"))
+        pg.click(".actor-filter[data-filter=ransom]")
+        ok(f"[{w}] gang filter leaves state groups out", not set(pg.locator("#actor-cards .actor-card__name").all_inner_texts()) & {g["name"] for g in states})
+        pg.click(".actor-filter[data-filter=all]")
+        cards = pg.locator("#actor-cards .actor-card__name").all_inner_texts()
         ok(f"[{w}] Most active: state groups after the gangs", cards[-len(states):] == sorted((g["name"] for g in states), key=str.lower))
         g = BY["apt29"]
         settle(pg, B + "adversaries/group/?g=apt29", "#g-profile:not([hidden])")
@@ -190,10 +190,10 @@ with sync_playwright() as p:
            and pg.locator("#g-news a").count() == len(g["news"]))
         ok(f"[{w}] state profile: no sideways scroll", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
         if w == 1280:
-            pg.screenshot(path="/tmp/adv-state-1280.png", full_page=True)
-            settle(pg, B + "adversaries/", "#adv-cards li")
-            pg.click(".adv-filter[data-filter=state]")
-            pg.screenshot(path="/tmp/adv-state-cards-1280.png")
+            pg.screenshot(path="/tmp/actor-state-1280.png", full_page=True)
+            settle(pg, B + "adversaries/", "#actor-cards li")
+            pg.click(".actor-filter[data-filter=state]")
+            pg.screenshot(path="/tmp/actor-state-cards-1280.png")
         ok(f"[{w}] step 2: no page errors", not errs)
         ctx.close()
 
@@ -208,8 +208,8 @@ with sync_playwright() as p:
     pg = ctx.new_page()
     pg.route("**/adversaries.json", lambda r: r.fulfill(status=404))
     pg.goto(B + "adversaries/")
-    pg.wait_for_selector("#adv-error:not([hidden])")
-    ok("data missing: overview says so", "Couldn't load" in pg.inner_text("#adv-error"))
+    pg.wait_for_selector("#actor-error:not([hidden])")
+    ok("data missing: overview says so", "Couldn't load" in pg.inner_text("#actor-error"))
     br.close()
 srv.terminate()
 

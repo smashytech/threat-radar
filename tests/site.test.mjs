@@ -121,3 +121,39 @@ test("spec 014: the four JavaScript pages carry the no-JavaScript note; Feeds do
   assert.doesNotMatch(feeds, /noscript-note/);
   assert.match(readFileSync(join(SITE, "noscript.css"), "utf8"), /\.needs-js\s*\{\s*display:\s*none\s*!important;?\s*\}/);
 });
+
+// Spec 018 A2: ad blockers hide elements by class or id name, whatever is in them. The adversaries pages
+// used "adv-" (for "adversaries") and vanished behind an ad blocker. Keep every name clear of ad words.
+const AD_NAME = /^(ad|ads|adv|advert\w*|banner\w*|sponsor\w*|promo\w*)([-_]|$)/i;
+
+function namesIn(path) {
+  const src = readFileSync(path, "utf8");
+  const names = [];
+  const add = (text) => names.push(...String(text).split(/\s+/).filter(Boolean));
+  if (path.endsWith(".html")) {
+    for (const m of withoutHtmlComments(src).matchAll(/\b(?:class|id)="([^"]*)"/g)) add(m[1]);
+  } else if (path.endsWith(".css")) {
+    for (const m of src.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/[.#](-?[_a-zA-Z][\w-]*)/g)) add(m[1]);
+  } else {
+    const code = codeOnly(src);
+    for (const m of code.matchAll(/\b(?:className|id)\s*:\s*[`"']([^`"']*)[`"']/g)) add(m[1].replace(/\$\{[^}]*\}/g, ""));
+    for (const m of code.matchAll(/classList\.(?:add|toggle|remove)\(\s*[`"']([^`"']*)[`"']/g)) add(m[1]);
+    for (const m of code.matchAll(/\b(?:getElementById|querySelector(?:All)?|\$)\(\s*[`"']([^`"']*)[`"']/g)) {
+      for (const n of m[1].matchAll(/(?:^|[.#\s])(-?[_a-zA-Z][\w-]*)/g)) add(n[1]);
+    }
+  }
+  return names;
+}
+
+test("018 A2: no class or id that ad blockers hide (ad-, ads, adv, advert, banner, sponsor, promo)", () => {
+  const bad = [];
+  for (const path of [...htmlFiles, ...jsFiles, join(SITE, "styles.css")]) {
+    for (const name of namesIn(path)) if (AD_NAME.test(name)) bad.push(`${label(path)}: ${name}`);
+  }
+  assert.deepEqual([...new Set(bad)], []);
+});
+
+test("018 A2: the ad-name check catches what it should, and only that", () => {
+  for (const n of ["adv-box", "ad-slot", "ads", "ads-top", "advert", "advertisement-x", "banner", "banner-top", "sponsored", "promo_box"]) assert.ok(AD_NAME.test(n), n);
+  for (const n of ["actor-box", "adversaries", "address", "adoption", "badge", "header-linkedin", "radar", "shadow"]) assert.ok(!AD_NAME.test(n), n);
+});

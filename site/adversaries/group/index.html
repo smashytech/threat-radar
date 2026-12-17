@@ -75,11 +75,11 @@
   <div class="masthead masthead--compact">
     <div class="masthead__inner masthead__inner--text">
       <div class="masthead__text">
-        <p class="adv-back"><a href="../">← All adversaries</a></p>
-        <p class="adv-tags" id="g-tags"></p>
+        <p class="actor-back"><a href="../">← All adversaries</a></p>
+        <p class="actor-tags" id="g-tags"></p>
         <h1 id="g-name">Group profile</h1>
-        <p class="adv-aka muted" id="g-aka" hidden></p>
-        <p class="adv-attr" id="g-attr" hidden></p>
+        <p class="actor-aka muted" id="g-aka" hidden></p>
+        <p class="actor-attr" id="g-attr" hidden></p>
         <p class="lede" id="g-brief" hidden></p>
         <noscript><p class="notice noscript-note">Threat Radar builds this page with JavaScript, from this site only (no trackers). Turn it on to see it, or follow the same data in a feed reader: <a href="../../feeds/">Feeds</a>.</p></noscript>
       </div>
@@ -87,56 +87,56 @@
   </div>
 
   <!-- Spec 018: one page for every group, chosen by ?g=<key>. No victim names. -->
-  <main class="page adv-page needs-js" id="g-main">
+  <main class="page actor-page needs-js" id="g-main">
     <p class="notice" id="g-error" role="alert" hidden></p>
-    <section class="adv-missing" id="g-missing" hidden>
+    <section class="actor-missing" id="g-missing" hidden>
       <h2 class="section-title">No group by that name</h2>
       <p>It may be misspelt, or it hasn't appeared in Breach Wire. <a href="../">See all adversaries</a>.</p>
     </section>
 
-    <div class="adv-profile" id="g-profile" hidden>
-      <div class="adv-profile__main">
-        <section class="adv-box" id="g-activity" aria-labelledby="g-activity-title">
-          <h2 class="adv-box__title" id="g-activity-title">Activity</h2>
-          <dl class="adv-facts" id="g-facts"></dl>
-          <figure class="adv-chart">
-            <figcaption class="adv-chart__title">Claims on its leak site per day, last 60 days</figcaption>
+    <div class="actor-profile" id="g-profile" hidden>
+      <div class="actor-profile__main">
+        <section class="actor-box" id="g-activity" aria-labelledby="g-activity-title">
+          <h2 class="actor-box__title" id="g-activity-title">Activity</h2>
+          <dl class="actor-facts" id="g-facts"></dl>
+          <figure class="actor-chart">
+            <figcaption class="actor-chart__title">Claims on its leak site per day, last 60 days</figcaption>
             <div id="g-chart"></div>
-            <p class="adv-chart__note muted" id="g-chart-note"></p>
+            <p class="actor-chart__note muted" id="g-chart-note"></p>
           </figure>
         </section>
 
-        <section class="adv-box" id="g-howin" aria-labelledby="g-howin-title" hidden>
-          <h2 class="adv-box__title" id="g-howin-title">How it gets in</h2>
+        <section class="actor-box" id="g-howin" aria-labelledby="g-howin-title" hidden>
+          <h2 class="actor-box__title" id="g-howin-title">How it gets in</h2>
           <div id="g-cves-wrap" hidden>
-            <h3 class="adv-box__sub">Flaws it uses</h3>
-            <p class="muted adv-box__note">From CISA's catalog of exploited vulnerabilities, as named in the sources below.</p>
-            <ul class="adv-cves" id="g-cves"></ul>
+            <h3 class="actor-box__sub">Flaws it uses</h3>
+            <p class="muted actor-box__note">From CISA's catalog of exploited vulnerabilities, as named in the sources below.</p>
+            <ul class="actor-cves" id="g-cves"></ul>
           </div>
           <div id="g-tech-wrap" hidden>
-            <h3 class="adv-box__sub">Techniques (MITRE ATT&amp;CK)</h3>
-            <ul class="chips adv-tech" id="g-tech"></ul>
+            <h3 class="actor-box__sub">Techniques (MITRE ATT&amp;CK)</h3>
+            <ul class="chips actor-tech" id="g-tech"></ul>
           </div>
-          <p class="adv-sources" id="g-sources"></p>
+          <p class="actor-sources" id="g-sources"></p>
         </section>
       </div>
 
-      <aside class="adv-profile__side">
-        <section class="adv-box" id="g-sectors-box" aria-labelledby="g-sectors-title">
-          <h2 class="adv-box__title" id="g-sectors-title">Sectors</h2>
-          <ul class="adv-rows" id="g-sectors"></ul>
+      <aside class="actor-profile__side">
+        <section class="actor-box" id="g-sectors-box" aria-labelledby="g-sectors-title">
+          <h2 class="actor-box__title" id="g-sectors-title">Sectors</h2>
+          <ul class="actor-rows" id="g-sectors"></ul>
         </section>
-        <section class="adv-box" id="g-countries-box" aria-labelledby="g-countries-title">
-          <h2 class="adv-box__title" id="g-countries-title">Countries</h2>
-          <ul class="adv-rows" id="g-countries"></ul>
-          <p class="muted adv-box__note">Listed on N days: the number of Breach Wire issues that named the sector or country for this group. Not victim counts.</p>
+        <section class="actor-box" id="g-countries-box" aria-labelledby="g-countries-title">
+          <h2 class="actor-box__title" id="g-countries-title">Countries</h2>
+          <ul class="actor-rows" id="g-countries"></ul>
+          <p class="muted actor-box__note">Listed on N days: the number of Breach Wire issues that named the sector or country for this group. Not victim counts.</p>
         </section>
-        <section class="adv-box" aria-labelledby="g-news-title">
-          <h2 class="adv-box__title" id="g-news-title">In the news</h2>
+        <section class="actor-box" aria-labelledby="g-news-title">
+          <h2 class="actor-box__title" id="g-news-title">In the news</h2>
           <p id="g-news"></p>
         </section>
-        <section class="adv-box" id="g-issues-box" aria-labelledby="g-issues-title">
-          <h2 class="adv-box__title" id="g-issues-title">In Breach Wire</h2>
+        <section class="actor-box" id="g-issues-box" aria-labelledby="g-issues-title">
+          <h2 class="actor-box__title" id="g-issues-title">In Breach Wire</h2>
           <p id="g-issues"></p>
         </section>
       </aside>

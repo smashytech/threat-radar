@@ -31,7 +31,7 @@
   <script type="module" src="adversaries.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#adv-cards">Skip to the groups</a>
+  <a class="skip-link" href="#actor-cards">Skip to the groups</a>
 
   <!-- site-header -->
   <header class="site-header">
@@ -85,17 +85,17 @@
   </div>
 
   <!-- Spec 018: built from Breach Wire, the approved briefs and owner-approved curated facts. No victim names. -->
-  <main class="page adv-page needs-js">
-    <p class="adv-since muted" id="adv-since"></p>
-    <div class="adv-controls">
-      <div class="adv-filters" role="group" aria-label="Show">
-        <button type="button" class="adv-filter" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="adv-filter" data-filter="ransom" aria-pressed="false">Ransomware &amp; extortion</button>
-        <button type="button" class="adv-filter" data-filter="state" aria-pressed="false">State-backed</button>
-        <button type="button" class="adv-filter" data-filter="mine" aria-pressed="false">Targets your stack</button>
+  <main class="page actor-page needs-js">
+    <p class="actor-since muted" id="actor-since"></p>
+    <div class="actor-controls">
+      <div class="actor-filters" role="group" aria-label="Show">
+        <button type="button" class="actor-filter" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="actor-filter" data-filter="ransom" aria-pressed="false">Ransomware &amp; extortion</button>
+        <button type="button" class="actor-filter" data-filter="state" aria-pressed="false">State-backed</button>
+        <button type="button" class="actor-filter" data-filter="mine" aria-pressed="false">Targets your stack</button>
       </div>
-      <label class="adv-sort">Sort
-        <select id="adv-sort">
+      <label class="actor-sort">Sort
+        <select id="actor-sort">
           <option value="active">Most active</option>
           <option value="rising">Rising</option>
           <option value="newest">Newest in Breach Wire</option>
@@ -103,14 +103,14 @@
         </select>
       </label>
     </div>
-    <p class="notice" id="adv-error" role="alert" hidden></p>
-    <p class="adv-empty muted" id="adv-empty" hidden></p>
-    <ul class="adv-cards" id="adv-cards"></ul>
+    <p class="notice" id="actor-error" role="alert" hidden></p>
+    <p class="actor-empty muted" id="actor-empty" hidden></p>
+    <ul class="actor-cards" id="actor-cards"></ul>
 
-    <section class="adv-others" id="adv-others-section" aria-labelledby="adv-others-title" hidden>
-      <h2 class="section-title" id="adv-others-title">Other groups</h2>
+    <section class="actor-others" id="actor-others-section" aria-labelledby="actor-others-title" hidden>
+      <h2 class="section-title" id="actor-others-title">Other groups</h2>
       <p class="muted">Groups without a written brief yet, in the same order as the cards.</p>
-      <ul class="adv-others__list" id="adv-others"></ul>
+      <ul class="actor-others__list" id="actor-others"></ul>
     </section>
   </main>
 
