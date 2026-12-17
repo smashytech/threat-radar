@@ -10,6 +10,8 @@
 // only ever placed on the page as text (el() / textContent), and links go
 // through safeWebUrl() via externalLink(). See ui.js.
 
+import { shareButton } from "../share.js";
+import { sitrepItemShareText, sitrepIssueShareText } from "../share-logic.js";
 import { el, externalLink, formatDate, formatShortDay, loadJSON, canonicalUrl, setCanonical, SITE_LOCALE } from "../ui.js";
 import { pickIssueDate, kevSet, ransomSet, markCves, isActionNeeded, isoWeek, weekTabs, adjacentWeeks, splitActions, cleanTitle, topCvss } from "../sitrep-logic.js";
 import { cleanScores, cvssText, cvssBand, CVSS_HELP } from "../scores-logic.js";
@@ -80,6 +82,8 @@ function renderIssue(issue) {
   $("issue-line").textContent = `${yearOf(issue.date)} · ${items.length} incidents · ${emerging.length} emerging threats`;
 
   $("tldr").textContent = issue.tldr;
+  $("issue-share").replaceChildren(shareButton(() => sitrepIssueShareText(issue),
+    { title: `Cyber Sitrep ${formatShortDay(issue.date)}`, label: "Share this issue", what: "this issue" }));
   $("tldr-box").hidden = false;
 
   const needed = isActionNeeded(issue.action);
@@ -95,8 +99,11 @@ function renderIssue(issue) {
   $("emerging-section").hidden = emerging.length === 0;
 
   $("items-h").textContent = items.length === 10 ? "Top 10" : "Top incidents";
-  $("items").replaceChildren(...items.map((entry, i) => card(entry, i + 1)));
+  $("items").replaceChildren(...items.map((entry, i) => card(entry, i + 1, issue.date)));
   $("items-section").hidden = items.length === 0;
+  // Spec 028: a shared link ends in #item-n; the cards exist only now, so scroll to it ourselves.
+  const target = /^#item-\d+$/.test(location.hash) && document.getElementById(location.hash.slice(1));
+  if (target) { target.scrollIntoView(); target.classList.add("sf-card--target"); }
 }
 
 /** The week's day tabs, with previous/next week links (spec 027). */
@@ -132,7 +139,7 @@ function emergingItem(entry) {
   ]);
 }
 
-function card(entry, number) {
+function card(entry, number, date) {
   const { title, notYetExploited, nordic } = cleanTitle(entry.title);
   const tags = el("p", { className: "sf-card__tags" });
   if (nordic) tags.append(el("span", { className: "badge badge--nordic", text: `${nordic.flag} ${nordic.name}` }));
@@ -154,7 +161,10 @@ function card(entry, number) {
     mentions.map((vendor) => el("span", { className: "badge badge--mine", text: `Mentions ${vendor}` })));
   mine.hidden = mentions.length === 0;
 
-  return el("li", { className: "sf-card" }, [
+  const share = el("p", { className: "sf-card__share" }, [shareButton(() => sitrepItemShareText(entry, date, number),
+    { title: title, what: `item ${number}` })]);
+
+  return el("li", { className: "sf-card", attrs: { id: `item-${number}` } }, [
     el("p", { className: "sf-card__meta" }, [
       el("span", { className: "sf-card__num", text: String(number).padStart(2, "0") }),
       el("span", { className: "sf-card__src" }, [externalLink(`${entry.source} ↗`, entry.url, "story__source"),
@@ -165,6 +175,7 @@ function card(entry, number) {
     tags,
     cves,
     mine,
+    share,
   ]);
 }
 

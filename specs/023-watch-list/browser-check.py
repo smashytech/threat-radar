@@ -52,9 +52,9 @@ try:
             pg = ctx.new_page()
             errs, ext = [], []
             pg.on("pageerror", lambda e: errs.append(str(e)))
-            # status.json is written by the KEV fetch at deploy, so it is missing locally (not part of this spec)
+            # status.json and scores.json (spec 026) are built at deploy, so they are missing locally (not part of this spec)
             pg.on("console", lambda m: m.type == "error" and not m.text.startswith("Failed to load resource") and errs.append(m.text))
-            pg.on("response", lambda r: r.status >= 400 and not r.url.endswith("/data/status.json") and errs.append(f"{r.status} {r.url}"))
+            pg.on("response", lambda r: r.status >= 400 and not r.url.endswith(("/data/status.json", "/data/scores.json")) and errs.append(f"{r.status} {r.url}"))
             pg.on("request", lambda r: not r.url.startswith(B) and not r.url.startswith("data:") and ext.append(r.url))
             pg.goto(B, wait_until="commit")
             pg.evaluate(f"localStorage.setItem('threat-radar.presets.v1', {json.dumps(STACK)})")

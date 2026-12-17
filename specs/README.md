@@ -35,6 +35,7 @@ the table says so.
 | [025 Terminal theme](025-terminal-theme) | A third look (green CRT terminal) behind a `>_` button, with a live radar of the week's threats on Today (A1: a tidy list and legend; A2: the radar in every look, and the same radar, smaller, on Exploited) | Live; owner's check |
 | [026 Risk scores](026-risk-scores) | EPSS (chance of exploitation) and CVSS (severity) on every CVE: chips and a "Most likely exploited" sort on Exploited, chips on the watch list, scores in the lookup ([A1](026-risk-scores/amendments.md): (i) tips that explain them; A2: a "Likely exploited (EPSS 10%+)" filter) | Live; owner's check |
 | [027 Sitrep as a front page](027-sitrep-front-page) | The Sitrep page laid out as a front page: week day tabs, the TL;DR beside a numbered "Action needed today" box, emerging threats with descriptions, a two-column card grid with "Not yet exploited", severity and 🇸🇪-style Nordic chips; the archive folds below | Live; owner's check |
+| [028 Share](028-share) | A Share button in the Exploited CVE dialog, on the CVE lookup, on each Sitrep card and for the whole issue: a ready-to-paste summary plus link, via the phone's share sheet or copied on a computer; no third-party share buttons | Live; owner's check |
 
 **Small changes** are recorded as amendments in the spec that owns the area:
 [007 amendments](007-briefing-redesign/amendments.md) (tooltip, coffee cup, LinkedIn link,

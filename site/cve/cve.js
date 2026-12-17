@@ -2,6 +2,8 @@
 // kev.json (CISA's catalog), cve-news.json (Sitrep mentions, spec 017), scores.json (spec 026) and My stack.
 // Only the button (specs 022, 026) reaches outside: the CVE record on GitHub and, for CVEs without a
 // stored score, its EPSS from FIRST.org.
+import { shareButton } from "../share.js";
+import { cveShareText } from "../share-logic.js";
 import { el, formatDate, formatShortDay, localToday, loadJSON, infoTip, enableInfoTips } from "../ui.js";
 import { normaliseCve, lookUp, recordUrl, parseRecord } from "../cve-logic.js";
 import { newsIndex } from "../sitrep-logic.js";
@@ -153,6 +155,7 @@ function showFetchedScores(id, epss, cvss) {
   }
   const score = { epss: epss?.state === "scored" ? epss.epss : null, pct: epss?.state === "scored" ? epss.pct : null,
     cvss: cvss?.cvss ?? null, sev: cvss?.sev ?? null, v: cvss?.v ?? null, by: cvss?.by ?? null };
+  if (id === shownId) shownScore = score;
   slot.replaceChildren(scoresSection(score));
 }
 
@@ -172,8 +175,14 @@ function watchFlag(note, vendors) {
   ])];
 }
 
+let shownScore = null; // spec 028: what the Share button reports, incl. scores fetched later
+
 function renderAnswer(a, note = null, vendors = {}, score = null) {
   shownId = a.id;
+  shownScore = score;
+  const share = el("p", { className: "cve-answer__share" }, [shareButton(
+    () => cveShareText({ id: a.id, entry: a.inKev ? a.entry : null, watch: note, score: shownScore }),
+    { title: a.id, what: a.id })]);
   const box = $("cve-answer");
   const links = el("p", { className: "cve-answer__links" }, [
     ...(a.inKev ? [link("Open in Exploited", `../exploited/#${encodeURIComponent(a.id)}`), document.createTextNode(" · ")] : []),
@@ -188,7 +197,7 @@ function renderAnswer(a, note = null, vendors = {}, score = null) {
       ...watchFlag(note, vendors),
       el("p", { className: "cve-answer__note", text: "That means no confirmed exploitation has been reported to CISA, not that it is safe. Check the vendor's advisory and NVD." }),
       el("div", { className: "cve-scores-slot" }, score ? [scoresSection(score)] : []),
-      recordBox(a.id, !score), newsLine(a.news), links);
+      recordBox(a.id, !score), newsLine(a.news), links, share);
   } else {
     const e = a.entry;
     const dueParts = [document.createTextNode(formatDate(a.due.date))];
@@ -212,7 +221,7 @@ function renderAnswer(a, note = null, vendors = {}, score = null) {
         row("Ransomware use", a.ransom ? "Known to be used" : "Not known"),
         row("Your stack", a.mine ? "Yes, it matches your stack" : "No"),
       ]),
-      scoresSection(score ?? { epss: null, cvss: null }), newsLine(a.news), links);
+      scoresSection(score ?? { epss: null, cvss: null }), newsLine(a.news), links, share);
   }
   box.hidden = false;
   document.title = `${a.id}: CVE lookup: Threat Radar`;
