@@ -1,0 +1,543 @@
+{
+  "date": "2026-12-18",
+  "issue": 117,
+  "window": "2026-12-17",
+  "stats": {
+    "victims": 110,
+    "groups": 25,
+    "countries": 24,
+    "regions": 6
+  },
+  "sweden": 2,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 41
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Sweden",
+          "flag": "🇸🇪",
+          "count": 2
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 3
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 3
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 2
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 2
+        },
+        {
+          "country": "Cyprus",
+          "flag": "🇨🇾",
+          "count": 1
+        },
+        {
+          "country": "Ireland",
+          "flag": "🇮🇪",
+          "count": 1
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 1
+        },
+        {
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "count": 1
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Saudi Arabia",
+          "flag": "🇸🇦",
+          "count": 2
+        },
+        {
+          "country": "United Arab Emirates",
+          "flag": "🇦🇪",
+          "count": 2
+        },
+        {
+          "country": "Israel",
+          "flag": "🇮🇱",
+          "count": 1
+        },
+        {
+          "country": "Türkiye",
+          "flag": "🇹🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 2
+        },
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 1
+        },
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 1
+        },
+        {
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "count": 1
+        },
+        {
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "count": 1
+        },
+        {
+          "country": "Taiwan",
+          "flag": "🇹🇼",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "New Zealand",
+          "flag": "🇳🇿",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 32
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Not disclosed",
+      "count": 27
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 13
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 12
+    },
+    {
+      "sector": "Professional services",
+      "count": 12
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 11
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 9
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 9
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 5
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 3
+    },
+    {
+      "sector": "Other",
+      "count": 3
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 3
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 1
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "The Gentlemen",
+      "hits": 27,
+      "countries": [
+        "Brazil",
+        "Canada",
+        "Germany",
+        "Spain",
+        "France",
+        "United Kingdom",
+        "Israel",
+        "Mexico",
+        "Philippines",
+        "Saudi Arabia",
+        "Sweden",
+        "Türkiye",
+        "Taiwan",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Energy, utilities & resources",
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "MedusaLocker",
+      "hits": 24,
+      "countries": [
+        "Brazil",
+        "India"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Other"
+      ]
+    },
+    {
+      "name": "N0n",
+      "hits": 24,
+      "countries": [
+        "United Arab Emirates",
+        "Canada",
+        "France",
+        "Ireland",
+        "Italy",
+        "Japan",
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Hospitality & leisure",
+        "Manufacturing & industrial",
+        "Other"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 4,
+      "countries": [
+        "Cyprus",
+        "Singapore",
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 4,
+      "countries": [
+        "Germany",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 4,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Financial services & insurance",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "LockBit 5.0",
+      "hits": 3,
+      "countries": [
+        "Germany",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "AiLock",
+      "hits": 2,
+      "countries": [
+        "New Zealand"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Vortex",
+      "hits": 2,
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Aoqin",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "Booba Project",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Endzone",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Genesis",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Gorgona",
+      "hits": 1,
+      "countries": [
+        "Russia"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
+    },
+    {
+      "name": "M3RX",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "MetaEncryptor",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Morpheus",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "Pear",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Redwire",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Sanguis",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "SilentRansomGroup",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Syntax",
+      "hits": 1,
+      "countries": [
+        "Switzerland"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Takeover",
+      "hits": 1,
+      "countries": [
+        "United Arab Emirates"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Termite",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 51,
+    "claimOnly": 56,
+    "sourcesDisagree": 5,
+    "newGroups": 1
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 93
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 145
+      }
+    ],
+    "merged": 174,
+    "masked": 62,
+    "reposts": 1,
+    "nonVictims": 1,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
