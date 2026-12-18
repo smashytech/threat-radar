@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-18",
+  "tldr": "ServiceNow confirmed limited exploitation of a CVSS 9.3 unauthenticated sandbox escape in its AI Platform, while a CVSS 10.0 Cisco ASA/FTD RCE, a Barracuda ESG command injection and the IIS2Bleed HTTP.sys flaw all landed in CISA's KEV catalog. Two urgent not-yet-exploited bugs need patching too: a CVSS 9.8 SonicWall SMA 1000 auth bypass and a CVSS 9.8 Node.js 26 JSON.parse RCE. No new Swedish or Nordic incidents surfaced in the past 48 hours (recent ones such as Sundsvall, Atlas Copco and Region Stockholm date from 10–14 December).",
+  "emerging": [
+    {
+      "title": "\"Skill rotsquatting\": AI agents at Fortune 500 firms pulled researcher-planted packages",
+      "description": "Bloom Security registered unclaimed package names referenced by public AI agent skills (2,692 free names used by 5,183 skills). Its harmless placeholders drew 200,000+ downloads in 48 hours, including from Fortune 500 companies. This is a new kind of supply-chain abuse aimed at agent tooling. (Dec 17, 2026; single source)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html",
+      "published": "2026-12-17",
+      "cves": []
+    },
+    {
+      "title": "Card skimmers move to WebRTC and trusted CDNs (jsDelivr, Lowe's, UserWay)",
+      "description": "Reflectiz, Guardio and Report URI describe skimmers that are served from trusted CDNs and send card data over WebRTC data channels instead of HTTP, so they slip past CSP and HTTP monitoring. A file on Lowe's CDN served a skimmer for about 9.5 hours on December 15. (Dec 17, 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html",
+      "published": "2026-12-17",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "ServiceNow AI Platform sandbox escape (CVE-2026-138442) exploited",
+      "description": "This CVSS 9.3 flaw lets an unauthenticated user escape the script sandbox and run code. ServiceNow \"detected limited exploitation\" before it was fixed. Hosted instances are already patched; self-hosted Zurich, Australia and Brazil releases must be updated now. (Dec 18, 2026; single source)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "published": "2026-12-18",
+      "cves": [
+        "CVE-2026-138442"
+      ]
+    },
+    {
+      "title": "Cisco ASA/FTD CVSS 10.0 RCE (CVE-2026-131524) actively exploited — CERT-SE flash alert",
+      "description": "This flaw in the VPN web server lets an unauthenticated attacker gain root code execution. According to watchTowr and Censys, it has been exploited since at least November. Cisco patched it in September. CISA added it to KEV on December 16. CERT-SE says to patch now and hunt for compromise.",
+      "source": "CERT-SE",
+      "url": "https://www.cert.se/2026/12/sarbarhet-i-ciscos-vpn-webbserver.html",
+      "published": "2026-12-17",
+      "cves": [
+        "CVE-2026-131524"
+      ]
+    },
+    {
+      "title": "Barracuda ESG command injection (CVE-2026-151754) exploited, added to KEV",
+      "description": "This CVSS 9.2 unauthenticated command injection was disclosed by Mandiant. Barracuda confirms exploitation on a limited number of appliances, and CISA added it to KEV on December 17. Apply BNSF-40690 (9.2–9.4) or upgrade to 9.4.0.033. Patching does not remove an attacker who is already in.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html",
+      "published": "2026-12-17",
+      "cves": [
+        "CVE-2026-151754"
+      ]
+    },
+    {
+      "title": "IIS2Bleed HTTP.sys flaw (CVE-2026-145705) added to CISA KEV",
+      "description": "CISA listed this HTTP.sys out-of-bounds read, which researchers chained into unauthenticated RCE on IIS, on December 16. Previdian logged probing, but no successful exploitation is confirmed. CERT-SE lists it as actively exploited alongside NemesIIS (CVE-2026-142748). The fix is in December Patch Tuesday.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-145705",
+        "CVE-2026-142748"
+      ]
+    },
+    {
+      "title": "Two more Acronis Backup cPanel/WHM plugin flaws exploited (CVE-2026-152070, CVE-2026-152079)",
+      "description": "Acronis says these two CVSS 8.8 local privilege-escalation flaws were used in \"limited, targeted attacks\" on cPanel servers. Update to build 1.9.3.1039 (HF5). Users on 1.9.4 should downgrade to 1.9.3, then check backup plans for unknown pre- or post-commands. (Dec 18, 2026; single source)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html",
+      "published": "2026-12-18",
+      "cves": [
+        "CVE-2026-152070",
+        "CVE-2026-152079"
+      ]
+    },
+    {
+      "title": "SAP NetWeaver max-severity SAML auth bypass (CVE-2026-120017) exploited",
+      "description": "Onapsis observed attacks starting in the second week of December. Unauthenticated attackers forge SAML responses to log in as any user, including SAP* and DDIC. Apply SAP Note #3849308 (November 10), keep SAML endpoints off the internet and check logs for forged logons.",
+      "source": "Help Net Security",
+      "url": "https://helpnetsecurity.com/2026/12/16/exploiting-cve-2026-120017-sap-netweaver-saml-vulnerability",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-120017"
+      ]
+    },
+    {
+      "title": "CISA adds 20 exploited flaws to KEV in two days: Drupal core, PingAM, FortiWeb, F5, Veeam",
+      "description": "December 17: Drupal Core missing authorization (CVE-2026-154269) and Ping Identity PingAM (CVE-2026-133146). December 16: FortiWeb path traversal (CVE-2026-142383), F5 BIG-IP (CVE-2026-41225), Veeam Service Provider Console auth bypass and path traversal (CVE-2026-58073/58072), Claris FileMaker Server (CVE-2026-86934), plus older Zyxel, Tomcat, Argo CD and Grafana bugs.",
+      "source": "CISA KEV catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-16",
+      "cves": [
+        "CVE-2026-154269",
+        "CVE-2026-133146",
+        "CVE-2026-142383",
+        "CVE-2026-41225",
+        "CVE-2026-58073",
+        "CVE-2026-86934"
+      ]
+    },
+    {
+      "title": "Not yet exploited: SonicWall SMA 1000 CVSS 9.8 auth bypass (CVE-2026-152654)",
+      "description": "This unauthenticated bypass of the management REST API can lead to taking over the operating system when SSH is reachable. It affects 12.4.x up to 12.4.3-03670 on the 6210, 7210 and 8200v. SonicWall reports suspected exploitation attempts but no confirmed compromise. Fix: upgrade to 12.4.3-04052 and restrict management access. (Dec 18, 2026; single source)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html",
+      "published": "2026-12-18",
+      "cves": [
+        "CVE-2026-152654"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Node.js 26 JSON.parse use-after-free RCE (CVE-2026-143945)",
+      "description": "This CVSS 9.8 V8 bug can be triggered by malformed, deeply nested JSON from an unauthenticated user. No exploitation is known yet. It affects Node.js 26 before 26.15.1 and 27 alpha builds; Node.js 22 and 24 are unaffected. Fix: 26.15.1. There is no workaround. (Dec 17, 2026; single source)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html",
+      "published": "2026-12-17",
+      "cves": [
+        "CVE-2026-143945"
+      ]
+    },
+    {
+      "title": "1Password breach traced to fake job interview; customer account records stolen",
+      "description": "1Password published investigation reports on December 17. A fake recruiter's coding test led to a stolen developer GitHub token, which was used to push a malicious release on November 19. The attacker then took US user records (names, emails, account IDs, SRP parameters). 1Password says encrypted vaults were not taken and has not given a count. (single source)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html",
+      "published": "2026-12-18",
+      "cves": []
+    }
+  ],
+  "action": "(1) Patch self-hosted ServiceNow (CVE-2026-138442). (2) Patch Cisco ASA/FTD (CVE-2026-131524) and hunt for compromise. (3) Patch Barracuda ESG (CVE-2026-151754) and check appliances for compromise. (4) Install December Windows/.NET updates on internet-facing IIS (CVE-2026-145705, CVE-2026-142748) and follow CERT-SE's guidance. (5) Update the Acronis cPanel plugin to 1.9.3.1039. (6) Apply SAP Note #3849308 (CVE-2026-120017). (7) Review the KEV additions for Drupal, PingAM, FortiWeb, F5 BIG-IP, Veeam SPC and FileMaker. (8) Upgrade SonicWall SMA 1000 to 12.4.3-04052 (CVE-2026-152654). (9) Upgrade Node.js 26 to 26.15.1 (CVE-2026-143945)."
+}

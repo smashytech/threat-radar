@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-18",
+      "tldr": "ServiceNow confirmed limited exploitation of a CVSS 9.3 unauthenticated sandbox escape in its AI Platform, while a CVSS 10.0 Cisco ASA/FTD RCE, a Barracuda ESG command injection and the IIS2Bleed HTTP.sys flaw all landed in CISA's KEV catalog. Two urgent not-yet-exploited bugs need patching too: a CVSS 9.8 SonicWall SMA 1000 auth bypass and a CVSS 9.8 Node.js 26 JSON.parse RCE. No new Swedish or Nordic incidents surfaced in the past 48 hours (recent ones such as Sundsvall, Atlas Copco and Region Stockholm date from 10–14 December).",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-17",
       "tldr": "Cisco disclosed an actively exploited CVSS 10.0 unauthenticated RCE in the ASA/FTD VPN web server (CVE-2026-131524), and CISA added it to KEV alongside exploited FortiWeb, SAP NetWeaver and IIS2Bleed (HTTP.sys) flaws. Microsoft confirmed a self-spreading worm now exploiting NemesIIS, and Oracle patched the pre-auth Oracle24Shell database RCE (CVE-2026-127507; no exploitation known yet). In Sweden, Sjöbo kommun reported a data intrusion in its IT environment.",
       "items": 10,
