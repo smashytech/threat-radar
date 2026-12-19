@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-19",
+  "issue": 118,
+  "window": "2026-12-18",
+  "stats": {
+    "victims": 71,
+    "groups": 15,
+    "countries": 13,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 10
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 2
+        },
+        {
+          "country": "Belgium",
+          "flag": "🇧🇪",
+          "count": 1
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 1
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 1
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 1
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 1
+        },
+        {
+          "country": "Poland",
+          "flag": "🇵🇱",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Israel",
+          "flag": "🇮🇱",
+          "count": 1
+        },
+        {
+          "country": "Türkiye",
+          "flag": "🇹🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 44
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 11
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 11
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 9
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 5
+    },
+    {
+      "sector": "Professional services",
+      "count": 5
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 5
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 5
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 4
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 3
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 3
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 2
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 2
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 2
+    },
+    {
+      "sector": "Other",
+      "count": 1
+    },
+    {
+      "sector": "Wholesale & distribution",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "MedusaLocker",
+      "hits": 44,
+      "countries": [
+        "Brazil",
+        "Spain",
+        "France"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Construction & real estate",
+        "Wholesale & distribution",
+        "Education",
+        "Energy, utilities & resources",
+        "Financial services & insurance",
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Hospitality & leisure",
+        "Manufacturing & industrial",
+        "Retail & e-commerce",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "NightSpire",
+      "hits": 6,
+      "countries": [
+        "Türkiye",
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 4,
+      "countries": [
+        "Brazil",
+        "Canada",
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "2027 Dataleaks",
+      "hits": 3,
+      "countries": [
+        "United Kingdom",
+        "Italy",
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Climax",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 2,
+      "countries": [
+        "Belgium",
+        "Germany"
+      ],
+      "sectors": [
+        "Education",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Vortex",
+      "hits": 2,
+      "countries": [],
+      "sectors": [
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Alduin",
+      "hits": 1,
+      "countries": [
+        "Poland"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "Handsome Boy Hacking Club",
+      "hits": 1,
+      "countries": [
+        "Israel"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "HYFLOCK",
+      "hits": 1,
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Shiba",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "SoulGroup",
+      "hits": 1,
+      "countries": [
+        "Philippines"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Sub-Rosa",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Tempest",
+      "hits": 1,
+      "countries": [
+        "Philippines"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Wallstreet",
+      "hits": 1,
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 45,
+    "claimOnly": 19,
+    "sourcesDisagree": 5,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 37
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 149
+      }
+    ],
+    "merged": 155,
+    "masked": 28,
+    "reposts": 4,
+    "nonVictims": 52,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
