@@ -669,5 +669,67 @@
     "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-203a"
    }
   ]
+ },
+ "shinyhunters": {
+  "aliases": [
+   "UNC6240",
+   "Bling Libra"
+  ],
+  "attackId": "G1057",
+  "cves": [
+   "CVE-2026-35273"
+  ],
+  "techniques": [
+   {
+    "id": "T1598.003",
+    "name": "Spearphishing Link"
+   },
+   {
+    "id": "T1589.001",
+    "name": "Credentials"
+   },
+   {
+    "id": "T1078.004",
+    "name": "Cloud Accounts"
+   },
+   {
+    "id": "T1190",
+    "name": "Exploit Public-Facing Application"
+   },
+   {
+    "id": "T1528",
+    "name": "Steal Application Access Token"
+   },
+   {
+    "id": "T1550.001",
+    "name": "Application Access Token"
+   },
+   {
+    "id": "T1059.009",
+    "name": "Cloud API"
+   },
+   {
+    "id": "T1530",
+    "name": "Data from Cloud Storage"
+   },
+   {
+    "id": "T1213.003",
+    "name": "Code Repositories"
+   },
+   {
+    "id": "T1567",
+    "name": "Exfiltration Over Web Service"
+   },
+   {
+    "id": "T1657",
+    "name": "Financial Theft"
+   }
+  ],
+  "sources": [
+   {
+    "title": "MITRE ATT&CK: ShinyHunters (G1057)",
+    "url": "https://attack.mitre.org/groups/G1057/"
+   }
+  ]
  }
 }
