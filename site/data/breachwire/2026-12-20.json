@@ -1,0 +1,372 @@
+{
+  "date": "2026-12-20",
+  "issue": 119,
+  "window": "2026-12-19",
+  "stats": {
+    "victims": 55,
+    "groups": 12,
+    "countries": 16,
+    "regions": 7
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 6
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 2
+        },
+        {
+          "country": "Bulgaria",
+          "flag": "🇧🇬",
+          "count": 1
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        },
+        {
+          "country": "Türkiye",
+          "flag": "🇹🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Israel",
+          "flag": "🇮🇱",
+          "count": 1
+        },
+        {
+          "country": "Saudi Arabia",
+          "flag": "🇸🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "Morocco",
+          "flag": "🇲🇦",
+          "count": 1
+        },
+        {
+          "country": "Tanzania",
+          "flag": "🇹🇿",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 1
+        },
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Indonesia",
+          "flag": "🇮🇩",
+          "count": 1
+        },
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 25
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 10
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 6
+    },
+    {
+      "sector": "Professional services",
+      "count": 6
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 5
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 5
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 5
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 4
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 3
+    },
+    {
+      "sector": "Education",
+      "count": 2
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 2
+    },
+    {
+      "sector": "Other",
+      "count": 2
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 2
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 1
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 1
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Bavacai",
+      "hits": 31,
+      "countries": [
+        "Bulgaria",
+        "Brazil",
+        "Indonesia",
+        "Israel",
+        "Morocco",
+        "Türkiye",
+        "Tanzania"
+      ],
+      "sectors": [
+        "Construction & real estate",
+        "Education",
+        "Energy, utilities & resources"
+      ]
+    },
+    {
+      "name": "MetaEncryptor",
+      "hits": 5,
+      "countries": [
+        "United Kingdom",
+        "Mexico",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Energy, utilities & resources",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Ven0m",
+      "hits": 5,
+      "countries": [
+        "Switzerland"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Other",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Sanguis",
+      "hits": 3,
+      "countries": [
+        "Spain",
+        "Saudi Arabia"
+      ],
+      "sectors": [
+        "Construction & real estate",
+        "Hospitality & leisure",
+        "Other"
+      ]
+    },
+    {
+      "name": "BlackNevas",
+      "hits": 2,
+      "countries": [
+        "United Kingdom",
+        "Japan"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Falcon",
+      "hits": 2,
+      "countries": [
+        "Switzerland",
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 2,
+      "countries": [
+        "France",
+        "United States"
+      ],
+      "sectors": [
+        "Construction & real estate",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Barracuda",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "EndZone",
+      "hits": 1,
+      "countries": [
+        "Australia"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Shiba",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "TheCabal",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 33,
+    "claimOnly": 2,
+    "sourcesDisagree": 1,
+    "newGroups": 2
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 29
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 63
+      }
+    ],
+    "merged": 65,
+    "masked": 1,
+    "reposts": 8,
+    "nonVictims": 1,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
