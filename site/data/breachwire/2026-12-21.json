@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-21",
+  "issue": 120,
+  "window": "2026-12-20",
+  "stats": {
+    "victims": 18,
+    "groups": 12,
+    "countries": 8,
+    "regions": 3
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 8
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Austria",
+          "flag": "🇦🇹",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 1
+        },
+        {
+          "country": "Poland",
+          "flag": "🇵🇱",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "count": 1
+        },
+        {
+          "country": "Taiwan",
+          "flag": "🇹🇼",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Education",
+      "count": 3
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 2
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 2
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 2
+    },
+    {
+      "sector": "Professional services",
+      "count": 2
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 2
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 1
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 1
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 1
+    },
+    {
+      "sector": "Other",
+      "count": 1
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "rhysida",
+      "hits": 4,
+      "countries": [
+        "United States",
+        "Austria"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Education",
+        "Hospitality & leisure",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Barracuda",
+      "hits": 3,
+      "countries": [
+        "United States",
+        "Canada"
+      ],
+      "sectors": [
+        "Education",
+        "Government & public sector",
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Wallstreet",
+      "hits": 2,
+      "countries": [
+        "Taiwan",
+        "Poland"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "Alduin",
+      "hits": 1,
+      "countries": [
+        "France"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Eclipse",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "kazu",
+      "hits": 1,
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "lockbit5",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Panzer",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "pear",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "qilin",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
+    },
+    {
+      "name": "Syntax",
+      "hits": 1,
+      "countries": [
+        "Singapore"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 18,
+    "claimOnly": 0,
+    "sourcesDisagree": 0,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 19
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 1
+      }
+    ],
+    "merged": 18,
+    "masked": 0,
+    "reposts": 0,
+    "nonVictims": 0,
+    "lowCoverage": true
+  },
+  "lateToPress": 0
+}
