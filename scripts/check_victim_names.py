@@ -38,11 +38,13 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = "site/data/breachwire"
 CHECKED_TAG = "breachwire-checked"
 FALLBACK_TAG = "deployed"
-SOURCE = "https://api.ransomware.live/v2/victims/{year}/{month}"
+# Spec 029: Ransomware.live's API PRO (free, personal token). The old keyless API is "compatibility only".
+SOURCE = "https://api-pro.ransomware.live/victims/?year={year}&month={month}"
+TOKEN_ENV = "RANSOMWARE_LIVE_TOKEN"
 SOURCE_NAME = "Ransomware.live"
 DAYS_BEFORE, DAYS_AFTER = 2, 1
 TIMEOUT = 20      # seconds per call
-PAUSE = 65        # the free API allows about one call a minute
+PAUSE = 2         # API PRO allows 3,000 calls a day; a short pause stays polite
 MIN_SHARE = 4     # the source must list at least 1/4 as many victims as the issue for these days
 USER_AGENT = "threat-radar-name-check/1 (+https://zelin.se/)"
 
@@ -70,7 +72,11 @@ def months_for(start: date, end: date) -> list[tuple[int, int]]:
 # ---------- The source ----------
 
 def fetch_json(url: str) -> object:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    token = os.environ.get(TOKEN_ENV, "").strip()
+    if not token:
+        raise SourceError(f"no API token (secret {TOKEN_ENV})")
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json",
+                                                   "X-API-KEY": token})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             return json.loads(response.read(20_000_000).decode("utf-8"))
@@ -83,7 +89,10 @@ def fetch_json(url: str) -> object:
 
 
 def parse_source(data: object) -> list[tuple[str, str, str]]:
-    """The month listing → (victim name, domain, day). Refuses anything else."""
+    """The month listing → (victim name, domain, day). Refuses anything else.
+    API PRO answers {"victims": [...]} with the domain in "website"; the old API a bare list."""
+    if isinstance(data, dict) and isinstance(data.get("victims"), list):
+        data = data["victims"]
     if not isinstance(data, list):
         raise SourceError("the source returned something that isn't a victim list")
     rows = []
@@ -91,7 +100,9 @@ def parse_source(data: object) -> list[tuple[str, str, str]]:
         if not isinstance(item, dict):
             raise SourceError("the source returned something that isn't a victim list")
         name, day = item.get("victim"), item.get("discovered")
-        domain = item.get("domain") if isinstance(item.get("domain"), str) else ""
+        raw = item.get("domain") if isinstance(item.get("domain"), str) else item.get("website")
+        domain = raw if isinstance(raw, str) else ""
+        domain = domain.strip().removeprefix("https://").removeprefix("http://").removeprefix("www.").rstrip("/")
         if isinstance(name, str) and isinstance(day, str) and len(day) >= 10:
             rows.append((name.strip(), domain.strip(), day[:10]))
     if data and len(rows) < len(data) / 2:

@@ -11,7 +11,7 @@
 
 import { el, svgEl, numberFmt, formatDate, formatLongDate, formatShortDay, localToday, loadJSON, infoTip, enableInfoTips, canonicalUrl, setCanonical } from "../ui.js";
 import { pickIssueDate } from "../sitrep-logic.js";
-import { swedenStatus, regionTotals, ransomwareKev, chartBars, archiveNote } from "../breachwire-logic.js";
+import { swedenStatus, regionTotals, ransomwareKev, chartBars, archiveNote, countedBy } from "../breachwire-logic.js";
 import { monthRows, sectorGrid, shadeLevel, topGroups, sinceLine, monthName, tabFromHash, TABS, groupIndex, factsLine, groupKey, chipSplit, ledgerFacts } from "../breach-stats-logic.js";
 import { inStack } from "../stack-logic.js";
 import { readStack, renderStackLine } from "../stack-page.js";
@@ -330,6 +330,9 @@ function renderQuality(issue) {
     document.createTextNode(`${s.source}: ${s.ok ? "OK" : "FAILED"} · ${numberFmt.format(s.records)} records`),
   ])));
   $("low-coverage").hidden = !h.lowCoverage;
+  const counted = countedBy(issue);
+  $("counted-by").textContent = counted ?? "";
+  $("counted-by").hidden = !counted;
 }
 
 // ---------- Known ransomware use (KEV) ----------

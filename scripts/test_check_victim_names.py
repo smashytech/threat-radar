@@ -3,10 +3,12 @@ Run: python3 -m unittest scripts/test_check_victim_names.py"""
 import copy
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from contextlib import redirect_stdout
 from datetime import date
 from pathlib import Path
@@ -46,8 +48,51 @@ class FakeSource:
         self.calls.append(url)
         if self.fail:
             raise cvn.SourceError(self.fail)
-        key = url.rsplit("/", 2)[-2] + "-" + url.rsplit("/", 1)[-1]
-        return self.months.get(key, [])
+        # Spec 029: the API PRO address, …/victims/?year=2026&month=11, answers {"victims": [...]}.
+        key = url.split("year=")[1].replace("&month=", "-")
+        return {"client": {}, "count": 0, "filters": {}, "victims": self.months.get(key, [])}
+
+
+class ApiPro(unittest.TestCase):
+    """Spec 029: the check uses Ransomware.live's API PRO with the owner's token."""
+
+    def test_pro_answer_and_website_as_domain(self):
+        rows = cvn.parse_source({"victims": [{"victim": "Woodgrove Bank", "discovered": "2026-11-05 10:00:00",
+                                               "website": "https://www.woodgrove.example/"}]})
+        self.assertEqual(rows, [("Woodgrove Bank", "woodgrove.example", "2026-11-05")])
+
+    def test_old_list_answer_still_understood(self):
+        self.assertEqual(cvn.parse_source([{"victim": "Woodgrove Bank", "discovered": "2026-11-05", "domain": "w.example"}]),
+                         [("Woodgrove Bank", "w.example", "2026-11-05")])
+
+    def test_token_goes_in_a_header_never_the_address(self):
+        seen = {}
+
+        class Answer:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self, n):
+                return b'{"victims": []}'
+
+        def opener(request, timeout):
+            seen["url"], seen["key"] = request.full_url, request.get_header("X-api-key")
+            return Answer()
+
+        with mock.patch.dict(os.environ, {"RANSOMWARE_LIVE_TOKEN": "test-token-not-real"}), \
+                mock.patch.object(cvn.urllib.request, "urlopen", opener):
+            cvn.fetch_json(cvn.SOURCE.format(year=2026, month="11"))
+        self.assertEqual(seen["key"], "test-token-not-real")
+        self.assertNotIn("test-token", seen["url"])
+
+    def test_missing_token_holds_the_check(self):
+        with mock.patch.dict(os.environ, {"RANSOMWARE_LIVE_TOKEN": ""}):
+            with self.assertRaises(cvn.SourceError) as caught:
+                cvn.fetch_json(cvn.SOURCE.format(year=2026, month="11"))
+        self.assertIn("token", str(caught.exception))
 
 
 class Days(unittest.TestCase):
@@ -70,7 +115,7 @@ class Source(unittest.TestCase):
         self.assertIn("filler000.example", names, "the domain is checked too")
 
     def test_something_that_is_not_a_victim_list_is_refused(self):
-        for bad in ({"victims": []}, "oops", [1, 2], [{"nope": 1}] * 10):
+        for bad in ({"data": []}, {"victims": "x"}, "oops", [1, 2], [{"nope": 1}] * 10):
             with self.assertRaises(cvn.SourceError):
                 cvn.parse_source(bad)
 
@@ -166,7 +211,7 @@ class Outcomes(unittest.TestCase):
         self.assertEqual(report["outcome"], "pass")
         self.assertEqual(len(src.calls), 2)
         self.assertEqual(pauses, [cvn.PAUSE])
-        self.assertTrue(all(u.startswith("https://api.ransomware.live/v2/victims/2026/") for u in src.calls))
+        self.assertTrue(all(u.startswith("https://api-pro.ransomware.live/victims/?year=2026&month=") for u in src.calls))
 
     def test_nothing_to_check(self):
         self.assertEqual(cvn.run([], FakeSource({}), sleep=lambda s: None)["outcome"], "none")

@@ -74,3 +74,11 @@ test("archive note: shown only when imported issues are listed (spec 012)", () =
   assert.equal(archiveNote([{ date: "2026-11-24" }, { date: "2026-10-02" }]),
     "Issues before 3 November 2026 were added on 25 November from the email archive.");
 });
+
+// Spec 029 FR-11: issues the collector counted say so; email-mirrored ones show nothing extra.
+test("counted-by line for collector issues only", async () => {
+  const { countedBy } = await import("../site/breachwire-logic.js");
+  assert.equal(countedBy({ ...issue, method: "collector" }),
+    "Counted automatically from Ransomware.live and RansomLook, by fixed rules (no email in between).");
+  assert.equal(countedBy(issue), null);
+});

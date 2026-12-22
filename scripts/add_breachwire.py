@@ -258,7 +258,10 @@ def group_key(name: str) -> str:
 
 def validate_issue(data: object) -> dict:
     top = check_keys(data, "issue", {"date", "issue", "window", "stats", "sweden", "regions", "sectors",
-                                     "groups", "quality", "health", "lateToPress"})
+                                     "groups", "quality", "health", "lateToPress"}, {"method"})
+    # Spec 029: issues the collector script counted say so; email-mirrored issues have no "method".
+    if "method" in top and top["method"] != "collector":
+        raise IssueError('method must be "collector" when present')
     day = check_date(top["date"], "date")
     window = check_date(top["window"], "window")
     gap = (Date.fromisoformat(day) - Date.fromisoformat(window)).days
@@ -329,7 +332,10 @@ def validate_issue(data: object) -> dict:
     groups.sort(key=lambda g: g["hits"], reverse=True)
 
     q = check_keys(top["quality"], "quality", {"singleSourced", "claimOnly", "sourcesDisagree", "newGroups"})
-    quality = {k: check_int(q[k], f"quality.{k}") for k in ("singleSourced", "claimOnly", "sourcesDisagree")}
+    quality = {k: check_int(q[k], f"quality.{k}") for k in ("singleSourced", "sourcesDisagree")}
+    # Spec 029: the sources don't reliably say whether proof was posted; null = "not recorded".
+    quality["claimOnly"] = None if q["claimOnly"] is None else check_int(q["claimOnly"], "quality.claimOnly")
+    quality = {k: quality[k] for k in ("singleSourced", "claimOnly", "sourcesDisagree")}
     # Spec 012: issues imported from the email archive don't record new groups; null = "not recorded".
     quality["newGroups"] = None if q["newGroups"] is None else check_int(q["newGroups"], "quality.newGroups")
 
@@ -351,6 +357,8 @@ def validate_issue(data: object) -> dict:
         "sweden": check_int(top["sweden"], "sweden"), "regions": regions, "sectors": sectors, "groups": groups,
         "quality": quality, "health": health, "lateToPress": check_int(top["lateToPress"], "lateToPress"),
     }
+    if "method" in top:
+        issue["method"] = "collector"
     check_consistency(issue)
     return issue
 
@@ -371,7 +379,8 @@ def check_consistency(issue: dict) -> None:
         (sum(c["count"] for c in all_countries if c["country"].lower() == "sweden") == issue["sweden"], "sweden doesn't match the Sweden count in regions"),
         (victims + issue["health"]["masked"] + issue["health"]["reposts"] + issue["health"]["nonVictims"] == issue["health"]["merged"],
          "reconciliation fails: victims + masked + reposts + nonVictims must equal merged"),
-        (all(v <= victims for k, v in issue["quality"].items() if k != "newGroups"), "a quality count exceeds the number of victims"),
+        (all(v <= victims for k, v in issue["quality"].items() if k != "newGroups" and v is not None),
+         "a quality count exceeds the number of victims"),
         ((issue["quality"]["newGroups"] or 0) <= s["groups"], "quality.newGroups exceeds the number of groups"),
     ]
     for ok, message in rules:
@@ -453,6 +462,20 @@ def publish(source: Path, forbid: Path, out_dir: Path) -> str:
     unknown = unmapped_labels(data["sectors"])
     if unknown:
         print("Sector labels no rule recognises (counted as Other): " + "; ".join(unknown))
+    return _store(issue, out_dir)
+
+
+def publish_issue(data: dict, names: list[str], out_dir: Path, overwrite: bool = True) -> str:
+    """Spec 029: the collector's entry point. The victim names come in memory (never from a
+    file on disk), and an existing issue for the same date is refused unless overwrite is set."""
+    issue = validate_issue(data)
+    name_guard(issue, names, raw=data)
+    if not overwrite and (out_dir / f"{issue['date']}.json").exists():
+        raise IssueError(f"an issue for {issue['date']} is already stored; the collector never replaces one")
+    return _store(issue, out_dir)
+
+
+def _store(issue: dict, out_dir: Path) -> str:
     issues = load_stored(out_dir)
     issues[issue["date"]] = issue
     index = build_index(issues)

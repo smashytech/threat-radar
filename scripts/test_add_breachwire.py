@@ -423,5 +423,43 @@ class Check(Base):
         self.assertEqual(run("--check", "--out", str(Path(self.tmp.name) / "none")), 0)
 
 
+class CollectorIssues(Base):
+    """Spec 029: issues built by the collector script, not from the email."""
+
+    def test_claim_only_may_be_not_recorded(self):
+        issue = self.variant(lambda i: i["quality"].update(claimOnly=None))
+        self.assertIsNone(add_breachwire.validate_issue(issue)["quality"]["claimOnly"])
+        for bad in ("2", -1, True):
+            self.assert_refused(self.variant(lambda i, b=bad: i["quality"].update(claimOnly=b)))
+        self.assertEqual(self.publish(issue), 0)
+
+    def test_method_collector_is_kept_and_nothing_else_allowed(self):
+        stored = add_breachwire.validate_issue(self.variant(lambda i: i.update(method="collector")))
+        self.assertEqual(stored["method"], "collector")
+        self.assertNotIn("method", add_breachwire.validate_issue(copy.deepcopy(VALID)))
+        for bad in ("email", "", 1, None):
+            self.assert_refused(self.variant(lambda i, b=bad: i.update(method=b)))
+
+    def test_publish_issue_takes_names_in_memory(self):
+        date = add_breachwire.publish_issue(copy.deepcopy(VALID), FAKE_VICTIMS, self.out)
+        self.assertEqual(date, "2026-11-06")
+        self.assertTrue((self.out / "2026-11-06.json").exists())
+
+    def test_publish_issue_refuses_a_name_and_writes_nothing(self):
+        bad = self.variant(lambda i: i["groups"][0].update(name="Woodgrove Bank"))
+        with self.assertRaises(add_breachwire.IssueError) as caught:
+            add_breachwire.publish_issue(bad, FAKE_VICTIMS, self.out)
+        self.assertNotIn("Woodgrove", str(caught.exception))
+        self.assertFalse(self.out.exists() and any(self.out.iterdir()))
+
+    def test_publish_issue_never_overwrites(self):
+        add_breachwire.publish_issue(copy.deepcopy(VALID), FAKE_VICTIMS, self.out, overwrite=False)
+        before = (self.out / "2026-11-06.json").read_text("utf-8")
+        changed = self.variant(lambda i: i.update(lateToPress=3))
+        with self.assertRaises(add_breachwire.IssueError):
+            add_breachwire.publish_issue(changed, FAKE_VICTIMS, self.out, overwrite=False)
+        self.assertEqual((self.out / "2026-11-06.json").read_text("utf-8"), before)
+
+
 if __name__ == "__main__":
     unittest.main()

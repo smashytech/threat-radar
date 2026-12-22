@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Spec ID** | 029-breachwire-collector |
-| **Status** | Approved 2026-12-22 ("go", 07:58). Token added by the owner. Building: T01 probe |
+| **Status** | Approved 2026-12-22 ("go", 07:58). Token added by the owner. Built T01–T09; in **shadow mode** from 22 Dec (T10: the shadow week) |
 | **Owner** | smashytech |
 | **Builds on** | [003](../003-breach-wire-section/spec.md) (Breach Wire, the gatekeeper), [008](../008-security-hardening/spec.md) (deploy gate lanes), [010](../010-breach-statistics/spec.md) (fixed sectors, one name per gang), [011](../011-victim-name-check/spec.md) (independent victim-name check) |
 | **Created** | 2026-12-17, from "lets revisit the remodel of the feeds, to skip mail and that flow" (the data-first idea discussed in November and parked) |

@@ -3,6 +3,7 @@
 #   1. runs every test (stops here if anything fails)
 #   2. downloads + validates the CISA KEV catalog
 #   3. commits the data, but only if it changed
+#   3b. builds Breach Wire straight from the sources (spec 029; shadow mode compares only)
 #   4. builds the feeds from the data (spec 005; never committed)
 #   5. publishes the site/ folder to GitHub Pages
 #   6. tells Slack what's new since the last alert (spec 005; only if the secret is set)
@@ -119,6 +120,36 @@ jobs:
           git pull --rebase --quiet origin main   # in case someone pushed meanwhile
           git push origin HEAD:main
 
+      # Spec 029: Breach Wire straight from the sources, no email in between. In shadow
+      # mode (the default until the owner says "switch") it only compares its counts with
+      # the published issues in the run summary. In publish mode (repository variable
+      # BREACHWIRE_COLLECTOR=publish) it stores the missing days and commits them as
+      # "breachwire:". Victim names stay in memory; it prints counts only. A failure
+      # here never stops the rest of the deploy.
+      - name: Breach Wire collector
+        id: collector
+        continue-on-error: true
+        env:
+          RANSOMWARE_LIVE_TOKEN: ${{ secrets.RANSOMWARE_LIVE_TOKEN }}
+          BREACHWIRE_COLLECTOR: ${{ vars.BREACHWIRE_COLLECTOR || 'shadow' }}
+        run: python3 -I scripts/collect_breachwire.py
+
+      - name: Commit the collector's Breach Wire issues
+        if: steps.collector.outputs.published != ''
+        env:
+          PUBLISHED: ${{ steps.collector.outputs.published }}
+        run: |
+          git add site/data/breachwire
+          if git diff --cached --quiet; then
+            echo "No new Breach Wire issues."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "breachwire: ${PUBLISHED} (collector)"
+          git pull --rebase --quiet origin main
+          git push origin HEAD:main
+
       - name: Remember which commit is being published
         id: published
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -130,6 +161,7 @@ jobs:
         id: namecheck
         env:
           ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.recheck_all_breachwire }}
+          RANSOMWARE_LIVE_TOKEN: ${{ secrets.RANSOMWARE_LIVE_TOKEN }}   # spec 029: API PRO
         run: |
           flags=()
           [ "$ALL" = "true" ] && flags+=(--all)
@@ -155,6 +187,8 @@ jobs:
       # version of both files is published instead (only this run's copy; nothing is committed).
       - name: Victim-name check of briefs and curated text
         id: contentcheck
+        env:
+          RANSOMWARE_LIVE_TOKEN: ${{ secrets.RANSOMWARE_LIVE_TOKEN }}   # spec 029: API PRO
         run: python3 scripts/check_victim_names.py --content
 
       - name: Hold new briefs and curated text back

@@ -69,3 +69,13 @@ The API docs I could read list only some fields. T01 runs a **probe** in Actions
 - the group-list endpoints.
 
 If RansomLook can't be confirmed, v1 runs on Ransomware.live alone (spec §3).
+
+## 6. Found during the build (22 Dec)
+
+| What | Decision |
+|---|---|
+| Ransomware.live labels sectors with its own fixed list of 14 (`/listsectors`) | Mapped one-to-one in `RL_SECTORS` ("Not Found" → Not disclosed). The site's Construction, Media, Wholesale and Non-profit sectors have no counterpart there, so collector issues land those victims in Professional services, Other or similar. Visible in Trends; reviewed in the shadow week |
+| RansomLook has no country or sector | Victims seen only on RansomLook count as "Country not disclosed" and "Not disclosed" |
+| The two sources often see a posting on different days | A victim is counted on the first day either source saw it; a later sighting by the other source is not a repost |
+| The old publisher runs at 08:45 Stockholm, after the 06:17 UTC run | Shadow mode builds the last 3 days and compares each with its published issue ("not published yet" for yesterday in the morning run) |
+| `publish_issue(..., overwrite=False)` | The collector can never replace a stored issue (FR-1), tested |

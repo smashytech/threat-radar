@@ -56,3 +56,10 @@ export function archiveNote(indexIssues) {
     ? "Issues before 3 November 2026 were added on 25 November from the email archive."
     : null;
 }
+
+// Spec 029 FR-11: the line under the data-quality box for issues the collector counted.
+export function countedBy(issue) {
+  return issue.method === "collector"
+    ? "Counted automatically from Ransomware.live and RansomLook, by fixed rules (no email in between)."
+    : null;
+}
