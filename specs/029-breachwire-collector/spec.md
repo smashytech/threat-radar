@@ -70,6 +70,7 @@ Settled in this spec (say so if any should change):
 | RansomLook | Second source, keyless, for cross-checking (single-sourced, disagreements). If its API can't be confirmed in T01, v1 runs on Ransomware.live alone and the cross-check fields say "not recorded" | It is a cross-check, not the backbone |
 | Numbers vs the email | They **will differ** a little from the private email. The site's numbers are the reference from the switch date; issues before it stay as they are | Two different counters; the script's is the one we can test and explain |
 | Rollout | **7 days in shadow** (counts compared, nothing published), then the switch | See §6 |
+| Victims only RansomLook lists (it gives no country or sector) | **"Country not disclosed" and "Not disclosed"** (owner, 22 Dec, option A). Not guessed from the post text | Honest; nothing guessed. RansomLook's per-post details may be checked for a country or sector later |
 
 ## 4. User stories
 
