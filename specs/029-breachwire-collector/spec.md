@@ -149,5 +149,5 @@ Rollback at any time: set the switch back to `shadow` and resume the old task. N
 - [ ] **AC-6** An existing issue is never overwritten; missed days within 3 days are filled (tests).
 - [ ] **AC-7** Both sources down: no issue, a clear run message, the rest of the site deploys (test + live log).
 - [ ] **AC-8** The Breaches page shows the FR-11 line and handles `claimOnly: null` (browser check).
-- [ ] **AC-9** The 011 check runs on the PRO endpoint with the token and still reports pass/held/found correctly (tests + live run).
+- [x] **AC-9** The 011 check runs on the PRO endpoint with the token and still reports pass/held/found correctly (tests + live run). Live 22 Dec: "pass (1 issue(s) to check)" on the 2026-12-22 issue, run 51003854297.
 - [ ] **AC-10** The private email task is unchanged.
