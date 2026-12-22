@@ -189,6 +189,9 @@ def fixed_vocab(group_names: list[str]) -> set[str]:
     return {bw.normalize(w) for w in words if bw.normalize(w)}
 
 
+PLACEHOLDER_RULE = "placeholder words only"
+
+
 def non_victim(name: str, vocab: set[str]) -> bool:
     return non_victim_rule(name, vocab) is not None
 
@@ -205,7 +208,7 @@ def non_victim_rule(name: str, vocab: set[str]) -> str | None:
     if any(f" {needle} " in f" {phrase} " for phrase in vocab):
         return "same as a country, sector, region or gang name"
     if all(w in cvn.PLACEHOLDER_WORDS or w.isdigit() for w in words):
-        return "placeholder words only"
+        return PLACEHOLDER_RULE
     return "reads like a description (a/an + 4 words)"
 
 
@@ -270,9 +273,16 @@ def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, sto
     window_recs = [r for r in recs if lo <= r.day <= window]
     vocab = fixed_vocab(list(groups.stored.values()) + list(groups.known.values()))
 
+    # Amendment A1: hidden names ("Ne*****h", "Company #12") are masked victims. They count on the day
+    # they appear (the same title on both sources once) and are never matched across days.
     entities: dict[str, list[Rec]] = {}
-    for n, r in enumerate(window_recs):
-        key = f"masked:{n}" if masked(r.name) else victim_key(r.name)
+    for r in window_recs:
+        if masked(r.name) or non_victim_rule(r.name, vocab) == PLACEHOLDER_RULE:
+            if r.day != window:
+                continue
+            key = "masked:" + " ".join(r.name.lower().split())
+        else:
+            key = victim_key(r.name)
         entities.setdefault(key, []).append(r)
 
     counts = Counter()
@@ -283,13 +293,17 @@ def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, sto
         today = [r for r in rs if r.day == window]
         if not today:
             continue
+        if key.startswith("masked:"):
+            counts["masked"] += 1
+            for r in today:
+                if non_victim_rule(r.name, vocab) == PLACEHOLDER_RULE:
+                    why[f"{PLACEHOLDER_RULE}, counted as masked ({r.source})"] += 1
+            continue
         earlier = [r for r in rs if r.day < window]
         repost = any(e.source == t.source and same_gang(e.group, t.group) for e in earlier for t in today)
         if earlier and not repost:
             continue  # first seen on an earlier day (one source was quicker): counted there
-        if key.startswith("masked:"):
-            counts["masked"] += 1
-        elif any(non_victim(r.name, vocab) for r in today):
+        if any(non_victim(r.name, vocab) for r in today):
             counts["nonVictims"] += 1
             for r in today:
                 rule = non_victim_rule(r.name, vocab)
@@ -521,7 +535,7 @@ def run(out_dir: Path, today: date, mode: str, fetch, summary: Path | None = Non
                 for line in compare(checked, theirs):
                     say(line, summary)
                 if built.why_not_victim:
-                    say("\nNot counted as victims, by rule (counts only): " +
+                    say("\nHidden or not a victim, by rule (counts only): " +
                         "; ".join(f"{k}: {n}" for k, n in built.why_not_victim.most_common()), summary)
         except bw.IssueError as err:
             say(f"The gatekeeper refused this day: {err}", summary)

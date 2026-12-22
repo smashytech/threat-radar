@@ -129,7 +129,8 @@ class CountingRules(Base):
         h = self.built().issue["health"]
         # Victims: Northwind, Contoso, Fabrikam, Tailspin, Woodgrove, Proseware = 6.
         self.assertEqual(self.built().issue["stats"]["victims"], 6)
-        self.assertEqual((h["masked"], h["nonVictims"], h["reposts"]), (1, 1, 1))
+        # A1: "Company #243" is a masked victim, like "Lit****c".
+        self.assertEqual((h["masked"], h["nonVictims"], h["reposts"]), (2, 0, 1))
         self.assertEqual(h["merged"], 9)
 
     def test_first_seen_on_an_earlier_day_is_not_counted_again(self):
@@ -193,15 +194,39 @@ class CountingRules(Base):
         self.assertEqual(cb.late_to_press(W, recs, ok, groups, stored), 1)
 
 
+def build_day(rl_v, rk_v):
+    recs = cb.parse_rl({"victims": rl_v}) + cb.parse_rk(rk_v)
+    groups = cb.Groups({**cb.parse_groups(RL_GROUPS), **cb.parse_groups(RK_GROUPS)}, {})
+    return cb.build(W, recs, {cb.RL_NAME: True, cb.RK_NAME: True}, groups, {}, 1)
+
+
 class NonVictimRules(Base):
+    """Amendment A1: placeholder titles are masked victims; other non-victims stay non-victims."""
+
     def test_rule_labels_are_reported_by_count(self):
-        why = self.built().why_not_victim
-        self.assertEqual(sum(why.values()), 1)
-        self.assertIn("placeholder words only (Ransomware.live)", why)
+        b = build_day([rl("Company #243", "play", W), rl("An independent accounting firm in Ohio", "akira", W),
+                       rl("Healthcare", "qilin", W)], [])
+        self.assertEqual(b.issue["health"]["nonVictims"], 2)
+        self.assertEqual(b.issue["health"]["masked"], 1)
+        self.assertEqual(dict(b.why_not_victim), {"reads like a description (a/an + 4 words) (Ransomware.live)": 1,
+                                                  "same as a country, sector, region or gang name (Ransomware.live)": 1,
+                                                  "placeholder words only, counted as masked (Ransomware.live)": 1})
+
+    def test_same_placeholder_on_both_sources_counts_once(self):
+        b = build_day([rl("Company #12", "play", W)], [rk("Company #12", "play", W)])
+        self.assertEqual((b.issue["health"]["masked"], b.issue["health"]["merged"]), (1, 1))
+
+    def test_placeholder_from_an_earlier_day_does_not_hide_a_new_one(self):
+        b = build_day([rl("Company 1", "akira", "2026-12-15"), rl("Company 1", "qilin", W)], [])
+        self.assertEqual(b.issue["health"]["masked"], 1)
+
+    def test_masked_titles_are_never_reposts(self):
+        b = build_day([rl("Ne*****h", "akira", "2026-12-15"), rl("Ne*****h", "akira", W)], [])
+        self.assertEqual((b.issue["health"]["masked"], b.issue["health"]["reposts"]), (1, 0))
 
     def test_shadow_summary_lists_the_rules_without_names(self):
         self.run_collector("shadow")
-        self.assertIn("Not counted as victims, by rule (counts only)", self.summary.read_text("utf-8"))
+        self.assertIn("Hidden or not a victim, by rule (counts only)", self.summary.read_text("utf-8"))
         self.assertNotIn("company #243", self.summary.read_text("utf-8").lower())
 
 
