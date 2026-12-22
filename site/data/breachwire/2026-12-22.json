@@ -1,0 +1,398 @@
+{
+  "date": "2026-12-22",
+  "issue": 121,
+  "window": "2026-12-21",
+  "stats": {
+    "victims": 60,
+    "groups": 17,
+    "countries": 14,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 23
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 7
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 2
+        },
+        {
+          "country": "Belgium",
+          "flag": "🇧🇪",
+          "count": 1
+        },
+        {
+          "country": "Netherlands",
+          "flag": "🇳🇱",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Cayman Islands",
+          "flag": "🇰🇾",
+          "count": 1
+        },
+        {
+          "country": "Costa Rica",
+          "flag": "🇨🇷",
+          "count": 1
+        },
+        {
+          "country": "Ecuador",
+          "flag": "🇪🇨",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 2
+        },
+        {
+          "country": "Sri Lanka",
+          "flag": "🇱🇰",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 5
+        },
+        {
+          "country": "New Zealand",
+          "flag": "🇳🇿",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 8
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Professional services",
+      "count": 14
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 9
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 7
+    },
+    {
+      "sector": "Other",
+      "count": 6
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 5
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 5
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 3
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 3
+    },
+    {
+      "sector": "Education",
+      "count": 2
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 2
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 2
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 1
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "2027 Dataleaks",
+      "hits": 30,
+      "countries": [
+        "Australia",
+        "Belgium",
+        "Costa Rica",
+        "Germany",
+        "New Zealand",
+        "Switzerland",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Energy, utilities & resources",
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Other",
+        "Professional services",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Dark Project",
+      "hits": 5,
+      "countries": [
+        "Germany",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Healthcare & life sciences",
+        "Hospitality & leisure",
+        "Other"
+      ]
+    },
+    {
+      "name": "Space Bears",
+      "hits": 4,
+      "countries": [
+        "Ecuador",
+        "Germany",
+        "Netherlands",
+        "Sri Lanka"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Global Secret Group",
+      "hits": 3,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Aoqin",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "Eclipse",
+      "hits": 2,
+      "countries": [
+        "Cayman Islands",
+        "Spain"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Other"
+      ]
+    },
+    {
+      "name": "Money Message",
+      "hits": 2,
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 2,
+      "countries": [
+        "India",
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 2,
+      "countries": [],
+      "sectors": [
+        "Hospitality & leisure",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Black X",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "Insomnia",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Interlock",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Osiris",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Other"
+      ]
+    },
+    {
+      "name": "RansomHouse",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "SafePay",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Spirals",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Vortex",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 2,
+    "claimOnly": 6,
+    "sourcesDisagree": 1,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 79
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 81
+      }
+    ],
+    "merged": 83,
+    "masked": 22,
+    "reposts": 1,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
