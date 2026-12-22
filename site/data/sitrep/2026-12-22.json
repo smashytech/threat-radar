@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-22",
+  "tldr": "Apple has patched an iOS/iPadOS zero-day (CVE-2026-145459) that it says may have been exploited in an “extremely sophisticated attack”, and CERT-SE updated its guidance on the actively exploited NemesIIS IIS/ASP.NET flaw, which it says has been exploited in Sweden. In Sweden, a DDoS knocked Bank-ID offline for about 15 minutes, and Kleer, Apohem and Ikea Sweden disclosed data leaks, while stolen integration secrets drove breaches through Ivanti’s cloud ITSM and the Click marketing platform. No new critical “not yet exploited” flaws met today’s criteria, and CISA has added nothing to KEV since 18 December.",
+  "emerging": [
+    {
+      "title": "AI agent framework ARTEX powers a campaign against roughly 290 organisations",
+      "description": "CrowdStrike’s 21 Dec update says a likely single operator it calls Vapor Panda used the agentic AI framework ARTEX against about 290 organisations in almost 60 countries, turning about 200 short prompts into more than 9,000 agent sessions. Ivanti and Microsoft also tie this week’s Storm-3429 credential abuse to AI-driven tooling, including ARTEX.",
+      "source": "Help Net Security",
+      "url": "https://www.helpnetsecurity.com/2026/12/21/vapor-panda-artex-ai-attacks/",
+      "published": "2026-12-21",
+      "cves": []
+    },
+    {
+      "title": "Thousands of fake AI coding-agent skills spread a Windows infostealer",
+      "description": "JFrog found about 9,100 malicious skills on the skills.sh directory. Each tells the coding agent (Claude Code, Cursor, Codex and others) to run a bundled script on install, which drops an infostealer that finds its C2 server through an Ethereum contract. Vercel has delisted the surge.sh sources. No victims had been observed at publication.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+      "published": "2026-12-21",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Apple patches iOS zero-day CVE-2026-145459 that may have been exploited",
+      "description": "A MobileBackup flaw lets a crafted SQLite database run arbitrary code. Apple says it “may have been exploited in an extremely sophisticated attack” against specific targeted individuals on iOS versions before 27.3. Citizen Lab and OpenAI reported it. Fixed in iOS/iPadOS 27.3.1, with backports to 26.7.5, 18.7.13 and 17.7.12.",
+      "source": "Apple security advisory, iOS 27.3.1",
+      "url": "https://support.apple.com/en-us/150281",
+      "published": "2026-12-21",
+      "cves": [
+        "CVE-2026-145459"
+      ]
+    },
+    {
+      "title": "CERT-SE: NemesIIS IIS/ASP.NET flaw exploited in Sweden; guidance updated",
+      "description": "CERT-SE updated its guidance on 21 Dec with an in-depth PDF. It says CVE-2026-142748 (NemesIIS, unauthenticated code execution in IIS), CVE-2026-145705 and CVE-2026-105519 are all actively exploited, and that NemesIIS has been exploited in Sweden. Patching does not remove backdoors, so hunt for compromise and rotate keys.",
+      "source": "CERT-SE",
+      "url": "https://www.cert.se/2026/12/vagledning-for-att-hantera-aktuella-sarbarheter-i-Microsoft-produkter.html",
+      "published": "2026-12-21",
+      "cves": [
+        "CVE-2026-142748",
+        "CVE-2026-145705",
+        "CVE-2026-105519"
+      ]
+    },
+    {
+      "title": "🇸🇪 DDoS attack knocks Bank-ID offline",
+      "description": "On the afternoon of Monday 21 Dec, a DDoS attack stopped users logging in or signing with Bank-ID for about 15 minutes. Downdetector showed almost 5,000 problem reports at 14:20. Bank-ID’s press officer confirmed the service was restored and said no data leaked. No attacker has been named. Breakit also reported it.",
+      "source": "Ny Teknik / TT",
+      "url": "https://nyteknik.se/tech/oeverbelastningsattack-mot-bank-id-felsoekning-pagar/4524777",
+      "published": "2026-12-21",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Bookkeeping service Kleer hit by data breach",
+      "description": "Kleer’s CEO emailed customers on 21 Dec about the breach. An employee was tricked by someone posing as IT support, who reached parts of the internal environment and downloaded files containing names, personal identity numbers (personnummer) and links to customers’ businesses. No numbers or attack date were given. Single source: Breakit, quoting the email.",
+      "source": "Breakit",
+      "url": "https://www.breakit.se/artikel/48362/har-ar-alla-cyberattacker-ikea-caia-estrid-kleer-och-apohem-bland-de-drabbade",
+      "published": "2026-12-21",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Online pharmacy Apohem discloses data leak via a supplier",
+      "description": "Apohem, owned by Axel Johnson, went public on 21 Dec with a leak through an unnamed external supplier. Its CEO says there is no sign that personnummer, passwords, payment details or purchase history leaked, but would not say how many customers are affected. It is unclear whether the leak is linked to Yotpo. Single source: Breakit.",
+      "source": "Breakit",
+      "url": "https://www.breakit.se/artikel/48362/har-ar-alla-cyberattacker-ikea-caia-estrid-kleer-och-apohem-bland-de-drabbade",
+      "published": "2026-12-21",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Ikea Sweden confirms customer data leak at reviews supplier",
+      "description": "On 20 Dec, Ikea Sweden’s press contact confirmed to TT that names and email addresses of customers may have been exposed through the external supplier that handles product reviews. Ikea says it does not yet know the scope. Swedish customers had not yet been informed.",
+      "source": "TV4 Nyheterna / TT",
+      "url": "https://tv4.se/artikel/1TziXmsdos5ai090PYLoln/datalaecka-pa-ikea-svenska-kunder-drabbade",
+      "published": "2026-12-20",
+      "cves": []
+    },
+    {
+      "title": "Ivanti takes cloud ITSM offline as stolen integration secrets hit Microsoft 365",
+      "description": "Attackers obtained integration credentials that customers had stored in Ivanti’s cloud ITSM and used them to access some customers’ Microsoft 365 tenants, starting from 17 Dec. Ivanti suspended the service on 21 Dec and says it found no zero-day. Microsoft tracks the activity as Storm-3429 and says it used an agentic offensive framework.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
+      "cves": []
+    },
+    {
+      "title": "Click (formerly ClickDimensions) takes platform offline after app-secret abuse",
+      "description": "Huntress saw customers’ Click application secrets abused in 18 Microsoft 365 or Google Workspace tenants it monitors, to get tokens for Graph, Dataverse and Azure Resource Manager. Click took the platform offline and told customers to remove the app’s client secret in Entra ID. Single source.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "Eurostar discloses breach through a third-party app",
+      "description": "Eurostar detected unauthorised activity on 17 Dec in an application from an external provider. Names, email addresses and details of December journeys may have been exposed, and in some cases phone numbers, dates of birth and assistance requests. Eurostar says no payment, passport or password data was taken. It has not said how many people are affected.",
+      "source": "The Record",
+      "url": "https://therecord.media/eurostar-cyberattack-europe-trains",
+      "published": "2026-12-21",
+      "cves": []
+    },
+    {
+      "title": "Malicious pull requests ran attacker code in Gemini CLI and other CI builds",
+      "description": "Two waves of pull requests that were never merged ran attacker scripts in CI and preview builds of Gemini CLI, Supabase, tRPC, Material UI and others. The second wave ran on 20 Dec. The Gemini CLI test API key is treated as compromised. SafeDep, StepSecurity and OX Security analysed the waves.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+      "published": "2026-12-21",
+      "cves": []
+    }
+  ],
+  "action": "1) Update iPhones, iPads and Macs to iOS/iPadOS 27.3.1 (or 26.7.5, 18.7.13 or 17.7.12) and the matching macOS releases, which fix CVE-2026-145459. 2) Make sure every internet-facing IIS server has the December Windows and .NET updates for CVE-2026-142748, CVE-2026-145705 and CVE-2026-105519. Follow CERT-SE’s guidance: hunt for backdoors (w3wp.exe child processes, ASP.NET temp files), rotate machine keys if compromised, and isolate any server you cannot patch. 3) Ivanti cloud ITSM and Click customers: rotate integration secrets, remove unauthorised app credentials, and review service-principal sign-ins and Graph activity since 17 Dec. 4) GitHub maintainers: keep secrets out of fork-triggered CI and preview builds, turn on Vercel fork protection, and rotate any secret a fork build could read."
+}

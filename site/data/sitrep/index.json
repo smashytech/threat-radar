@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-22",
+      "tldr": "Apple has patched an iOS/iPadOS zero-day (CVE-2026-145459) that it says may have been exploited in an “extremely sophisticated attack”, and CERT-SE updated its guidance on the actively exploited NemesIIS IIS/ASP.NET flaw, which it says has been exploited in Sweden. In Sweden, a DDoS knocked Bank-ID offline for about 15 minutes, and Kleer, Apohem and Ikea Sweden disclosed data leaks, while stolen integration secrets drove breaches through Ivanti’s cloud ITSM and the Click marketing platform. No new critical “not yet exploited” flaws met today’s criteria, and CISA has added nothing to KEV since 18 December.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-21",
       "tldr": "ServiceNow confirms limited exploitation of a critical unauthenticated sandbox-escape RCE (CVE-2026-138442), and CISA added eight Mitel MiCollab flaws and two Acronis cPanel plugin flaws to KEV on Dec 18. Patch urgently too: SonicWall SMA1000 auth bypass (suspected attempts), Keycloak account takeover (public PoC, suspected attacks) and a remote Linux kernel TCP bug now reachable without MPTCP. Breaches at Quest Diagnostics (2.45M), Konami and Polish energy firms Orlen/Tauron round out the weekend; no new Swedish or Nordic incidents were found since Friday.",
       "items": 10,
