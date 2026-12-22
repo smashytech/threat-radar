@@ -100,6 +100,12 @@ def describe(label: str, status: object, data: object, groups: set[str] | None =
         if SECTOR_HINT.search(k) and vals:
             mapped = Counter(bw.map_sector(v) for v in vals if len(v) <= 80)
             print(f"- {k}: {len(vals)} labels → site sectors: " + ", ".join(f"{s}={n}" for s, n in mapped.most_common()))
+            # Labels the site's rules don't know. Only short labels used by 3+ records (a taxonomy,
+            # not free text) are shown; anything else is only counted.
+            other = Counter(v for v in vals if len(v) <= 40 and bw.map_sector(v) == bw.OTHER_SECTOR)
+            shown = [(lab, n) for lab, n in other.most_common() if n >= 3]
+            print(f"  unmatched labels used 3+ times: " + (", ".join(f"{lab}={n}" for lab, n in shown) or "none") +
+                  f"; rarer unmatched records: {sum(n for lab, n in other.items() if n < 3)}")
         if GROUP_HINT.match(k) and vals:
             names_seen = {bw.group_key(v) for v in vals}
             known = "" if groups is None else f"; on the group list: {sum(1 for g in names_seen if g in groups)}"
@@ -133,21 +139,43 @@ def main() -> int:
           (f"status field: {data.get('status')!r}" if isinstance(data, dict) and isinstance(data.get("status"), str) and len(data["status"]) < 20 else shape(data)))
 
     status, data = get(f"{pro}/groups", token)
-    rl_groups = group_keys(data) if status == 200 else set()
-    print(f"\n## Ransomware.live /groups\nHTTP {status}; {shape(data) if data is not None else '-'}; group names: {len(rl_groups)}")
+    g = data.get("groups") if isinstance(data, dict) else None
+    first = g[0] if isinstance(g, list) and g else (next(iter(g.values())) if isinstance(g, dict) and g else None)
+    print(f"\n## Ransomware.live /groups\nHTTP {status}; groups is {type(g).__name__} of {len(g) if g else 0}; "
+          f"an entry is {shape(first) if first is not None else '-'}")
+    rl_groups = set()
+    if isinstance(g, dict):
+        rl_groups = {bw.group_key(k) for k in g}
+    elif isinstance(g, list):
+        for e in g:
+            n = e if isinstance(e, str) else (e.get("name") or e.get("group") or e.get("group_name")) if isinstance(e, dict) else None
+            if isinstance(n, str):
+                rl_groups.add(bw.group_key(n))
+    print(f"group names found: {len(rl_groups)}")
 
-    for path in (f"/victims/?year={y}&month={m}", "/victims/recent?order=discovered", "/victims/recent"):
+    status, data = get(f"{pro}/listsectors", token)
+    secs = data.get("sectors") if isinstance(data, dict) else None
+    print(f"\n## Ransomware.live /listsectors (the source's fixed taxonomy)\nHTTP {status}; {type(secs).__name__}")
+    if isinstance(secs, list):
+        for e in secs:
+            label = e if isinstance(e, str) else (e.get("sector") or e.get("name")) if isinstance(e, dict) else None
+            if isinstance(label, str) and len(label) <= 60:
+                print(f"- {label} → {bw.map_sector(label)}")
+    elif isinstance(secs, dict):
+        for label in secs:
+            if len(label) <= 60:
+                print(f"- {label} → {bw.map_sector(label)}")
+
+    for path in (f"/victims/?year={y}&month={m}",):
         status, data = get(pro + path, token)
         describe(f"Ransomware.live {path.split('?')[0]}" + (" (this month)" if "year" in path else ""), status, data, rl_groups)
 
-    status, data = get(f"{pro}/listsectors", token)
-    print(f"\n## Ransomware.live /listsectors\nHTTP {status}; {shape(data) if data is not None else '-'}")
 
     rk = "https://www.ransomlook.io/api"
     status, data = get(f"{rk}/groups", None)
     rk_groups = group_keys(data) if status == 200 else set()
     print(f"\n## RansomLook /groups\nHTTP {status}; {shape(data) if data is not None else '-'}; group names: {len(rk_groups)}")
-    for path in ("/last/3", "/recent/300", "/recent"):
+    for path in ("/last/3",):
         status, data = get(rk + path, None)
         describe(f"RansomLook {path}", status, data, rk_groups)
 
