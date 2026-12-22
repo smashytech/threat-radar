@@ -18,4 +18,4 @@ Small changes to [spec 029](./spec.md), each agreed with the owner before it was
 
 **Acceptance check**: tests: a placeholder title is masked; the same one on both sources counts once; one from another gang on an earlier day doesn't hide it; a description-like title stays a non-victim. Live: the next shadow summary shows the 21 Dec masked count near the email's 22 and non-victims near 0.
 
-**Verified**: (after the next shadow run)
+**Verified** 22 Dec: 5 new tests pass; live shadow run 51007139660 shows 21 Dec masked 22 (email 22) and non-victims 0 (email 0), with the 20 placeholder titles merged across the two sources.
