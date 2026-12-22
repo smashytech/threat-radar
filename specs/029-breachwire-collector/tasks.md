@@ -5,7 +5,7 @@
 | **Spec** | [spec.md](./spec.md) |
 | **Rule** | Tests before code. Build only after the owner's "go". |
 
-- [ ] **T00** Owner: create the Ransomware.live API PRO token; add the secret `RANSOMWARE_LIVE_TOKEN`. **→ prerequisite**
+- [x] **T00** Owner: create the Ransomware.live API PRO token; add the secret `RANSOMWARE_LIVE_TOKEN`. **→ prerequisite**
 - [ ] **T01** Probe run in Actions: field names and types only, for both sources. Confirm the fields in plan §5. **→ plan §5**
 - [ ] **T02** Tests: fixtures with planted names; FR-5 to FR-8 rules; no names in any output. **→ AC-3, AC-4**
 - [ ] **T03** `countries.py` table and its test (every region valid, flags well-formed). **→ AC-4**
