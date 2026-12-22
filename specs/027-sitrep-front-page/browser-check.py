@@ -84,6 +84,18 @@ try:
                 ok(f"{tag} 'Archive →' opens it", pg.locator("#archive-box").evaluate("e => e.open") and pg.locator("#archive .archive__item").first.is_visible())
                 ok(f"{tag} no sideways scroll", pg.evaluate("document.documentElement.scrollWidth <= innerWidth"))
                 box_new, head_new, lead_y = rect(pg, "sf-days"), rect(pg, "issue-heading"), rect(pg, "tldr-box")["y"]
+                # A1 (owner, 22 Dec): a visible "TL;DR" label, styled like "Action needed today", accent colour.
+                tl, act = rect(pg, "tldr-h"), rect(pg, "action-h")
+                tl_css = pg.evaluate("""() => { const a = getComputedStyle(document.getElementById('tldr-h')),
+                  b = getComputedStyle(document.getElementById('action-h')), h = document.querySelector('.sf-head__kicker, .sf-head__eyebrow, .sf-kicker');
+                  return { text: document.getElementById('tldr-h').innerText.trim(), size: a.fontSize, b_size: b.fontSize,
+                           family: a.fontFamily === b.fontFamily, color: a.color, b_color: b.color, accent: getComputedStyle(document.body).getPropertyValue('--accent') }; }""")
+                ok(f"{tag} A1: TL;DR label visible", pg.locator("#tldr-h").is_visible() and tl["width"] > 10 and tl_css["text"].upper() == "TL;DR")
+                ok(f"{tag} A1: same size and face as the action label", tl_css["size"] == tl_css["b_size"] and tl_css["family"])
+                ok(f"{tag} A1: not red (accent, not the alert colour)", tl_css["color"] != tl_css["b_color"])
+                ok(f"{tag} A1: label sits above the summary", tl["y"] + tl["height"] <= rect(pg, "tldr")["y"] + 1)
+                if width >= 1280:
+                    ok(f"{tag} A1: top-aligned with 'Action needed today'", abs(tl["y"] - act["y"]) < 3)
                 if not look and scheme == "dark":
                     pg.evaluate("document.getElementById('archive-box').open = false"); pg.evaluate("scrollTo(0,0)")
                     pg.screenshot(path=f"/tmp/027-{width}-dark.png", full_page=True)

@@ -518,7 +518,9 @@ a.sf-day:hover { border-color: var(--accent); }
 .sf-tldr__text { margin: 0; font-size: clamp(18px, 2.1vw, 22px); line-height: 1.5; }
 .sf-action { padding: 16px 18px; border-radius: var(--radius); border: 1px solid var(--accent); background: var(--accent-soft); }
 .sf-action--needed { border-color: var(--alert); background: var(--alert-soft); }
-.sf-action__label { margin: 0 0 10px; font: 700 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.sf-action__label, .sf-tldr__label { margin: 0 0 10px; font: 700 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+/* 027 A1: "TL;DR" sits level with "Action needed today" (the box's 1px border + 16px padding). */
+.sf-tldr { padding-top: 17px; }
 .sf-action--needed .sf-action__label { color: var(--alert); }
 .sf-action__text { margin: 0; font-size: 15px; line-height: 1.55; }
 .sf-action__list { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 10px; }
@@ -567,6 +569,7 @@ a.sf-day:hover { border-color: var(--accent); }
   .sf-head { grid-template-columns: minmax(0, 1fr); }
   .sf-days { grid-column: 1; grid-row: auto; justify-content: flex-start; max-width: none; margin-top: 10px; }
   .sf-lead { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .sf-tldr { padding-top: 0; }
   .sf-cards { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
