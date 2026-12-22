@@ -190,8 +190,23 @@ def fixed_vocab(group_names: list[str]) -> set[str]:
 
 
 def non_victim(name: str, vocab: set[str]) -> bool:
+    return non_victim_rule(name, vocab) is not None
+
+
+def non_victim_rule(name: str, vocab: set[str]) -> str | None:
+    """Which rule says this posting isn't a victim (spec 011's placeholder rules), or None.
+    Only the rule's label is ever reported, never the posting."""
     needle = bw.normalize(name)
-    return not needle or cvn.placeholder(needle, vocab)
+    if not needle:
+        return "empty after cleaning"
+    if not cvn.placeholder(needle, vocab):
+        return None
+    words = needle.split()
+    if any(f" {needle} " in f" {phrase} " for phrase in vocab):
+        return "same as a country, sector, region or gang name"
+    if all(w in cvn.PLACEHOLDER_WORDS or w.isdigit() for w in words):
+        return "placeholder words only"
+    return "reads like a description (a/an + 4 words)"
 
 
 def sector_of(label: str) -> str:
@@ -244,6 +259,7 @@ class Built:
     issue: dict
     names: list[str]          # in memory only, for the name guard
     merged_by_day: int        # merged count for this window (for lateToPress of later issues)
+    why_not_victim: Counter = None  # rule label + source → count (shadow summary; no names)
 
 
 def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, stored: dict[str, dict],
@@ -260,6 +276,7 @@ def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, sto
         entities.setdefault(key, []).append(r)
 
     counts = Counter()
+    why = Counter()
     victims: list[list[Rec]] = []
     names: list[str] = []
     for key, rs in entities.items():
@@ -274,6 +291,10 @@ def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, sto
             counts["masked"] += 1
         elif any(non_victim(r.name, vocab) for r in today):
             counts["nonVictims"] += 1
+            for r in today:
+                rule = non_victim_rule(r.name, vocab)
+                if rule:
+                    why[f"{rule} ({r.source})"] += 1
         elif repost:
             counts["reposts"] += 1
         else:
@@ -344,7 +365,7 @@ def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, sto
         "lateToPress": late,
         "method": "collector",
     }
-    return Built(issue, names, issue["health"]["merged"])
+    return Built(issue, names, issue["health"]["merged"], why)
 
 
 def late_to_press(window: str, recs, ok, groups, stored_by_window: dict[str, dict]) -> int:
@@ -499,6 +520,9 @@ def run(out_dir: Path, today: date, mode: str, fetch, summary: Path | None = Non
                 bw.name_guard(checked, built.names)
                 for line in compare(checked, theirs):
                     say(line, summary)
+                if built.why_not_victim:
+                    say("\nNot counted as victims, by rule (counts only): " +
+                        "; ".join(f"{k}: {n}" for k, n in built.why_not_victim.most_common()), summary)
         except bw.IssueError as err:
             say(f"The gatekeeper refused this day: {err}", summary)
     if outputs is not None and published:

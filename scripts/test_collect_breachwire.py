@@ -193,6 +193,18 @@ class CountingRules(Base):
         self.assertEqual(cb.late_to_press(W, recs, ok, groups, stored), 1)
 
 
+class NonVictimRules(Base):
+    def test_rule_labels_are_reported_by_count(self):
+        why = self.built().why_not_victim
+        self.assertEqual(sum(why.values()), 1)
+        self.assertIn("placeholder words only (Ransomware.live)", why)
+
+    def test_shadow_summary_lists_the_rules_without_names(self):
+        self.run_collector("shadow")
+        self.assertIn("Not counted as victims, by rule (counts only)", self.summary.read_text("utf-8"))
+        self.assertNotIn("company #243", self.summary.read_text("utf-8").lower())
+
+
 class NoNamesAnywhere(Base):
     """FR-2 / AC-3: planted names never leave memory."""
 
