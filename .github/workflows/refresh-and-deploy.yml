@@ -75,6 +75,10 @@ jobs:
           fetch-depth: 0     # the whole history, so the gate can compare with the last deploy
           fetch-tags: true
 
+      - name: Remember which commit this run checks (spec 008 A1)
+        id: checked
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
       # Spec 008: every push arrives as the same GitHub account, so this gate
       # tells the publishers apart by their commit titles and checks that they
       # only changed their own data, and that loosened rules don't slip through.
@@ -107,18 +111,13 @@ jobs:
         run: python3 scripts/fetch_kev.py
 
       - name: Commit the data if it changed
+        # Spec 008 A1: never pulls. If main moved meanwhile, this run publishes what it checked.
         run: |
-          git add site/data/kev.json site/data/meta.json
-          if git diff --cached --quiet; then
-            echo "Catalog unchanged. Nothing to commit."
-            exit 0
-          fi
           version=$(python3 -c "import json; print(json.load(open('site/data/meta.json'))['catalogVersion'])")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "data: KEV catalog ${version}"
-          git pull --rebase --quiet origin main   # in case someone pushed meanwhile
-          git push origin HEAD:main
+          python3 scripts/commit_data.py --log "$RUNNER_TEMP/own-commits" --message "data: KEV catalog ${version}" \
+            site/data/kev.json site/data/meta.json
 
       # Spec 029: Breach Wire straight from the sources, no email in between. In shadow
       # mode (the default until the owner says "switch") it only compares its counts with
@@ -139,16 +138,15 @@ jobs:
         env:
           PUBLISHED: ${{ steps.collector.outputs.published }}
         run: |
-          git add site/data/breachwire
-          if git diff --cached --quiet; then
-            echo "No new Breach Wire issues."
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "breachwire: ${PUBLISHED} (collector)"
-          git pull --rebase --quiet origin main
-          git push origin HEAD:main
+          python3 scripts/commit_data.py --log "$RUNNER_TEMP/own-commits" --message "breachwire: ${PUBLISHED} (collector)" site/data/breachwire
+
+      # Spec 008 A1, the second lock: the commit the gate checked, plus this run's own data commits. Nothing else.
+      - name: Only publish what was checked
+        env:
+          CHECKED: ${{ steps.checked.outputs.sha }}
+        run: python3 scripts/commit_data.py --log "$RUNNER_TEMP/own-commits" --verify "$CHECKED"
 
       - name: Remember which commit is being published
         id: published
