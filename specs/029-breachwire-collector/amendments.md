@@ -26,7 +26,7 @@ Small changes to [spec 029](./spec.md), each agreed with the owner before it was
 |---|---|
 | **Request** | Code review (owner, 23 Dec), findings 1–6 and 8. All are in the collector, which is in shadow mode, so no published number is affected |
 | **Class** | Small change: rules inside this spec change; no new source or page |
-| **Status** | Approved by the owner 23 Dec (08:55), start time option **A**. Built, in shadow mode; the start-time task is not created yet |
+| **Status** | Approved by the owner 23 Dec (08:55), start time option **A**. Built, in shadow mode |
 
 **Decision: counting**
 
@@ -62,4 +62,4 @@ If a day is refused, or still missing at 12:00 UTC, the next run says so in Slac
 
 **Acceptance check**: tests for every rule above, including: three different `.com.au`/`.com.br` addresses are 3 victims; a refused day is retried and later days publish; a Ransomware.live outage publishes nothing and the day is filled afterwards; a crash midway leaves no files; a victim called "Health" doesn't stop an issue, while a real name in a gang field still does. Live: a shadow run shows the new counts; the chosen trigger starts a run within 15 minutes of its time on 3 days in a row.
 
-**Verified so far** 23 Dec: tests for every rule above. Live shadow run on commit 762e04a (published, from the email / collector): 20 Dec 18 / 18 victims, 21 Dec 60 / 62 (56 before A2), 22 Dec 110 / 108. Open: 22 Dec has 2 / 25 reposts and 117 / 137 merged records, to be explained in the shadow week. A Claude session started the workflow by hand and it began within seconds (run 51282267340). Still to verify: the daily start on 3 days in a row, and publish mode after the switch.
+**Verified so far** 23 Dec: tests for every rule above. Live shadow run on commit 762e04a (published, from the email / collector): 20 Dec 18 / 18 victims, 21 Dec 60 / 62 (56 before A2), 22 Dec 110 / 108. Open: 22 Dec has 2 / 25 reposts and 117 / 137 merged records, to be explained in the shadow week. A Claude session started the workflow by hand and it began within seconds (run 51282267340). The daily task "Start the Threat Radar workflow (daily)", 08:15 Stockholm, was created and test-fired: its run 51283179437 started 11 seconds later. Still to verify: the daily start on 3 days in a row, and publish mode after the switch.
