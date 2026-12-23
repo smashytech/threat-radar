@@ -1,0 +1,454 @@
+{
+  "date": "2026-12-23",
+  "issue": 122,
+  "window": "2026-12-22",
+  "stats": {
+    "victims": 110,
+    "groups": 19,
+    "countries": 18,
+    "regions": 6
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 28
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 3
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 3
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 2
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 1
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 1
+        },
+        {
+          "country": "Greece",
+          "flag": "🇬🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "United Arab Emirates",
+          "flag": "🇦🇪",
+          "count": 1
+        },
+        {
+          "country": "Israel",
+          "flag": "🇮🇱",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "South Africa",
+          "flag": "🇿🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Colombia",
+          "flag": "🇨🇴",
+          "count": 2
+        },
+        {
+          "country": "Venezuela",
+          "flag": "🇻🇪",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 2
+        },
+        {
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "count": 2
+        },
+        {
+          "country": "China",
+          "flag": "🇨🇳",
+          "count": 1
+        },
+        {
+          "country": "Malaysia",
+          "flag": "🇲🇾",
+          "count": 1
+        },
+        {
+          "country": "Singapore",
+          "flag": "🇸🇬",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 57
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Not disclosed",
+      "count": 57
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 12
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 9
+    },
+    {
+      "sector": "Professional services",
+      "count": 7
+    },
+    {
+      "sector": "Other",
+      "count": 4
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 4
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 3
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 3
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 3
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 3
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 2
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "The Gentlemen",
+      "hits": 56,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Redwire",
+      "hits": 15,
+      "countries": [
+        "United States",
+        "United Arab Emirates",
+        "China",
+        "India"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Transportation & logistics",
+        "Professional services",
+        "Financial services & insurance",
+        "Retail & e-commerce",
+        "Technology & telecom",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "SafePay",
+      "hits": 8,
+      "countries": [
+        "Spain",
+        "Singapore",
+        "Colombia",
+        "Canada",
+        "United States",
+        "Greece",
+        "Italy"
+      ],
+      "sectors": [
+        "Other",
+        "Energy, utilities & resources",
+        "Transportation & logistics",
+        "Retail & e-commerce",
+        "Professional services",
+        "Manufacturing & industrial",
+        "Food & agriculture"
+      ]
+    },
+    {
+      "name": "BrainCipher",
+      "hits": 4,
+      "countries": [
+        "United States",
+        "France",
+        "Spain"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Healthcare & life sciences",
+        "Technology & telecom",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 4,
+      "countries": [
+        "United States",
+        "Malaysia"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Not disclosed",
+        "Healthcare & life sciences",
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Global Secret Group",
+      "hits": 3,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Other"
+      ]
+    },
+    {
+      "name": "KN0TT",
+      "hits": 3,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Government & public sector",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 3,
+      "countries": [
+        "Colombia",
+        "Germany",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Aoqin",
+      "hits": 2,
+      "countries": [
+        "Venezuela",
+        "United States"
+      ],
+      "sectors": [
+        "Other",
+        "Food & agriculture"
+      ]
+    },
+    {
+      "name": "Spacebears",
+      "hits": 2,
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Whitearmor",
+      "hits": 2,
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Professional services",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "BlackX",
+      "hits": 1,
+      "countries": [
+        "Philippines"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Climax",
+      "hits": 1,
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Eclipse",
+      "hits": 1,
+      "countries": [
+        "South Africa"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
+    },
+    {
+      "name": "Morpheus",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Netrunner",
+      "hits": 1,
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 1,
+      "countries": [
+        "Israel"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "RunSomeWares",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Spirals",
+      "hits": 1,
+      "countries": [
+        "Philippines"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 79,
+    "claimOnly": 3,
+    "sourcesDisagree": 0,
+    "newGroups": 2
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 59
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 117
+      }
+    ],
+    "merged": 117,
+    "masked": 5,
+    "reposts": 2,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
