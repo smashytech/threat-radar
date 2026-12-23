@@ -111,6 +111,12 @@ class Records(unittest.TestCase):
                             records={"CVE-2026-1111": case})
                 self.assertIsNone(out["entries"][0]["vendor"])
 
+    def test_affected_of_the_wrong_kind_never_crashes(self):
+        """Housekeeping H10: an odd record means "no vendor", not a stopped deploy."""
+        for affected in (["x"], "zz", [None], [["a"]], {}, [], 5):
+            rec = {"cveMetadata": {"cveId": "CVE-2026-1000", "state": "PUBLISHED"}, "containers": {"cna": {"affected": affected}}}
+            self.assertEqual(wl.vendor_product(rec, "CVE-2026-1000"), (None, None), affected)
+
     def test_vendor_merge_like_the_stack(self):
         out = build([sitrep("2026-12-10", ["Not yet exploited: CVE-2026-1111"])],
                     records={"CVE-2026-1111": record("CVE-2026-1111", vendor="VMware Tanzu", product="Spring")})

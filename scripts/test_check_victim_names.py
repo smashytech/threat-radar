@@ -179,6 +179,12 @@ class Matching(unittest.TestCase):
         self.assertEqual(report["outcome"], "pass")
         self.assertEqual(report["issues"][0]["placeholders"], 4)
 
+    def test_a_victim_named_like_a_field_is_not_a_match(self):
+        """029 A2: names are compared with the contents, not with our own field names."""
+        words = [("Health", "2026-11-10"), ("Groups", "2026-11-10"), ("Quality", "2026-11-10")]
+        src = FakeSource({"2026-11": victims("2026-11-10", extra=words)})
+        self.assertEqual(cvn.run([issue()], src, sleep=lambda s: None)["outcome"], "pass")
+
     def test_short_names_are_ignored(self):
         src = FakeSource({"2026-11": victims("2026-11-10", extra=[("GB", "2026-11-10")])})
         self.assertEqual(cvn.run([issue()], src, sleep=lambda s: None)["outcome"], "pass")
@@ -254,6 +260,22 @@ class Changed(unittest.TestCase):
         self.assertEqual(cvn.changed_files(self.repo), [], "a KEV-only deploy checks nothing")
         self.commit({f"{cvn.DATA}/2026-11-04.json": "{}", f"{cvn.DATA}/index.json": "{}"}, "breachwire: 4")
         self.assertEqual(cvn.changed_files(self.repo), ["2026-11-04.json"])
+
+    def test_files_never_committed_hold_breach_wire(self):
+        """029 A2: this check compares commits, so an uncommitted file would slip past it."""
+        i = issue()
+        self.commit({f"{cvn.DATA}/{i['date']}.json": add_breachwire.to_json(i)}, "a")
+        git(self.repo, "tag", cvn.CHECKED_TAG)
+        self.assertFalse(cvn.uncommitted(self.repo))
+        planted = issue("2026-11-11", plant=SECRET)
+        (self.data / f"{planted['date']}.json").write_text(add_breachwire.to_json(planted), "utf-8")
+        out = self.repo.parent / f"{self.repo.name}-out"
+        with redirect_stdout(io.StringIO()):
+            cvn.main(["--repo", str(self.repo)], fetch=FakeSource({}), sleep=lambda s: None, env={"GITHUB_OUTPUT": str(out)})
+        text = out.read_text("utf-8")
+        out.unlink()
+        self.assertIn("name_check=held", text)
+        self.assertIn("never committed", text)
 
     def test_restore_point(self):
         self.commit({"README": "x"}, "a")

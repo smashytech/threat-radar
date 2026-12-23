@@ -256,6 +256,20 @@ class NameCheckMessages(unittest.TestCase):
         self.assertIsNone(notify_slack.name_check_message({"outcome": "pass", "issues": []}, BASE))
 
 
+class MissingDays(unittest.TestCase):
+    """Spec 029 A2: dates and fixed wording only."""
+
+    def test_message(self):
+        report = {"missing": [{"day": "2026-12-21", "reason": "Ransomware.live couldn't be used"}, {"day": "<!channel>", "reason": "x"}]}
+        text = json.dumps(notify_slack.missing_message(report, BASE))
+        self.assertIn("missing 1 day.", text)
+        self.assertIn("Mon 21 Dec 2026", text)
+        self.assertNotIn("<!channel>", text)
+
+    def test_nothing_missing_says_nothing(self):
+        self.assertIsNone(notify_slack.missing_message({"missing": []}, BASE))
+
+
 class FromData(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

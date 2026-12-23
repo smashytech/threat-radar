@@ -34,7 +34,8 @@ specs under [`specs/`](specs).
 - Workflows use pinned actions and the fewest permissions they need.
 - A **deploy gate** (spec 008) checks every deploy: the bots that publish the
   Sitrep and Breach Wire may only change their own data, and gatekeeper rules
-  can't be loosened and used in the same push without a manual approval.
+  can't be loosened and used in the same push without a manual approval. A run only
+  publishes the commit its own gate checked.
 - An **independent victim-name check** (spec 011) compares every new Breach Wire
   issue with the public victim list from Ransomware.live before it is published.
   If the list can't be fetched, Breach Wire waits for the next run; the rest of

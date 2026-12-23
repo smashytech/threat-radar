@@ -53,7 +53,7 @@ set out in [`CLAUDE.md`](../CLAUDE.md).
 | How My stack stores data (session vs. remembered, share links) | 004 §5 |
 | Feeds, feed sizes, Slack alert behaviour and setup | 005 §5, §9 |
 | Colours, themes, fonts, the header/footer tool (`scripts/site_chrome.py`) | 007 plan |
-| The deploy gate: lanes, previous rules, manual approvals | 008 §3 |
+| The deploy gate: lanes, previous rules, manual approvals; a run only publishes what its own gate checked ([A1](008-security-hardening/amendments.md)) | 008 §3 |
 | Threats and defences, all in one table | below |
 
 ## Threats and defences

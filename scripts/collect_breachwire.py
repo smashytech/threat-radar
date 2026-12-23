@@ -13,9 +13,9 @@ in any output: this repository and its run logs are public. All output goes thro
 
 Modes (environment variable BREACHWIRE_COLLECTOR):
   shadow   (default) build the last 3 days, compare with the stored issues, publish nothing
-  publish  build and store each missing day after the latest stored issue (at most 3)
+  publish  build and store every missing day of the last 7 (amendment A2)
 
-Run: python3 -I scripts/collect_breachwire.py [--out site/data/breachwire] [--today YYYY-MM-DD]
+Run: python3 -I scripts/collect_breachwire.py [--out site/data/breachwire] [--now YYYY-MM-DDTHH:MM]
 """
 from __future__ import annotations
 
@@ -23,7 +23,9 @@ import argparse
 import json
 import os
 import re
+import shutil
 import sys
+import tempfile
 import urllib.error
 import urllib.request
 from collections import Counter
@@ -47,7 +49,11 @@ TIMEOUT = 30
 MAX_BYTES = 60_000_000
 MAX_CALLS = 10            # FR-12
 LOOKBACK = 30             # days, for reposts and the coverage average (FR-5, FR-8)
-CATCH_UP = 3              # days (FR-1)
+CATCH_UP = 7              # days a missing day is retried (FR-1, A2)
+SHADOW_DAYS = 3           # days compared in shadow mode
+SAME_POST_DAYS = 3        # the other source may list the same posting this many days later (A2)
+READY_HOUR = 6            # UTC, the day after: late postings are in by then (A2)
+MISSING_HOUR = 12         # UTC, the day after: from here a missing day is reported (A2)
 UNLISTED = "Unlisted group"
 NOT_DISCLOSED = "Not disclosed"
 
@@ -70,7 +76,10 @@ RL_SECTORS = {
 }
 
 MASK_RE = re.compile(r"\*|\b(redacted|censored|hidden)\b", re.I)
-DOMAINISH_RE = re.compile(r"^(?:https?://)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*)\.[a-z]{2,}(?:/.*)?$", re.I)
+DOMAINISH_RE = re.compile(r"^(?:https?://)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*)\.([a-z]{2,})(?:/.*)?$", re.I)
+# The first half of two-part endings: .com.au, .co.uk, .org.br … (only before a two-letter country ending)
+SECOND_LEVEL = {"com", "co", "org", "net", "gov", "gob", "gouv", "gub", "edu", "ac", "mil", "or", "ne", "go", "ltd", "plc",
+                "nom", "ind", "id", "in", "info", "biz", "web", "sch", "nhs", "police", "asn", "gen", "k12"}
 BAD_GROUP_RE = re.compile(r"https?:|www\.|\.[a-z]{2,4}$|^\d+$|onion", re.I)
 LEGAL_WORDS = {"inc", "llc", "ltd", "limited", "gmbh", "ag", "ab", "sa", "sas", "srl", "spa", "bv", "nv", "plc",
                "corp", "corporation", "co", "company", "pty", "oy", "oyj", "as", "aps", "kg", "lp", "llp", "pc",
@@ -170,7 +179,13 @@ def parse_groups(data: object) -> dict[str, str]:
 def victim_key(name: str) -> str:
     """Normalised victim, so the two sources' spellings of one victim meet."""
     m = DOMAINISH_RE.match(name.strip())
-    base = m.group(1).split(".")[-1] if m and " " not in name.strip() else name
+    base = name
+    if m and " " not in name.strip():
+        labels = m.group(1).split(".")
+        if len(labels) > 1 and len(m.group(2)) == 2 and labels[-1].lower() in SECOND_LEVEL:
+            labels.pop()  # A2: "alpha.com.au" is "alpha", not "com"
+        if len(labels[-1]) > 2:  # "J.Smith" and "Dr.Berg" aren't web addresses
+            base = labels[-1]
     words = bw.normalize(base).split()
     while words and words[-1] in LEGAL_WORDS:
         words.pop()
@@ -221,6 +236,43 @@ def sector_of(label: str) -> str:
 def same_gang(a: str, b: str) -> bool:
     ka, kb = bw.group_key(a), bw.group_key(b)
     return bool(ka and kb) and (ka == kb or ka.startswith(kb) or kb.startswith(ka))
+
+
+def _days_apart(a: str, b: str) -> int:
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
+
+
+def split_postings(today: list[Rec]) -> list[list[Rec]]:
+    """One victim's records on one day → its postings (A2). The same gang is one posting. Two gangs on
+    ONE source are two postings; one gang per source is one posting the sources disagree about."""
+    clusters: list[list[Rec]] = []
+    for r in today:
+        home = next((c for c in clusters if any(same_gang(r.group, o.group) for o in c)), None)
+        if home is None:
+            clusters.append([r])
+        else:
+            home.append(r)
+    only = lambda c, source: all(r.source == source for r in c)  # noqa: E731
+    out = [c for c in clusters if not only(c, RL_NAME) and not only(c, RK_NAME)]
+    rl = [c for c in clusters if only(c, RL_NAME)]
+    rk = [c for c in clusters if only(c, RK_NAME)]
+    while rl and rk:
+        out.append(rl.pop(0) + rk.pop(0))
+    return out + rl + rk
+
+
+def history(posting: list[Rec], earlier: list[Rec]) -> str:
+    """"new", "repost" or "counted" (already counted on an earlier day), by amendment A2's table."""
+    sources = {r.source for r in posting}
+    day = posting[0].day
+    if any(e.source == r.source and same_gang(e.group, r.group) for e in earlier for r in posting):
+        return "repost"
+    recent = [e for e in earlier if _days_apart(e.day, day) <= SAME_POST_DAYS]
+    if len(sources) == 1 and recent and not any(e.source in sources for e in recent):
+        return "counted"
+    if any(same_gang(e.group, r.group) and _days_apart(e.day, day) > SAME_POST_DAYS for e in earlier for r in posting):
+        return "repost"
+    return "new"
 
 
 class Groups:
@@ -300,20 +352,21 @@ def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, sto
                     why[f"{PLACEHOLDER_RULE}, counted as masked ({r.source})"] += 1
             continue
         earlier = [r for r in rs if r.day < window]
-        repost = any(e.source == t.source and same_gang(e.group, t.group) for e in earlier for t in today)
-        if earlier and not repost:
-            continue  # first seen on an earlier day (one source was quicker): counted there
-        if any(non_victim(r.name, vocab) for r in today):
-            counts["nonVictims"] += 1
-            for r in today:
-                rule = non_victim_rule(r.name, vocab)
-                if rule:
-                    why[f"{rule} ({r.source})"] += 1
-        elif repost:
-            counts["reposts"] += 1
-        else:
-            victims.append(today)
-            names += [r.name for r in today] + [r.website for r in today if r.website]
+        for posting in split_postings(today):
+            past = history(posting, earlier)
+            if past == "counted":
+                continue  # the other source listed it first: counted on that day
+            if any(non_victim(r.name, vocab) for r in posting):
+                counts["nonVictims"] += 1
+                for r in posting:
+                    rule = non_victim_rule(r.name, vocab)
+                    if rule:
+                        why[f"{rule} ({r.source})"] += 1
+            elif past == "repost":
+                counts["reposts"] += 1
+            else:
+                victims.append(posting)
+                names += [r.name for r in posting] + [r.website for r in posting if r.website]
 
     # Each victim: gang, country and sector from Ransomware.live when it has the victim.
     rows = []
@@ -490,80 +543,175 @@ def compare(mine: dict, theirs: dict | None) -> list[str]:
 
 # ---------- Main ----------
 
-def windows_for(mode: str, today: date, stored: dict[str, dict]) -> list[str]:
-    recent = [(today - timedelta(days=n)).isoformat() for n in range(CATCH_UP, 0, -1)]
+def _at(window: str, days: int, hour: int) -> datetime:
+    """`hour` UTC, `days` after the window's own date."""
+    d = date.fromisoformat(window) + timedelta(days=days)
+    return datetime(d.year, d.month, d.day, hour, tzinfo=timezone.utc)
+
+
+def windows_for(mode: str, now: datetime, stored: dict[str, dict]) -> list[str]:
+    """The days to build. A day is ready from 06:00 UTC the day after (A2)."""
+    back = CATCH_UP if mode == "publish" else SHADOW_DAYS
+    recent = [(now.date() - timedelta(days=n)).isoformat() for n in range(back, 0, -1)]
+    ready = [w for w in recent if now >= _at(w, 1, READY_HOUR)]
     if mode != "publish":
-        return recent
-    latest = max((i["window"] for i in stored.values()), default="")
-    return [w for w in recent if w > latest]
+        return ready
+    # Never a day before the first stored issue: this fills gaps, it doesn't import history.
+    have = {i["window"] for i in stored.values()}
+    first = min(have, default="")
+    return [w for w in ready if w not in have and w >= first]
 
 
-def run(out_dir: Path, today: date, mode: str, fetch, summary: Path | None = None, outputs: Path | None = None) -> int:
-    stored = bw.load_stored(out_dir)
-    by_window = {i["window"]: i for i in stored.values()}
-    windows = windows_for(mode, today, stored)
+def number_for(window: str, stored: dict[str, dict]) -> int:
+    """The issue number follows the day, so a late issue gets the number it should have had (A2)."""
+    before = [i for i in stored.values() if i["window"] < window]
+    if not before:
+        return max((i["issue"] for i in stored.values()), default=0) + 1
+    last = max(before, key=lambda i: i["window"])
+    return last["issue"] + _days_apart(last["window"], window)
+
+
+def missing_report(now: datetime, stored: dict[str, dict], reasons: dict[str, str], refused: set[str]) -> list[dict]:
+    """Days Slack should hear about: refused, or still missing at 12:00 UTC the day after. Fixed wording only."""
+    return [{"day": w, "reason": reasons.get(w, "it hasn't been built yet")} for w in windows_for("publish", now, stored)
+            if w in refused or now >= _at(w, 1, MISSING_HOUR)]
+
+
+def _output(outputs: Path | None, name: str, value: str) -> None:
+    if outputs is not None:
+        with outputs.open("a", encoding="utf-8") as fh:
+            fh.write(f"{name}={value}\n")
+
+
+def _copy_new(staging: Path, out_dir: Path, dates: list[str]) -> None:
+    """Everything worked: put the new issues and the index in place."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name in [f"{d}.json" for d in dates] + ["index.json"]:
+        bw.write_atomic(out_dir / name, (staging / name).read_text("utf-8"))
+
+
+def run(out_dir: Path, now: datetime, mode: str, fetch, summary: Path | None = None, outputs: Path | None = None) -> int:
     say(f"## Breach Wire collector ({mode})", summary)
-    if not windows:
-        say("Nothing to build: every recent day already has an issue.", summary)
-        return 0
-    recs, ok, known, problems = fetch_all(windows, today, fetch)
+    if mode != "publish":
+        return _shadow(out_dir, now, fetch, summary)
+    # A2: work on a copy, so a crash midway leaves nothing behind.
+    with tempfile.TemporaryDirectory() as tmp:
+        staging = Path(tmp) / "breachwire"
+        if out_dir.exists():
+            shutil.copytree(out_dir, staging)
+        published, missing = _publish(staging, now, fetch, summary)
+        if published:
+            _copy_new(staging, out_dir, published)
+    if published:
+        _output(outputs, "published", " ".join(published))
+    if missing:
+        _output(outputs, "missing", json.dumps(missing, separators=(",", ":")))
+    return 0
+
+
+def _sources(windows: list[str], now: datetime, fetch, summary: Path | None):
+    recs, ok, known, problems = fetch_all(windows, now.date(), fetch)
     for p in problems:
         say(f"- Source problem: {p}", summary)
-    if not any(ok.values()):
-        say("Both sources failed: no issue built. The next run tries again.", summary)
-        return 0
-    groups = Groups(known, stored_group_names(stored))
-    next_no = max((i["issue"] for i in stored.values()), default=0) + 1
-    published = []
+    return recs, ok, known
+
+
+def _publish(staging: Path, now: datetime, fetch, summary: Path | None) -> tuple[list[str], list[dict]]:
+    stored = bw.load_stored(staging)
+    windows = windows_for("publish", now, stored)
+    if not windows:
+        say("Nothing to build: every day that is ready already has an issue.", summary)
+        return [], []
+    recs, ok, known = _sources(windows, now, fetch, summary)
+    published: list[str] = []
+    reasons: dict[str, str] = {}
+    refused: set[str] = set()
     for window in windows:
-        theirs = by_window.get(window)
-        number = theirs["issue"] if (mode != "publish" and theirs) else next_no
+        if not ok[RL_NAME]:
+            reasons[window] = f"{RL_NAME} couldn't be used"
+        elif not ok[RK_NAME] and now < _at(window, 2, READY_HOUR):
+            reasons[window] = f"{RK_NAME} couldn't be used; waiting up to a day for it"
+        if window in reasons:
+            say(f"\n### Day {window}\nNot published: {reasons[window]}. A later run tries again.", summary)
+            continue
+        by_window = {i["window"]: i for i in stored.values()}
+        groups = Groups(known, stored_group_names(stored))
         late = late_to_press(window, recs, ok, groups, by_window)
-        built = build(window, recs, ok, groups, stored, number, late)
+        built = build(window, recs, ok, groups, stored, number_for(window, stored), late)
         say(f"\n### Day {window}", summary)
         try:
-            if mode == "publish":
-                bw.publish_issue(built.issue, built.names, out_dir, overwrite=False)
-                published.append(built.issue["date"])
-                next_no += 1
-                stored = bw.load_stored(out_dir)
-                by_window = {i["window"]: i for i in stored.values()}
-                say(f"Published as issue {built.issue['issue']} ({built.issue['stats']['victims']} victims).", summary)
-            else:
-                checked = bw.validate_issue(built.issue)
-                bw.name_guard(checked, built.names)
-                for line in compare(checked, theirs):
-                    say(line, summary)
-                if built.why_not_victim:
-                    say("\nHidden or not a victim, by rule (counts only): " +
-                        "; ".join(f"{k}: {n}" for k, n in built.why_not_victim.most_common()), summary)
+            if built.issue["issue"] in {i["issue"] for i in stored.values()}:
+                raise bw.IssueError("its issue number is already used")
+            bw.publish_issue(built.issue, built.names, staging, overwrite=False)
+        except bw.IssueError as err:
+            say(f"The gatekeeper refused this day: {err}. A later run tries again.", summary)
+            reasons[window] = "the gatekeeper refused it"
+            refused.add(window)
+            continue
+        published.append(built.issue["date"])
+        stored = bw.load_stored(staging)
+        say(f"Published as issue {built.issue['issue']} ({built.issue['stats']['victims']} victims).", summary)
+    return published, missing_report(now, stored, reasons, refused)
+
+
+def _shadow(out_dir: Path, now: datetime, fetch, summary: Path | None) -> int:
+    stored = bw.load_stored(out_dir)
+    by_window = {i["window"]: i for i in stored.values()}
+    windows = windows_for("shadow", now, stored)
+    recs, ok, known = _sources(windows, now, fetch, summary)
+    if not any(ok.values()):
+        say("Both sources failed: nothing to compare. The next run tries again.", summary)
+        return 0
+    groups = Groups(known, stored_group_names(stored))
+    for window in windows:
+        theirs = by_window.get(window)
+        number = theirs["issue"] if theirs else number_for(window, stored)
+        built = build(window, recs, ok, groups, stored, number, late_to_press(window, recs, ok, groups, by_window))
+        say(f"\n### Day {window}", summary)
+        if not ok[RL_NAME]:
+            say(f"In publish mode this day would wait: {RL_NAME} couldn't be used.", summary)
+        try:
+            checked = bw.validate_issue(built.issue)
+            bw.name_guard(checked, built.names)
         except bw.IssueError as err:
             say(f"The gatekeeper refused this day: {err}", summary)
-    if outputs is not None and published:
-        with outputs.open("a", encoding="utf-8") as fh:
-            fh.write(f"published={' '.join(published)}\n")
+            continue
+        for line in compare(checked, theirs):
+            say(line, summary)
+        if built.why_not_victim:
+            say("\nHidden or not a victim, by rule (counts only): " +
+                "; ".join(f"{k}: {n}" for k, n in built.why_not_victim.most_common()), summary)
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build Breach Wire issues straight from the sources (spec 029).")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
-    parser.add_argument("--today", help="pretend today is this UTC date (for tests)")
+    parser.add_argument("--now", help="pretend it is this UTC time, YYYY-MM-DDTHH:MM (for tests)")
     args = parser.parse_args(argv)
     mode = os.environ.get("BREACHWIRE_COLLECTOR", "shadow").strip().lower()
     if mode not in ("shadow", "publish"):
         mode = "shadow"
-    today = date.fromisoformat(args.today) if args.today else datetime.now(timezone.utc).date()
+    now = datetime.fromisoformat(args.now).replace(tzinfo=timezone.utc) if args.now else datetime.now(timezone.utc)
     summary = Path(os.environ["GITHUB_STEP_SUMMARY"]) if os.environ.get("GITHUB_STEP_SUMMARY") else None
     outputs = Path(os.environ["GITHUB_OUTPUT"]) if os.environ.get("GITHUB_OUTPUT") else None
+    out_dir = Path(args.out)
     try:
-        return run(Path(args.out), today, mode, Fetcher(os.environ.get("RANSOMWARE_LIVE_TOKEN", "").strip()), summary, outputs)
+        return run(out_dir, now, mode, Fetcher(os.environ.get("RANSOMWARE_LIVE_TOKEN", "").strip()), summary, outputs)
     except bw.IssueError as err:
         say(f"Breach Wire collector stopped: {err}", summary)
-        return 1
     except Exception as err:  # noqa: BLE001 - never print source text, only the kind of error
         say(f"Breach Wire collector stopped: {type(err).__name__}", summary)
-        return 1
+    if mode == "publish":  # nothing was written; say which days are missing because of it
+        try:
+            stored = bw.load_stored(out_dir)
+            days = windows_for("publish", now, stored)
+            missing = missing_report(now, stored, {w: "the collector stopped unexpectedly" for w in days}, set())
+            if missing:
+                _output(outputs, "missing", json.dumps(missing, separators=(",", ":")))
+        except bw.IssueError:
+            pass  # the stored data itself is broken: the tests step reports that
+    return 1
 
 
 if __name__ == "__main__":

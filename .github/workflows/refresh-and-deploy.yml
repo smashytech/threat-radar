@@ -62,6 +62,7 @@ jobs:
       name_check: ${{ steps.namecheck.outputs.name_check }}                 # none / pass / held / found (spec 011)
       name_check_restore: ${{ steps.namecheck.outputs.name_check_restore }} # tag to restore Breach Wire from when held
       name_check_report: ${{ steps.namecheck.outputs.name_check_report }}   # dates, counts, line numbers; never names
+      missing: ${{ steps.collector.outputs.missing }}                       # Breach Wire days not published: dates and fixed reasons (spec 029 A2)
       content_check: ${{ steps.contentcheck.outputs.content_check }}        # none / pass / held (spec 021; found stops the run)
     steps:
       # Actions are pinned to an exact commit (the long hash) so nobody can swap
@@ -133,8 +134,16 @@ jobs:
           BREACHWIRE_COLLECTOR: ${{ vars.BREACHWIRE_COLLECTOR || 'shadow' }}
         run: python3 -I scripts/collect_breachwire.py
 
+      # Spec 029 A2: all or nothing. If the collector failed, nothing it may have written is kept.
+      - name: Throw away a failed collector run
+        if: steps.collector.outcome == 'failure'
+        run: |
+          git checkout -q HEAD -- site/data/breachwire
+          git clean -fdq site/data/breachwire
+          echo "::warning::The Breach Wire collector failed; its files were thrown away."
+
       - name: Commit the collector's Breach Wire issues
-        if: steps.collector.outputs.published != ''
+        if: steps.collector.outcome == 'success' && steps.collector.outputs.published != ''
         env:
           PUBLISHED: ${{ steps.collector.outputs.published }}
         run: |
@@ -351,6 +360,7 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
           SITE_URL: ${{ needs.refresh.outputs.base_url }}
           DATA_SHA: ${{ needs.refresh.outputs.data_sha }}
+          HELD: ${{ needs.refresh.outputs.name_check == 'held' || needs.refresh.outputs.name_check == 'found' }}
         run: |
           if [ -z "$SLACK_WEBHOOK_URL" ]; then
             echo "Slack alerts aren't set up (no SLACK_WEBHOOK_URL secret). Skipping."
@@ -365,11 +375,31 @@ jobs:
             exit 0
           fi
           old="$(mktemp -d)"
-          git archive alerts-sent site/data | tar -x -C "$old" --strip-components=2   # the data as it was at the last alert
+          python3 scripts/alert_marks.py old --out "$old"   # the data as it was at the last alert
           python3 scripts/notify_slack.py --old "$old" --new site/data --site-url "$SITE_URL"
           # Only reached if every message went through; otherwise the news is retried next run.
-          git tag -f alerts-sent "$DATA_SHA"
-          git push -f origin refs/tags/alerts-sent
+          # Breach Wire's own mark waits while an issue is held back, so it's announced when released (H10).
+          flags=(); [ "$HELD" = "true" ] && flags+=(--held)
+          python3 scripts/alert_marks.py done --sha "$DATA_SHA" "${flags[@]}"
+
+      - name: Tell Slack about missing Breach Wire days (spec 029 A2)
+        if: needs.refresh.outputs.missing != ''
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          SITE_URL: ${{ needs.refresh.outputs.base_url }}
+          DATA_SHA: ${{ needs.refresh.outputs.data_sha }}
+          MISSING: ${{ needs.refresh.outputs.missing }}   # passed as data, never pasted into the script
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          untold=$(python3 scripts/alert_marks.py untold --missing "$MISSING")
+          if [ -z "$SLACK_WEBHOOK_URL" ] || [ "$untold" = "[]" ]; then
+            echo "Nothing new to say about missing days."
+            exit 0
+          fi
+          python3 scripts/notify_slack.py --gate-report "{\"missing\":$untold}" --gate-kind missing --run-url "$RUN_URL" --site-url "$SITE_URL"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/alert_marks.py told --sha "$DATA_SHA" --missing "$untold"
 
       - name: Heads-up if code changed (spec 008)
         env:

@@ -11,7 +11,7 @@ import json
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -19,7 +19,7 @@ import add_breachwire as bw  # noqa: E402
 import collect_breachwire as cb  # noqa: E402
 import countries  # noqa: E402
 
-TODAY = date(2026, 12, 22)
+NOW = datetime(2026, 12, 22, 8, 0, tzinfo=timezone.utc)
 W = "2026-12-21"   # yesterday: the day the issue is about
 
 PLANTED = ["Northwind Traders", "Contoso Pharmaceuticals", "Fabrikam Logistics", "Tailspin Toys AB",
@@ -99,11 +99,11 @@ class Base(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def run_collector(self, mode="shadow", sources=None):
+    def run_collector(self, mode="shadow", sources=None, now=NOW):
         sources = sources or FakeSources(*standard_day())
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
-            code = cb.run(self.out, TODAY, mode, sources, self.summary, self.outputs)
+            code = cb.run(self.out, now, mode, sources, self.summary, self.outputs)
         self.printed = buf.getvalue()
         return code
 
@@ -264,7 +264,7 @@ class NoNamesAnywhere(Base):
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf), \
                 unittest.mock.patch.object(cb, "Fetcher", lambda token: broken):
-            code = cb.main(["--out", str(self.out), "--today", TODAY.isoformat()])
+            code = cb.main(["--out", str(self.out), "--now", "2026-12-22T08:00"])
         self.assertEqual(code, 1)
         self.assertNotIn("Contoso", buf.getvalue())
 
@@ -285,14 +285,14 @@ class Publishing(Base):
         self.assertEqual(list(self.out.iterdir()), [])
         self.assertFalse(self.outputs.exists())
 
-    def test_publish_fills_the_last_three_days_in_order(self):
+    def test_publish_fills_the_last_seven_days_in_order(self):
         self.run_collector("publish")
         issues = self.stored()
-        self.assertEqual(sorted(issues), ["2026-12-20.json", "2026-12-21.json", "2026-12-22.json"])
-        self.assertEqual([issues[k]["issue"] for k in sorted(issues)], [1, 2, 3])
-        self.assertIn("published=2026-12-20 2026-12-21 2026-12-22", self.outputs.read_text("utf-8"))
+        self.assertEqual(sorted(issues), [f"2026-12-{d}.json" for d in range(16, 23)])
+        self.assertEqual([issues[k]["issue"] for k in sorted(issues)], list(range(1, 8)))
+        self.assertIn("published=2026-12-16 ", self.outputs.read_text("utf-8"))
 
-    def test_publish_starts_after_the_latest_stored_day_and_never_overwrites(self):
+    def test_publish_never_overwrites(self):
         self.run_collector("publish")
         before = {k: json.dumps(v) for k, v in self.stored().items()}
         self.outputs.unlink()
@@ -301,30 +301,185 @@ class Publishing(Base):
         self.assertIn("Nothing to build", self.printed)
         self.assertFalse(self.outputs.exists())
 
-    def test_both_sources_down(self):
-        rl_v, rk_v = standard_day()
-        self.run_collector("publish", FakeSources(rl_v, rk_v, rl_up=False, rk_up=False))
-        self.assertEqual(self.stored(), {})
-        self.assertIn("Both sources failed", self.printed)
-
-    def test_one_source_down_still_publishes_with_low_coverage(self):
-        rl_v, rk_v = standard_day()
-        self.run_collector("publish", FakeSources(rl_v, rk_v, rk_up=False))
-        issue = self.stored()["2026-12-22.json"]
-        self.assertTrue(issue["health"]["lowCoverage"])
-        self.assertEqual([s["ok"] for s in issue["health"]["sources"]], [True, False])
-
     def test_calls_stay_few_and_only_ransomware_live_gets_the_key(self):
-        sources = FakeSources(*standard_day())
-        self.run_collector("shadow", sources)
-        self.assertLessEqual(len(sources.urls), cb.MAX_CALLS)
-        for url, keyed in sources.urls:
-            self.assertEqual(keyed, url.startswith(cb.RL_BASE), url)
-            self.assertTrue(url.startswith((cb.RL_BASE, cb.RK_BASE)), url)
+        for mode in ("shadow", "publish"):
+            sources = FakeSources(*standard_day())
+            self.run_collector(mode, sources)
+            self.assertLessEqual(len(sources.urls), cb.MAX_CALLS)
+            for url, keyed in sources.urls:
+                self.assertEqual(keyed, url.startswith(cb.RL_BASE), url)
+                self.assertTrue(url.startswith((cb.RL_BASE, cb.RK_BASE)), url)
 
     def test_missing_token_is_a_source_problem(self):
         with self.assertRaises(cb.SourceError):
             cb.Fetcher("")("https://api-pro.ransomware.live/groups", True)
+
+
+def numbers(b):
+    h = b.issue["health"]
+    return {"victims": b.issue["stats"]["victims"], "reposts": h["reposts"], "merged": h["merged"],
+            "disagree": b.issue["quality"]["sourcesDisagree"]}
+
+
+class SameVictimAgain(unittest.TestCase):
+    """Amendment A2, decisions 1 and 2."""
+
+    def check(self, rl_v, rk_v, victims, reposts=0, disagree=0):
+        b = build_day(rl_v, rk_v)
+        self.assertEqual(numbers(b), {"victims": victims, "reposts": reposts, "merged": victims + reposts, "disagree": disagree})
+        bw.validate_issue(b.issue)
+
+    def test_two_part_endings_are_different_victims(self):
+        self.check([rl("alpha.com.au", "akira", W), rl("beta.com.au", "akira", W), rl("gamma.com.br", "qilin", W),
+                    rl("delta.org.uk", "qilin", W)], [], victims=4)
+
+    def test_victim_keys(self):
+        for name, key in (("alpha.com.au", "alpha"), ("www.delta.co.uk", "delta"), ("https://shop.acme.com/x", "acme"),
+                          ("acme.se", "acme"), ("Alpha Ltd", "alpha"), ("J.Smith", "j smith"), ("co.uk", "co uk")):
+            self.assertEqual(cb.victim_key(name), key, name)
+
+    def test_address_and_name_still_meet_across_sources(self):
+        self.check([rl("Alpha Pty Ltd", "akira", W)], [rk("alpha.com.au", "akira", W)], victims=1)
+
+    def test_same_gang_again_is_a_repost(self):
+        self.check([rl("Fabrikam", "akira", "2026-12-20"), rl("Fabrikam", "akira", W)], [], victims=0, reposts=1)
+
+    def test_another_gang_later_is_a_new_victim(self):
+        self.check([rl("Fabrikam", "akira", "2026-12-01"), rl("Fabrikam", "qilin", W)], [], victims=1)
+
+    def test_the_other_source_up_to_three_days_later_is_the_same_posting(self):
+        self.check([rl("Fabrikam", "akira", "2026-12-18")], [rk("Fabrikam", "akira", W)], victims=0)
+        self.check([rl("Fabrikam", "akira", "2026-12-18")], [rk("Fabrikam", "qilin", W)], victims=0)
+
+    def test_the_other_source_after_more_than_three_days(self):
+        self.check([rl("Fabrikam", "akira", "2026-12-17")], [rk("Fabrikam", "akira", W)], victims=0, reposts=1)
+        self.check([rl("Fabrikam", "akira", "2026-12-17")], [rk("Fabrikam", "qilin", W)], victims=1)
+
+    def test_same_day_two_gangs_on_one_source_are_two_victims(self):
+        self.check([rl("Fabrikam", "akira", W), rl("Fabrikam", "qilin", W)], [], victims=2)
+
+    def test_same_day_one_gang_per_source_disagrees(self):
+        self.check([rl("Fabrikam", "akira", W)], [rk("Fabrikam", "qilin", W)], victims=1, disagree=1)
+
+    def test_two_gangs_on_both_sources(self):
+        self.check([rl("Fabrikam", "akira", W), rl("Fabrikam", "qilin", W)],
+                   [rk("Fabrikam", "qilin", W), rk("Fabrikam", "akira", W)], victims=2)
+
+
+class PublishingRules(Base):
+    """Amendment A2, decisions 3 to 6."""
+
+    stored = Publishing.stored
+
+    def day_issue(self, window):
+        return next((i for i in self.stored().values() if i["window"] == window), None)
+
+    def missing(self):
+        text = self.outputs.read_text("utf-8") if self.outputs.exists() else ""
+        lines = [line for line in text.splitlines() if line.startswith("missing=")]
+        return json.loads(lines[-1].split("=", 1)[1]) if lines else []
+
+    def refuse(self, day):
+        """Make the gatekeeper refuse one day."""
+        real = bw.name_guard
+
+        def guard(issue, names, raw=None):
+            if issue["window"] == day:
+                raise bw.IssueError("a victim name (line 1 of the list) appears in the issue; refusing to publish")
+            return real(issue, names, raw)
+        return unittest.mock.patch.object(bw, "name_guard", guard)
+
+    def test_a_refused_day_is_retried_with_its_own_number(self):
+        with self.refuse("2026-12-20"):
+            self.run_collector("publish")
+        self.assertIsNone(self.day_issue("2026-12-20"))
+        self.assertEqual(self.day_issue("2026-12-21")["issue"], 7)
+        self.assertEqual(self.missing(), [{"day": "2026-12-20", "reason": "the gatekeeper refused it"}])
+        self.run_collector("publish")
+        self.assertEqual(self.day_issue("2026-12-20")["issue"], 6)
+        self.assertEqual(bw.check(self.out), 7)
+
+    def test_a_victim_named_like_a_field_does_not_stop_an_issue(self):
+        rl_v, rk_v = standard_day()
+        rl_v += [rl("Health", "akira", W), rl("Groups", "qilin", W), rl("Window", "qilin", W)]
+        self.run_collector("publish", FakeSources(rl_v, rk_v))
+        self.assertIsNotNone(self.day_issue(W))
+
+    def test_a_real_name_in_a_gang_field_is_still_refused(self):
+        groups = {**RL_GROUPS, "groups": RL_GROUPS["groups"] + [{"group": "woodgrove bank", "altname": ""}]}
+        rl_v, rk_v = standard_day()
+        rl_v.append(rl("Adatum", "woodgrove bank", W))
+        with unittest.mock.patch.dict(RL_GROUPS, groups):
+            recs = cb.parse_rl({"victims": rl_v})
+            b = cb.build(W, recs, {cb.RL_NAME: True, cb.RK_NAME: True}, cb.Groups(cb.parse_groups(RL_GROUPS), {}), {}, 1)
+        planted = next(g for g in b.issue["groups"] if g["name"].lower() == "woodgrove bank")
+        self.assertEqual(planted["hits"], 1)
+        with self.assertRaises(bw.IssueError):
+            bw.name_guard(bw.validate_issue(b.issue), b.names + ["Woodgrove Bank"])
+
+    def test_ransomware_live_down_publishes_nothing_and_the_days_fill_later(self):
+        rl_v, rk_v = standard_day()
+        self.run_collector("publish", FakeSources(rl_v, rk_v, rl_up=False))
+        self.assertEqual(self.stored(), {})
+        self.assertIn("Ransomware.live couldn't be used", self.missing()[0]["reason"])
+        self.run_collector("publish")
+        self.assertEqual(len(self.stored()), 7)
+        self.assertFalse(self.day_issue(W)["health"]["lowCoverage"])
+
+    def test_ransomlook_down_waits_a_day_then_publishes_low_coverage(self):
+        rl_v, rk_v = standard_day()
+        self.run_collector("publish", FakeSources(rl_v, rk_v, rk_up=False))
+        self.assertIsNone(self.day_issue(W))
+        self.assertTrue(self.day_issue("2026-12-20")["health"]["lowCoverage"])
+        later = datetime(2026, 12, 23, 6, 0, tzinfo=timezone.utc)
+        self.run_collector("publish", FakeSources(rl_v, rk_v, rk_up=False), now=later)
+        issue = self.day_issue(W)
+        self.assertTrue(issue["health"]["lowCoverage"])
+        self.assertEqual([x["ok"] for x in issue["health"]["sources"]], [True, False])
+
+    def test_not_before_six_utc(self):
+        for hour, there in ((0, False), (5, False), (6, True)):
+            self.run_collector("publish", now=datetime(2026, 12, 22, hour, 0, tzinfo=timezone.utc))
+            self.assertEqual(self.day_issue(W) is not None, there, hour)
+        self.assertEqual(cb.windows_for("shadow", datetime(2026, 12, 22, 0, 38, tzinfo=timezone.utc), {}), ["2026-12-19", "2026-12-20"])
+
+    def test_gaps_are_filled_but_history_is_not_imported(self):
+        self.run_collector("publish", now=datetime(2026, 12, 20, 8, 0, tzinfo=timezone.utc))
+        for name in ("2026-12-14.json", "2026-12-15.json", "2026-12-16.json", "2026-12-17.json", "2026-12-19.json"):
+            (self.out / name).unlink()
+        bw.write_atomic(self.out / "index.json", bw.to_json(bw.build_index(bw.load_stored(self.out))))
+        self.assertEqual(cb.windows_for("publish", NOW, bw.load_stored(self.out)), ["2026-12-18", "2026-12-20", "2026-12-21"])
+
+    def test_a_crash_midway_leaves_nothing_behind(self):
+        real = cb.build
+
+        def crash(window, *args, **kwargs):
+            if window == W:
+                raise KeyError("Contoso Pharmaceuticals")
+            return real(window, *args, **kwargs)
+        buf = io.StringIO()
+        env = {"BREACHWIRE_COLLECTOR": "publish", "GITHUB_OUTPUT": str(self.outputs), "GITHUB_STEP_SUMMARY": str(self.summary)}
+        with contextlib.redirect_stdout(buf), unittest.mock.patch.dict("os.environ", env), \
+                unittest.mock.patch.object(cb, "Fetcher", lambda token: FakeSources(*standard_day())), \
+                unittest.mock.patch.object(cb, "build", crash):
+            code = cb.main(["--out", str(self.out), "--now", "2026-12-22T13:00"])
+        self.assertEqual(code, 1)
+        self.assertEqual(list(self.out.iterdir()), [])
+        self.assertNotIn("published=", self.outputs.read_text("utf-8"))
+        self.assertEqual(self.missing()[-1], {"day": W, "reason": "the collector stopped unexpectedly"})
+        self.assertNotIn("Contoso", buf.getvalue() + self.outputs.read_text("utf-8") + self.summary.read_text("utf-8"))
+
+    def test_missing_is_reported_from_noon(self):
+        rl_v, rk_v = standard_day()
+        self.run_collector("publish")
+        (self.out / "2026-12-22.json").unlink()
+        bw.write_atomic(self.out / "index.json", bw.to_json(bw.build_index(bw.load_stored(self.out))))
+        down = FakeSources(rl_v, rk_v, rl_up=False)
+        self.outputs.unlink()
+        self.run_collector("publish", down, now=datetime(2026, 12, 22, 11, 59, tzinfo=timezone.utc))
+        self.assertEqual(self.missing(), [])
+        self.run_collector("publish", down, now=datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc))
+        self.assertEqual([m["day"] for m in self.missing()], [W])
 
 
 class Countries(unittest.TestCase):

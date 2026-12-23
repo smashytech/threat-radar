@@ -405,6 +405,26 @@ def load_names(path: Path) -> list[str]:
     return [line.strip() for line in lines if line.strip()]
 
 
+def contents_text(*values: object) -> str:
+    """Every text value, normalised, one per line, so a name can only match inside one value.
+    Our own field names are left out (029 A2): they are fixed (unknown fields are refused), and a
+    victim called "Health" must not match the field "health"."""
+    lines: list[str] = []
+
+    def walk(value: object) -> None:
+        if isinstance(value, dict):
+            for v in value.values():
+                walk(v)
+        elif isinstance(value, list):
+            for v in value:
+                walk(v)
+        elif isinstance(value, str):
+            lines.append(f" {normalize(value)} ")
+    for value in values:
+        walk(value)
+    return "\n".join(lines)
+
+
 def name_guard(issue: dict, names: list[str], raw: object = None) -> None:
     """Refuse the issue if any victim name appears in it. `raw` is the publisher's
     input as it arrived: sector labels are mapped onto fixed sectors (spec 010),
@@ -412,7 +432,7 @@ def name_guard(issue: dict, names: list[str], raw: object = None) -> None:
     if len(names) < issue["stats"]["victims"]:
         raise IssueError(f"the victim-name list has {len(names)} names but the issue has "
                          f"{issue['stats']['victims']} victims; every victim must be listed")
-    haystack = f" {normalize(json.dumps(issue, ensure_ascii=False))} {normalize(json.dumps(raw, ensure_ascii=False))} "
+    haystack = contents_text(issue, raw)
     for name in names:
         needle = normalize(name)
         if len(needle) >= MIN_NAME_CHARS and f" {needle} " in haystack:

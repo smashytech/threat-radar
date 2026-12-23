@@ -5,7 +5,7 @@
 | **Spec ID** | 028-share |
 | **Status** | Approved 2026-12-17 ("go", 08:46). Built; AC-4 is the owner's live check |
 | **Owner** | smashytech |
-| **Builds on** | [001](../001-kev-dashboard/spec.md) (Exploited detail dialog), [019] (CVE lookup), [026](../026-risk-scores/spec.md) (EPSS, CVSS), [027](../027-sitrep-front-page/spec.md) (Sitrep cards) |
+| **Builds on** | [001](../001-threat-radar/spec.md) (Exploited detail dialog), [019] (CVE lookup), [026](../026-risk-scores/spec.md) (EPSS, CVSS), [027](../027-sitrep-front-page/spec.md) (Sitrep cards) |
 | **Created** | 2026-12-17, from "wouldn't it be nice to have some sort of share button? to share with your team for example" (08:42); the owner picked "Summary + link" and asked where I recommend |
 
 ---

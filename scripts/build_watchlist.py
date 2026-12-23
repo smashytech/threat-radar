@@ -70,6 +70,8 @@ def vendor_product(rec, cve: str) -> tuple[str | None, str | None]:
         if meta["cveId"].upper() != cve or meta["state"] != "PUBLISHED":
             return None, None
         affected = rec["containers"]["cna"]["affected"][0]
+        if not isinstance(affected, dict):
+            return None, None  # H10: an odd record means "no vendor", never a stopped deploy
     except (KeyError, IndexError, TypeError, AttributeError):
         return None, None
     vendor, product = _name(affected.get("vendor")), _name(affected.get("product"))

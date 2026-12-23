@@ -83,7 +83,7 @@ spec's `amendments.md`: request, decision, acceptance check, verification.
 
 ## H10 · Small fixes from the code review (2026-12-23)
 
-- **Request:** code review (owner, 23 Dec), "Smaller things". **Proposed, waiting for the owner's OK.**
+- **Request:** code review (owner, 23 Dec), "Smaller things". Approved 23 Dec (08:55).
 - **Decision:**
   - **Slack:** a Breach Wire issue held back by the name check is announced when it is released. Today the "already announced" mark moves past it while it is held, so it never is. Breach Wire gets its own mark, which only moves when nothing is held. The 3-day age limit (012) still applies.
   - **`npm test`** runs every file in `tests/`, as GitHub does since H7 (today 12 of 21).

@@ -295,6 +295,18 @@ def name_check_message(report: dict, base: str, run_url: str | None = None) -> d
     return message(fallback, blocks)
 
 
+def missing_message(report: dict, base: str, run_url: str | None = None) -> dict | None:
+    """Spec 029 A2: Breach Wire days the collector couldn't publish. Dates and fixed wording only, never names."""
+    days = [m for m in report.get("missing", []) if isinstance(m, dict) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(m.get("day")))]
+    if not days:
+        return None
+    lines = [f":warning: *Breach Wire is missing {plural(len(days), 'day', 'days')}.* Every run tries again for 7 days."]
+    lines += [f"• {long_day(m['day'])}: {slack_escape(m.get('reason'), 120)}" for m in days[:MAX_LISTED]]
+    run = link(run_url, "See the run") if run_url and run_url.startswith(RUN_URL_PREFIX) else ""
+    blocks = [section("\n".join(lines)), context((run + " · " if run else "") + link(base, "Open Threat Radar"))]
+    return message(f"Threat Radar: Breach Wire is missing {plural(len(days), 'day', 'days')}", blocks)
+
+
 # ---------- From data folders to alerts ----------
 
 class Unreadable(Exception):
@@ -381,7 +393,7 @@ def main(argv: list[str] | None = None, env: dict | None = None, sleep=time.slee
     parser.add_argument("--test-message", action="store_true", help="send only a 'set up' test message")
     parser.add_argument("--dry-run", action="store_true", help="print the messages instead of sending them")
     parser.add_argument("--gate-report", help="a deploy gate report (JSON text) to post instead of news (spec 008)")
-    parser.add_argument("--gate-kind", choices=["blocked", "heads-up", "name-check"], help="which gate message to post")
+    parser.add_argument("--gate-kind", choices=["blocked", "heads-up", "name-check", "missing"], help="which gate message to post")
     parser.add_argument("--run-url", help="link to the workflow run (github.com only)")
     args = parser.parse_args(argv)
     try:
@@ -399,6 +411,7 @@ def main(argv: list[str] | None = None, env: dict | None = None, sleep=time.slee
             print(f"Error: unreadable gate report ({err})", file=sys.stderr)
             return 2
         payload = (name_check_message(report, base, args.run_url) if args.gate_kind == "name-check"
+                   else missing_message(report, base, args.run_url) if args.gate_kind == "missing"
                    else gate_message(report, args.gate_kind, base, args.run_url))
         alerts, notes = ([Alert("Gate", 1, payload)] if payload else []), []
         if not payload:

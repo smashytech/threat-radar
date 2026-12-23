@@ -26,7 +26,7 @@ Small changes to [spec 029](./spec.md), each agreed with the owner before it was
 |---|---|
 | **Request** | Code review (owner, 23 Dec), findings 1–6 and 8. All are in the collector, which is in shadow mode, so no published number is affected |
 | **Class** | Small change: rules inside this spec change; no new source or page |
-| **Status** | Proposed, waiting for the owner's OK |
+| **Status** | Approved by the owner 23 Dec (08:55), start time option **A**. Built, in shadow mode; the start-time task is not created yet |
 
 **Decision: counting**
 

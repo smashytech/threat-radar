@@ -135,7 +135,7 @@ def vocabulary(issue: dict) -> set[str]:
 
 
 def _haystack(issue: dict) -> str:
-    return f" {bw.normalize(json.dumps(issue, ensure_ascii=False))} "
+    return bw.contents_text(issue)
 
 
 def where(value: object, needle: str, path: str = "") -> list[str]:
@@ -319,7 +319,7 @@ def main_content(repo: Path, fetch, sleep, env) -> int:
     else:
         load = lambda f: json.loads((repo / f).read_text("utf-8")) if (repo / f).exists() else {}  # noqa: E731
         groups = sorted({g["name"] for i in bw.load_stored(repo / DATA).values() for g in i["groups"]})
-        sleep(PAUSE)  # the Breach Wire check just used the source; it allows about one call a minute
+        sleep(PAUSE)  # the Breach Wire check just used the source; a short pause stays polite
         report = run_content(load(CONTENT_FILES[0]), load(CONTENT_FILES[1]), groups, fetch, sleep)
     detail = (f" ({report['checked']} names checked, {report['skipped']} skipped as gang or technique words, "
               f"{report['placeholders']} placeholders)") if "checked" in report else ""
@@ -360,6 +360,10 @@ def changed_files(repo: Path, everything: bool = False) -> list[str]:
     return [name for name in present if name in changed]
 
 
+def uncommitted(repo: Path) -> bool:
+    return bool(_git(repo, "status", "--porcelain", "--untracked-files=all", "--", DATA).strip())
+
+
 def restore_point(repo: Path) -> str:
     """Where held-back Breach Wire data is restored from: the last checked data, else the live data."""
     for tag in (CHECKED_TAG, FALLBACK_TAG):
@@ -380,10 +384,16 @@ def main(argv: list[str] | None = None, fetch=fetch_json, sleep=time.sleep, env:
     if args.content:
         return main_content(args.repo, fetch, sleep, env)
 
-    files = changed_files(args.repo, args.all)
-    issues = [bw.validate_issue(json.loads((args.repo / DATA / f).read_text("utf-8"))) for f in files]
-    stored = bw.load_stored(args.repo / DATA)
-    report = run(issues, fetch, sleep, {day: _haystack(i) for day, i in stored.items()})
+    if uncommitted(args.repo):
+        # 029 A2: this check compares commits, so a file that was never committed would slip past it.
+        issues = []
+        report = {"source": SOURCE_NAME, "outcome": "held", "issues": [],
+                  "reason": "there are Breach Wire files that were never committed"}
+    else:
+        files = changed_files(args.repo, args.all)
+        issues = [bw.validate_issue(json.loads((args.repo / DATA / f).read_text("utf-8"))) for f in files]
+        stored = bw.load_stored(args.repo / DATA)
+        report = run(issues, fetch, sleep, {day: _haystack(i) for day, i in stored.items()})
 
     print(f"Victim-name check against {SOURCE_NAME}: {report['outcome']} ({len(issues)} issue(s) to check)")
     for i in report["issues"]:
