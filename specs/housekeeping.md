@@ -80,3 +80,14 @@ spec's `amendments.md`: request, decision, acceptance check, verification.
   - The footer link stays as it is.
 - **Check:** every page's header has exactly one such link, with that name, address and `rel`, before the theme toggle; at 360 px the header still fits without sideways scrolling; no request leaves the site on page load.
 - **Verified 2026-12-10:** `scripts/test_site_chrome.py` (`test_linkedin_button_in_every_header`): every page's header has exactly one button with that name, tooltip, address, new tab and `rel`, before the theme toggle, and no other LinkedIn address anywhere on the page. Browser ([`h9-header-check.py`](h9-header-check.py), 8 pages at 320 px light, 360 px dark, 390 px light and 1280 px dark): the button is visible, 44 × 44 px, on the same row left of the toggle, no sideways scroll, and no request leaves the site on load; 100 checks, all pass.
+
+## H10 · Small fixes from the code review (2026-12-23)
+
+- **Request:** code review (owner, 23 Dec), "Smaller things". **Proposed, waiting for the owner's OK.**
+- **Decision:**
+  - **Slack:** a Breach Wire issue held back by the name check is announced when it is released. Today the "already announced" mark moves past it while it is held, so it never is. Breach Wire gets its own mark, which only moves when nothing is held. The 3-day age limit (012) still applies.
+  - **`npm test`** runs every file in `tests/`, as GitHub does since H7 (today 12 of 21).
+  - **Watch list:** a CVE record with an unexpected shape means "no vendor", as the workflow already promises, instead of stopping the deploy.
+  - **Docs:** the two broken links (in specs 024 and 028) and an outdated comment about the source's call limit are corrected.
+- **Check:** tests: a held, then released issue gives exactly one alert; malformed records give "no vendor"; `npm test` reports the same count as GitHub; no broken relative links in `README.md`, `SECURITY.md` or `specs/`.
+- **Verified:** (after building)

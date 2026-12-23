@@ -19,3 +19,47 @@ Small changes to [spec 029](./spec.md), each agreed with the owner before it was
 **Acceptance check**: tests: a placeholder title is masked; the same one on both sources counts once; one from another gang on an earlier day doesn't hide it; a description-like title stays a non-victim. Live: the next shadow summary shows the 21 Dec masked count near the email's 22 and non-victims near 0.
 
 **Verified** 22 Dec: 5 new tests pass; live shadow run 51007139660 shows 21 Dec masked 22 (email 22) and non-victims 0 (email 0), with the 20 placeholder titles merged across the two sources.
+
+## A2 · Six fixes and a reliable start time, before the switch (2026-12-23)
+
+| | |
+|---|---|
+| **Request** | Code review (owner, 23 Dec), findings 1–6 and 8. All are in the collector, which is in shadow mode, so no published number is affected |
+| **Class** | Small change: rules inside this spec change; no new source or page |
+| **Status** | Proposed, waiting for the owner's OK |
+
+**Decision: counting**
+
+1. **Web addresses as names.** For endings in two parts (`.com.au`, `.co.uk`, `.com.br`, `.org.uk` …) the name is the part before them. Today `alpha.com.au` and `gamma.com.br` both become "com" and count as one victim.
+2. **The same victim again.** Today a victim posted earlier by *another* gang is dropped without being counted anywhere. New rules, looking back 30 days:
+
+| Earlier posting | Counts as |
+|---|---|
+| Same gang, on the same source, or on the other source more than 3 days ago | Repost |
+| On the other source only, at most 3 days ago | The same posting, counted on the first day |
+| Another gang, on the same source, or on the other source more than 3 days ago | **A new victim** |
+| Same day, same source, two gangs | **Two victims** (as FR-5 says) |
+| Same day, one gang per source | One victim, "sources disagree" |
+
+**Decision: publishing**
+
+3. **A missing day is retried.** Each run tries every missing day of the last **7** (was 3), not only days after the newest issue. Later days still publish. The issue number follows the day, so a late issue gets the number it should have had.
+   The name guard and the independent check (011) compare names with the issue's **contents**, no longer with our own field names. A victim called "Health" was refused because the file has a field called `health`. Field names are fixed, so no name can hide there.
+4. **An outage never becomes permanent.** Without Ransomware.live, no issue is published; the day waits. Without RansomLook, the day waits 24 hours, then publishes marked "low coverage". Replaces "one source is enough" in FR-8.
+5. **All or nothing.** If the collector fails, everything it wrote in that run is thrown away before the next step. The independent check also looks at files that aren't committed, and holds Breach Wire back if it finds any.
+6. **Not too early.** A day is built from **06:00 UTC** the day after (07:00 Stockholm, 08:00 in summer), so late postings are included. Before that, a run leaves Breach Wire alone.
+
+If a day is refused, or still missing at 12:00 UTC, the next run says so in Slack once: date and reason, never a name.
+
+**Decision: start time.** Spec 029 promised the 06:17 UTC run. In practice GitHub starts scheduled runs hours late (22 Dec: 14:06 and 23:09 UTC) and on several December days only one ran. Options:
+
+| | Option | For | Against |
+|---|---|---|---|
+| **A** (recommended) | A small daily scheduled Claude task starts the workflow at 08:15 Stockholm. It replaces the old publisher at the switch. GitHub's schedule stays as backup | The current tasks have landed around 08:47 every day; no Gmail, no names, one action | Depends on that task running. That it may start the workflow has to be tested first |
+| **B** | More GitHub schedule times (06:17, 08:17, 10:17, 12:17, 18:17 UTC) | Nothing new | Still unpredictable, often afternoon |
+
+**Shadow week.** Restarts at 7 days once this is live, since 1 and 2 change the counts.
+
+**Acceptance check**: tests for every rule above, including: three different `.com.au`/`.com.br` addresses are 3 victims; a refused day is retried and later days publish; a Ransomware.live outage publishes nothing and the day is filled afterwards; a crash midway leaves no files; a victim called "Health" doesn't stop an issue, while a real name in a gang field still does. Live: a shadow run shows the new counts; the chosen trigger starts a run within 15 minutes of its time on 3 days in a row.
+
+**Verified**: (after building)
