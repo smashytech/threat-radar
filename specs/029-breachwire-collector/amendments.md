@@ -62,4 +62,4 @@ If a day is refused, or still missing at 12:00 UTC, the next run says so in Slac
 
 **Acceptance check**: tests for every rule above, including: three different `.com.au`/`.com.br` addresses are 3 victims; a refused day is retried and later days publish; a Ransomware.live outage publishes nothing and the day is filled afterwards; a crash midway leaves no files; a victim called "Health" doesn't stop an issue, while a real name in a gang field still does. Live: a shadow run shows the new counts; the chosen trigger starts a run within 15 minutes of its time on 3 days in a row.
 
-**Verified**: (after building)
+**Verified so far** 23 Dec: tests for every rule above. Live shadow run on commit 762e04a (published, from the email / collector): 20 Dec 18 / 18 victims, 21 Dec 60 / 62 (56 before A2), 22 Dec 110 / 108. Open: 22 Dec has 2 / 25 reposts and 117 / 137 merged records, to be explained in the shadow week. A Claude session started the workflow by hand and it began within seconds (run 51282267340). Still to verify: the daily start on 3 days in a row, and publish mode after the switch.

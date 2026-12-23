@@ -90,4 +90,4 @@ spec's `amendments.md`: request, decision, acceptance check, verification.
   - **Watch list:** a CVE record with an unexpected shape means "no vendor", as the workflow already promises, instead of stopping the deploy.
   - **Docs:** the two broken links (in specs 024 and 028) and an outdated comment about the source's call limit are corrected.
 - **Check:** tests: a held, then released issue gives exactly one alert; malformed records give "no vendor"; `npm test` reports the same count as GitHub; no broken relative links in `README.md`, `SECURITY.md` or `specs/`.
-- **Verified:** (after building)
+- **Verified 2026-12-23:** `scripts/test_alert_marks.py` (a held, then released issue gives one alert, and only one), `test_build_watchlist.py` (seven odd record shapes give "no vendor"), `test_doc_links.py` (no broken relative links); `npm test` runs all 284 tests. The Slack part is not verified live: the `SLACK_WEBHOOK_URL` secret is not set, so nothing is sent.
