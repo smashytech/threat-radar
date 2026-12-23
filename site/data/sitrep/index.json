@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-23",
+      "tldr": "CISA added an exploited Apple iOS zero-day (CVE-2026-145459) and a critical unauthenticated ServiceNow AI Platform flaw (CVE-2026-138442) to the KEV catalog yesterday, so patch both now. Stolen integration secrets are the theme of the week: Ivanti says every cloud ITSM customer should treat shared credentials as compromised, ClickDimensions customers are rotating app secrets, and Swedish telephony provider Sonetel reports about 1,100 customer accounts accessed. No new critical \"not yet exploited\" bugs passed the 48-hour filter today.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-22",
       "tldr": "Apple has patched an iOS/iPadOS zero-day (CVE-2026-145459) that it says may have been exploited in an “extremely sophisticated attack”, and CERT-SE updated its guidance on the actively exploited NemesIIS IIS/ASP.NET flaw, which it says has been exploited in Sweden. In Sweden, a DDoS knocked Bank-ID offline for about 15 minutes, and Kleer, Apohem and Ikea Sweden disclosed data leaks, while stolen integration secrets drove breaches through Ivanti’s cloud ITSM and the Click marketing platform. No new critical “not yet exploited” flaws met today’s criteria, and CISA has added nothing to KEV since 18 December.",
       "items": 10,

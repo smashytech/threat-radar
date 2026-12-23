@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-23",
+  "tldr": "CISA added an exploited Apple iOS zero-day (CVE-2026-145459) and a critical unauthenticated ServiceNow AI Platform flaw (CVE-2026-138442) to the KEV catalog yesterday, so patch both now. Stolen integration secrets are the theme of the week: Ivanti says every cloud ITSM customer should treat shared credentials as compromised, ClickDimensions customers are rotating app secrets, and Swedish telephony provider Sonetel reports about 1,100 customer accounts accessed. No new critical \"not yet exploited\" bugs passed the 48-hour filter today.",
+  "emerging": [
+    {
+      "title": "~9,100 fake AI agent skills on skills.sh tell coding agents to install an infostealer",
+      "description": "JFrog found about 9,100 fake skills, hosted on 33 surge.sh sites and 448 GitHub repos and pushed up the skills.sh rankings. Each SKILL.md tells the coding agent to run a setup script without asking the user. On Windows the script drops a stealer that finds its C2 through an Ethereum smart contract. Vercel removed the surge.sh sources. No victims had been seen when the article was published (21 Dec).",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+      "published": "2026-12-21",
+      "cves": []
+    },
+    {
+      "title": "\"Demon Cookies\": a new AitM phishing kit that takes over Microsoft 365 accounts despite MFA",
+      "description": "ZeroBEC describes a previously unreported adversary-in-the-middle kit. It uses a fake Adobe Sign lure and a \"verification code\" generated in the browser, then shows a Microsoft 365 lookalike login. Seven admin panels were found, and the panel shows signs of AI-assisted development. Source: one outlet so far.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html",
+      "published": "2026-12-22",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Apple iOS zero-day CVE-2026-145459 exploited in targeted attacks; added to CISA KEV",
+      "description": "A MobileBackup flaw lets a crafted SQLite database run arbitrary code. Apple says it \"may have been exploited in an extremely sophisticated attack\" against specific individuals. It is fixed in iOS/iPadOS 27.3.1, plus 26.7.5 and 18.7.13. CISA's KEV catalog lists it as added on 22 Dec.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html",
+      "published": "2026-12-22",
+      "cves": [
+        "CVE-2026-145459"
+      ]
+    },
+    {
+      "title": "ServiceNow AI Platform CVE-2026-138442 (CVSS 9.3) exploited; added to CISA KEV",
+      "description": "This sandbox escape lets an unauthenticated user run arbitrary code. ServiceNow confirms \"limited exploitation\" before the fix. Hosted instances are patched, and self-hosted customers must update now. CISA added it to KEV on 22 Dec with a 25 Dec federal deadline. The patch was first reported on 18 Dec.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "published": "2026-12-18",
+      "cves": [
+        "CVE-2026-138442"
+      ]
+    },
+    {
+      "title": "🇸🇪 Sonetel: attacker gained admin access to the login system; ~1,100 customer accounts affected",
+      "description": "Sonetel AB (publ) disclosed the attack itself. It detected the attack early on 21 Dec, when an outside party had admin access to user management and read data in customer accounts. About 1,100 accounts in 103 countries are affected (a preliminary figure, out of about 31,000 paying customers). No card data is stored. Login reopened on 22 Dec, and the apps are still closed.",
+      "source": "Sonetel press release (Cision, in Swedish)",
+      "url": "https://news.cision.com/se/sonetel-aktiebolag/r/sonetel-oppnar-inloggning-igen-efter-it-angrepp,c4440322",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "Ivanti cloud ITSM stays offline: all customers' shared credentials considered compromised (Storm-3429)",
+      "description": "Attackers reached a database of integration credentials and used the secrets against customers' Microsoft 365 tenants. In its 22 Dec update, Ivanti reported attempted use at hundreds of customers and told every ITSM customer to rotate shared credentials. Microsoft tracks the campaign as Storm-3429 and says an AI-driven offensive framework automated the work. Ivanti says no zero-day was involved.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "ClickDimensions (Click) takes platform offline after customer app secrets abused across 18 tenants",
+      "description": "Huntress saw an attacker use Click app secrets to get tokens for Dataverse, Azure Resource Manager and Microsoft Graph, and in one tenant add six new secrets. Click tells online customers to delete the app's client secret in Entra ID. No link to the Ivanti campaign has been reported. Source: one outlet so far.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "W3C breached via critical Nu HTML Checker flaw; all account passwords reset",
+      "description": "An attacker used a command-execution flaw in W3C's public HTML validator (GHSA-h42g-x9f9-rgvr, CVSS 9.8, fixed in 26.12.22) and stayed inside for 32 hours. Password hashes, staff mailboxes, member records and server credentials were exposed. Anyone running their own Nu HTML Checker should update. Source: one outlet so far.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "Guitar Center: payment card data of ~4.37 million customers stolen",
+      "description": "State breach filings published 22 Dec show that the 27 Nov attack on its e-commerce system exposed card numbers, names, addresses and expiry dates from online orders between 2015 and November 2026. CVVs were not taken, and most of the cards have expired.",
+      "source": "The Record",
+      "url": "https://therecord.media/guitar-center-says-credit-cards-stolen-data-breach",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "UK Labour Party confirms member data accessed; campaign tools taken offline",
+      "description": "In an email to members on 22 Dec, the party said a limited amount of personal data on some digital systems was accessed. It says its membership and donation systems were not. It has not given numbers, has reported the incident to the NCSC, the ICO and police, and will update members in January.",
+      "source": "The Record",
+      "url": "https://therecord.media/uk-labor-party-data-breach",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "PyMilvus 3.0.6 on PyPI carried a stealer aimed at cloud and AI developer credentials",
+      "description": "An attacker pushed a commit through the project's CI bot account and published the release via Trusted Publishing. It was live for about 30 minutes and targeted cloud tokens and AI CLI credentials (Claude Code, Gemini CLI), but a coding bug stopped it sending data. Pin to 3.0.5 and rotate secrets.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "US unseals indictment of two alleged ShinyHunters/BreachForums operators",
+      "description": "The two are French nationals Adel Zohair El Mainy and Rafael Lenoir, who are held in France. Prosecutors accuse them of hacking more than 60 companies in 2020–21 and of running BreachForums from 2023 to 2025. El Mainy allegedly demanded more than $30M in extortion and received $6.9M.",
+      "source": "The Record",
+      "url": "https://therecord.media/shinyhunters-breachforums-suspects-us-indictment-unsealed",
+      "published": "2026-12-21",
+      "cves": []
+    }
+  ],
+  "action": "(1) Update iPhones and iPads to iOS/iPadOS 27.3.1, or 26.7.5 / 18.7.13 on older devices (CVE-2026-145459, exploited, in KEV). (2) Self-hosted ServiceNow: apply the CVE-2026-138442 patched builds now (exploited, in KEV, federal deadline 25 Dec). (3) Ivanti cloud ITSM customers: rotate every credential shared with ITSM, starting with email and identity integrations, and hunt for unusual service-principal and Graph sign-ins since 17 Dec. (4) ClickDimensions/Click customers: remove the Click app client secret in Entra ID and review the app owner account. (5) Check for PyMilvus 3.0.6, pin to 3.0.5 and rotate exposed credentials. (6) Update self-hosted Nu HTML Checker to 26.12.22. W3C account holders: reset passwords reused elsewhere."
+}
