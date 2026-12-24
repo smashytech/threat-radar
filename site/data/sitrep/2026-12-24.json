@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-24",
+  "tldr": "CISA has added exploited flaws in ServiceNow AI Platform, Apple iOS, Quantum CatDV and Movable Type to its KEV catalog, with federal deadlines on 25–26 December, and a critical unauthenticated flaw in the Nu HTML Checker was used to breach W3C. A critical MongoDB Ops Manager admin-takeover bug (CVE-2026-155101) has public PoC code but no known exploitation yet, and Microsoft warns of an unpatched SMB signing flaw. Ivanti's cloud ITSM credential theft continues to hit Microsoft 365 tenants, and Finland's business registry disclosed a small personal-data leak.",
+  "emerging": [
+    {
+      "title": "Attacker used open-source AI pentest agent to trojanize downloads on five sites",
+      "description": "Censys found that an operator gave short Russian-language instructions to PentestCode, an open-source multi-agent AI pentest framework. The agent swapped downloads on Vimm's Lair, MyRealGames, Ziperto, Windows10Download and ETS2World for a loader that installs a remote-access bot. The campaign targeted 36 domains. Ziperto was breached through a WP Rocket flaw, CVE-2026-125812. (Single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+      "published": "2026-12-23",
+      "cves": [
+        "CVE-2026-125812"
+      ]
+    },
+    {
+      "title": "New WA Sync malware hijacks corporate WhatsApp Web sessions",
+      "description": "Acronis TRU found two previously undocumented tools, WA Extractor and WA Sync. Fake business documents sent over WhatsApp install a legitimate ManageEngine Endpoint Central agent. The tools then steal WhatsApp Web sessions, cookies and saved passwords, and the hijacked accounts send fake invoices to the victims' contacts. Targets are small and mid-sized businesses in Southeast Asia. (Single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html",
+      "published": "2026-12-23",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "ServiceNow AI Platform sandbox escape (CVE-2026-138442) exploited, added to KEV",
+      "description": "This is a CVSS 9.3 unauthenticated sandbox escape that leads to code execution. ServiceNow says it saw \"limited exploitation\" before the fix. CISA added the flaw to KEV on 22 Dec, with a federal deadline of 25 Dec. Hosted instances are already patched. Self-hosted customers must apply the builds listed in KB3241765.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+      "published": "2026-12-22",
+      "cves": [
+        "CVE-2026-138442"
+      ]
+    },
+    {
+      "title": "Quantum CatDV zero-days and Movable Type flaws exploited, added to KEV",
+      "description": "CISA added four flaws to KEV on 23 Dec, with a federal deadline of 26 Dec. In CatDV Server 10.8.0, attackers created admin accounts through CVE-2026-156441 (CVSS 9.1, no login needed), and CVE-2026-156442 was also exploited. The fix is 10.8.1. Movable Type flaws CVE-2026-125615 (unauthenticated command injection) and CVE-2026-144980 are fixed in 9.3.3, 9.0.13 and 8.8.9.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "published": "2026-12-24",
+      "cves": [
+        "CVE-2026-156441",
+        "CVE-2026-156442",
+        "CVE-2026-125615",
+        "CVE-2026-144980"
+      ]
+    },
+    {
+      "title": "Apple patches iOS MobileBackup zero-day (CVE-2026-145459)",
+      "description": "A malicious SQLite database processed during a backup can run arbitrary code. Apple says the flaw \"may have been exploited in an extremely sophisticated attack against specific targeted individuals.\" It was reported by Maddie Stone (OpenAI) and Bill Marczak (Citizen Lab). CISA added it to KEV on 22 Dec. Install the latest iOS/iPadOS update (27.3.1).",
+      "source": "CyberScoop",
+      "url": "https://cyberscoop.com/apple-patches-ios-27-3-1-zero-day-cve-2026-145459-mobilebackup/",
+      "published": "2026-12-22",
+      "cves": [
+        "CVE-2026-145459"
+      ]
+    },
+    {
+      "title": "W3C breached through critical Nu HTML Checker flaw; fix now released",
+      "description": "An unauthenticated command-execution flaw in the open-source Nu HTML Checker (GHSA-h42g-x9f9-rgvr, CVSS 9.8, no CVE) let an attacker spend 32 hours inside W3C's network. The attacker copied password hashes, mailboxes and source code. W3C reset every password. Self-hosted validators should update to 26.12.22. (Single source, citing W3C's incident report.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "Not yet exploited: MongoDB Ops Manager admin password reset (CVE-2026-155101)",
+      "description": "This CVSS 9.8 flaw lets attackers with no login change passwords on local console accounts when self-registration is on, which is the default. Public PoC code exists, but no exploitation is known yet. Builds before 8.0.29 and 9.0.3 are affected. Upgrade to 8.0.29 or 9.0.3. (Single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "published": "2026-12-23",
+      "cves": [
+        "CVE-2026-155101"
+      ]
+    },
+    {
+      "title": "Microsoft warns of unpatched SMB signing flaw (CVE-2026-126983)",
+      "description": "Microsoft's advisory ADV260003 covers a nonce reuse in AES-GMAC signing during SMB Multichannel. An attacker who intercepts traffic can forge signed SMB traffic on Windows 11 23H2–26H2 and Server 2022/2025. It is rated CVSS 7.4, publicly disclosed and not known to be exploited. There is no patch yet. Mitigations: require SMB encryption, remove AES-GMAC, or disable Multichannel. (Single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "published": "2026-12-24",
+      "cves": [
+        "CVE-2026-126983"
+      ]
+    },
+    {
+      "title": "🇫🇮 Finnish business registry Virre exposed personal ID codes",
+      "description": "The Finnish Patent and Registration Office (PRS) announced on 23 Dec that someone exploited a flaw in the browser version of Virre, found in early December. The flaw gave access to trade-register extracts for nine companies, exposing the names and personal identity codes of 20 people. The flaw is fixed, the Data Protection Ombudsman has been notified, and the 20 people have received letters.",
+      "source": "PRS press release (Swedish), Cision",
+      "url": "https://news.cision.com/se/patentti--ja-rekisterihallitus/r/dataskyddsproblem-i-informationstjansten-virre-atgardat,c4440467",
+      "published": "2026-12-23",
+      "cves": []
+    },
+    {
+      "title": "Ivanti cloud ITSM breach: stolen secrets used against Microsoft 365 tenants",
+      "description": "Microsoft tracks the actor as Storm-3429. Since 19 Dec it has used integration secrets taken from Ivanti's cloud ITSM to search mailboxes and set up persistence, aided by an AI agentic framework. In its 22 Dec update, Ivanti said all credentials shared with ITSM should be treated as compromised. It also reported attempted exploitation at hundreds of customers.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-links-ivanti-credential-abuse.html",
+      "published": "2026-12-22",
+      "cves": []
+    },
+    {
+      "title": "Redis confirms stolen credentials were used for unauthorized access",
+      "description": "Redis confirmed that credentials stolen from its development systems were used to gain access, and that attempts to use them continue. Backups from 26 entry-level customer databases were taken. Redis found no tampering with its software, but open-source users should replace the packages.redis.io signing key. Redis Cloud users should enable MFA or SSO. (Single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html",
+      "published": "2026-12-23",
+      "cves": []
+    },
+    {
+      "title": "Fidelity UK investment customers' data stolen via email platform",
+      "description": "Fidelity International told customers of its UK personal investing business that an unauthorised third party took names, email addresses, dates of birth and postcodes from a platform used to email customers. Fidelity says investment systems are separate. It has not given the number affected; the UK business has over 1.7 million customers. (Single source.)",
+      "source": "The Record",
+      "url": "https://therecord.media/fidelity-uk-investment-platform-data-breach",
+      "published": "2026-12-23",
+      "cves": []
+    }
+  ],
+  "action": "(1) Self-hosted ServiceNow: apply the CVE-2026-138442 fix builds (KB3241765). (2) Quantum CatDV: upgrade to 10.8.1, or take the server offline until patched, and look for unknown admin accounts. Movable Type/PowerCMS: upgrade to 9.3.3 / 9.0.13 / 8.8.9, delete mt-wizard.cgi, and restrict the Data API. (3) Update iPhones and iPads to iOS/iPadOS 27.3.1 for CVE-2026-145459. (4) Update self-hosted Nu HTML Checker (vnu) to 26.12.22. (5) Not yet exploited: upgrade MongoDB Ops Manager to 8.0.29 or 9.0.3 (CVE-2026-155101; public PoC). (6) Windows SMB CVE-2026-126983: require SMB encryption or remove AES-GMAC signing until a patch ships, and restrict TCP 445. (7) Ivanti ITSM Cloud customers: rotate every secret shared with ITSM, delete old Entra ID client secrets, and review service-principal sign-ins and credential additions since 17 Dec. (8) Redis OSS users: replace the packages.redis.io signing key."
+}

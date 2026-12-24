@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-24",
+      "tldr": "CISA has added exploited flaws in ServiceNow AI Platform, Apple iOS, Quantum CatDV and Movable Type to its KEV catalog, with federal deadlines on 25–26 December, and a critical unauthenticated flaw in the Nu HTML Checker was used to breach W3C. A critical MongoDB Ops Manager admin-takeover bug (CVE-2026-155101) has public PoC code but no known exploitation yet, and Microsoft warns of an unpatched SMB signing flaw. Ivanti's cloud ITSM credential theft continues to hit Microsoft 365 tenants, and Finland's business registry disclosed a small personal-data leak.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-23",
       "tldr": "CISA added an exploited Apple iOS zero-day (CVE-2026-145459) and a critical unauthenticated ServiceNow AI Platform flaw (CVE-2026-138442) to the KEV catalog yesterday, so patch both now. Stolen integration secrets are the theme of the week: Ivanti says every cloud ITSM customer should treat shared credentials as compromised, ClickDimensions customers are rotating app secrets, and Swedish telephony provider Sonetel reports about 1,100 customer accounts accessed. No new critical \"not yet exploited\" bugs passed the 48-hour filter today.",
       "items": 10,
