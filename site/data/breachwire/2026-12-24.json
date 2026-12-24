@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-24",
+  "issue": 123,
+  "window": "2026-12-23",
+  "stats": {
+    "victims": 63,
+    "groups": 22,
+    "countries": 15,
+    "regions": 6
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 31
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 4
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 2
+        },
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        },
+        {
+          "country": "Netherlands",
+          "flag": "🇳🇱",
+          "count": 1
+        },
+        {
+          "country": "Portugal",
+          "flag": "🇵🇹",
+          "count": 1
+        },
+        {
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Jordan",
+          "flag": "🇯🇴",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Venezuela",
+          "flag": "🇻🇪",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "China",
+          "flag": "🇨🇳",
+          "count": 1
+        },
+        {
+          "country": "South Korea",
+          "flag": "🇰🇷",
+          "count": 1
+        },
+        {
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 9
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Financial services & insurance",
+      "count": 10
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 10
+    },
+    {
+      "sector": "Professional services",
+      "count": 9
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 7
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 7
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 5
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 3
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 3
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 2
+    },
+    {
+      "sector": "Other",
+      "count": 2
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 1
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    },
+    {
+      "sector": "Wholesale & distribution",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "n0n",
+      "hits": 22,
+      "countries": [
+        "Canada",
+        "Portugal",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Retail & e-commerce",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "X Corp",
+      "hits": 5,
+      "countries": [],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Transportation & logistics",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 4,
+      "countries": [
+        "Canada",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Financial services & insurance",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 4,
+      "countries": [
+        "Australia",
+        "Germany",
+        "Netherlands",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "The Gentlemen",
+      "hits": 4,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Construction & real estate",
+        "Healthcare & life sciences",
+        "Wholesale & distribution"
+      ]
+    },
+    {
+      "name": "RansomHouse",
+      "hits": 3,
+      "countries": [
+        "Thailand",
+        "United States",
+        "Venezuela"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Retail & e-commerce",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Aurora",
+      "hits": 2,
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Other",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Falcon",
+      "hits": 2,
+      "countries": [
+        "Switzerland",
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Interlock",
+      "hits": 2,
+      "countries": [
+        "Jordan",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Other"
+      ]
+    },
+    {
+      "name": "Paradox",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Vexy",
+      "hits": 2,
+      "countries": [
+        "China",
+        "South Korea"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Brain Cipher",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "DireWolf",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "Global Secret Group",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Hyflock",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Ivy Glimmer",
+      "hits": 1,
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
+    },
+    {
+      "name": "MetaEncryptor",
+      "hits": 1,
+      "countries": [
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 1,
+      "countries": [
+        "Australia"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "RookLocker",
+      "hits": 1,
+      "countries": [
+        "Russia"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Sanguis",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Construction & real estate"
+      ]
+    },
+    {
+      "name": "Spirals",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "TakeOver",
+      "hits": 1,
+      "countries": [
+        "Spain"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 13,
+    "claimOnly": 24,
+    "sourcesDisagree": 1,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 58
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 63
+      }
+    ],
+    "merged": 67,
+    "masked": 1,
+    "reposts": 1,
+    "nonVictims": 2,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
