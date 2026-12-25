@@ -86,4 +86,31 @@ If a day is refused, or still missing at 12:00 UTC, the next run says so in Slac
 
 **Acceptance check**: tests for each point, including that no name reaches the summary. Live: the next shadow summary shows the extra lines.
 
-**Verified**: (after the next shadow run)
+**Verified** 25 Dec: 7 new tests. Live shadow run 51758060791: RansomLook's newest time stamp was 29 minutes *ahead* of UTC, which confirms the clock. Victims, email / collector / collector with the clock moved: 22 Dec 110 / 108 / 113, 23 Dec 63 / 74 / 68, 24 Dec 47 / 48 / 48. The Gentlemen then match: 56 / 57 and 4 / 4. All 25 reposts on 22 Dec are "other source, more than 3 days earlier". Near matches: 0 on all three days, so no sign of double counting. Decision 1 doesn't merge "Vexy Ransomware", because the site has published both spellings: see A4.
+
+## A4 · RansomLook's clock, and three gangs listed twice (2026-12-25)
+
+| | |
+|---|---|
+| **Request** | Follows from A3's measurements |
+| **Class** | Small change |
+| **Status** | Proposed, waiting for the owner's OK |
+
+**Decision**
+
+1. **The clock.** RansomLook's times are moved back one hour before the day is decided, as the email task does. If its newest time stamp is still ahead of UTC after that, the run says so in its summary (publish mode: also in Slack, once), because the offset may change with summer time on 28 March.
+2. **Three gangs the site lists twice** become one each, using the existing alias list, which also joins their history in Trends and Adversaries. Issues already published are not rewritten.
+
+| Published as | Becomes |
+|---|---|
+| Vexy (7 issues), Vexy Ransomware (5), VEXY RANSOMWARE, vexy, VEXY (1 each) | Vexy |
+| Azur Group (3), Azur (1) | Azur Group |
+| Booba Team (1), Booba (1) | Booba Team |
+
+"Booba Project" is **not** merged: nothing here shows it is the same gang.
+
+3. **The shadow week** counts from the first day with the new clock, since it changes the counts.
+
+**Acceptance check**: tests for the shift across midnight, a stamp still in the future, and each alias. Live: the collector's counts equal A3's "clock moved" counts; each gang appears once in Trends and Adversaries.
+
+**Verified**: (after building)
