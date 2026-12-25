@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-25",
+      "tldr": "PaperCut warns that unpatched zero-days in internet-facing NG/MF print servers are being actively exploited, with fixes not due until 28–29 December, so pull those servers off the internet now. CISA added Quantum CatDV and Movable Type flaws to KEV, and a critical, unauthenticated MongoDB Ops Manager password-reset bug (CVE-2026-155101, no exploitation known yet) has public PoC code. Supply-chain trouble rounds out a holiday-quiet cycle: a backdoor in Debian/Ubuntu's anacron package and a leaked Adoptium signing key.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-24",
       "tldr": "CISA has added exploited flaws in ServiceNow AI Platform, Apple iOS, Quantum CatDV and Movable Type to its KEV catalog, with federal deadlines on 25–26 December, and a critical unauthenticated flaw in the Nu HTML Checker was used to breach W3C. A critical MongoDB Ops Manager admin-takeover bug (CVE-2026-155101) has public PoC code but no known exploitation yet, and Microsoft warns of an unpatched SMB signing flaw. Ivanti's cloud ITSM credential theft continues to hit Microsoft 365 tenants, and Finland's business registry disclosed a small personal-data leak.",
       "items": 10,

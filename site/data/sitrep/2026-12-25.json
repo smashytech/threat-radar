@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-25",
+  "tldr": "PaperCut warns that unpatched zero-days in internet-facing NG/MF print servers are being actively exploited, with fixes not due until 28–29 December, so pull those servers off the internet now. CISA added Quantum CatDV and Movable Type flaws to KEV, and a critical, unauthenticated MongoDB Ops Manager password-reset bug (CVE-2026-155101, no exploitation known yet) has public PoC code. Supply-chain trouble rounds out a holiday-quiet cycle: a backdoor in Debian/Ubuntu's anacron package and a leaked Adoptium signing key.",
+  "emerging": [
+    {
+      "title": "AI pentest agent used to hijack download links on five software and gaming sites",
+      "description": "Censys found an operator who gave the open-source multi-agent framework PentestCode short instructions in Russian. The agent exploited SQLi, an auth bypass and WP Rocket CVE-2026-125812 to swap downloads for a remote-access loader on Vimm's Lair, Ziperto and three other sites, out of 36 domains targeted. (Single source.)",
+      "source": "The Hacker News (Censys research)",
+      "url": "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html",
+      "published": "2026-12-23",
+      "cves": [
+        "CVE-2026-125812"
+      ]
+    },
+    {
+      "title": "40+ Hugging Face repos probe AI model-download pipelines",
+      "description": "JFrog found more than 40 repositories carrying malicious pickle files, SSRF probes against cloud metadata, malformed SafeTensors and TOCTOU-style file swaps. The repos appear to test a backend that processes LoRA models, with indicators pointing at fal.ai. This is attackers probing AI infrastructure, not end users. (Single source.)",
+      "source": "The Hacker News (JFrog research)",
+      "url": "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html",
+      "published": "2026-12-24",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "PaperCut NG/MF zero-days under active exploitation, no patch yet",
+      "description": "PaperCut says attackers are exploiting several unpatched zero-days in internet-facing NG/MF servers. It describes the attacks as AI-generated and multi-step, and has not issued CVEs. Fixes in 26.0.8 and 25.0.15 are due 28 Dec at 23:00 UTC. Version 24 and older won't be patched. Block public access now and hunt for IoCs: unknown accounts, unexpected plugins in lib-ext, and missing or edited server.log files.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html",
+      "published": "2026-12-24",
+      "cves": []
+    },
+    {
+      "title": "Quantum CatDV Server zero-days added to CISA KEV",
+      "description": "CISA added CVE-2026-156441 (missing authentication, CVSS 9.1, lets anyone create admin accounts) and CVE-2026-156442 (SQL injection) to KEV on 23 Dec. The attacks hit version 10.8.0. Upgrade to 10.8.1, or take the server offline until you can patch.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "published": "2026-12-24",
+      "cves": [
+        "CVE-2026-156441",
+        "CVE-2026-156442"
+      ]
+    },
+    {
+      "title": "Movable Type flaws exploited in attacks; two now in KEV",
+      "description": "CISA added CVE-2026-125615 (OS command injection in mt-wizard.cgi, CVSS 9.3) and CVE-2026-144980 (Data API information disclosure) to KEV on 23 Dec. Six Apart confirmed on 24 Dec that a third flaw, CVE-2026-139968 (Perl code injection), is also exploited. Fixed in 9.3.3, 9.0.13 and 8.8.9. Until you patch, delete mt-wizard.cgi.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html",
+      "published": "2026-12-24",
+      "cves": [
+        "CVE-2026-125615",
+        "CVE-2026-144980",
+        "CVE-2026-139968"
+      ]
+    },
+    {
+      "title": "Not yet exploited: MongoDB Ops Manager unauthenticated admin reset (CVE-2026-155101)",
+      "description": "Critical flaw (CVSS 3.1 9.8) that lets an unauthenticated attacker reset local console passwords, including Global Owner, on default installs. It affects builds before 8.0.29 and 9.0.3; upgrade to those versions. No exploitation is known yet, but unverified public PoC code has appeared. (Single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
+      "published": "2026-12-23",
+      "cves": [
+        "CVE-2026-155101"
+      ]
+    },
+    {
+      "title": "🇫🇮 Finnish Patent and Registration Office: flaw in Virre service exposed personal ID codes",
+      "description": "PRS (PRH) announced on 23 Dec that someone exploited a flaw in its Virre trade-register service, which was found in early December. The intruder obtained extracts for nine companies, containing the names and personal identity codes of 20 people. PRS fixed the flaw, wrote to those affected and notified the Data Protection Ombudsman. (Organisation's own statement.)",
+      "source": "PRS press release (Swedish), Cision",
+      "url": "https://news.cision.com/se/patentti--ja-rekisterihallitus/r/dataskyddsproblem-i-informationstjansten-virre-atgardat,c4440467",
+      "published": "2026-12-23",
+      "cves": []
+    },
+    {
+      "title": "Backdoor found in anacron package shipped by Debian and Ubuntu",
+      "description": "Google researcher Charlie Schaezlein found a backdoor in Debian anacron 2.3-46 to 2.3-53, which also shipped in Ubuntu 26.10 (CVE-2026-159651). A local user with a specially crafted /tmp file can run a payload as root. It was slipped in through a December 2025 commit and is reverted in 2.3-53.1. (Single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "published": "2026-12-25",
+      "cves": [
+        "CVE-2026-159651"
+      ]
+    },
+    {
+      "title": "Leaked Adoptium signing key used to alter Temurin 17 marketplace listing",
+      "description": "Secrets leaked through public GitHub Actions logs. A compromised bot account then redirected the Temurin JDK 17.0.21.1+2 Linux x64 download to a dnslog.cn host for about four minutes on 24 Dec. Adoptium rotated its secrets and took its API offline. Verify JDKs fetched that day and block *.dnslog.cn on build runners. (Single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html",
+      "published": "2026-12-25",
+      "cves": []
+    },
+    {
+      "title": "Omaha confirms ransomware attack and data theft; INC claims it",
+      "description": "Officials confirmed that data was stolen in the 13 Dec attack, which knocked out Omaha and Douglas County networks, phones and police systems. The INC gang claims it. Separately, Kansas, Missouri and Maryland have declared emergencies over attacks on state unemployment systems. (Single source.)",
+      "source": "The Record",
+      "url": "https://therecord.media/omaha-cyberattack-ransomware-nebraska",
+      "published": "2026-12-23",
+      "cves": []
+    },
+    {
+      "title": "\"PartyLine\" card-skimming campaign hits 300+ payment pages, including government portals",
+      "description": "Guardio Labs tied skimming loaders on more than 300 payment pages in eight countries to one operation. Targets include parking-fine, property-tax, social security and prison phone-credit portals, plus a platform behind more than 220 furniture stores. (Single source.)",
+      "source": "The Hacker News (Guardio Labs)",
+      "url": "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html",
+      "published": "2026-12-24",
+      "cves": []
+    },
+    {
+      "title": "Microsoft warns of unpatched SMB signing bypass (CVE-2026-126983)",
+      "description": "An attacker in a man-in-the-middle position can forge AES-GMAC-signed SMB 3.1.1 traffic on Windows 11 23H2 through 26H2 and Server 2022/2025 (CVSS 7.4). It is publicly disclosed but not exploited, and no patch exists yet. Mitigations: require SMB encryption, switch signing to AES-CMAC, or disable Multichannel. Samba is fixed. (Single source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html",
+      "published": "2026-12-24",
+      "cves": [
+        "CVE-2026-126983"
+      ]
+    }
+  ],
+  "action": "(1) PaperCut NG/MF: block internet and reverse-proxy access now, hunt for IoCs, and apply 26.0.8/25.0.15 when released (~28 Dec 23:00 UTC). (2) Quantum CatDV: upgrade to 10.8.1 or take offline (CVE-2026-156441/156442, KEV). (3) Movable Type: upgrade to 9.3.3/9.0.13/8.8.9 and delete mt-wizard.cgi (CVE-2026-125615, -144980, -139968). (4) MongoDB Ops Manager: upgrade to 8.0.29/9.0.3 (CVE-2026-155101; PoC public). (5) Debian/Ubuntu: update anacron to 2.3-53.1 or later. (6) Java/CI: check any Temurin 17.0.21.1+2 fetched via Adoptium on 24 Dec and block *.dnslog.cn. (7) Windows SMB: apply the CVE-2026-126983 interim mitigations until Microsoft ships a fix."
+}
