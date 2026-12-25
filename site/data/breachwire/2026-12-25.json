@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-25",
+  "issue": 124,
+  "window": "2026-12-24",
+  "stats": {
+    "victims": 47,
+    "groups": 16,
+    "countries": 11,
+    "regions": 3
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 16
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Netherlands",
+          "flag": "🇳🇱",
+          "count": 2
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 1
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 1
+        },
+        {
+          "country": "Luxembourg",
+          "flag": "🇱🇺",
+          "count": 1
+        },
+        {
+          "country": "Norway",
+          "flag": "🇳🇴",
+          "count": 1
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Indonesia",
+          "flag": "🇮🇩",
+          "count": 2
+        },
+        {
+          "country": "China",
+          "flag": "🇨🇳",
+          "count": 1
+        },
+        {
+          "country": "Malaysia",
+          "flag": "🇲🇾",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 19
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 9
+    },
+    {
+      "sector": "Professional services",
+      "count": 9
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 6
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 5
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 5
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 3
+    },
+    {
+      "sector": "Other",
+      "count": 3
+    },
+    {
+      "sector": "Education",
+      "count": 2
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 1
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 1
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 1
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Everest",
+      "hits": 16,
+      "countries": [
+        "Malaysia"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Other",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Booba Project",
+      "hits": 5,
+      "countries": [
+        "Luxembourg",
+        "Netherlands",
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Other"
+      ]
+    },
+    {
+      "name": "Eclipse",
+      "hits": 5,
+      "countries": [
+        "China",
+        "Germany",
+        "Netherlands",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Redwire",
+      "hits": 4,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Vexy",
+      "hits": 3,
+      "countries": [
+        "France",
+        "Indonesia"
+      ],
+      "sectors": [
+        "Education",
+        "Other",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Falcon",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Interlock",
+      "hits": 2,
+      "countries": [
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 2,
+      "countries": [
+        "Canada",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Abyss",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Anubis",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Bavacai",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "LockBit 5.0",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "The Gentlemen",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "WhiteArmor",
+      "hits": 1,
+      "countries": [
+        "Norway"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 10,
+    "claimOnly": 4,
+    "sourcesDisagree": 1,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 46
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 48
+      }
+    ],
+    "merged": 50,
+    "masked": 3,
+    "reposts": 0,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
