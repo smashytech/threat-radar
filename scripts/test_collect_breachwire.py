@@ -366,6 +366,58 @@ class SameVictimAgain(unittest.TestCase):
                    [rk("Fabrikam", "qilin", W), rk("Fabrikam", "akira", W)], victims=2)
 
 
+class ShadowGaps(Base):
+    """Amendment A3: one spelling per gang, and counts that explain a gap."""
+
+    def names(self, published, sources):
+        stored = {"x": {"window": "2026-12-01", "groups": [{"name": n} for n in published]}}
+        return cb.Groups(cb.parse_groups(sources), cb.stored_group_names(stored))
+
+    def test_generic_last_word_gets_the_published_name(self):
+        g = self.names(["Vexy", "Lynx Ransomware", "n0n"], ["Vexy Ransomware", "lynx", "n0n", "newgang"])
+        self.assertEqual([g.name(x) for x in ("Vexy Ransomware", "lynx", "n0n", "newgang")],
+                         ["Vexy", "Lynx Ransomware", "n0n", "Newgang"])
+
+    def test_exact_match_wins_and_doubt_merges_nothing(self):
+        g = self.names(["Orca", "Orca Team"], ["orca", "Orca Team", "Orca Group"])
+        self.assertEqual([g.name(x) for x in ("orca", "Orca Team", "Orca Group")], ["Orca", "Orca Team", "Orca Group"])
+        self.assertEqual(cb.core_key("Group"), "group")
+
+    def test_clock_moves_only_ransomlook_and_only_across_midnight(self):
+        early = {**rk("Fabrikam", "akira", W), "discovered": f"{W} 00:30:00.123456"}
+        recs = cb.hour_back(cb.parse_rl({"victims": [{**rl("Litware", "akira", W), "discovered": f"{W} 00:30:00"}]}) +
+                            cb.parse_rk([early, rk("Coho", "akira", W), {**rk("Adatum", "akira", W), "discovered": W}]))
+        self.assertEqual([r.day for r in recs], [W, "2026-12-20", W, W])
+
+    def test_clock_line(self):
+        recs = cb.parse_rk([{**rk("Fabrikam", "akira", W), "discovered": "2026-12-22 08:50:00"}])
+        self.assertEqual(cb.clock_line(recs, NOW), "RansomLook's newest time stamp is 50 minutes ahead of UTC.")
+        self.assertIsNone(cb.clock_line([], NOW))
+
+    def test_repost_rules(self):
+        b = build_day([rl("Fabrikam", "akira", "2026-12-20"), rl("Fabrikam", "akira", W), rl("Litware", "akira", "2026-12-01"),
+                       rl("Litware", "akira", W), rl("Coho", "akira", "2026-12-10")], [rk("Coho", "akira", W)])
+        self.assertEqual(dict(b.why_repost), {"same source, at most 3 days earlier": 1, "same source, more than 3 days earlier": 1,
+                                              "other source, more than 3 days earlier": 1})
+        self.assertEqual(sum(b.why_repost.values()), b.issue["health"]["reposts"])
+
+    def test_near_matches(self):
+        b = build_day([rl("Tailspin Toys International", "akira", W), rl("Wood Grove", "akira", W), rl("Fabrikam", "qilin", W)],
+                      [rk("Tailspin Toys", "akira", W), rk("Woodgrove", "akira", W), rk("Fabrikan", "play", W)])
+        self.assertEqual(b.near, 2)
+
+    def test_summary_shows_the_counts_and_no_names(self):
+        rl_v, rk_v = standard_day()
+        rk_v.append(rk("Fabrikam Logistic", "qilin", W))
+        rl_v.append(rl("Fabrikam Logistics", "qilin", "2026-12-20"))
+        self.run_collector("shadow", FakeSources(rl_v, rk_v))
+        text = self.summary.read_text("utf-8")
+        for part in ("clock moved back 1 hour", "Near matches", "Reposts by rule", "newest time stamp"):
+            self.assertIn(part, text)
+        NoNamesAnywhere.assert_clean(self)
+        self.assertNotIn("fabrikam", text.lower())
+
+
 class PublishingRules(Base):
     """Amendment A2, decisions 3 to 6."""
 

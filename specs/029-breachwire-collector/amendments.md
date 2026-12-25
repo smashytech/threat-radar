@@ -63,3 +63,27 @@ If a day is refused, or still missing at 12:00 UTC, the next run says so in Slac
 **Acceptance check**: tests for every rule above, including: three different `.com.au`/`.com.br` addresses are 3 victims; a refused day is retried and later days publish; a Ransomware.live outage publishes nothing and the day is filled afterwards; a crash midway leaves no files; a victim called "Health" doesn't stop an issue, while a real name in a gang field still does. Live: a shadow run shows the new counts; the chosen trigger starts a run within 15 minutes of its time on 3 days in a row.
 
 **Verified so far** 23 Dec: tests for every rule above. Live shadow run on commit 762e04a (published, from the email / collector): 20 Dec 18 / 18 victims, 21 Dec 60 / 62 (56 before A2), 22 Dec 110 / 108. Open: 22 Dec has 2 / 25 reposts and 117 / 137 merged records, to be explained in the shadow week. A Claude session started the workflow by hand and it began within seconds (run 51282267340). The daily task "Start the Threat Radar workflow (daily)", 08:15 Stockholm, was created and test-fired: its run 51283179437 started 11 seconds later. Still to verify: the daily start on 3 days in a row, and publish mode after the switch.
+
+## A3 · Explain the shadow gaps; one spelling per gang (2026-12-25)
+
+| | |
+|---|---|
+| **Request** | Status after 3 shadow days (owner, 25 Dec, 09:46: "ok"). Victims, email / collector: 22 Dec 110 / 108, 23 Dec 63 / 74, 24 Dec 47 / 48; reposts on 22 Dec 2 / 25; "Vexy Ransomware" where the site says "Vexy" |
+| **Class** | Small change |
+| **Status** | Approved 25 Dec. Built, in shadow mode |
+
+**Found while writing this.** The email task moves every RansomLook time back one hour, because RansomLook's clock runs ahead of UTC (its own feed notes). The collector doesn't, so postings from the last hour of a UTC day count on the next day. It fits the gaps: RansomLook records differ by -5, +5 and -8 on the three days, and The Gentlemen by -5 and +6 on the first two. Late postings are ruled out: the collector's 74 for 23 Dec was the same in all runs.
+
+**Decision**
+
+1. **Gang names.** A spelling that differs from a published gang only by a last word "ransomware", "group", "team" or "gang" gets the published name. An exact match always wins, and if two published gangs would fit, nothing is merged. A published spelling is used exactly as published ("n0n", not "N0n").
+2. **More counts in the shadow summary** (counts only, never names):
+   - the same day counted with RansomLook's clock moved back one hour: victims, merged records, reposts, top gangs;
+   - how far RansomLook's newest time stamp is ahead of UTC;
+   - which rule marked each repost, and whether the earlier posting was at most 3 days old;
+   - victims on one source that nearly match a victim of the same gang on the other source (possibly the same victim counted twice).
+3. **The clock itself is not changed here.** If the measured numbers confirm it, moving RansomLook's times becomes its own proposal for the owner's OK. The offset must be checked again when summer time starts (28 March).
+
+**Acceptance check**: tests for each point, including that no name reaches the summary. Live: the next shadow summary shows the extra lines.
+
+**Verified**: (after the next shadow run)

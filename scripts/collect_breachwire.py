@@ -29,7 +29,8 @@ import tempfile
 import urllib.error
 import urllib.request
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from difflib import SequenceMatcher
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -110,6 +111,7 @@ class Rec:
     country: str = ""   # ISO code (Ransomware.live only)
     activity: str = ""  # sector label (Ransomware.live only)
     website: str = ""   # (never printed)
+    stamp: datetime | None = None  # the source's own time, as given (RansomLook; A3)
 
 
 def _day(value: object) -> str | None:
@@ -119,6 +121,16 @@ def _day(value: object) -> str | None:
         except ValueError:
             return None
     return None
+
+
+def _stamp(value: object) -> datetime | None:
+    """A source's time stamp without a time zone, or None if there is no time of day in it."""
+    if not isinstance(value, str) or len(value) < 16:
+        return None
+    try:
+        return datetime.fromisoformat(value.strip()).replace(tzinfo=None)
+    except ValueError:
+        return None
 
 
 def parse_rl(data: object) -> list[Rec]:
@@ -151,7 +163,7 @@ def parse_rk(data: object) -> list[Rec]:
         if isinstance(name, str) and name.strip() and isinstance(group, str) and group.strip() and day:
             usable += 1
             if item.get("private") is not True:
-                recs.append(Rec(RK_NAME, group.strip(), name.strip(), day))
+                recs.append(Rec(RK_NAME, group.strip(), name.strip(), day, stamp=_stamp(item.get("discovered"))))
     if data and usable < len(data) / 2:
         raise SourceError(f"{RK_NAME}'s post list has an unexpected shape")
     return recs
@@ -261,6 +273,49 @@ def split_postings(today: list[Rec]) -> list[list[Rec]]:
     return out + rl + rk
 
 
+def repost_rule(posting: list[Rec], earlier: list[Rec]) -> str:
+    """Why a posting is a repost, as a fixed label (A3)."""
+    same = [e for e in earlier for r in posting if same_gang(e.group, r.group)]
+    on_same_source = [e for e in same if any(e.source == r.source for r in posting)]
+    pick = on_same_source or same
+    last = min(_days_apart(e.day, posting[0].day) for e in pick)
+    where = "same source" if on_same_source else "other source"
+    return f"{where}, {'at most' if last <= SAME_POST_DAYS else 'more than'} {SAME_POST_DAYS} days earlier"
+
+
+def near_matches(victims: list[list[Rec]]) -> int:
+    """Victims on one source only that nearly match one of the same gang on the other source (A3): a count."""
+    rl = [v[0] for v in victims if all(r.source == RL_NAME for r in v)]
+    rk = [v[0] for v in victims if all(r.source == RK_NAME for r in v)]
+    found = 0
+    for a in rl:
+        ka = victim_key(a.name)
+        for b in rk:
+            kb = victim_key(b.name)
+            if not same_gang(a.group, b.group):
+                continue
+            wa, wb = set(ka.split()), set(kb.split())
+            ja, jb = ka.replace(" ", ""), kb.replace(" ", "")
+            if ja == jb or wa <= wb or wb <= wa or SequenceMatcher(None, ja, jb).ratio() >= 0.85:
+                rk.remove(b)
+                found += 1
+                break
+    return found
+
+
+def hour_back(recs: list[Rec]) -> list[Rec]:
+    """The same records with RansomLook's clock moved back one hour (A3: measured, not used)."""
+    return [replace(r, day=(r.stamp - timedelta(hours=1)).date().isoformat()) if r.stamp else r for r in recs]
+
+
+def clock_line(recs: list[Rec], now: datetime) -> str | None:
+    stamps = [r.stamp for r in recs if r.source == RK_NAME and r.stamp]
+    if not stamps:
+        return None
+    minutes = round((max(stamps) - now.replace(tzinfo=None)).total_seconds() / 60)
+    return f"{RK_NAME}'s newest time stamp is {abs(minutes)} minutes {'ahead of' if minutes > 0 else 'behind'} UTC."
+
+
 def history(posting: list[Rec], earlier: list[Rec]) -> str:
     """"new", "repost" or "counted" (already counted on an earlier day), by amendment A2's table."""
     sources = {r.source for r in posting}
@@ -275,11 +330,30 @@ def history(posting: list[Rec], earlier: list[Rec]) -> str:
     return "new"
 
 
+GENERIC_LAST_WORDS = {"ransomware", "group", "team", "gang"}
+
+
+def core_key(name: str) -> str:
+    """A gang's key without a last word like "Ransomware" (A3): "Vexy Ransomware" → "vexy"."""
+    words = bw.normalize(name).split()
+    while len(words) > 1 and words[-1] in GENERIC_LAST_WORDS:
+        words.pop()
+    return bw.group_key(" ".join(words))
+
+
 class Groups:
     """Turns a source's gang spelling into the published name, or "Unlisted group" (FR-4)."""
 
     def __init__(self, known: dict[str, str], stored_names: dict[str, str]):
         self.known, self.stored = known, stored_names
+        cores: dict[str, set[str]] = {}
+        for published in stored_names.values():
+            cores.setdefault(core_key(published), set()).add(published)
+        self.by_core = {k: next(iter(v)) for k, v in cores.items() if len(v) == 1}
+
+    def _published(self, key: str, raw: str) -> str | None:
+        """The spelling the site already uses for this gang (A3), if there is one."""
+        return self.stored.get(key) or self.by_core.get(core_key(raw)) or self.by_core.get(core_key(self.known[key]))
 
     def name(self, raw: str) -> str:
         key = bw.group_key(raw)
@@ -287,9 +361,9 @@ class Groups:
             return UNLISTED
         if key in bw.GROUP_ALIASES:
             return bw.GROUP_ALIASES[key]
-        display = self.stored.get(key) or self.known[key]
-        display = " ".join(display.split())
-        if display == display.lower():
+        published = self._published(key, raw)
+        display = " ".join((published or self.known[key]).split())
+        if not published and display == display.lower():
             display = display[:1].upper() + display[1:]
         if BAD_GROUP_RE.search(display) or not 1 <= len(display) <= 60:
             return UNLISTED
@@ -315,6 +389,8 @@ class Built:
     names: list[str]          # in memory only, for the name guard
     merged_by_day: int        # merged count for this window (for lateToPress of later issues)
     why_not_victim: Counter = None  # rule label + source → count (shadow summary; no names)
+    why_repost: Counter = None      # rule label → count (A3)
+    near: int = 0                   # near matches between the sources (A3)
 
 
 def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, stored: dict[str, dict],
@@ -339,6 +415,7 @@ def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, sto
 
     counts = Counter()
     why = Counter()
+    why_repost = Counter()
     victims: list[list[Rec]] = []
     names: list[str] = []
     for key, rs in entities.items():
@@ -364,6 +441,7 @@ def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, sto
                         why[f"{rule} ({r.source})"] += 1
             elif past == "repost":
                 counts["reposts"] += 1
+                why_repost[repost_rule(posting, earlier)] += 1
             else:
                 victims.append(posting)
                 names += [r.name for r in posting] + [r.website for r in posting if r.website]
@@ -432,7 +510,7 @@ def build(window: str, recs: list[Rec], ok: dict[str, bool], groups: Groups, sto
         "lateToPress": late,
         "method": "collector",
     }
-    return Built(issue, names, issue["health"]["merged"], why)
+    return Built(issue, names, issue["health"]["merged"], why, why_repost, near_matches(victims))
 
 
 def late_to_press(window: str, recs, ok, groups, stored_by_window: dict[str, dict]) -> int:
@@ -549,6 +627,17 @@ def _at(window: str, days: int, hour: int) -> datetime:
     return datetime(d.year, d.month, d.day, hour, tzinfo=timezone.utc)
 
 
+def extra_counts(built: Built, moved: Built) -> list[str]:
+    """Amendment A3: counts that explain a gap. Numbers, fixed labels and gang names only."""
+    m = moved.issue
+    lines = [f"\nWith {RK_NAME}'s clock moved back 1 hour: victims {m['stats']['victims']}, merged {m['health']['merged']}, "
+             f"reposts {m['health']['reposts']}, top gangs " + ", ".join(f"{g['name']} {g['hits']}" for g in m["groups"][:5])]
+    lines.append(f"Near matches between the sources (possibly counted twice): {built.near}")
+    if built.why_repost:
+        lines.append("Reposts by rule: " + "; ".join(f"{k}: {n}" for k, n in built.why_repost.most_common()))
+    return lines
+
+
 def windows_for(mode: str, now: datetime, stored: dict[str, dict]) -> list[str]:
     """The days to build. A day is ready from 06:00 UTC the day after (A2)."""
     back = CATCH_UP if mode == "publish" else SHADOW_DAYS
@@ -663,6 +752,9 @@ def _shadow(out_dir: Path, now: datetime, fetch, summary: Path | None) -> int:
         say("Both sources failed: nothing to compare. The next run tries again.", summary)
         return 0
     groups = Groups(known, stored_group_names(stored))
+    clock, moved_recs = clock_line(recs, now), hour_back(recs)
+    if clock:
+        say(clock, summary)
     for window in windows:
         theirs = by_window.get(window)
         number = theirs["issue"] if theirs else number_for(window, stored)
@@ -677,6 +769,8 @@ def _shadow(out_dir: Path, now: datetime, fetch, summary: Path | None) -> int:
             say(f"The gatekeeper refused this day: {err}", summary)
             continue
         for line in compare(checked, theirs):
+            say(line, summary)
+        for line in extra_counts(built, build(window, moved_recs, ok, groups, stored, number)):
             say(line, summary)
         if built.why_not_victim:
             say("\nHidden or not a victim, by rule (counts only): " +
