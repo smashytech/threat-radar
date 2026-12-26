@@ -1,0 +1,343 @@
+{
+  "date": "2026-12-26",
+  "issue": 125,
+  "window": "2026-12-25",
+  "stats": {
+    "victims": 37,
+    "groups": 12,
+    "countries": 12,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 17
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 2
+        },
+        {
+          "country": "Czechia",
+          "flag": "🇨🇿",
+          "count": 1
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 1
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 1
+        },
+        {
+          "country": "Poland",
+          "flag": "🇵🇱",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "Nigeria",
+          "flag": "🇳🇬",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Taiwan",
+          "flag": "🇹🇼",
+          "count": 2
+        },
+        {
+          "country": "China",
+          "flag": "🇨🇳",
+          "count": 1
+        },
+        {
+          "country": "Philippines",
+          "flag": "🇵🇭",
+          "count": 1
+        },
+        {
+          "country": "Thailand",
+          "flag": "🇹🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 6
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 5
+    },
+    {
+      "sector": "Professional services",
+      "count": 4
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 4
+    },
+    {
+      "sector": "Education",
+      "count": 3
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 3
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 3
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 2
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 2
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 1
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 1
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 1
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    },
+    {
+      "sector": "Wholesale & distribution",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "The Gentlemen",
+      "hits": 12,
+      "countries": [
+        "Australia",
+        "China",
+        "France",
+        "Germany",
+        "Nigeria",
+        "Thailand",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Construction & real estate",
+        "Education",
+        "Energy, utilities & resources",
+        "Healthcare & life sciences",
+        "Hospitality & leisure",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom",
+        "Wholesale & distribution"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 7,
+      "countries": [
+        "Philippines",
+        "Poland",
+        "Taiwan",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Government & public sector",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Retail & e-commerce",
+        "Not disclosed",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Memory Hole",
+      "hits": 5,
+      "countries": [
+        "Czechia",
+        "Italy",
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 3,
+      "countries": [
+        "Australia",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Ammit",
+      "hits": 2,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "N0n",
+      "hits": 1,
+      "countries": [
+        "France"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Pear",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "RookLocker",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "The Cabal",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "WhiteArmor",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 20,
+    "claimOnly": 2,
+    "sourcesDisagree": 2,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 23
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 41
+      }
+    ],
+    "merged": 45,
+    "masked": 1,
+    "reposts": 6,
+    "nonVictims": 1,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
