@@ -45,6 +45,7 @@ UNATTRIBUTED = "Unattributed"
 MAX_COUNT = 100_000
 MIN_NAME_CHARS = 4  # shorter names (e.g. "Q3") would cause false alarms
 MAX_RAW_SECTORS = 1_000  # sanity cap on the list as it arrives, before mapping
+RAW_LIST_MAX = 600  # a gang's raw sectors/countries text from the publisher (amendment 003-A3); only clean lists are stored
 OTHER_SECTOR = "Other"
 
 # Links and domain names are never allowed: no leak-site addresses, no (masked) victim domains.
@@ -317,8 +318,8 @@ def validate_issue(data: object) -> dict:
         else:
             # From the publisher: check the note and free text, then keep only clean lists.
             check_str(g.get("profile", ""), f"{where}.profile", 0, 900)
-            g_countries = clean_countries(check_str(g["countries"], f"{where}.countries", 0, 200), allowed_countries)
-            g_sectors = clean_sectors(check_str(g["sectors"], f"{where}.sectors", 0, 200))
+            g_countries = clean_countries(check_str(g["countries"], f"{where}.countries", 0, RAW_LIST_MAX), allowed_countries)
+            g_sectors = clean_sectors(check_str(g["sectors"], f"{where}.sectors", 0, RAW_LIST_MAX))
         groups.append({
             "name": GROUP_ALIASES.get(group_key(name), name),
             "hits": check_int(g["hits"], f"{where}.hits", 1),

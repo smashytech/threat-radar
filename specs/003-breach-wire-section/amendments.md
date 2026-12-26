@@ -28,3 +28,12 @@ issues are published. Format: request, decision, acceptance check, verification.
 - **Verified:** 2026-12-03. [`ledger-tip-check.cjs`](ledger-tip-check.cjs) 8/8 on issue №102: the issue shows before the gang file arrives; 18 of 18 gangs have an (i); the 4 empty notes (N0n, Whitearmor, Falcon, INC Ransom) say "No notes on this gang today."; N0n's (i) shows its brief and "In Breach Wire since our records began (1 Oct 2026)"; the bubble opens 6 px under the name and stays on screen at 390 and 1280 px; only the gang file loads on the issue tab, and Trends reuses it. Builder and logic tests pass (records start in the file; JS group key matches the Python one). Spec 015's check (10/10) now expects the gang file with the issue; spec 010's check still 19/19. Screenshots: [desktop](evidence/ledger-tip-desktop.png) · [phone](evidence/ledger-tip-phone.png)
 
 > **A2 superseded (2026-12-03):** spec 016 replaced the ledger (i) with the brief on the card itself; `ledger-tip-check.cjs` no longer applies.
+
+## A3 · Longer gang sector and country lists from the publisher (2026-12-26)
+
+- **Request:** Issue №125 (26 Dec) was refused: The Gentlemen posted 12 victims in 11 sectors, and the ledger's sector line was 376 characters against a 200-character limit. Owner: "they operate in all these. That shouldn't be an issue?", then "Yes pls" to the proposal below.
+- **Decision:**
+  - The publisher's raw `sectors` and `countries` text per gang may be up to **600** characters (was 200). Only the cleaned lists are stored (spec 016), so the site is unchanged; stored lists keep their own limits (up to 20 sectors).
+  - The victim-name guard still reads the whole input first, so longer text gives no way around it. Text over 600 characters is still refused.
+- **Check:** a 376-character sector line is accepted and cleaned into the fixed list; a line over 600 characters is still refused; Issue №125 passes the gatekeeper.
+- **Verified:** 2026-12-26. New tests in `scripts/test_add_breachwire.py` (`StructuredGroups`): an 11-label, 376-character sector line is accepted and stored as 10 fixed sectors; a 40-entry country line is accepted; sector and country lines over 600 characters are refused. Before the change the first test failed. All Python (436) and Node (284) tests pass; `add_breachwire.py --check` OK on all 79 stored issues. Issue №125 passed the gatekeeper on a scratch copy, then was published the normal way.

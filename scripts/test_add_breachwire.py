@@ -371,6 +371,23 @@ class StructuredGroups(Base):
                 add_breachwire.validate_issue(bad)
         self.assertEqual(add_breachwire.validate_issue(json.loads(json.dumps(good))), good, "stored issues re-check unchanged")
 
+    def test_a_long_sector_or_country_line_is_accepted_up_to_600(self):
+        """Amendment 003-A3: a busy gang's raw lines may be up to 600 characters; only clean lists are stored."""
+        line = ", ".join(f"{s} (per listing)" for s in [
+            "Agriculture and Food Production", "Construction / Low-voltage systems", "Education",
+            "Education (vocational)", "Energy & Utilities", "Healthcare", "Hospitality", "Manufacturing",
+            "Professional Services", "Technology", "Wholesale / Distribution"])
+        self.assertGreater(len(line), 200)
+        stored = self.stored(lambda i: i["groups"][0].update(sectors=line))
+        self.assertEqual(len(stored["groups"][0]["sectors"]), 10)
+        countries = ", ".join(["Canada"] * 40)
+        self.assertGreater(len(countries), 200)
+        self.assertEqual(self.stored(lambda i: i["groups"][0].update(countries=countries))["groups"][0]["countries"], ["Canada"])
+
+    def test_a_line_over_600_is_still_refused(self):
+        for field in ("sectors", "countries"):
+            self.assert_refused(self.variant(lambda i, f=field: i["groups"][0].update({f: "Education, " * 60})))
+
     def test_the_fixture_issue_is_cleaned(self):
         akira = next(g for g in self.stored()["groups"] if g["name"] == "Akira")
         self.assertEqual(akira["countries"], ["Canada"])
