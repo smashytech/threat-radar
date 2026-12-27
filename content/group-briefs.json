@@ -7,6 +7,10 @@
   "name": "Akira",
   "brief": "Ransomware group active since March 2023, linked by researchers to former Conti members. Often gets in through VPN and edge-device weaknesses."
  },
+ "alduin": {
+  "name": "Alduin",
+  "brief": "Data-extortion group with a leak site since December 2026, mostly naming French organisations in the public sector and retail. Claims are unverified."
+ },
  "aoqin": {
   "name": "Aoqin",
   "brief": "Leak site first tracked in November 2026. Posts company size and revenue with payment deadlines. Little public reporting so far."
@@ -90,6 +94,10 @@
  "qilin": {
   "name": "Qilin",
   "brief": "Ransomware-as-a-service (also Agenda) active since 2022, written in Go and Rust. One of the most prolific leak sites of 2025–26."
+ },
+ "redwire": {
+  "name": "Redwire",
+  "brief": "Data-extortion group active since December 2026, mostly naming US healthcare and insurance firms. Steals data without encrypting; how it gets in is unknown."
  },
  "rhysida": {
   "name": "Rhysida",
