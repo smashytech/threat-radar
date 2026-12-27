@@ -1,0 +1,503 @@
+{
+  "date": "2026-12-27",
+  "issue": 126,
+  "window": "2026-12-26",
+  "stats": {
+    "victims": 76,
+    "groups": 21,
+    "countries": 21,
+    "regions": 6
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 11
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 5
+        },
+        {
+          "country": "Austria",
+          "flag": "🇦🇹",
+          "count": 1
+        },
+        {
+          "country": "Netherlands",
+          "flag": "🇳🇱",
+          "count": 1
+        },
+        {
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "count": 1
+        },
+        {
+          "country": "Türkiye",
+          "flag": "🇹🇷",
+          "count": 1
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "United Arab Emirates",
+          "flag": "🇦🇪",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "Mozambique",
+          "flag": "🇲🇿",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 7
+        },
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 1
+        },
+        {
+          "country": "Uruguay",
+          "flag": "🇺🇾",
+          "count": 1
+        },
+        {
+          "country": "Venezuela",
+          "flag": "🇻🇪",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "South Korea",
+          "flag": "🇰🇷",
+          "count": 4
+        },
+        {
+          "country": "China",
+          "flag": "🇨🇳",
+          "count": 3
+        },
+        {
+          "country": "Hong Kong",
+          "flag": "🇭🇰",
+          "count": 2
+        },
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 2
+        },
+        {
+          "country": "Taiwan",
+          "flag": "🇹🇼",
+          "count": 2
+        },
+        {
+          "country": "Pakistan",
+          "flag": "🇵🇰",
+          "count": 1
+        },
+        {
+          "country": "Vietnam",
+          "flag": "🇻🇳",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 26
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 13
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 12
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 9
+    },
+    {
+      "sector": "Construction & real estate",
+      "count": 6
+    },
+    {
+      "sector": "Education",
+      "count": 6
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 6
+    },
+    {
+      "sector": "Professional services",
+      "count": 5
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 4
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 3
+    },
+    {
+      "sector": "Other",
+      "count": 3
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 3
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 2
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 2
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    },
+    {
+      "sector": "Media & publishing",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Exodus",
+      "hits": 13,
+      "countries": [
+        "Mexico"
+      ],
+      "sectors": [
+        "Education",
+        "Government & public sector",
+        "Financial services & insurance",
+        "Not disclosed",
+        "Energy, utilities & resources"
+      ]
+    },
+    {
+      "name": "Gunra",
+      "hits": 10,
+      "countries": [
+        "Germany",
+        "Hong Kong",
+        "India",
+        "Netherlands",
+        "South Korea",
+        "Taiwan",
+        "Uruguay",
+        "Venezuela"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Media & publishing",
+        "Construction & real estate",
+        "Transportation & logistics",
+        "Other",
+        "Financial services & insurance",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 9,
+      "countries": [
+        "Canada",
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Construction & real estate",
+        "Other",
+        "Energy, utilities & resources",
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "LockBit 5.0",
+      "hits": 7,
+      "countries": [
+        "Brazil",
+        "Mozambique",
+        "Pakistan",
+        "Taiwan",
+        "Türkiye",
+        "United Arab Emirates",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Energy, utilities & resources",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Professional services",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Vantacore",
+      "hits": 7,
+      "countries": [
+        "Russia"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial",
+        "Not disclosed",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Nitrogen",
+      "hits": 4,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Team13",
+      "hits": 4,
+      "countries": [
+        "China",
+        "Hong Kong"
+      ],
+      "sectors": [
+        "Retail & e-commerce",
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "EXFS Team",
+      "hits": 3,
+      "countries": [],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Professional services",
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Payload",
+      "hits": 3,
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Hospitality & leisure",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Redwire",
+      "hits": 3,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "OBSOFT",
+      "hits": 2,
+      "countries": [
+        "South Korea",
+        "United Arab Emirates"
+      ],
+      "sectors": [
+        "Education",
+        "Construction & real estate"
+      ]
+    },
+    {
+      "name": "Takahashi",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Blackout",
+      "hits": 1,
+      "countries": [
+        "India"
+      ],
+      "sectors": [
+        "Construction & real estate"
+      ]
+    },
+    {
+      "name": "Climax",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Construction & real estate"
+      ]
+    },
+    {
+      "name": "Everest",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Hyflock",
+      "hits": 1,
+      "countries": [
+        "Vietnam"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Osiris",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "RX00RX",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Samurai",
+      "hits": 1,
+      "countries": [
+        "Austria"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Sanguis",
+      "hits": 1,
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "WhiteArmor",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 38,
+    "claimOnly": 17,
+    "sourcesDisagree": 1,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 38
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 77
+      }
+    ],
+    "merged": 77,
+    "masked": 1,
+    "reposts": 0,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
