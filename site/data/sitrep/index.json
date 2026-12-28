@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-28",
+      "tldr": "A public no-login exploit chain for HaloPSA forced Halo to take its entire hosted platform offline, and self-hosted instances still have no fixed version. Patch Apache ActiveMQ (CVE-2026-149118, pre-auth RCE via WebSocket connectors) and Adminer, and mitigate an unpatched Cacti admin-creation bypass. No exploitation is known yet for any of them, and CISA's KEV catalog has had no additions since Dec 23. It was a holiday-quiet news cycle covering the 72 hours since Friday, with no new Nordic incident since the Dec 24 BankID DDoS. Most items are confirmed by a single outlet (The Hacker News) and are flagged as such.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-25",
       "tldr": "PaperCut warns that unpatched zero-days in internet-facing NG/MF print servers are being actively exploited, with fixes not due until 28–29 December, so pull those servers off the internet now. CISA added Quantum CatDV and Movable Type flaws to KEV, and a critical, unauthenticated MongoDB Ops Manager password-reset bug (CVE-2026-155101, no exploitation known yet) has public PoC code. Supply-chain trouble rounds out a holiday-quiet cycle: a backdoor in Debian/Ubuntu's anacron package and a leaked Adoptium signing key.",
       "items": 10,

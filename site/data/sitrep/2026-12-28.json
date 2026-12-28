@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-28",
+  "tldr": "A public no-login exploit chain for HaloPSA forced Halo to take its entire hosted platform offline, and self-hosted instances still have no fixed version. Patch Apache ActiveMQ (CVE-2026-149118, pre-auth RCE via WebSocket connectors) and Adminer, and mitigate an unpatched Cacti admin-creation bypass. No exploitation is known yet for any of them, and CISA's KEV catalog has had no additions since Dec 23. It was a holiday-quiet news cycle covering the 72 hours since Friday, with no new Nordic incident since the Dec 24 BankID DDoS. Most items are confirmed by a single outlet (The Hacker News) and are flagged as such.",
+  "emerging": [
+    {
+      "title": "Year-old backdoor found in Debian's anacron package (CVE-2026-159651)",
+      "description": "Google researcher Charlie Schaezlein found code in anacron 2.3-46 through 2.3-53 that runs a hash-matched 4 KB payload as root. The code was hidden in a Dec 2025 commit that claimed to add hash checking. It affects Debian unstable/testing, Ubuntu 26.10 and Kali. Fixed in 2.3-53.1 and Ubuntu 2.3-50ubuntu1.1. CVSS 7.0, no exploitation reported. (Dec 25–26)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+      "published": "2026-12-25",
+      "cves": [
+        "CVE-2026-159651"
+      ]
+    },
+    {
+      "title": "WebRTC card skimmer hits 32,000+ Supré customers",
+      "description": "The Australian retailer Supré says more than 32,000 customers may have had card data stolen by a checkout skimmer active from Nov 10 to Dec 24. The skimmer loads over WebRTC data channels through TURN relays and encrypts what it steals with RSA, so the stolen cards never show up in ordinary web logs. Sansec attributes it to the actor KghRtc (QuickFetch). [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html",
+      "published": "2026-12-26",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Not yet exploited: Halo2Shell no-login RCE in HaloPSA (no CVE assigned)",
+      "description": "Researcher Sean Bales published an exploit chain that starts at the unauthenticated /api/tickets endpoint and ends in code execution. Halo took all hosted instances offline while it ships fixes. Self-hosted instances have no fixed version yet: block POSTs to /api/tickets and /api/kbarticle/vote at a WAF, or take the instance offline. Halo and Huntress report no exploitation seen. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
+      "published": "2026-12-28",
+      "cves": []
+    },
+    {
+      "title": "Not yet exploited: Apache ActiveMQ pre-auth RCE (CVE-2026-149118)",
+      "description": "This critical flaw lets attackers run code on brokers with a reachable WS/WSS connector, before any authentication check. It affects 5.14.0–5.19.12 and 6.0.0–6.4.0 and is fixed in 5.19.13 and 6.4.1. No attacks are known and it is not in KEV, but earlier ActiveMQ bugs were heavily exploited. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "published": "2026-12-28",
+      "cves": [
+        "CVE-2026-149118"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Cacti auth bypass creates admin accounts (GHSA-qpc4-4j9q-wc9g, no CVE yet)",
+      "description": "This CVSS 9.8 bypass in Cacti 1.2.0–1.2.31 lets unauthenticated attackers create admin accounts on nginx + PHP-FPM setups that skip file-existence checks. A public PoC exists and no fixed release has shipped. Restrict access, add try_files checks or cgi.fix_pathinfo=0, and audit existing accounts. No attacks are confirmed. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "published": "2026-12-28",
+      "cves": []
+    },
+    {
+      "title": "Not yet exploited: Adminer pre-auth RCE (GHSA-ppcf-545x-q33p, no CVE yet)",
+      "description": "This CVSS 9.8 pre-login code-execution flaw affects every Adminer release through 6.3.3, including the 5.x line. It is fixed in 6.3.4, and the advisory includes a working PoC. At publication the official Docker image's \"latest\" tag still pointed to vulnerable 6.3.2, so check the version inside running containers. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html",
+      "published": "2026-12-25",
+      "cves": []
+    },
+    {
+      "title": "Intruder breached Mistral AI Vibe sandboxes",
+      "description": "An intruder accessed a limited number of Vibe sandboxes created on Nov 3–4 and stole \"system credentials.\" The sandboxes may have held customer GitHub source code, uploaded files and session history. Mistral says it cannot confirm what was copied and urges customers to rotate any secrets used there. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "published": "2026-12-28",
+      "cves": []
+    },
+    {
+      "title": "Nexi breach exposes card data from ~42,000 transactions",
+      "description": "The Italian payments group Nexi detected an intrusion on Dec 10 and confirmed it in a Dec 25 statement. Card details from about 42,000 transactions were harvested, in some cases including CVVs and contact details. Nexi has notified card schemes and Italy's data protection authority. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html",
+      "published": "2026-12-26",
+      "cves": []
+    },
+    {
+      "title": "Attackers exploit Coinbase deposit-processing bug to take corporate funds",
+      "description": "Coinbase's CSO said attackers abused a now-patched deposit bug to take \"a small amount\" of corporate cash, and that customer funds and accounts were not affected. On-chain trackers estimate about $80–86M, a figure Coinbase has not confirmed. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html",
+      "published": "2026-12-25",
+      "cves": []
+    },
+    {
+      "title": "Lazarus deploys rewritten BLINDINGCAN backdoor",
+      "description": "Gen Digital found a from-scratch rewrite of North Korea's BLINDINGCAN RAT on machines in Japan (Nov and mid-Dec) and the Philippines. It uses X25519/ChaCha20 encryption, LSA-package persistence and the ChromElevator tool to defeat Chrome and Edge App-Bound Encryption. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html",
+      "published": "2026-12-25",
+      "cves": []
+    },
+    {
+      "title": "Vim modeline flaw runs commands when a crafted file is opened (CVE-2026-160591)",
+      "description": "This CVSS 8.5 flaw lets a crafted file escape Vim's modeline sandbox in terminal Vim on Unix-like systems, and disabling modelines does not fully block it. It is fixed in patch 9.2.1608, and 9.2.1611 is recommended. It needs a user to open the file, and no attacks are reported. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html",
+      "published": "2026-12-28",
+      "cves": [
+        "CVE-2026-160591"
+      ]
+    },
+    {
+      "title": "INTERPOL's HAECHI-VII identifies 5,760 fraud suspects, seizes ~$142M",
+      "description": "The operation ran in 48 jurisdictions from July to November 2026 against cyber-enabled financial fraud. It blocked about 163,000 bank accounts and froze 50 crypto wallets. [Single source]",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html",
+      "published": "2026-12-25",
+      "cves": []
+    }
+  ],
+  "action": "1) HaloPSA self-hosted: block POST requests to /api/tickets and /api/kbarticle/vote at the WAF, or take the instance offline until Halo ships a fix. 2) Apache ActiveMQ: upgrade to 5.19.13 / 6.4.1 (CVE-2026-149118), and disable or firewall unused WS/WSS connectors (port 61614). 3) Cacti: restrict web UI access, add nginx file-existence checks or set cgi.fix_pathinfo=0, and review user accounts until a fixed release ships. 4) Adminer: upgrade to 6.3.4 and verify the version inside Docker containers. 5) Linux: update anacron to 2.3-53.1 / 2.3-50ubuntu1.1 on Debian testing/unstable, Ubuntu 26.10 and Kali. 6) Vim: update to 9.2.1611. 7) Mistral Vibe users: rotate secrets used in sandboxes created Nov 3–4."
+}
