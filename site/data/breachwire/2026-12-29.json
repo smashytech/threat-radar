@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-29",
+  "issue": 128,
+  "window": "2026-12-28",
+  "stats": {
+    "victims": 45,
+    "groups": 12,
+    "countries": 14,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 17
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 3
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 2
+        },
+        {
+          "country": "Austria",
+          "flag": "🇦🇹",
+          "count": 1
+        },
+        {
+          "country": "Belgium",
+          "flag": "🇧🇪",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "South Africa",
+          "flag": "🇿🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Argentina",
+          "flag": "🇦🇷",
+          "count": 1
+        },
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 1
+        },
+        {
+          "country": "Costa Rica",
+          "flag": "🇨🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 1
+        },
+        {
+          "country": "South Korea",
+          "flag": "🇰🇷",
+          "count": 1
+        },
+        {
+          "country": "Vietnam",
+          "flag": "🇻🇳",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 11
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 16
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 10
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 5
+    },
+    {
+      "sector": "Professional services",
+      "count": 5
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 3
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 2
+    },
+    {
+      "sector": "Other",
+      "count": 2
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 1
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "N0n",
+      "hits": 15,
+      "countries": [
+        "Argentina",
+        "Belgium",
+        "Brazil",
+        "Germany",
+        "South Africa",
+        "United States",
+        "Vietnam"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "The Gentlemen",
+      "hits": 8,
+      "countries": [],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Payload",
+      "hits": 5,
+      "countries": [
+        "Germany",
+        "Italy",
+        "Spain"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Other",
+        "Retail & e-commerce",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Play",
+      "hits": 5,
+      "countries": [
+        "Canada",
+        "Costa Rica",
+        "United States"
+      ],
+      "sectors": [
+        "Other",
+        "Professional services",
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Wasp",
+      "hits": 4,
+      "countries": [
+        "Austria",
+        "India",
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Healthcare & life sciences",
+        "Professional services",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Atlas",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Bavacai",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "BrainCipher",
+      "hits": 1,
+      "countries": [
+        "Canada"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 1,
+      "countries": [
+        "South Korea"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Osiris",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Whitearmor",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 10,
+    "claimOnly": 18,
+    "sourcesDisagree": 0,
+    "newGroups": 1
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 37
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 64
+      }
+    ],
+    "merged": 48,
+    "masked": 1,
+    "reposts": 1,
+    "nonVictims": 1,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
