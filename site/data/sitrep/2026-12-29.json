@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-29",
+  "tldr": "Attackers are exploiting the no-login Halo2Shell flaw on self-hosted HaloPSA servers, a chain of up to four PaperCut NG/MF bugs, and a SOGo flaw in mailcow, and CISA added a SonicWall SMA1000 authentication bypass to KEV. Two critical bugs have no known exploitation yet but need patching: an unauthenticated RCE in Apache ActiveMQ (CVE-2026-149118) and a Cacti admin-account bypass that has no fix yet. In Sweden, Fagersta kommun reports that company and contact data was copied in a breach at its supplier of the Update business system.",
+  "emerging": [
+    {
+      "title": "CryRaster: a RAT installer hidden in an npm package's SVG logo, split across three packages",
+      "description": "SafeDep found raster-svg, raster-decode and raster-run, which have now been removed. The first hid an encrypted 64 MB Windows installer inside an SVG logo, the second decrypted it, and the launcher waited in npm staged publishing for the attacker to approve it later. No single package did anything malicious on its own. The installer finally delivers the CryBound RAT. Single source.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html",
+      "published": "2026-12-28",
+      "cves": []
+    },
+    {
+      "title": "Ansible Galaxy breach: uploaded collections ran on the registry's own import worker to steal users' GitHub OAuth tokens",
+      "description": "New StepSecurity findings show that malicious collections uploaded on 7 Dec abused Galaxy's default ansible-doc import step. They collected cloud credentials and then queried Galaxy's database for GitHub OAuth tokens. Galaxy is still offline. If you have ever signed in to Galaxy with GitHub, revoke the \"Ansible Galaxy\" OAuth app.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html",
+      "published": "2026-12-29",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Halo2Shell exploited on unpatched self-hosted HaloPSA servers",
+      "description": "Halo confirms limited exploitation of the no-login flaw, which has no CVE, and Huntress reports at least one affected organization. Halo's indicators of compromise start on 27 Dec. Hosted instances are already patched. Self-hosted servers should upgrade to 2.250.115 (stable) or 2.264.9 (beta).",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "published": "2026-12-29",
+      "cves": []
+    },
+    {
+      "title": "PaperCut NG/MF: attackers chain up to four flaws for RCE; seven bugs patched",
+      "description": "PaperCut knows of a small number of targeted attacks, which it describes as AI-assisted. The two critical bugs are CVE-2026-160619, a deserialization RCE in MF, and CVE-2026-160620, an admin privilege escalation; both score CVSS 4.0 9.2. Upgrade to 26.0.8 or 25.0.15. Versions 24.x and older get no fix.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "published": "2026-12-29",
+      "cves": [
+        "CVE-2026-160619",
+        "CVE-2026-160620"
+      ]
+    },
+    {
+      "title": "mailcow warns of attacks on a SOGo flaw that can expose every mailbox",
+      "description": "The mailcow project says the flaw, which has no CVE yet, is being exploited. It lets unauthenticated users read container files. Every release up to 2026-12a is affected, and the version check will not show it. Update to 2026-12b and change DOVECOT_MASTER_PASS if you set it yourself. Standalone SOGo has no fix. Single source.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html",
+      "published": "2026-12-29",
+      "cves": []
+    },
+    {
+      "title": "CISA KEV adds SonicWall SMA1000 auth bypass (CVE-2026-152654), Movable Type and Rocket Terminal Emulator",
+      "description": "CISA added all three on 28 Dec, which confirms exploitation. The SMA1000 flaw is a CVSS 9.8 bypass in the management REST API and affects firmware 12.4.3-03670 and older; the fix is 12.4.3-04052. CISA also added Movable Type CVE-2026-139968 and Rocket Terminal Emulator CVE-2026-155261.",
+      "source": "CISA KEV catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-28",
+      "cves": [
+        "CVE-2026-152654",
+        "CVE-2026-139968",
+        "CVE-2026-155261"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Apache ActiveMQ unauthenticated RCE (CVE-2026-149118)",
+      "description": "No exploitation is known yet. Apache rates the flaw critical. It affects brokers with a reachable WS or WSS connector on versions 5.14.0–5.19.12 and 6.0.0–6.4.0. Upgrade to 5.19.13 or 6.4.1, or disable or restrict the WebSocket connector. Single source.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html",
+      "published": "2026-12-28",
+      "cves": [
+        "CVE-2026-149118"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Cacti authentication bypass creates admin accounts without login (no CVE, GHSA-qpc4-4j9q-wc9g)",
+      "description": "No exploitation is known yet, but a public PoC exists. The flaw scores CVSS 9.8 and affects Cacti 1.2.0–1.2.31 when nginx passes requests to PHP-FPM without checking that the file exists. There is no fixed release, so restrict access, return 404 for missing PHP files or set cgi.fix_pathinfo=0, and audit existing accounts.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html",
+      "published": "2026-12-28",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Fagersta kommun: data copied in a breach at its business-system supplier",
+      "description": "The municipality announced on 27 Dec that intruders copied databases in the hosting environment of the supplier of its Update system around 23 Dec. The data includes company and contact details, notes, some personal identity numbers of sole traders and old encrypted passwords. No numbers are given yet. The breach has been reported to IMY and the system is shut down. Other municipalities use the same system.",
+      "source": "Fagersta kommun (in Swedish)",
+      "url": "https://fagersta.se/nyheter/nyheter/2026-12-27-fagersta-kommun-informerar-om-dataintrang-hos-extern-systemleverantor",
+      "published": "2026-12-27",
+      "cves": []
+    },
+    {
+      "title": "Citrix Endpoint Management cloud breached; all customers told to rotate credentials",
+      "description": "An attacker got in through an unpatched Apache Axis 1.4 flaw (CVE-2026-90436) and copied customer data on 24 Dec. The data includes user and device details, location history, and stored credentials, tokens, certificates and keys. Rotate APNs/VPP/DEP tokens, LDAP bind and Wi-Fi/VPN secrets, and review activity since 24 Dec.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+      "published": "2026-12-29",
+      "cves": [
+        "CVE-2026-90436"
+      ]
+    },
+    {
+      "title": "Coinbase confirms incident after $84 million drained on Christmas Day",
+      "description": "Coinbase's CISO says attackers exploited a bug in deposit processing to take corporate cash. He says customer funds were not affected and the bug is patched. Blockchain analysts counted $84.11M in withdrawals from Coinbase hot wallets to 38 outside wallets.",
+      "source": "The Record",
+      "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+      "published": "2026-12-28",
+      "cves": []
+    },
+    {
+      "title": "Vodafone says cyberattack hit its digital business, fewer than 25,000 UK customers affected",
+      "description": "Vodafone said on 27 Dec that unauthorized access on 22 Dec reached \"limited parts of our digital environment\" and limited information about fewer than 25,000 UK customers. Communications services were not affected.",
+      "source": "Security Affairs",
+      "url": "https://securityaffairs.com/206666/data-breach/vodafone-uk-contacts-25000-customers-after-cyberattack.html",
+      "published": "2026-12-27",
+      "cves": []
+    }
+  ],
+  "action": "(1) HaloPSA self-hosted: upgrade to 2.250.115 or 2.264.9 and check for compromise from 27 Dec onward. (2) PaperCut NG/MF: upgrade to 26.0.8 (or 25.0.15); migrate off 24.x. (3) mailcow: update to 2026-12b, rotate DOVECOT_MASTER_PASS, or set SKIP_SOGO=y. (4) SonicWall SMA1000: apply 12.4.3-04052; also patch Movable Type (CVE-2026-139968) and Rocket Terminal Emulator (CVE-2026-155261), which are now in KEV. (5) Apache ActiveMQ: upgrade to 5.19.13 or 6.4.1, or disable WS/WSS connectors (CVE-2026-149118). (6) Cacti on nginx/PHP-FPM: restrict access, add 404 checks for missing files or set cgi.fix_pathinfo=0, and audit admin accounts. (7) Citrix Endpoint Management customers: rotate all stored credentials, tokens and certificates. (8) Ansible users: revoke the Galaxy GitHub OAuth app and replace Galaxy API tokens."
+}
