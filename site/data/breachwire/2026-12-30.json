@@ -1,0 +1,367 @@
+{
+  "date": "2026-12-30",
+  "issue": 129,
+  "window": "2026-12-29",
+  "stats": {
+    "victims": 31,
+    "groups": 16,
+    "countries": 12,
+    "regions": 6
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 19
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 1
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 1
+        },
+        {
+          "country": "Norway",
+          "flag": "🇳🇴",
+          "count": 1
+        },
+        {
+          "country": "Portugal",
+          "flag": "🇵🇹",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "Egypt",
+          "flag": "🇪🇬",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Colombia",
+          "flag": "🇨🇴",
+          "count": 1
+        },
+        {
+          "country": "Trinidad and Tobago",
+          "flag": "🇹🇹",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "China",
+          "flag": "🇨🇳",
+          "count": 1
+        },
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 1
+        },
+        {
+          "country": "Taiwan",
+          "flag": "🇹🇼",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Professional services",
+      "count": 6
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 4
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 4
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 3
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 3
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 2
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 2
+    },
+    {
+      "sector": "Non-profit & associations",
+      "count": 2
+    },
+    {
+      "sector": "Other",
+      "count": 2
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 1
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 1
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "Booba Project",
+      "hits": 6,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Government & public sector",
+        "Energy, utilities & resources",
+        "Other",
+        "Non-profit & associations"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 4,
+      "countries": [
+        "United States",
+        "Taiwan"
+      ],
+      "sectors": [
+        "Professional services",
+        "Non-profit & associations",
+        "Manufacturing & industrial",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Wasp",
+      "hits": 4,
+      "countries": [
+        "United States",
+        "Portugal",
+        "Japan"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Healthcare & life sciences",
+        "Government & public sector",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 3,
+      "countries": [
+        "United States",
+        "Colombia"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Hospitality & leisure",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "2027 Dataleaks",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Dark Project",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Alduin",
+      "hits": 1,
+      "countries": [
+        "France"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Emperador",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Falcon",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Insomnia",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "LockBit 5.0",
+      "hits": 1,
+      "countries": [
+        "Italy"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "M3rx",
+      "hits": 1,
+      "countries": [
+        "Egypt"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "Paradox",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Sanguis",
+      "hits": 1,
+      "countries": [
+        "Norway"
+      ],
+      "sectors": [
+        "Energy, utilities & resources"
+      ]
+    },
+    {
+      "name": "Shiba",
+      "hits": 1,
+      "countries": [
+        "China"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Syntax",
+      "hits": 1,
+      "countries": [
+        "Australia"
+      ],
+      "sectors": [
+        "Financial services & insurance"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 1,
+    "claimOnly": 15,
+    "sourcesDisagree": 1,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 46
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 45
+      }
+    ],
+    "merged": 46,
+    "masked": 14,
+    "reposts": 1,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
