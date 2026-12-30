@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-30",
+      "tldr": "CISA added seven actively exploited flaws to KEV in two days, including a CVSS 9.8 SonicWall SMA 1000 authentication bypass and the Nu.Validator RCE behind the W3C breach. Attackers are also chaining PaperCut NG/MF bugs for RCE and exploiting the HaloPSA \"Halo2Shell\" zero-day. A critical unauthenticated RCE in Laravel Livewire has no known exploitation yet. In Sweden, a supplier breach exposed company-register data at Nyköping and at least nine other municipalities, and Sonetel now says up to about 3,800 accounts are affected.",
+      "items": 10,
+      "emerging": 1,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-29",
       "tldr": "Attackers are exploiting the no-login Halo2Shell flaw on self-hosted HaloPSA servers, a chain of up to four PaperCut NG/MF bugs, and a SOGo flaw in mailcow, and CISA added a SonicWall SMA1000 authentication bypass to KEV. Two critical bugs have no known exploitation yet but need patching: an unauthenticated RCE in Apache ActiveMQ (CVE-2026-149118) and a Cacti admin-account bypass that has no fix yet. In Sweden, Fagersta kommun reports that company and contact data was copied in a breach at its supplier of the Update business system.",
       "items": 10,

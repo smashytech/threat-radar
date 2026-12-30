@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-30",
+  "tldr": "CISA added seven actively exploited flaws to KEV in two days, including a CVSS 9.8 SonicWall SMA 1000 authentication bypass and the Nu.Validator RCE behind the W3C breach. Attackers are also chaining PaperCut NG/MF bugs for RCE and exploiting the HaloPSA \"Halo2Shell\" zero-day. A critical unauthenticated RCE in Laravel Livewire has no known exploitation yet. In Sweden, a supplier breach exposed company-register data at Nyköping and at least nine other municipalities, and Sonetel now says up to about 3,800 accounts are affected.",
+  "emerging": [
+    {
+      "title": "Attacker steals Gemini 4 model code from Google test environment",
+      "description": "On 24–25 Dec, an attacker used a flaw involving an employee credential to reach a standalone cloud test environment. They copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Google reports no tampering and no access to customer or training data. Google says the theft is part of wider attempts to steal or distill AI models, which makes frontier-model code a direct target. (Published 29 Dec 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+      "published": "2026-12-29",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "CISA KEV adds Nu.Validator RCE (W3C breach), CAREL boss and two GLPI flaws",
+      "description": "These four flaws were added to KEV on 29 Dec: - CVE-2026-161211 (CVSS 9.8): unauthenticated command execution in Nu.Validator. Attackers used it to breach W3C on 19–20 Dec. Fixed in 26.12.22. - CVE-2026-149358 (CVSS 9.3): predictable credentials in CAREL boss supervisors, exploited as a zero-day in November. - CVE-2020-15175 and CVE-2026-52728: two GLPI flaws. The federal patch deadline is 1 Jan 2027.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "published": "2026-12-30",
+      "cves": [
+        "CVE-2026-161211",
+        "CVE-2026-149358",
+        "CVE-2020-15175",
+        "CVE-2026-52728"
+      ]
+    },
+    {
+      "title": "CISA KEV adds SonicWall SMA 1000 auth bypass, Movable Type RCE and Rocket TE flaw",
+      "description": "These three flaws were added to KEV on 28 Dec: - CVE-2026-152654 (CVSS 9.8): unauthenticated management-interface bypass in SonicWall SMA 1000 that can lead to OS takeover. - CVE-2026-139968 (CVSS 9.3): unauthenticated Perl code injection in Movable Type, confirmed exploited by Six Apart. - CVE-2026-155261: missing authentication in Rocket RTE Web. Fixed in 10.3.1.5. The federal patch deadline is 31 Dec.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html",
+      "published": "2026-12-29",
+      "cves": [
+        "CVE-2026-152654",
+        "CVE-2026-139968",
+        "CVE-2026-155261"
+      ]
+    },
+    {
+      "title": "PaperCut NG/MF: attackers chain up to four flaws for RCE, AI-assisted",
+      "description": "PaperCut fixed seven flaws after a small number of targeted attacks against internet-facing servers. They include CVE-2026-160619 (unauthenticated deserialization RCE, CVSS 9.2) and CVE-2026-160620 (admin privilege escalation, CVSS 9.2). PaperCut says the attacks were AI-assisted. All NG and MF versions are affected; fixed in 26.0.8 and 25.0.15. Rebuild servers that were compromised: patching alone does not remove an attacker. (29 Dec 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html",
+      "published": "2026-12-29",
+      "cves": [
+        "CVE-2026-160619",
+        "CVE-2026-160620"
+      ]
+    },
+    {
+      "title": "HaloPSA \"Halo2Shell\" zero-day exploited on self-hosted servers",
+      "description": "Halo confirmed limited exploitation of the flaw, which gives admin access and command execution on unpatched self-hosted HaloPSA. Huntress reported at least one affected organisation. The indicators of compromise date from 27 Dec. No CVE has been assigned. Fixed in 2.250.115 (stable) and 2.264.9 (beta). Hosted instances are already patched. (29 Dec 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html",
+      "published": "2026-12-29",
+      "cves": []
+    },
+    {
+      "title": "ByteDance UI-TARS CVSS 10.0 flaw exploited; npm packages never got the fix",
+      "description": "VulnCheck reports active exploitation of CVE-2026-81735, a missing-authentication command-execution flaw in UI-TARS MCP servers. The patch was merged on GitHub but never published to npm: mcp-http-server 1.2.4 and @agent-infra/mcp-server-commands and mcp-server-filesystem 1.2.29 are still vulnerable. Remove them, or bind them to 127.0.0.1. Single source. (29 Dec 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html",
+      "published": "2026-12-29",
+      "cves": [
+        "CVE-2026-81735"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Laravel Livewire unauthenticated RCE (GHSA-cj62-77f8-5j8p, no CVE yet)",
+      "description": "This critical flaw affects Livewire 4.3.2–4.4.13. An unauthenticated attacker who can reach any component that uses WithPagination can leak APP_KEY, read database records and run arbitrary PHP. No exploitation is known yet, and no CVE has been assigned. Upgrade to 4.4.14 (there is no workaround) and rotate APP_KEY if you suspect compromise. Single source. (29 Dec 2026)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+      "published": "2026-12-29",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Supplier breach exposes company-register data at Nyköping and at least nine other municipalities",
+      "description": "The municipalities announced it on 28 Dec, and SVT and TT reported it. A subcontractor to Update Systems AB, which supplies the \"Business\" company register, was breached. The breach was discovered on 23 Dec. Company and personal contact details were copied. Emmaboda, Strängnäs and Kinda are among those affected. The number of people affected is not yet known. The breach has been reported to IMY, and businesses are warned to watch for phishing.",
+      "source": "SVT Nyheter",
+      "url": "https://www.svt.se/nyheter/lokalt/sormland/dataintrang-hos-it-leverantor-till-nykopings-kommun",
+      "published": "2026-12-28",
+      "cves": []
+    },
+    {
+      "title": "🇸🇪 Sonetel: IT attack now affects up to about 3,800 accounts; second attack on 25 Dec",
+      "description": "The company announced in a press release on 29 Dec that the attack disclosed on 21 Dec affects up to about 3,800 user accounts, up from just over 1,100. Mainly login credentials were exposed, and the attacker had access from at least 22 Nov. A separate attack on 25 Dec placed fraudulent international calls. The mobile apps remain shut down.",
+      "source": "Sonetel press release (Cision)",
+      "url": "https://news.cision.com/se/sonetel-aktiebolag/r/sonetel--uppdatering-efter-it-angrepp,c4441571",
+      "published": "2026-12-29",
+      "cves": []
+    },
+    {
+      "title": "Citrix Endpoint Management cloud breached via known Apache Axis flaw",
+      "description": "On 24 Dec an attacker exploited CVE-2026-90436 in Apache Axis 1.4, a bug already in KEV, and reached customer databases and backups. Stolen data includes staff contact details, device location histories, credentials, tokens and keys. Citrix tells customers to treat every stored secret as exposed and rotate it. (Disclosed 29 Dec 2026)",
+      "source": "The Record",
+      "url": "https://therecord.media/citrix-cyberattack-breach-cloud",
+      "published": "2026-12-29",
+      "cves": [
+        "CVE-2026-90436"
+      ]
+    },
+    {
+      "title": "Coinbase confirms Christmas Day theft through a deposit-processing bug",
+      "description": "Coinbase says an attacker exploited a deposit-processing bug to take \"a small amount\" of corporate funds, and that customer funds were not affected. Blockchain analysts counted $84.11M withdrawn from its hot wallets to 38 outside wallets. The bug is patched. The $84M figure comes from a single source. (28 Dec 2026)",
+      "source": "The Record",
+      "url": "https://therecord.media/coinbase-crypto-theft-cyberattack",
+      "published": "2026-12-28",
+      "cves": []
+    }
+  ],
+  "action": "(1) Patch the SonicWall SMA 1000 flaw (CVE-2026-152654), restrict its management interface and check for takeover. (2) Upgrade PaperCut NG/MF to 26.0.8 or 25.0.15 and check for the published indicators of compromise; rebuild any server that was compromised. (3) Upgrade self-hosted HaloPSA to 2.250.115 or 2.264.9. (4) Update Nu.Validator/vnu-jar to 26.12.22, GLPI and the genericobject plugin to 2.14.15, CAREL boss (SP 1.15.0), Movable Type, and Rocket RTE Web to 10.3.1.5. (5) Remove the UI-TARS MCP npm packages (CVE-2026-81735). (6) Not yet exploited: upgrade Laravel Livewire to 4.4.14. (7) Citrix Endpoint Management customers: rotate all keys, tokens, certificates and directory, Wi-Fi and VPN credentials. (8) Swedish businesses registered with affected municipalities: watch for phishing that claims to come from the municipality."
+}
