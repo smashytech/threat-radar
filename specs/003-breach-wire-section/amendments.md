@@ -37,3 +37,18 @@ issues are published. Format: request, decision, acceptance check, verification.
   - The victim-name guard still reads the whole input first, so longer text gives no way around it. Text over 600 characters is still refused.
 - **Check:** a 376-character sector line is accepted and cleaned into the fixed list; a line over 600 characters is still refused; Issue №125 passes the gatekeeper.
 - **Verified:** 2026-12-26. New tests in `scripts/test_add_breachwire.py` (`StructuredGroups`): an 11-label, 376-character sector line is accepted and stored as 10 fixed sectors; a 40-entry country line is accepted; sector and country lines over 600 characters are refused. Before the change the first test failed. All Python (436) and Node (284) tests pass; `add_breachwire.py --check` OK on all 79 stored issues. Issue №125 passed the gatekeeper on a scratch copy, then was published the normal way.
+
+## A4 · A victim that shares a gang's name (2026-12-31)
+
+- **Status:** Proposed, waiting for the owner's OK. No code changed yet.
+- **Request:** Issue №130 (31 Dec) was refused with "a victim name (line 42 of the list) appears in the issue". One victim organisation has exactly the same name as a gang in that day's ledger (1 posting; the gang is already in the issue of 27 Dec). The guard matched the gang's own `groups[].name`. No sentence held the name, so deleting one could not help, and leaving the gang out breaks the totals, so the publisher skipped the day. Owner: "ok lets add the amendment", then "Go".
+- **Context:** the independent CI check (`check_victim_names.py`, spec 011) already skips a victim name that equals an issue word (gang, country, region or sector name), so it would have passed №130. The two layers disagree on this case.
+- **Decision:**
+  - In `name_guard` (`add_breachwire.py`), a match is allowed **only** when the victim name, after `normalize()`, is exactly a `groups[].name` value **and** that gang appears in at least one earlier stored issue.
+  - The same name anywhere else is still refused: profiles, the raw `countries`/`sectors` text, sector labels, any other field, and the publisher's raw input.
+  - A gang never seen before whose name matches a victim is still refused, so the publisher cannot invent a "gang" named after a victim. On this point the gatekeeper is stricter than the CI check.
+  - Group hits must still add up to the victim count; every other check is unchanged.
+  - The collector's entry point (`publish_issue`, spec 029) uses the same guard and gets the same rule.
+  - Tests first in `scripts/test_add_breachwire.py`, with placeholder names: the allowed case, plus refusals for the name in a profile, in a sector label, and on a gang not in any earlier issue.
+  - The publisher's scheduled prompt does not change; 31 Dec stays in its 4-day catch-up window until 3 Jan.
+- **Check:** the new tests pass, refusal cases included; all existing tests and `add_breachwire.py --check` pass; the publisher's next run publishes №130.
