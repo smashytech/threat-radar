@@ -131,6 +131,80 @@ class NameGuard(Base):
         self.assert_refused(VALID)
 
 
+
+class GangSharesVictimName(Base):
+    """Amendment 003-A4: a victim with exactly a gang's name. Only that gang's own name
+    field is let through, and only for a gang already in an earlier stored issue."""
+
+    GANG = "Aoqin"  # a 1-posting gang in the fixture, standing in for a victim with the same name
+
+    def setUp(self):
+        super().setUp()
+        self.names.write_text("\n".join(FAKE_VICTIMS + [self.GANG]) + "\n", "utf-8")
+
+    def store_earlier(self, date="2026-11-06", window="2026-11-05"):
+        """Store the fixture (which lists the gang) as an issue the guard can look back on."""
+        self.inbox.write_text(json.dumps(self.variant(lambda i: i.update(date=date, window=window)),
+                                         ensure_ascii=False), "utf-8")
+        with mock.patch.object(add_breachwire, "name_guard"):
+            self.assertEqual(run(str(self.inbox), "--out", str(self.out), "--forbid", str(self.names)), 0)
+
+    def next_day(self, change=lambda i: None):
+        def update(i):
+            i.update(date="2026-11-07", window="2026-11-06")
+            change(i)
+        return self.variant(update)
+
+    def refused_and_nothing_new(self, issue):
+        before = sorted(p.name for p in self.out.iterdir())
+        self.assertNotEqual(self.publish(issue), 0)
+        self.assertEqual(sorted(p.name for p in self.out.iterdir()), before, "something was written")
+
+    def test_allowed_when_the_gang_is_in_an_earlier_issue(self):
+        self.store_earlier()
+        self.assertEqual(self.publish(self.next_day()), 0)
+        stored = json.loads((self.out / "2026-11-07.json").read_text("utf-8"))
+        self.assertIn(self.GANG, [g["name"] for g in stored["groups"]])
+
+    def test_refused_for_a_gang_never_seen_before(self):
+        self.assert_refused(self.next_day())
+
+    def test_refused_when_the_gang_is_only_in_a_later_issue(self):
+        self.store_earlier(date="2026-11-08", window="2026-11-07")
+        self.refused_and_nothing_new(self.next_day())
+
+    def test_refused_when_the_name_is_in_a_note(self):
+        self.store_earlier()
+        self.refused_and_nothing_new(self.next_day(lambda i: i["groups"][0].update(
+            profile=i["groups"][0]["profile"] + f" Also posted {self.GANG} today.")))
+
+    def test_refused_when_the_name_is_a_sector_label(self):
+        self.store_earlier()
+        def label(i):
+            i["sectors"][0]["count"] -= 1
+            i["sectors"].append({"sector": self.GANG, "count": 1})
+        self.refused_and_nothing_new(self.next_day(label))
+
+    def test_refused_when_the_name_is_in_raw_country_text(self):
+        self.store_earlier()
+        self.refused_and_nothing_new(self.next_day(lambda i: i["groups"][1].update(
+            countries=f"United States ({self.GANG})")))
+
+    def test_refused_when_another_gang_is_given_the_name(self):
+        """A different gang renamed to the victim's name is not a gang seen before."""
+        self.names.write_text("\n".join(FAKE_VICTIMS + ["Northwind"]) + "\n", "utf-8")
+        self.store_earlier()
+        self.refused_and_nothing_new(self.next_day(lambda i: i["groups"][-1].update(name="Northwind")))
+
+    def test_collector_entry_point_gets_the_same_rule(self):
+        self.store_earlier()
+        names = FAKE_VICTIMS + [self.GANG]
+        self.assertEqual(add_breachwire.publish_issue(self.next_day(), names, self.out, overwrite=False), "2026-11-07")
+        with self.assertRaises(add_breachwire.IssueError):
+            add_breachwire.publish_issue(self.variant(lambda i: i.update(date="2026-11-09", window="2026-11-08")) | {
+                "groups": [{**g, "profile": g["profile"] + f" {self.GANG}."} for g in VALID["groups"]]},
+                names, self.out, overwrite=False)
+
 SECTOR_LABELS = json.loads((FIXTURES / "breachwire_sector_labels.json").read_text("utf-8"))["labels"]
 
 

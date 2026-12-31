@@ -426,19 +426,48 @@ def contents_text(*values: object) -> str:
     return "\n".join(lines)
 
 
-def name_guard(issue: dict, names: list[str], raw: object = None) -> None:
+def known_gangs(issue: dict, earlier: object) -> set[str]:
+    """Group keys of the gangs in stored issues dated BEFORE this one (amendment 003-A4)."""
+    stored = earlier.values() if isinstance(earlier, dict) else (earlier or ())
+    return {group_key(g["name"]) for i in stored if i["date"] < issue["date"] for g in i["groups"]}
+
+
+def _without_gang_name(value: object, needle: str) -> object:
+    """A copy of an issue or raw input with every groups[].name that IS the needle blanked out."""
+    if not isinstance(value, dict):
+        return value
+    copy = dict(value)
+    if isinstance(copy.get("groups"), list):
+        copy["groups"] = [{**g, "name": ""} if isinstance(g, dict) and isinstance(g.get("name"), str)
+                          and normalize(g["name"]) == needle else g for g in copy["groups"]]
+    return copy
+
+
+def name_guard(issue: dict, names: list[str], raw: object = None, earlier: object = None) -> None:
     """Refuse the issue if any victim name appears in it. `raw` is the publisher's
     input as it arrived: sector labels are mapped onto fixed sectors (spec 010),
-    so a name used as a label would otherwise vanish quietly instead of being caught."""
+    so a name used as a label would otherwise vanish quietly instead of being caught.
+
+    Amendment 003-A4: a victim may share its exact name with a gang. That gang's own
+    groups[].name is then not a match, but only if the gang is in an earlier stored issue
+    (`earlier`), so a "gang" cannot be invented to carry a victim's name. The name anywhere
+    else (notes, raw country/sector text, sector labels, any other field) is still refused."""
     if len(names) < issue["stats"]["victims"]:
         raise IssueError(f"the victim-name list has {len(names)} names but the issue has "
                          f"{issue['stats']['victims']} victims; every victim must be listed")
     haystack = contents_text(issue, raw)
+    known = known_gangs(issue, earlier)
     for name in names:
         needle = normalize(name)
-        if len(needle) >= MIN_NAME_CHARS and f" {needle} " in haystack:
-            # Never echo the name itself into logs: say which line matched.
-            raise IssueError(f"a victim name (line {names.index(name) + 1} of the list) appears in the issue; refusing to publish")
+        if len(needle) < MIN_NAME_CHARS or f" {needle} " not in haystack:
+            continue
+        gang_names = {normalize(g["name"]) for g in issue["groups"] if group_key(g["name"]) in known}
+        if needle in gang_names:
+            # Look again with that gang's name field left out; anything left is still a match.
+            if f" {needle} " not in contents_text(_without_gang_name(issue, needle), _without_gang_name(raw, needle)):
+                continue
+        # Never echo the name itself into logs: say which line matched.
+        raise IssueError(f"a victim name (line {names.index(name) + 1} of the list) appears in the issue; refusing to publish")
 
 
 # ---------- Storage ----------
@@ -479,7 +508,7 @@ def publish(source: Path, forbid: Path, out_dir: Path) -> str:
     except (OSError, UnicodeDecodeError, json.JSONDecodeError) as err:
         raise IssueError(f"{source} is not readable JSON: {err}") from err
     issue = validate_issue(data)
-    name_guard(issue, load_names(forbid), raw=data)
+    name_guard(issue, load_names(forbid), raw=data, earlier=load_stored(out_dir))
     unknown = unmapped_labels(data["sectors"])
     if unknown:
         print("Sector labels no rule recognises (counted as Other): " + "; ".join(unknown))
@@ -490,7 +519,7 @@ def publish_issue(data: dict, names: list[str], out_dir: Path, overwrite: bool =
     """Spec 029: the collector's entry point. The victim names come in memory (never from a
     file on disk), and an existing issue for the same date is refused unless overwrite is set."""
     issue = validate_issue(data)
-    name_guard(issue, names, raw=data)
+    name_guard(issue, names, raw=data, earlier=load_stored(out_dir))
     if not overwrite and (out_dir / f"{issue['date']}.json").exists():
         raise IssueError(f"an issue for {issue['date']} is already stored; the collector never replaces one")
     return _store(issue, out_dir)

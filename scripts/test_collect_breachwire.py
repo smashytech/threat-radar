@@ -435,10 +435,10 @@ class PublishingRules(Base):
         """Make the gatekeeper refuse one day."""
         real = bw.name_guard
 
-        def guard(issue, names, raw=None):
+        def guard(issue, names, raw=None, **kwargs):
             if issue["window"] == day:
                 raise bw.IssueError("a victim name (line 1 of the list) appears in the issue; refusing to publish")
-            return real(issue, names, raw)
+            return real(issue, names, raw, **kwargs)
         return unittest.mock.patch.object(bw, "name_guard", guard)
 
     def test_a_refused_day_is_retried_with_its_own_number(self):

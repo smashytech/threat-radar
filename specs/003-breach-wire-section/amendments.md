@@ -40,7 +40,7 @@ issues are published. Format: request, decision, acceptance check, verification.
 
 ## A4 · A victim that shares a gang's name (2026-12-31)
 
-- **Status:** Proposed, waiting for the owner's OK. No code changed yet.
+- **Status:** Approved by the owner ("I approve", 2026-12-31) and built.
 - **Request:** Issue №130 (31 Dec) was refused with "a victim name (line 42 of the list) appears in the issue". One victim organisation has exactly the same name as a gang in that day's ledger (1 posting; the gang is already in the issue of 27 Dec). The guard matched the gang's own `groups[].name`. No sentence held the name, so deleting one could not help, and leaving the gang out breaks the totals, so the publisher skipped the day. Owner: "ok lets add the amendment", then "Go".
 - **Context:** the independent CI check (`check_victim_names.py`, spec 011) already skips a victim name that equals an issue word (gang, country, region or sector name), so it would have passed №130. The two layers disagree on this case.
 - **Decision:**
@@ -52,3 +52,4 @@ issues are published. Format: request, decision, acceptance check, verification.
   - Tests first in `scripts/test_add_breachwire.py`, with placeholder names: the allowed case, plus refusals for the name in a profile, in a sector label, and on a gang not in any earlier issue.
   - The publisher's scheduled prompt does not change; 31 Dec stays in its 4-day catch-up window until 3 Jan.
 - **Check:** the new tests pass, refusal cases included; all existing tests and `add_breachwire.py --check` pass; the publisher's next run publishes №130.
+- **Verified:** 2026-12-31. New class `GangSharesVictimName` in `scripts/test_add_breachwire.py` (8 tests, placeholder names): allowed when the gang is in an earlier stored issue; refused for a gang never seen before, a gang only in a *later* issue, the name in a note, the name as a sector label, the name in raw country text, and another gang renamed to a victim's name; the collector's `publish_issue` follows the same rule. Against the old guard the two "allowed" tests fail and the six refusals pass. One collector test stand-in (`test_collect_breachwire.py`, `refuse`) now passes extra arguments through. All Python (444) and Node (284) tests pass; `add_breachwire.py --check` OK on all 84 stored issues. Issue №130 passed the gatekeeper on a scratch copy; it is left to the publisher's next scheduled run (in its catch-up window until 3 Jan), which completes the check.
