@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-31",
+  "tldr": "CISA added exploited PaperCut NG/MF, Trellix HX Console and VMware vCenter flaws to KEV on Dec 30, and Halo confirmed in-the-wild exploitation of the Halo2Shell pre-auth RCE in HaloPSA. Ubiquiti patched a critical UniFi OS authentication bypass (CVE-2026-162357), with no exploitation known yet. On the breach side, ten Swedish municipalities are now confirmed affected by the Tankbar supplier intrusion, and Zoho, Google (Gemini model code), the Apache Software Foundation and Rhode Island’s courts all disclosed incidents.",
+  "emerging": [
+    {
+      "title": "macOS \"RPG Stealer\" goes after Claude Code, Codex and Copilot credentials",
+      "description": "(Dec 30) Jamf Threat Labs found a ClickFix-delivered stealer posing as a Chrome update. It was signed with a valid Apple Developer ID, which Apple has since revoked. It harvests AI coding-tool, SSH, cloud and .env secrets, and uses hidden browser sessions to act as the victim. Single source.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html",
+      "published": "2026-12-30",
+      "cves": []
+    },
+    {
+      "title": "P7 iPhone stealer reads its C2 list from pixels in brand logos",
+      "description": "(Dec 30) iVerify says the DarkSword-derived P7 stealer infected thousands of iPhones in 90+ countries in late December. It pulls Nike, Facebook or Telegram logo PNGs from cloud buckets and decodes its server list from them, so operators can rotate C2 without changing any code.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+      "published": "2026-12-30",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Four exploited PaperCut NG/MF flaws added to CISA KEV",
+      "description": "(Added Dec 30) CVE-2026-94182 lets an unauthenticated attacker obtain an auth token via Release Station XML-RPC. CVE-2026-160616, -160618 and -160619 (deserialization leading to code execution) were added with it. PaperCut’s fixes are in its 29 Dec 2026 bulletin, and the federal deadline is Jan 2 for -94182 and -160619 and Jan 13 for the other two.",
+      "source": "CISA KEV catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-30",
+      "cves": [
+        "CVE-2026-94182",
+        "CVE-2026-160616"
+      ]
+    },
+    {
+      "title": "Exploited Trellix HX Console chain and VMware vCenter command injection added to KEV",
+      "description": "(Added Dec 30) Three Trellix HX Console bugs can be chained for unauthenticated file upload and command execution: CVE-2026-107101, CVE-2026-107105 and CVE-2026-13403. vCenter CVE-2026-149566 is a sendmail-workflow command injection that needs admin credentials. The federal patch deadline for all of them is Jan 2.",
+      "source": "CISA KEV catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "published": "2026-12-30",
+      "cves": [
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-13403",
+        "CVE-2026-149566"
+      ]
+    },
+    {
+      "title": "Halo2Shell: HaloPSA pre-auth RCE exploited in the wild (CVE-2026-160777)",
+      "description": "(Dec 31) Halo confirmed limited exploitation of the unauthenticated chain to admin access and command execution (CVSS 9.3), disclosed Dec 28. A related flaw, CVE-2026-160778, also exists. Lupovis saw a mining crew hitting HaloPSA, PaperCut and ActiveMQ, and an AI-agent operator probing HaloPSA weeks before disclosure.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "published": "2026-12-31",
+      "cves": [
+        "CVE-2026-160777",
+        "CVE-2026-160778"
+      ]
+    },
+    {
+      "title": "Exploited Nu HTML Checker flaw behind W3C breach added to KEV with GLPI and CAREL bugs",
+      "description": "(Added Dec 29) Nu.Validator CVE-2026-161211 (CVSS 9.8, unauthenticated command execution) was used to breach W3C on Dec 19–20, exposing credentials and source code. It is fixed in 26.12.22. The same batch added GLPI CVE-2020-15175, GLPI GenericObject CVE-2026-52728 and CAREL boss CVE-2026-149358. Deadline Jan 1.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html",
+      "published": "2026-12-30",
+      "cves": [
+        "CVE-2026-161211",
+        "CVE-2020-15175",
+        "CVE-2026-52728",
+        "CVE-2026-149358"
+      ]
+    },
+    {
+      "title": "Not yet exploited: UniFi OS authentication bypass CVE-2026-162357 in Ubiquiti gateways and firewalls",
+      "description": "(Dec 30) This CVSS 9.0 session-isolation flaw lets a network attacker bypass authentication under certain conditions. It is one of 10 fixes, alongside two 9.6 bugs. It affects Dream Machines, Cloud Gateways, Enterprise Firewalls, NVRs and other devices. Fixed in UniFi OS 6.1.13, Express 7 5.2.18 and OS Server 6.0.27. No exploitation is known yet.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "published": "2026-12-30",
+      "cves": [
+        "CVE-2026-162357"
+      ]
+    },
+    {
+      "title": "🇸🇪 Ten Swedish municipalities hit by Tankbar supplier breach",
+      "description": "(Dec 29 update) Computer Sweden names ten municipalities hit by the pre-Christmas intrusion at digital agency Tankbar: Kinda, Emmaboda, Degerfors, Nyköping, Arboga, Hallstahammar, Kungsör, Köping, Skinnskatteberg and Surahammar. Business and personal data was taken. Tankbar announced it on its blog and has reported it to the police and IMY. Nyköping told SVT that the scope is still unknown.",
+      "source": "Computer Sweden",
+      "url": "https://computersweden.se/article/4265480/tio-svenska-kommuner-drabbade-av-dataintrang.html",
+      "published": "2026-12-29",
+      "cves": []
+    },
+    {
+      "title": "Zoho confirms customer records stolen via two hijacked employee accounts",
+      "description": "(Dec 31) Attackers used social engineering to take over two staff accounts and copied data from Zoho’s customer-records system. The data may include contacts, billing, invoice and contract details. Zoho says no credentials, card or bank numbers, or in-app business data were exposed. It has not given a count. Expect targeted phishing.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "published": "2026-12-31",
+      "cves": []
+    },
+    {
+      "title": "Google: intruder stole Gemini 4 model copies from a testing environment",
+      "description": "(Dec 29) Using an employee credential on Dec 24–25, an attacker copied the Gemini 4 Hydrogen and Carbon models. Google reports no access to customer or training data and no tampering. It has filed an 8-K with the SEC and is working with law enforcement.",
+      "source": "The Record",
+      "url": "https://therecord.media/google-gemini-cyberattack-ai",
+      "published": "2026-12-29",
+      "cves": []
+    },
+    {
+      "title": "Apache Software Foundation breached via public Syncope demo",
+      "description": "(Dec 30) The intruder used the demo’s admin access and a default connector (CVE-2026-149407) to reach internal systems, backups and stored credentials. The intrusion was identified Dec 8. ASF has rotated credentials and says no project source code or releases were affected. Syncope is fixed in 4.1.5 and 4.2.0.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html",
+      "published": "2026-12-30",
+      "cves": [
+        "CVE-2026-149407"
+      ]
+    },
+    {
+      "title": "Rhode Island suspends court dates until Jan 6 after cyberattack",
+      "description": "(Dec 30) The attack began Dec 27 and knocked out the state judiciary’s website, email and e-filing, the document portal and the juror platform. The Chief Justice has suspended court dates across most courts, and federal agencies are assisting. No group has claimed it, and officials have not said whether it was ransomware.",
+      "source": "The Record",
+      "url": "https://therecord.media/rhode-island-cancels-court-dates-after-incident",
+      "published": "2026-12-30",
+      "cves": []
+    }
+  ],
+  "action": "(1) Apply the PaperCut 29 Dec 2026 bulletin fixes (CVE-2026-94182, -160616, -160618, -160619) and keep application servers off the internet. (2) Patch Trellix HX Console (CVE-2026-107101, -107105, -13403) and VMware vCenter (CVE-2026-149566), and review admin accounts. (3) Update HaloPSA (CVE-2026-160777, CVE-2026-160778) and keep its unauthenticated features disabled until Halo says they are safe. (4) Update Nu.Validator to 26.12.22, GLPI and its GenericObject plugin, and CAREL boss (SP 1.15.0), and hunt for compromise. (5) Not yet exploited: update UniFi OS to 6.1.13, Express 7 to 5.2.18 or OS Server to 6.0.27 (CVE-2026-162357). (6) Zoho and Swedish municipal customers: watch for phishing that uses the stolen billing and contact data."
+}

@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2026-12-31",
+      "tldr": "CISA added exploited PaperCut NG/MF, Trellix HX Console and VMware vCenter flaws to KEV on Dec 30, and Halo confirmed in-the-wild exploitation of the Halo2Shell pre-auth RCE in HaloPSA. Ubiquiti patched a critical UniFi OS authentication bypass (CVE-2026-162357), with no exploitation known yet. On the breach side, ten Swedish municipalities are now confirmed affected by the Tankbar supplier intrusion, and Zoho, Google (Gemini model code), the Apache Software Foundation and Rhode Island’s courts all disclosed incidents.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-30",
       "tldr": "CISA added seven actively exploited flaws to KEV in two days, including a CVSS 9.8 SonicWall SMA 1000 authentication bypass and the Nu.Validator RCE behind the W3C breach. Attackers are also chaining PaperCut NG/MF bugs for RCE and exploiting the HaloPSA \"Halo2Shell\" zero-day. A critical unauthenticated RCE in Laravel Livewire has no known exploitation yet. In Sweden, a supplier breach exposed company-register data at Nyköping and at least nine other municipalities, and Sonetel now says up to about 3,800 accounts are affected.",
       "items": 10,
