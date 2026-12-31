@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-31",
+  "issue": 130,
+  "window": "2026-12-30",
+  "stats": {
+    "victims": 33,
+    "groups": 14,
+    "countries": 11,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 14
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 3
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 2
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 1
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 2
+        },
+        {
+          "country": "Mexico",
+          "flag": "🇲🇽",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Cambodia",
+          "flag": "🇰🇭",
+          "count": 2
+        },
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 2
+        },
+        {
+          "country": "Myanmar",
+          "flag": "🇲🇲",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 11
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 5
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 3
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 3
+    },
+    {
+      "sector": "Education",
+      "count": 2
+    },
+    {
+      "sector": "Professional services",
+      "count": 2
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 2
+    },
+    {
+      "sector": "Transportation & logistics",
+      "count": 2
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 1
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 1
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "RedJohn",
+      "hits": 6,
+      "countries": [
+        "France",
+        "Italy",
+        "Japan",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "N0n",
+      "hits": 5,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Qilin",
+      "hits": 5,
+      "countries": [
+        "Germany",
+        "United States"
+      ],
+      "sectors": [
+        "Education",
+        "Hospitality & leisure",
+        "Retail & e-commerce",
+        "Technology & telecom",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "Kodot",
+      "hits": 3,
+      "countries": [
+        "Brazil",
+        "Cambodia"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "CuckLeaks",
+      "hits": 2,
+      "countries": [
+        "United Kingdom",
+        "United States"
+      ],
+      "sectors": [
+        "Financial services & insurance",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "NullSet",
+      "hits": 2,
+      "countries": [
+        "Australia",
+        "United States"
+      ],
+      "sectors": [
+        "Manufacturing & industrial",
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Payload",
+      "hits": 2,
+      "countries": [
+        "Germany"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Rhysida",
+      "hits": 2,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "BrainCipher",
+      "hits": 1,
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Climax",
+      "hits": 1,
+      "countries": [
+        "Japan"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Exodus",
+      "hits": 1,
+      "countries": [
+        "Mexico"
+      ],
+      "sectors": [
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "MajinAhanashi",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "Nothing",
+      "hits": 1,
+      "countries": [
+        "Myanmar"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "OBSOFT",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 2,
+    "claimOnly": 6,
+    "sourcesDisagree": 0,
+    "newGroups": 1
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 37
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 37
+      }
+    ],
+    "merged": 38,
+    "masked": 5,
+    "reposts": 0,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
