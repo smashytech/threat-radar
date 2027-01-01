@@ -1,0 +1,121 @@
+{
+  "date": "2027-01-01",
+  "tldr": "CISA has ordered federal agencies to patch the actively exploited HaloPSA \"Halo2Shell\" authentication bypass (CVE-2026-160777) by 3 January, after adding eight other exploited flaws in Trellix HX Console, VMware vCenter and PaperCut NG/MF to KEV a day earlier. Ubiquiti's critical UniFi OS authentication bypass (CVE-2026-162357) has no known exploitation yet but needs patching now. Breach disclosures from Zapier, ZeroTier, Zoho and Swedish-listed Fram Skandinavien round out the day, along with widespread service shutdowns at European banks and French government sites.",
+  "emerging": [
+    {
+      "title": "AI agent harness \"Numa\" probed HaloPSA weeks before Halo2Shell went public",
+      "description": "Lupovis reports that an \"Operator\" and \"Analyst\" agent pair, assessed as run by a Russian-speaking operator, swept HaloPSA's public API docs with 1,506 requests on 3 Dec and created anonymous tickets through /api/Tickets, the endpoint Halo2Shell later abused. Lupovis has \"no evidence it knew about the bug.\" (Only one source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ai-assisted-hackers-abused-halopsa.html",
+      "published": "2026-12-31",
+      "cves": []
+    },
+    {
+      "title": "P7 iPhone stealer reads its C2 servers from the pixels of brand logos",
+      "description": "iVerify says P7, a stealer built on the DarkSword exploit kit, has infected thousands of iPhones in 90+ countries. It has no hardcoded C2. Instead it downloads a 512×512 PNG (Nike, Facebook or Telegram logo) from one of 25 cloud buckets and decodes the server list from it. It spreads through fake video sites. Fix: update iOS.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html",
+      "published": "2026-12-30",
+      "cves": []
+    }
+  ],
+  "items": [
+    {
+      "title": "Actively exploited: HaloPSA \"Halo2Shell\" authentication bypass (CVE-2026-160777)",
+      "description": "CISA added the flaw to KEV on 31 Dec (confirmed in the catalog). Unauthenticated attackers can run SQL through /api/Tickets and reset admin passwords. The federal deadline is 3 Jan. Self-hosted customers should take instances offline and update to 2.250.115 (stable) or 2.264.9 (beta).",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html",
+      "published": "2027-01-01",
+      "cves": [
+        "CVE-2026-160777"
+      ]
+    },
+    {
+      "title": "Actively exploited: Trellix HX Console zero-day chain and VMware vCenter added to KEV",
+      "description": "KEV additions on 30 Dec (confirmed in the catalog) include Trellix HX CVE-2026-107101 and CVE-2026-107105 (both CVSS 9.2) and CVE-2026-13403 (CVSS 10.0). Chained, they allow code execution without authentication, and Trellix says they were used against a \"small number\" of customers. Also added: vCenter CVE-2026-149566, a command injection that needs admin access. The federal deadline is 2 Jan.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "published": "2026-12-31",
+      "cves": [
+        "CVE-2026-107101",
+        "CVE-2026-107105",
+        "CVE-2026-13403",
+        "CVE-2026-149566"
+      ]
+    },
+    {
+      "title": "Actively exploited: four PaperCut NG/MF flaws added to KEV",
+      "description": "CISA added CVE-2026-94182 (CVSS 9.3, gives an unauthenticated attacker a valid token), CVE-2026-160619 (CVSS 9.2, deserialization in MF), CVE-2026-160616 and CVE-2026-160618 on 30 Dec. PaperCut says it knows of \"a small number of attacks\" on internet-facing servers. Patch now or remove internet exposure.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html",
+      "published": "2026-12-31",
+      "cves": [
+        "CVE-2026-94182",
+        "CVE-2026-160619",
+        "CVE-2026-160616",
+        "CVE-2026-160618"
+      ]
+    },
+    {
+      "title": "Not yet exploited: Ubiquiti UniFi OS authentication bypass (CVE-2026-162357)",
+      "description": "This CVSS 9.0 flaw lets an attacker with network access bypass authentication to the host \"under certain conditions.\" Bulletin 075 also fixes CVE-2026-162355 and CVE-2026-162356 (both 9.6). Affected: Dream Machines and Routers, Cloud Gateways, Enterprise Firewalls, Cloud Keys, NVRs and NAS. No exploitation known yet. Fix: UniFi OS 6.1.13 or later (Express 7: 5.2.18).",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html",
+      "published": "2026-12-30",
+      "cves": [
+        "CVE-2026-162357",
+        "CVE-2026-162355",
+        "CVE-2026-162356"
+      ]
+    },
+    {
+      "title": "🇸🇪 Fram Skandinavien: intruder stole client data from HR portfolio company EveHR",
+      "description": "The Swedish-listed Fram announced on 31 Dec (via MFN) that an intruder downloaded personal data of employees at several corporate clients of its Vietnam-based HR platform EveHR: names, work contact details, employment and benefit/voucher data. The platform was down for an extended period and is now restored. No attack date or victim counts were given. (Only source: the company's own statement.)",
+      "source": "MFN / Fram Skandinavien",
+      "url": "https://mfn.se/a/fram-skandinavien/security-incident-at-portfolio-company-evehr",
+      "published": "2026-12-31",
+      "cves": []
+    },
+    {
+      "title": "Zapier breach exposes customer records and credentials stored in Zaps",
+      "description": "Zapier's 31 Dec bulletin says an attacker used a staff account to query its Looker analytics tool between 30 Mar and 27 Jul 2026. Exposed: names, emails, hashed passwords, some support tickets, and API keys or tokens pasted directly into Zap steps. Zapier says to treat those credentials as exposed and rotate them. (Only one source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html",
+      "published": "2027-01-01",
+      "cves": []
+    },
+    {
+      "title": "ZeroTier breached via suspected zero-day; users told to recreate networks",
+      "description": "Between 18 and 22 Dec, attackers exploited a suspected zero-day in ZeroTier's Legacy Central platform. They reached its internal network, databases, limited billing data and possibly code repositories. ZeroTier-hosted controller keys may have been accessed. ZeroTier advises recreating networks, migrating devices and re-enrolling MFA. (Only one source.)",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html",
+      "published": "2026-12-31",
+      "cves": []
+    },
+    {
+      "title": "Zoho confirms customer data theft after two employee accounts were hijacked",
+      "description": "Social engineers took over two staff accounts and copied customer records: contact details, subscription, invoice, payment and contract data, and sales/support history. Zoho says no credentials or card/bank numbers were exposed and hasn't said how many customers are affected. Watch for invoice fraud.",
+      "source": "The Hacker News",
+      "url": "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html",
+      "published": "2026-12-31",
+      "cves": []
+    },
+    {
+      "title": "At least 18 European banks restrict online services amid wave of attacks",
+      "description": "Banks in six countries have restricted online services. An incident at BNG Bank (NL) stopped municipal allowance payments, and Bank of Valletta confirmed customer data was exposed. A Christmas attack on Italy's CSE consortium locked about 5 million customers out of online banking, with services suspended until 4 Jan. No Nordic banks are named. (Only one source.)",
+      "source": "The Record",
+      "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+      "published": "2026-12-31",
+      "cves": []
+    },
+    {
+      "title": "France takes state digital services offline amid \"unprecedented\" attacks",
+      "description": "An intrusion at France Titres suspended driver's licence applications (30 Dec). The tax authority DGFiP took its website and online services offline until 5 Jan. Prime Minister Lecornu called the attacks of \"unprecedented scale and intensity\" and tied the scale to AI. (Only one source.)",
+      "source": "The Record",
+      "url": "https://therecord.media/france-cyberattacks-website-offline",
+      "published": "2026-12-31",
+      "cves": []
+    }
+  ],
+  "action": "(1) HaloPSA: take self-hosted instances offline and update to 2.250.115 / 2.264.9 (CVE-2026-160777, exploited). (2) Trellix HX Console: patch CVE-2026-107101, CVE-2026-107105 and CVE-2026-13403 (exploited). VMware vCenter: patch CVE-2026-149566 (exploited). (3) PaperCut NG/MF: patch CVE-2026-94182, CVE-2026-160619, CVE-2026-160616 and CVE-2026-160618 (exploited) or remove internet exposure. (4) Ubiquiti UniFi OS: update to 6.1.13+ (Express 7: 5.2.18+) for CVE-2026-162357, CVE-2026-162355 and CVE-2026-162356 (no exploitation known yet). Also: Zapier users should rotate any credentials pasted into Zap steps. ZeroTier users should recreate networks and re-enroll MFA."
+}

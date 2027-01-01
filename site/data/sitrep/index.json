@@ -1,6 +1,13 @@
 {
   "issues": [
     {
+      "date": "2027-01-01",
+      "tldr": "CISA has ordered federal agencies to patch the actively exploited HaloPSA \"Halo2Shell\" authentication bypass (CVE-2026-160777) by 3 January, after adding eight other exploited flaws in Trellix HX Console, VMware vCenter and PaperCut NG/MF to KEV a day earlier. Ubiquiti's critical UniFi OS authentication bypass (CVE-2026-162357) has no known exploitation yet but needs patching now. Breach disclosures from Zapier, ZeroTier, Zoho and Swedish-listed Fram Skandinavien round out the day, along with widespread service shutdowns at European banks and French government sites.",
+      "items": 10,
+      "emerging": 2,
+      "actionNeeded": true
+    },
+    {
       "date": "2026-12-31",
       "tldr": "CISA added exploited PaperCut NG/MF, Trellix HX Console and VMware vCenter flaws to KEV on Dec 30, and Halo confirmed in-the-wild exploitation of the Halo2Shell pre-auth RCE in HaloPSA. Ubiquiti patched a critical UniFi OS authentication bypass (CVE-2026-162357), with no exploitation known yet. On the breach side, ten Swedish municipalities are now confirmed affected by the Tankbar supplier intrusion, and Zoho, Google (Gemini model code), the Apache Software Foundation and Rhode Island’s courts all disclosed incidents.",
       "items": 10,
