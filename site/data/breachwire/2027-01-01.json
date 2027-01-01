@@ -1,0 +1,243 @@
+{
+  "date": "2027-01-01",
+  "issue": 131,
+  "window": "2026-12-31",
+  "stats": {
+    "victims": 28,
+    "groups": 10,
+    "countries": 7,
+    "regions": 5
+  },
+  "sweden": 0,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 2
+        },
+        {
+          "country": "Canada",
+          "flag": "🇨🇦",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Switzerland",
+          "flag": "🇨🇭",
+          "count": 1
+        },
+        {
+          "country": "Belgium",
+          "flag": "🇧🇪",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Latin America & Caribbean",
+      "countries": [
+        {
+          "country": "Brazil",
+          "flag": "🇧🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "Japan",
+          "flag": "🇯🇵",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 20
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Not disclosed",
+      "count": 18
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 2
+    },
+    {
+      "sector": "Retail & e-commerce",
+      "count": 2
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 2
+    },
+    {
+      "sector": "Education",
+      "count": 1
+    },
+    {
+      "sector": "Food & agriculture",
+      "count": 1
+    },
+    {
+      "sector": "Government & public sector",
+      "count": 1
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "BlueWhale",
+      "hits": 15,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "WhiteArmor",
+      "hits": 3,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "BlackLedger",
+      "hits": 2,
+      "countries": [
+        "Canada",
+        "Belgium"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Everest",
+      "hits": 2,
+      "countries": [
+        "Switzerland"
+      ],
+      "sectors": [
+        "Healthcare & life sciences",
+        "Technology & telecom"
+      ]
+    },
+    {
+      "name": "Brain Cipher",
+      "hits": 1,
+      "countries": [
+        "Japan"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "iah6477",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Food & agriculture"
+      ]
+    },
+    {
+      "name": "Kodot",
+      "hits": 1,
+      "countries": [
+        "Brazil"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "M3rx",
+      "hits": 1,
+      "countries": [
+        "Australia"
+      ],
+      "sectors": [
+        "Retail & e-commerce"
+      ]
+    },
+    {
+      "name": "Spirals",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Wasp",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Government & public sector"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 18,
+    "claimOnly": 24,
+    "sourcesDisagree": 0,
+    "newGroups": 1
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 10
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 35
+      }
+    ],
+    "merged": 31,
+    "masked": 1,
+    "reposts": 1,
+    "nonVictims": 1,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
