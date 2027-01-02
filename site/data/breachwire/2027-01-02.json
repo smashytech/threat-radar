@@ -1,0 +1,358 @@
+{
+  "date": "2027-01-02",
+  "issue": 132,
+  "window": "2027-01-01",
+  "stats": {
+    "victims": 28,
+    "groups": 13,
+    "countries": 16,
+    "regions": 6
+  },
+  "sweden": 1,
+  "regions": [
+    {
+      "region": "North America",
+      "countries": [
+        {
+          "country": "United States",
+          "flag": "🇺🇸",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "region": "Europe",
+      "countries": [
+        {
+          "country": "Sweden",
+          "flag": "🇸🇪",
+          "count": 1
+        },
+        {
+          "country": "Germany",
+          "flag": "🇩🇪",
+          "count": 3
+        },
+        {
+          "country": "Italy",
+          "flag": "🇮🇹",
+          "count": 3
+        },
+        {
+          "country": "France",
+          "flag": "🇫🇷",
+          "count": 1
+        },
+        {
+          "country": "Spain",
+          "flag": "🇪🇸",
+          "count": 1
+        },
+        {
+          "country": "Russia",
+          "flag": "🇷🇺",
+          "count": 1
+        },
+        {
+          "country": "Luxembourg",
+          "flag": "🇱🇺",
+          "count": 1
+        },
+        {
+          "country": "Monaco",
+          "flag": "🇲🇨",
+          "count": 1
+        },
+        {
+          "country": "United Kingdom",
+          "flag": "🇬🇧",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Middle East",
+      "countries": [
+        {
+          "country": "Turkey",
+          "flag": "🇹🇷",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Africa",
+      "countries": [
+        {
+          "country": "Egypt",
+          "flag": "🇪🇬",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Asia",
+      "countries": [
+        {
+          "country": "India",
+          "flag": "🇮🇳",
+          "count": 1
+        },
+        {
+          "country": "China",
+          "flag": "🇨🇳",
+          "count": 1
+        },
+        {
+          "country": "Cambodia",
+          "flag": "🇰🇭",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Oceania",
+      "countries": [
+        {
+          "country": "Australia",
+          "flag": "🇦🇺",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "region": "Unattributed",
+      "countries": [
+        {
+          "country": "Country not disclosed",
+          "flag": "🏳️",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "sectors": [
+    {
+      "sector": "Transportation & logistics",
+      "count": 6
+    },
+    {
+      "sector": "Healthcare & life sciences",
+      "count": 4
+    },
+    {
+      "sector": "Manufacturing & industrial",
+      "count": 4
+    },
+    {
+      "sector": "Hospitality & leisure",
+      "count": 3
+    },
+    {
+      "sector": "Professional services",
+      "count": 3
+    },
+    {
+      "sector": "Education",
+      "count": 2
+    },
+    {
+      "sector": "Technology & telecom",
+      "count": 2
+    },
+    {
+      "sector": "Energy, utilities & resources",
+      "count": 1
+    },
+    {
+      "sector": "Financial services & insurance",
+      "count": 1
+    },
+    {
+      "sector": "Not disclosed",
+      "count": 1
+    },
+    {
+      "sector": "Other",
+      "count": 1
+    }
+  ],
+  "groups": [
+    {
+      "name": "lockbit5",
+      "hits": 4,
+      "countries": [
+        "Egypt",
+        "Italy",
+        "China",
+        "United States"
+      ],
+      "sectors": [
+        "Other",
+        "Transportation & logistics",
+        "Technology & telecom",
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Wasp",
+      "hits": 4,
+      "countries": [
+        "Sweden",
+        "Australia",
+        "United States",
+        "Turkey"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Healthcare & life sciences",
+        "Financial services & insurance"
+      ]
+    },
+    {
+      "name": "Blackledger",
+      "hits": 3,
+      "countries": [
+        "United States",
+        "Germany",
+        "France"
+      ],
+      "sectors": [
+        "Transportation & logistics"
+      ]
+    },
+    {
+      "name": "payload",
+      "hits": 3,
+      "countries": [
+        "Germany",
+        "Luxembourg"
+      ],
+      "sectors": [
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "Eclipse",
+      "hits": 2,
+      "countries": [
+        "United States",
+        "India"
+      ],
+      "sectors": [
+        "Transportation & logistics",
+        "Manufacturing & industrial"
+      ]
+    },
+    {
+      "name": "h4x0r LAaB",
+      "hits": 2,
+      "countries": [
+        "Italy",
+        "Monaco"
+      ],
+      "sectors": [
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "osiris",
+      "hits": 2,
+      "countries": [
+        "Spain",
+        "United States"
+      ],
+      "sectors": [
+        "Energy, utilities & resources",
+        "Education"
+      ]
+    },
+    {
+      "name": "Paradox",
+      "hits": 2,
+      "countries": [
+        "United States",
+        "United Kingdom"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    },
+    {
+      "name": "Redpipe",
+      "hits": 2,
+      "countries": [
+        "Italy",
+        "Russia"
+      ],
+      "sectors": [
+        "Technology & telecom",
+        "Hospitality & leisure"
+      ]
+    },
+    {
+      "name": "anubis",
+      "hits": 1,
+      "countries": [],
+      "sectors": [
+        "Not disclosed"
+      ]
+    },
+    {
+      "name": "INC Ransom",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Healthcare & life sciences"
+      ]
+    },
+    {
+      "name": "Kodot",
+      "hits": 1,
+      "countries": [
+        "Cambodia"
+      ],
+      "sectors": [
+        "Education"
+      ]
+    },
+    {
+      "name": "Whitearmor",
+      "hits": 1,
+      "countries": [
+        "United States"
+      ],
+      "sectors": [
+        "Professional services"
+      ]
+    }
+  ],
+  "quality": {
+    "singleSourced": 4,
+    "claimOnly": 9,
+    "sourcesDisagree": 0,
+    "newGroups": 0
+  },
+  "health": {
+    "sources": [
+      {
+        "source": "Ransomware.live",
+        "ok": true,
+        "records": 42
+      },
+      {
+        "source": "RansomLook",
+        "ok": true,
+        "records": 40
+      }
+    ],
+    "merged": 46,
+    "masked": 16,
+    "reposts": 2,
+    "nonVictims": 0,
+    "lowCoverage": false
+  },
+  "lateToPress": 0
+}
